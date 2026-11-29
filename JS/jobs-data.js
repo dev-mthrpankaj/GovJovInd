@@ -4,6 +4,30 @@
 
 window.GovJobUpdatesJobs = [
     {
+        "id": "job-sheet-0354-20261129122911-095e5e5d",
+        "title": "NHPC Trainee Engineers Online Form 2026 for 213 Post",
+        "organization": "National Hydroelectric Power Corporation of India (NHPC)",
+        "department": "NHPC",
+        "category": "Central Government",
+        "year": "2026",
+        "qualification": "Bachelor’s Degree in Engineering / Technology / B.Sc. (Engineering) Degree in Civil Discipline from recognized Indian University / Institute approved by AICTE with minimum 60% marks  More Details Read the Notification.",
+        "totalPosts": "213",
+        "startDate": "2026-11-27",
+        "lastDate": "2026-12-26",
+        "status": "active",
+        "tags": [],
+        "applyLink": "https://intranet.nhpc.in/recruitapp2026/",
+        "officialNotification": "https://www.nhpcindia.com/assests/pzi_public/job/details_hi_1795520940_3588.pdf",
+        "detailPage": "../jobs/nhpc-trainee-engineers-2026.html",
+        "updatedAt": "2026-11-29",
+        "telegramStatus": "ready",
+        "telegramReady": "yes",
+        "needsReview": "no",
+        "qualificationSource": "qualification",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "job-sheet-0349-20261128183135-c37fa96f",
         "title": "JMI Non Teaching Post Online Form 2026 For 85 Post",
         "organization": "Jamia Millia Islamia Central University New Delhi",
