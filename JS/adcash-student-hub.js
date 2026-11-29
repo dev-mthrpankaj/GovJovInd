@@ -3,7 +3,7 @@
 
   // Adsterra — Student Hub articles (skyscraper removed → ExoClick)
   const CONFIG = {
-    enabled: true,
+    enabled: false,
     invokeHost: 'www.highperformanceformat.com',
     units: {
       leaderboard: {
@@ -32,7 +32,7 @@
 
   // ====================== EXOCLICK ======================
   const EXOCLICK = {
-    enabled: true,
+    enabled: false,
     zones: {
       // Mid-article 300x250 (was Hilltop)
       midArticle: '6048598',

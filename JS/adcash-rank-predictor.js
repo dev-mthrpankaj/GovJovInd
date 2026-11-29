@@ -8,7 +8,7 @@
   document.documentElement.dataset.rankAdsBooted = '1';
 
   const EXOCLICK = {
-    enabled: true,
+    enabled: false,
     zones: {
       skyscraper: '6054152',
       afterForm: '6048598'

@@ -3,7 +3,7 @@
 
   // Typing category pages: index + exam detail. Skips live attempt workspace.
   const CONFIG = {
-    enabled: true,
+    enabled: false,
     cssHref: '../CSS/adcash-quiz-category.css?v=20261013-exoclick',
     emptyHideMs: 4000,
     emptyRecheckMs: [7000, 11000],
@@ -11,7 +11,7 @@
   };
 
   const EXOCLICK = {
-    enabled: true,
+    enabled: false,
     zones: {
       // was Hilltop 300x250
       mid: '6048598',

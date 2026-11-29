@@ -3,7 +3,7 @@
 
   // ====================== ADSTERRA (skyscraper removed) ======================
   const ADSTERRA = {
-    enabled: true,
+    enabled: false,
     invokeHost: 'www.highperformanceformat.com',
     units: {
       leaderboard: {
@@ -31,7 +31,7 @@
 
   // ====================== EXOCLICK ======================
   const EXOCLICK = {
-    enabled: true,
+    enabled: false,
     zones: {
       // In-content 300x250
       beforeVacancy: '6048598',
