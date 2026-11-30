@@ -10,12 +10,12 @@
       "lastmod": "2026-08-12"
     },
     "HTML/admitcard.html": {
-      "signature": "505321b23a935f0c99cb3aef2c8dbbb7a951aa039014987a302d7b6ed4158029",
-      "lastmod": "2026-11-29"
+      "signature": "03a9ec918248003ec82fe65cb0490b9f95661dc77fa8ea5338c05fbaa33d98f2",
+      "lastmod": "2026-11-30"
     },
     "HTML/answer-key.html": {
-      "signature": "331bf4a59e3afab6eff279d7e5ae3b95e17c5f93a6011e212b74e33da2d2cbb2",
-      "lastmod": "2026-11-28"
+      "signature": "3d7df4138505bf9294716241882f098a13b5c999d080c98e80010d9f3a46e802",
+      "lastmod": "2026-11-30"
     },
     "HTML/banking-quizzes.html": {
       "signature": "aa63672d2c2ea791bd778ef8bbb0e752a4c9582121ab794c285c7b99146dada9",
@@ -62,8 +62,8 @@
       "lastmod": "2026-09-18"
     },
     "HTML/latest-jobs.html": {
-      "signature": "36511cf7b7f5bfd37dcb21fb03b20d24e73e8133d0245418401e896b81d0c384",
-      "lastmod": "2026-11-29"
+      "signature": "0a1c966a134c37f32ad06116918f9fee8bac84aac7f6a3f6dfbc038f040c77c3",
+      "lastmod": "2026-11-30"
     },
     "HTML/live-test-info.html": {
       "signature": "65daa310fd454e08aa55686cb4442a63fd605a57eb3e4acdd5ad108edb039bd7",
@@ -130,8 +130,8 @@
       "lastmod": "2026-10-31"
     },
     "HTML/results.html": {
-      "signature": "368a1e5197a0203c50122f7badc6304d994a9b0af2f7e8f452688e482d4faae3",
-      "lastmod": "2026-11-29"
+      "signature": "f2ceb39c36118849927b1d0fc34c32ad8bc34d94d5c73da6ad455b7035e1e670",
+      "lastmod": "2026-11-30"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "80539be166ac988564e9c6402052019e889672bb89affd72a9466ebbebc9aca3",
@@ -158,8 +158,8 @@
       "lastmod": "2026-11-27"
     },
     "HTML/student-hub/best-running-shoes-physical-test-delhi-police-cpo.html": {
-      "signature": "06094f1095e17c820199949e27e44851311a5583fa51929dce73330ead615e9f",
-      "lastmod": "2026-11-27"
+      "signature": "0e522e10da1a2e139936a5ed79960ee8fa5d08a325e69681d5e0510221f8c5a0",
+      "lastmod": "2026-11-30"
     },
     "HTML/student-hub/best-ssc-cgl-books-2026.html": {
       "signature": "58fa0de1b3bf2ab66fbf187b6308490a80551770185cecdc7f64f102c0e265ef",
@@ -378,12 +378,12 @@
       "lastmod": "2026-11-27"
     },
     "HTML/student-hub/ssc-cpo-2026-exam-pattern.html": {
-      "signature": "320886bd14b35e38e5728ae8ec342a80484de0165db8db1714dabd912092dff8",
-      "lastmod": "2026-11-27"
+      "signature": "e2180ad2cc20a6bd5c504bf0077251ddd4a52499a06074fca00ee4b179464316",
+      "lastmod": "2026-11-30"
     },
     "HTML/student-hub/ssc-cpo-previous-year-pyqs.html": {
-      "signature": "7c015429313cfc25c67fe6fdced773e235713a23b84345fb3f808d1b1fdb8256",
-      "lastmod": "2026-11-27"
+      "signature": "474231b11918e284291ac7467d47acc28e5d91a59246d404af20d27ce232fbcf",
+      "lastmod": "2026-11-30"
     },
     "HTML/student-hub/ssc-gd-exam-malpractice-ground-report.html": {
       "signature": "512c24a6713345530fb2f0b00b47b02505e0e38a412c1168a190c81b5efa4f28",
@@ -550,8 +550,8 @@
       "lastmod": "2026-11-28"
     },
     "jobs/bihar-bpsc-pcs-pre.html": {
-      "signature": "ad01d81a50d0f213a6f0d3be9743a55dd6cb01121f73ed977dbd556805fa9f61",
-      "lastmod": "2026-11-29"
+      "signature": "8489269c204729aa67a21f136a3b71e26eb44dbb17cd29a3f487209f26e35a68",
+      "lastmod": "2026-11-30"
     },
     "jobs/bihar-slet-2026.html": {
       "signature": "34e1be06314cd045c24511903819919a4dbdad8385de99dce34b31ebeb8fccc2",
@@ -664,6 +664,10 @@
     "jobs/chhattisgarh-set-2026.html": {
       "signature": "ccd250341744f80a5f24ba4f3f94faabc01b7387400d3b1c9521ac6eaa5b6b74",
       "lastmod": "2026-11-28"
+    },
+    "jobs/cihts-sarnath-non-teaching-2026.html": {
+      "signature": "eb75bf924dab92ed99ca7e3d712cc45345c0a3dd49d0cb60f3b0d09dd1b4c994",
+      "lastmod": "2026-11-30"
     },
     "jobs/cisf-constable-driver-2025.html": {
       "signature": "c4e8cf2901f7ee04dc28a4e49642f6b4233510240c323f123f7ef0ccd21c0ab8",
@@ -782,8 +786,8 @@
       "lastmod": "2026-11-25"
     },
     "jobs/dsssb-result.html": {
-      "signature": "d97a297f9787092842e726c662322297459775cf2d11626530fcda5e2389c40d",
-      "lastmod": "2026-11-25"
+      "signature": "bef50b925a9718ea8f1dea5f75023eb20459888acb286933252f5b471b0bd267",
+      "lastmod": "2026-11-30"
     },
     "jobs/dvc-executive-trainees-2026.html": {
       "signature": "a625d9aa4afd931122338059576e0b8d7397a3d6cfcf5aaa0d7a31a25edbf89c",
@@ -1077,6 +1081,10 @@
       "signature": "64ebff92c733ca8d0e0f50487fb0c43bd0a1c3ba23899facbc8da9ebbe8609b5",
       "lastmod": "2026-11-26"
     },
+    "jobs/npc-technical-assistant-2026.html": {
+      "signature": "1d7df5b29076cc6932d146e96421ec3e15eacf2bd8b47b66670f1d23eb6d8221",
+      "lastmod": "2026-11-30"
+    },
     "jobs/npcil-apprentice-2026.html": {
       "signature": "79b2664ea9ac8d164f2dcb904bb2197db7cafc74fd369c059fd81741e8f4bd7c",
       "lastmod": "2026-11-29"
@@ -1174,8 +1182,8 @@
       "lastmod": "2026-11-29"
     },
     "jobs/railway-rrb-ntpc-under-graduate-2026.html": {
-      "signature": "b2844bb8f00e2f21d5c27978ebea835c2e7f5d8510743a5cc3d1a4c6d6f891be",
-      "lastmod": "2026-11-26"
+      "signature": "d411869e8ea0050b03fefd3f7d044566fbe3b406d79c5460c1e517403e7e2052",
+      "lastmod": "2026-11-30"
     },
     "jobs/railway-rrb-technician-cen-02-2026.html": {
       "signature": "dbe754507921a38cc7d7db03cb1054fe17727a3f8b4216cbefbd497db9defaa6",
@@ -1486,8 +1494,8 @@
       "lastmod": "2026-11-29"
     },
     "jobs/upcisb-up-cooperative-2026.html": {
-      "signature": "0dc4a2350c6968df1908fd6895dc23a2e61a15ae3b1bdcb5e9982b828f6e815a",
-      "lastmod": "2026-11-29"
+      "signature": "42e574ec855d6779483ea05f948fb1966008f214669dad8261d347fa14a578f3",
+      "lastmod": "2026-11-30"
     },
     "jobs/upessc-otr.html": {
       "signature": "586b7a8c135d836decafc15223b531f6c78f3035744d19ec85e01acfefafc603",
@@ -1610,8 +1618,8 @@
       "lastmod": "2026-11-25"
     },
     "jobs/upsssc-cane-supervisor-2026.html": {
-      "signature": "a6dbd3928a440938f725781620b9448e26db96c526ad98d3dd382b9d73890e42",
-      "lastmod": "2026-11-25"
+      "signature": "b4224cc940b098919d781ae7b7a117c1e1a0316206e8a70ee2c2879bf2c9d8b8",
+      "lastmod": "2026-11-30"
     },
     "jobs/upsssc-cartographer-advt-no-11-exam-2023.html": {
       "signature": "e6428a099c7ae93119f3efe401d7afed7eea5758e21a929b3ab335a056b6ed3b",
@@ -1674,8 +1682,8 @@
       "lastmod": "2026-11-28"
     },
     "jobs/upsssc-moharir-07-2022.html": {
-      "signature": "d787ba6374d54f8dcc3d8d1f3bd3aca3eeeade7ad7af1bf1d6c59c1ba89dea02",
-      "lastmod": "2026-11-25"
+      "signature": "9ef4033e2217b7fe143625b501e6680e2191f0c33f463fac3da238ccf3371955",
+      "lastmod": "2026-11-30"
     },
     "jobs/upsssc-otr.html": {
       "signature": "10c00312caa1a1d0217d398b465d99cc0fc7550a722795acd0b328a995152a7b",
