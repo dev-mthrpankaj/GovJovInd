@@ -3917,7 +3917,6 @@ body.gju-cookie-consent-visible .gju-contact-widget {
   align-content: center;
 }
 
-.live-test-prize-card,
 .live-test-promo-card {
   position: relative;
   overflow: hidden;
@@ -3929,7 +3928,6 @@ body.gju-cookie-consent-visible .gju-contact-widget {
   box-shadow: 0 20px 42px rgba(0, 0, 0, .16);
 }
 
-.live-test-prize-card span,
 .live-test-promo-card span {
   display: block;
   color: #bfdbfe;
@@ -3938,7 +3936,6 @@ body.gju-cookie-consent-visible .gju-contact-widget {
   text-transform: uppercase;
 }
 
-.live-test-prize-card strong,
 .live-test-promo-card strong {
   display: block;
   color: #fff;
@@ -3953,7 +3950,6 @@ body.gju-cookie-consent-visible .gju-contact-widget {
   letter-spacing: .03em;
 }
 
-.live-test-prize-card p,
 .live-test-promo-card p {
   color: #e0f2fe;
   font-size: .94rem;
@@ -4101,7 +4097,6 @@ body.gju-cookie-consent-visible .gju-contact-widget {
     grid-template-columns: 1fr;
   }
 
-  .live-test-prize-card strong,
   .live-test-promo-card strong {
     font-size: 2.45rem;
   }
@@ -4330,7 +4325,6 @@ body.live-test-info-page .live-test-server-note {
   box-shadow: 0 10px 26px rgba(15, 23, 42, .08);
 }
 
-body.live-test-info-page .live-test-prize-card,
 body.live-test-info-page .live-test-promo-card {
   background: rgba(255, 255, 255, .96) !important;
   border-color: #dbeafe !important;
@@ -4338,12 +4332,10 @@ body.live-test-info-page .live-test-promo-card {
   box-shadow: 0 16px 32px rgba(15, 23, 42, .12) !important;
 }
 
-body.live-test-info-page .live-test-prize-card span,
 body.live-test-info-page .live-test-promo-card span {
   color: #1d4ed8 !important;
 }
 
-body.live-test-info-page .live-test-prize-card p,
 body.live-test-info-page .live-test-promo-card p {
   color: #475569 !important;
 }

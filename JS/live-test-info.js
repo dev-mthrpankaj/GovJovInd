@@ -1,48 +1,3 @@
-/* Live Test Rules page: prize calculator (mirrors backend: fee x valid registrations, capped at seat limit; 40/20/10 default) */
-(function () {
-  'use strict';
-  var form = document.getElementById('ltiCalc');
-  if (!form) return;
-  var fee = document.getElementById('ltiFee');
-  var regs = document.getElementById('ltiRegs');
-  var regsRange = document.getElementById('ltiRegsRange');
-  var limit = document.getElementById('ltiLimit');
-  var RATES = [40, 20, 10];
-
-  function num(el) {
-    var v = parseFloat(el.value);
-    return isFinite(v) && v > 0 ? v : 0;
-  }
-  function inr(n) {
-    return '\u20B9' + Math.floor(n).toLocaleString('en-IN');
-  }
-  function set(id, text) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = text;
-  }
-  function render() {
-    var f = num(fee);
-    var r = Math.floor(num(regs));
-    var l = Math.floor(num(limit));
-    var counted = l > 0 ? Math.min(r, l) : r;
-    var base = f * counted;
-    set('ltiBase', inr(base));
-    set('ltiCounted', counted.toLocaleString('en-IN') + ' valid registrations \u00D7 ' + inr(f));
-    for (var i = 0; i < 3; i++) {
-      set('ltiP' + (i + 1), f > 0 ? inr(base * RATES[i] / 100) : '\u20B90');
-    }
-    set('ltiNote', f > 0
-      ? 'Example only. Final amounts are fixed after result verification, eligibility check and admin approval. TDS may apply as per law.'
-      : 'Free tests have no prize money. Enter a paid entry fee to see the Top 3 split.');
-    if (l > 0 && r > l) set('ltiCounted', l.toLocaleString('en-IN') + ' seats (limit reached) \u00D7 ' + inr(f));
-  }
-  regsRange.addEventListener('input', function () { regs.value = regsRange.value; render(); });
-  regs.addEventListener('input', function () { regsRange.value = Math.min(regs.value || 0, regsRange.max); render(); });
-  [fee, limit].forEach(function (el) { el.addEventListener('input', render); });
-  form.addEventListener('submit', function (e) { e.preventDefault(); });
-  render();
-})();
-
 /* Upcoming tests: live public feed from the portal, grouped Free first, then Paid.
    Falls back to a portal link if the feed is unavailable. */
 (function () {
@@ -83,15 +38,6 @@
     root.appendChild(box);
   }
 
-  function prizeBlock(t) {
-    var full = t.prize_if_full, now = t.prize_now;
-    var p = el('div', 'lti-test__prize');
-    p.appendChild(el('strong', '', (full ? 'Rank 1 up to ' : 'Rank 1: ') + inr((full || now)[0])));
-    var text = 'Rank 2: ' + inr((full || now)[1]) + ' \u00B7 Rank 3: ' + inr((full || now)[2]);
-    p.appendChild(document.createTextNode(text + (full ? ' if all seats fill. Grows with every registration.' : '')));
-    return p;
-  }
-
   function card(t) {
     var free = !!t.is_free;
     var c = el('article', 'lti-test ' + (free ? 'lti-test--free' : 'lti-test--paid'));
@@ -100,10 +46,8 @@
     top.appendChild(el('span', 'lti-badge' + (t.status === 'live' ? ' lti-badge--live' : ''), t.status_label));
     c.appendChild(top);
 
-    // Paid: prize leads. Free: honest "no prize" note (backend gives no prize on free tests).
-    if (!free && t.has_prize && t.prize_now) c.appendChild(prizeBlock(t));
     c.appendChild(el('h3', '', t.title));
-    if (free) c.appendChild(el('p', 'lti-test__freenote', 'Free practice with a real leaderboard. No prize money in free tests.'));
+    if (free) c.appendChild(el('p', 'lti-test__freenote', 'Free practice with a real leaderboard.'));
 
     var meta = el('div', 'lti-test__meta');
     var r1 = el('span'); r1.appendChild(icon('fa-calendar-days')); r1.appendChild(document.createTextNode(' ' + fmtDate(t.start_iso)));
@@ -145,10 +89,10 @@
     var g = el('div', 'lti-group lti-group--' + kind);
     g.id = free ? 'free-tests' : 'paid-tests';
     var head = el('div', 'lti-group__head');
-    var h = el('h3', '', free ? 'Free Live Tests: join at \u20B90' : 'Paid Live Tests: win prize money');
+    var h = el('h3', '', free ? 'Free Live Tests: join at \u20B90' : 'Paid Live Tests');
     var sub = el('p', '', free
       ? 'No fee. Same paper, same timer, real rank on the leaderboard. The best way to try a Live Test.'
-      : 'Top 3 ranks share prize money from the registration value. The more people join, the bigger the prize.');
+      : 'Same paper and timer for everyone, with a ranked leaderboard and a detailed report.');
     head.appendChild(h); head.appendChild(sub);
     g.appendChild(head);
     var grid = el('div', 'lti-up__grid');
@@ -156,9 +100,9 @@
     g.appendChild(grid);
     if (free && hasOther) {
       var nudge = el('p', 'lti-group__next');
-      nudge.appendChild(icon('fa-trophy'));
-      nudge.appendChild(document.createTextNode(' Ready for the real game? '));
-      var a = el('a', '', 'See paid tests with prize money');
+      nudge.appendChild(icon('fa-arrow-down'));
+      nudge.appendChild(document.createTextNode(' Want a bigger challenge? '));
+      var a = el('a', '', 'See paid tests');
       a.href = '#paid-tests';
       nudge.appendChild(a);
       g.appendChild(nudge);
