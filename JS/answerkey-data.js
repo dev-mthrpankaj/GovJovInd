@@ -4,6 +4,28 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0101-20261201154946-e4fd0e35",
+        "title": "UKPSC Upper PCS Pre Answer Key 2026",
+        "organization": "Uttarakhand Public Service Commission",
+        "department": "UKPSC",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-09-29",
+        "examEndDate": "",
+        "releaseDate": "2026-12-01",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [],
+        "downloadLink": "https://pscuk.net.in/",
+        "objectionLink": "",
+        "detailPage": "../jobs/ukpsc-upper-pcs-2026.html",
+        "updatedAt": "2026-12-01",
+        "telegramStatus": "ready",
+        "telegramReady": "yes",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0099-20261130213635-66852250",
         "title": "UPSSSC Moharir 2022 Answer Key 2026 for 92 Post",
         "organization": "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)",
