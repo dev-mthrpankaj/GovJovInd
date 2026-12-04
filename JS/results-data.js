@@ -4,6 +4,24 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0223-20261204181204-b1e37c1c",
+        "title": "NBEMS Group A, B, C Various Post Result 2026",
+        "organization": "National Board of Examination (NBE)",
+        "department": "NBE",
+        "category": "Central Government",
+        "year": "2026",
+        "resultDate": "2026-12-04",
+        "status": "released",
+        "tags": [],
+        "resultLink": "https://rojgarresult.com/wp-content/uploads/2026/12/NBEMS-Result.pdf",
+        "detailPage": "../jobs/nbems-various-post-2026.html",
+        "updatedAt": "2026-12-04",
+        "telegramStatus": "ready",
+        "telegramReady": "yes",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0220-20261202195030-e85c818f",
         "title": "Cotton Corporation CCI Various Result with Score Card 2026 for 148 Post",
         "organization": "The Cotton Corporation of India Limited",
