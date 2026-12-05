@@ -1162,26 +1162,6 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "admit-sheet-0200-20261016212018-6288dabe",
-        "title": "Bihar STET Admit Card 2026 | Teacher Eligibility Test",
-        "organization": "Bihar State Teacher Eligibility Test",
-        "department": "BSTET",
-        "category": "Education",
-        "year": "2026",
-        "examDate": "2026-10-25",
-        "examEndDate": "2026-11-20",
-        "releaseDate": "2026-10-19",
-        "status": "exam-over",
-        "tags": [],
-        "downloadLink": "https://pbs.twimg.com/media/HUwGMSuaEAAC86p?format=jpg&name=large",
-        "detailPage": "../jobs/bihar-stet-2026.html",
-        "updatedAt": "2026-10-19",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "admit-sheet-0167-20260917213123-8cca2363",
         "title": "MPESB Van Rakshak, Jail Prahari Physical Admit Card  Out 2026 for 1679 Post",
         "organization": "Madhya Pradesh Employee Selection Board (MPESB)",

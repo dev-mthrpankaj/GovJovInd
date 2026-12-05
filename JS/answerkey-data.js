@@ -4,6 +4,35 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0107-20261205212208-db290e3b",
+        "title": "Bihar Secondary Teacher Eligibility Test (STET) 2026 Answer Key",
+        "organization": "Bihar School Examination Board (BSEB)",
+        "department": "BSEB",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "",
+        "examEndDate": "2026-11-20",
+        "releaseDate": "2026-12-05",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "Bihar STET 2026",
+            "BSEB STET",
+            "Teacher Eligibility Test",
+            "Paper 1",
+            "Paper 2",
+            "Admit Card 2026"
+        ],
+        "downloadLink": "https://bsebstet.org/",
+        "objectionLink": "",
+        "detailPage": "../jobs/bihar-stet-2026.html",
+        "updatedAt": "2026-12-05",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0106-20261204190606-c59d5063",
         "title": "SSC CPO SI Paper-II Answer Key 2026",
         "organization": "Staff Selection Commission (SSC)",
