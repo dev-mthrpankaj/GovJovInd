@@ -62,7 +62,7 @@
       "lastmod": "2026-09-18"
     },
     "HTML/latest-jobs.html": {
-      "signature": "6d1dc6711f47525cecaf8afbb7499e86f56fa0159e99724b68481fe8dda8bd0d",
+      "signature": "54ff539cd91285598d991b1e505b4a012216c5da56bc4fc3846904c9f51004d7",
       "lastmod": "2026-12-05"
     },
     "HTML/live-test-info.html": {
@@ -478,7 +478,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/afms-medical-officer-2026.html": {
-      "signature": "0a0544605bdb8dbe9ba8fec52b9ded2b2185361723b23974726b39b61e142dc4",
+      "signature": "c8fddaa714fe6b69e4c302cd7dc105c25027b2df1ce62cca90abb390a783969a",
       "lastmod": "2026-12-05"
     },
     "jobs/aibe-xxii-2026.html": {
@@ -514,7 +514,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/aud-delhi-non-teaching-2026.html": {
-      "signature": "b4a2145b443e3b1d91c43b0a90b7f180a1fe4fa082852972fa99b40cdf4a703a",
+      "signature": "7c4fea93e667d788c25673ca4d3d4c6e5c8a185fc507ab81097647ca7a31f04d",
       "lastmod": "2026-12-05"
     },
     "jobs/bank-of-india-so-2026.html": {
@@ -538,11 +538,11 @@
       "lastmod": "2026-12-05"
     },
     "jobs/bhu-non-teaching-2026.html": {
-      "signature": "55f6e2e49139b7aede28d5acb0ab45f9bd25e115469523a20f5ad07386e7e235",
+      "signature": "a870c8417e28e66d5ef722f01f4151ec0cd49b990cfa8999f2971142b974add5",
       "lastmod": "2026-12-05"
     },
     "jobs/bhu-non-teaching-post-nov26.html": {
-      "signature": "8a0bed0ec4f3862abfcf504d14cb215b15612792ff2fe7730effd1a9d0e572bd",
+      "signature": "ce31d7dcb83bed6755f2f316200d81f26ad7b5d35ce1369c27347cb236fcd7df",
       "lastmod": "2026-12-05"
     },
     "jobs/bihar-blet-2026.html": {
@@ -642,7 +642,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/cbse-kvs-nvs-various-post-2025.html": {
-      "signature": "0529268dc59d9186eaa45ff2f439d82136555e5c87d9a59edc7063ac8613b7c6",
+      "signature": "91039e690456aad6a248fb8448eb58c2231c47f7973851281c0434cfbaab5e2d",
       "lastmod": "2026-12-05"
     },
     "jobs/cci-various-post-2026.html": {
@@ -670,7 +670,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/cihts-sarnath-non-teaching-2026.html": {
-      "signature": "bc6aee69be5a6248e04111d694c535e9b5c2ab39c8bf15cfc81b7181762fde15",
+      "signature": "32c0389c4956da6b246b596715bd8b1943c43cdd443d185557093104a988ad0a",
       "lastmod": "2026-12-05"
     },
     "jobs/cisf-constable-driver-2025.html": {
@@ -690,7 +690,7 @@
       "lastmod": "2026-12-02"
     },
     "jobs/cmd-green-marshal-2026.html": {
-      "signature": "f489fe78239285bd4672f33bb35d71038e6ba71ffbf746dc0789bcb231e7ab28",
+      "signature": "a38621907e37cbe25266f015ad2aa350bd0cdb249868864aeb3db428377f7843",
       "lastmod": "2026-12-05"
     },
     "jobs/coast-guard-navik-yantrik-2026.html": {
@@ -718,7 +718,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/csc-aadhar-supervisor-operator-2026.html": {
-      "signature": "7d3ada6c6129b94e043e9cf1423cc69744d69e7197b7b0fa26566c0dd6a8270d",
+      "signature": "d1e0b8ed2a18dd52a2ee400e1d6e16274f1fb35bc2d8ca8107de753e304fcdcf",
       "lastmod": "2026-12-05"
     },
     "jobs/csir-ngri-technician-sep26.html": {
@@ -742,7 +742,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/dav-public-school-2026.html": {
-      "signature": "e9dc8dea3682c151adc1b3f22dc5637b3a52037de1dbef4c5daa590e74e7c4a3",
+      "signature": "2964011bccd8eb8e5ce97c1a1cc46b9806ea3b7d46441c6407b37dd1a2456850",
       "lastmod": "2026-12-05"
     },
     "jobs/dda-result.html": {
@@ -762,7 +762,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/delhi-university-assistant-2026.html": {
-      "signature": "eb6321f2d6a33bb57ebe86bc92ac01d20e35c818c3aea4d149b4609bef61ebaf",
+      "signature": "d3debcebda723aa003709a2d6e213d0a4c9a8ada80e1411b976562f69533a0d2",
       "lastmod": "2026-12-05"
     },
     "jobs/dhc-personal-assistant-2026.html": {
@@ -906,8 +906,8 @@
       "lastmod": "2026-12-05"
     },
     "jobs/isro-ursc-technician-b-driver-2026.html": {
-      "signature": "fe860031c476ee5e233711cce591b17734151e21fc88aaca06b833ec692051b6",
-      "lastmod": "2026-11-28"
+      "signature": "918cb06529c4719ca8896859e831c9ee935fd8960bcc60ffe92bbc95aa436810",
+      "lastmod": "2026-12-05"
     },
     "jobs/itbp-head-constable-sep26.html": {
       "signature": "468dd1c15da3370a59a137a4fd90f4f5f48e63cc3f1d1b707511041d9359ba6a",
@@ -926,7 +926,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/jmi-non-teaching-2026.html": {
-      "signature": "979b1ffcf35d4643486d082cc630d5b78ef82a98d4dd5c541ddb7d27c9d5deeb",
+      "signature": "b00ef36bb4417ec85976ee1caf234d21d9b239bace5faf3a2e2c0495c0db4e9f",
       "lastmod": "2026-12-05"
     },
     "jobs/jmi-teaching-recruitment-2026.html": {
@@ -946,7 +946,7 @@
       "lastmod": "2026-12-02"
     },
     "jobs/manit-bhopal-non-teaching-2026.html": {
-      "signature": "1b7e5d73569ea909a1dcf02f32194fe02cd80f47594d2c4ffb47ebf9945aa451",
+      "signature": "15a4a557fd5a2be506e250b0d8946814ccabb7a473af13fa2c662c528c63a0ad",
       "lastmod": "2026-12-05"
     },
     "jobs/mecl-non-executive-2026.html": {
@@ -1146,7 +1146,7 @@
       "lastmod": "2026-12-04"
     },
     "jobs/pau-ludhiana-2026-2.html": {
-      "signature": "bf0af9b7bcb4cb720e27431859704f1c94e5b93cd137b832895ac5b0345deab1",
+      "signature": "9db85f114b5060d28db69f16c1980617ff60bef85eb29898e7c03e9b477d3c83",
       "lastmod": "2026-12-05"
     },
     "jobs/pfrda-assistant-manager-2026.html": {
@@ -1310,7 +1310,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/ruhs-medical-officer-2026.html": {
-      "signature": "02c8defb00b1afac81df8dff35793fcf2c8f06de2b440118c6b5910c330fd9a4",
+      "signature": "f18b9ec155a8ea75de79a1d579c13c384a4b526b667ff5dd729595400e713fd9",
       "lastmod": "2026-12-05"
     },
     "jobs/rvunl-je-ae-ca-2026.html": {
@@ -1346,7 +1346,7 @@
       "lastmod": "2026-12-02"
     },
     "jobs/sci-junior-court-attendant-2026.html": {
-      "signature": "eec93985b825b436e4991377b626b03495da0c99ef766d445141c64b5acf8425",
+      "signature": "c7b027d51da11f30ae1e2a54ecb2454b8d56c67ea9f7b998508841d7e5dd878b",
       "lastmod": "2026-12-05"
     },
     "jobs/sidbi-assistant-manager-2026.html": {
@@ -1358,7 +1358,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/skau-non-teaching-2026.html": {
-      "signature": "adb6eb1302e2dcac771761e9b9ed235342f6908f2bce3a5ec263388cc498c2de",
+      "signature": "bebdf8f9ce3dfaf08dfa61420684e1d184708792d186b200eb3e4b1901ac0eea",
       "lastmod": "2026-12-05"
     },
     "jobs/southern-railway-apprentices-2026.html": {
