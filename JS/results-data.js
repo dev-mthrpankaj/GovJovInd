@@ -4,6 +4,30 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0224-20261205134430-cfd1ea82",
+        "title": "IBPS Clerk XVI Recruitment 2026 Result",
+        "organization": "Institute of Banking Personal Selection (IBPS)",
+        "department": "IBPS",
+        "category": "Banking",
+        "year": "2026",
+        "resultDate": "2026-12-02",
+        "status": "released",
+        "tags": [
+            "IBPS Clerk XVI",
+            "Bank Jobs 2026",
+            "CSA Clerk",
+            "11,403 Posts",
+            "Graduate Jobs"
+        ],
+        "resultLink": "https://www.ibps.in/index.php/clerical-cadre-xvi/",
+        "detailPage": "../jobs/ibps-clerk-xvi-2026.html",
+        "updatedAt": "2026-12-05",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0223-20261204181204-b1e37c1c",
         "title": "NBEMS Group A, B, C Various Post Result 2026",
         "organization": "National Board of Examination (NBE)",
