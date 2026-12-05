@@ -10,7 +10,7 @@
       "lastmod": "2026-08-12"
     },
     "HTML/admitcard.html": {
-      "signature": "bd0f030652f9f222a5b16586928585a8c0bf1d2703b2f97c160f2a3899009d8f",
+      "signature": "d88e30df57fea93202427e883e8ccff29912baed832b8b4b6cd6ad52f3f6126c",
       "lastmod": "2026-12-05"
     },
     "HTML/answer-key.html": {
@@ -62,7 +62,7 @@
       "lastmod": "2026-09-18"
     },
     "HTML/latest-jobs.html": {
-      "signature": "5711841b8b5f0420d4e938fa8b59b689f853b1e2ce67683169de7ae410426596",
+      "signature": "45599707d466c313b8c77d9038eadf2f604371a0130c708544f0392b9c9073fe",
       "lastmod": "2026-12-05"
     },
     "HTML/live-test-info.html": {
@@ -130,7 +130,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "3fe4d76db4d7f44eace9705ad814e457fcbd7253ceb9e33c251c0b2013dbf2f1",
+      "signature": "7c091b3e12edffab2dc5cac405376ba62876aa65afe3f8a932287d0be48ca9d0",
       "lastmod": "2026-12-05"
     },
     "HTML/rrb-quizzes.html": {
@@ -562,8 +562,8 @@
       "lastmod": "2026-12-05"
     },
     "jobs/bihar-vidhan-parishad-admit-card.html": {
-      "signature": "8387ddd633d26a6d1c5d22ebd51576a41c94ffe82a605b62d28bb34ae6b8d337",
-      "lastmod": "2026-12-02"
+      "signature": "330f3b7e2857756846ae62376bdc8f978d80b2fdd1169af1ba48d9895f6399b1",
+      "lastmod": "2026-12-05"
     },
     "jobs/bob-local-bank-officer-2026.html": {
       "signature": "6861937e8220d749c0838aec8c922f5194f47c4f2ed394ba73d375166e78b41d",
@@ -582,7 +582,7 @@
       "lastmod": "2026-12-05"
     },
     "jobs/bpsc-aedo-2026.html": {
-      "signature": "2ab4ca4a4e19828155015d91319241312ce53d33dad625b3b75394f09390121f",
+      "signature": "00762e41c56cd054eb972118080406aa839d683ed7ac3f887e8948a478c62590",
       "lastmod": "2026-12-05"
     },
     "jobs/bpsc-aes-2025.html": {
@@ -698,8 +698,8 @@
       "lastmod": "2026-12-05"
     },
     "jobs/coconut-various-post-2026.html": {
-      "signature": "384cc9148a68012d70e82ceaea36aaf41d2271221ff82da66aa0204ad2cface8",
-      "lastmod": "2026-12-01"
+      "signature": "d10319b85c76ccfd349af3af4ca649fe80bd0449f6154a531bf3f9b32196101d",
+      "lastmod": "2026-12-05"
     },
     "jobs/concor-mt-assistant-officer-2026.html": {
       "signature": "e5727021f6a4cb06217342257b6b2192df4b72a396bd55fd8162a72074fee49e",
@@ -1374,15 +1374,19 @@
       "lastmod": "2026-12-05"
     },
     "jobs/ssc-chsl-2026.html": {
-      "signature": "d80ad89984e2d98e3c6625330d8e92aaa786298095303e0ee67a0cb73cd22865",
+      "signature": "b0a5a28fc1db3a333f486e6794097b6155123e9db02163523055886496b36599",
       "lastmod": "2026-12-05"
     },
     "jobs/ssc-chsl-june-2025.html": {
-      "signature": "b5638acedd621c844eff3edf8e1d27b5e72cc96bc3b64f41875a1ab071abf97d",
+      "signature": "e9523b6feee3703d405fd82bcda7d98ab157dbe294b6c20242c3e592439f79bc",
+      "lastmod": "2026-12-05"
+    },
+    "jobs/ssc-chsl-sep-2026.html": {
+      "signature": "7f6fe64951dcfec34a62419f84b032b3460891ad6b0d1f393175f9115a40075e",
       "lastmod": "2026-12-05"
     },
     "jobs/ssc-combined-hindi-translator.html": {
-      "signature": "0a0471a7850645fa5b373d31184b15b8720166dcb00de14f82e012da158659bd",
+      "signature": "c1ff928e655ca2640fdfbdd13cee418c48b5abb153866398df8471926d26401e",
       "lastmod": "2026-12-05"
     },
     "jobs/ssc-cpo-si-2025.html": {
@@ -1426,12 +1430,12 @@
       "lastmod": "2026-12-05"
     },
     "jobs/ssc-stenographer-2026.html": {
-      "signature": "37f1ccfd64be635e68e60c11dabf6582607e2439679c7565a9e98c0fc3b1a263",
-      "lastmod": "2026-12-04"
+      "signature": "43b32a8b62194c1d2d639abf1ef4a48e094834cceb6bf660e66bf655427018fe",
+      "lastmod": "2026-12-05"
     },
     "jobs/ssc-stenographer.html": {
-      "signature": "443708dde522043792d35bceb9fab2a3b65c2152cec1de2903fb6a2bd7d89fb1",
-      "lastmod": "2026-11-28"
+      "signature": "08794712ebc4bbc8c99d65cb9b63ed34e57ee17ec22160c34125b06ab972d3bf",
+      "lastmod": "2026-12-05"
     },
     "jobs/supreme-court-of-india-court-master-2026.html": {
       "signature": "489de3414ec27a4b6d0731972355ff866b74af4ec9db2cae7d012352ea68f9fe",
