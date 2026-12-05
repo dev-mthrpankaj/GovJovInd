@@ -56,6 +56,32 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "admit-sheet-0300-20261205144626-4b2f5f27",
+        "title": "SSC CHSL 10+2 Tier-I 2026 Admit Card for 2536 Post",
+        "organization": "Staff Selection Commission (SSC)",
+        "department": "SSC",
+        "category": "Central Government",
+        "year": "2026",
+        "examDate": "2026-11-30",
+        "examEndDate": "2026-12-31",
+        "releaseDate": "2026-11-26",
+        "status": "available",
+        "tags": [
+            "SSC CHSL 10+2 Tier-I 2026",
+            "SSC CHSL 10+2 Tier-I 2026 Admit Card",
+            "SSC Recruitment",
+            "SSC Notification",
+            "Government Jobs"
+        ],
+        "downloadLink": "https://ssc.gov.in/login",
+        "detailPage": "../jobs/ssc-chsl-sep-2026.html",
+        "updatedAt": "2026-12-05",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "admit-sheet-0294-20261204182941-d4ce4fc4",
         "title": "Allahabad High Court ARO, RO, & Computer Assistant Admit Card 2026",
         "organization": "Allahabad High  Court (AHC)",
