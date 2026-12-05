@@ -493,7 +493,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-03",
         "examEndDate": "2026-12-04",
         "releaseDate": "2026-11-24",
-        "status": "available",
+        "status": "exam-over",
         "tags": [],
         "downloadLink": "https://apply.upessc.org/login",
         "detailPage": "../jobs/upessc-up-primary-teacher-2026.html",
