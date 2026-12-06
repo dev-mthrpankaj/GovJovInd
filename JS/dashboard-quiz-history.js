@@ -850,7 +850,7 @@
       <a href="#dashboardPracticeZone"><i class="fas fa-bolt" aria-hidden="true"></i><span>Practice</span></a>
       <a href="#dashboardRankZone"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Rank Predictor</span></a>
       <a href="quiz.html"><i class="fas fa-play" aria-hidden="true"></i><span>Start Quiz</span></a>
-      <a href="rank-predictor.html"><i class="fas fa-ranking-star" aria-hidden="true"></i><span>Check Rank</span></a>
+      <a href="rank-predictor.html"><i class="fas fa-medal" aria-hidden="true"></i><span>Check Rank</span></a>
     `;
     hero.after(rail);
   }

@@ -62,7 +62,7 @@
     tabs.innerHTML = `
       <button type="button" data-dashboard-tab="overview" class="is-active"><i class="fas fa-house" aria-hidden="true"></i><span>Overview</span></button>
       <button type="button" data-dashboard-tab="quiz"><i class="fas fa-chart-column" aria-hidden="true"></i><span>Quiz Performance</span></button>
-      <button type="button" data-dashboard-tab="rank"><i class="fas fa-ranking-star" aria-hidden="true"></i><span>Rank Predictor</span></button>
+      <button type="button" data-dashboard-tab="rank"><i class="fas fa-medal" aria-hidden="true"></i><span>Rank Predictor</span></button>
     `;
 
     const overview = document.createElement("section");
@@ -279,7 +279,7 @@
     if ((!count || count === "0") && best === "--") {
       host.innerHTML = `
         <div class="dashboard-rank-empty">
-          <i class="fas fa-ranking-star" aria-hidden="true"></i>
+          <i class="fas fa-medal" aria-hidden="true"></i>
           <div><strong>No rank prediction yet</strong><span>Submit an exam score to estimate your standing and keep a one-year rank history.</span></div>
           <a href="rank-predictor.html">Check Rank</a>
         </div>

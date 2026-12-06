@@ -494,7 +494,7 @@ function renderTyping(data) {
 
   const tips = [];
   if (top && top.rank > 1 && top.communityAverage && top.bestNetWpm < top.communityAverage)
-    tips.push(tip("fa-chart-simple", `Your best (${round1(top.bestNetWpm)} WPM) is below the average (${round1(top.communityAverage)}) in ${esc(prettyPreset(top.presetKey))}. ${round1(top.communityAverage - top.bestNetWpm)} more WPM moves you into the top half.`));
+    tips.push(tip("fa-chart-bar", `Your best (${round1(top.bestNetWpm)} WPM) is below the average (${round1(top.communityAverage)}) in ${esc(prettyPreset(top.presetKey))}. ${round1(top.communityAverage - top.bestNetWpm)} more WPM moves you into the top half.`));
   if (accuracy && accuracy < 95) tips.push(tip("fa-spell-check", `Your accuracy is ${pct(accuracy)}. Ties are broken on accuracy, so slower, cleaner typing can lift your rank.`));
   if (prev5 !== null)
     tips.push(last5 >= prev5 ? tip("fa-arrow-trend-up", `Your recent average is up ${round1(last5 - prev5)} WPM. Keep the daily routine.`) : tip("fa-arrow-trend-down", `Your recent average dropped ${round1(prev5 - last5)} WPM. Practise 15 minutes a day before your next ranked test.`));
