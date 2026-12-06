@@ -4,6 +4,54 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0225-20261206092110-9c0ac99c",
+        "title": "Chandigarh GMCH Various Post Recruitment 2026 Result",
+        "organization": "Government Medical College & Hospital, Chandigarh",
+        "department": "GMCHC",
+        "category": "Central Government",
+        "year": "2026",
+        "resultDate": "2026-11-10",
+        "status": "released",
+        "tags": [
+            "Chandigarh GMCH",
+            "GMCH Recruitment 2026",
+            "Medical Jobs",
+            "Chandigarh Government Jobs",
+            "GMCH Vacancy 2026"
+        ],
+        "resultLink": "https://gmch.gov.in/",
+        "detailPage": "../jobs/chandigarh-gmch-2026.html",
+        "updatedAt": "2026-12-06",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "result-sheet-0226-20261206093524-05dfc37b",
+        "title": "LIC HFL Apprentice Recruitment 2026 Result",
+        "organization": "LIC Housing Finance Limited (LIC HFL)",
+        "department": "LHFLLH",
+        "category": "Banking",
+        "year": "2026",
+        "resultDate": "2026-11-15",
+        "status": "released",
+        "tags": [
+            "LIC HFL Apprentice",
+            "Apprentice Recruitment 2026",
+            "LIC Housing Finance",
+            "Graduate Jobs",
+            "Insurance Sector"
+        ],
+        "resultLink": "https://www.lichousing.com/careers",
+        "detailPage": "../jobs/lic-hfl-apprentice-2026.html",
+        "updatedAt": "2026-12-06",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0147-20260911225444-4c8653f4",
         "title": "CBSE KVS NVS Teaching and Non Teaching Recruitment 2025-2026 Final Result",
         "organization": "Central Board of Secondary Education (CBSE)",

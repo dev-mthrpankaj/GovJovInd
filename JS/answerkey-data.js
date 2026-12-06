@@ -4,6 +4,34 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0108-20261206093815-51922b12",
+        "title": "MPESB MP Police ASI Subedar & Steno Recruitment 2026 Answer Key",
+        "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
+        "department": "MPESB",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "",
+        "examEndDate": "",
+        "releaseDate": "2026-11-23",
+        "objectionLastDate": "",
+        "status": "available",
+        "tags": [
+            "MPESB MP Police",
+            "ASI Ministerial",
+            "Subedar Steno",
+            "MP Police Jobs",
+            "Admit Card 2026"
+        ],
+        "downloadLink": "https://esb.mp.gov.in/",
+        "objectionLink": "",
+        "detailPage": "../jobs/mpesb-mp-police-asi-subedar-2026.html",
+        "updatedAt": "2026-12-06",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0107-20261205212208-db290e3b",
         "title": "Bihar Secondary Teacher Eligibility Test (STET) 2026 Answer Key",
         "organization": "Bihar School Examination Board (BSEB)",
