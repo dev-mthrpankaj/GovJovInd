@@ -45,6 +45,40 @@ window.GJU_FIREBASE_CONFIG = {
     } catch (_error) {}
   }
 
+  // Quiz attempts are cached in this browser (GovJobUpdatesQuiz.*) and are not tied to a user.
+  // On a shared phone that would show one student's scores, and their unfinished attempt, to the next.
+  // Tie the cache to the signed-in user: clear it on logout and when a different account signs in.
+  const QUIZ_DATA_PREFIX = "GovJobUpdatesQuiz.";
+  const QUIZ_DATA_OWNER_KEY = "gju:quiz-data-owner";
+
+  function clearLocalQuizData() {
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(QUIZ_DATA_PREFIX)) keys.push(key);
+      }
+      keys.forEach((key) => localStorage.removeItem(key));
+      localStorage.removeItem(QUIZ_DATA_OWNER_KEY);
+      return keys.length > 0;
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  function syncQuizDataOwner(user) {
+    try {
+      const owner = localStorage.getItem(QUIZ_DATA_OWNER_KEY) || "";
+      if (!user) {
+        clearLocalQuizData();
+        return;
+      }
+      // Data saved before this check existed has no owner; it belongs to whoever is signed in now.
+      if (owner && owner !== user.uid) clearLocalQuizData();
+      localStorage.setItem(QUIZ_DATA_OWNER_KEY, user.uid);
+    } catch (_error) {}
+  }
+
   function syncHeader(user) {
     const link = document.querySelector("[data-auth-entry], .header-login-btn");
     if (!link) return;
@@ -83,6 +117,7 @@ window.GJU_FIREBASE_CONFIG = {
 
         if (verifiedUser) rememberVerifiedUser(verifiedUser);
         else clearSavedAuth();
+        syncQuizDataOwner(verifiedUser);
 
         syncHeader(verifiedUser);
         window.dispatchEvent(new CustomEvent("gju:auth-state", { detail: { user: verifiedUser } }));

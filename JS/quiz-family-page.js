@@ -429,7 +429,9 @@
     }
   });
 
-  window.addEventListener("gju:auth-state", () => {
+  window.addEventListener("gju:auth-state", (event) => {
+    // After logout the local cache is cleared, so cards go back to "Start Quiz".
+    if (!event.detail || !event.detail.user) progressByQuiz = readLocalProgress();
     render();
   });
 
