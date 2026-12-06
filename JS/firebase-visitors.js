@@ -22,6 +22,8 @@
   let heartbeatTimer = null;
   let statsTimer = null;
   let started = false;
+  // Declared before start() runs: start() can run synchronously below, and watchFooter() uses it.
+  let footerObserver = null;
 
   const statsState = {
     liveVisitors: "--",
@@ -164,8 +166,6 @@
       updateStatsUi({ state: "offline" });
     }
   }
-
-  let footerObserver = null;
 
   function watchFooter() {
     if (!("MutationObserver" in window)) return;
