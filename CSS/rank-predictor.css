@@ -2459,6 +2459,51 @@ body {
     color: var(--secondary, #0f172a);
 }
 
+.rank-all-title {
+    margin: 10px 0 0;
+    font-size: 1.05rem;
+    color: var(--secondary, #0f172a);
+}
+
+.rank-all-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rank-all-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border, #dbe3ee);
+}
+
+.rank-all-list a {
+    color: var(--secondary, #0f172a);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rank-all-list a:hover {
+    color: var(--primary, #2563eb);
+    text-decoration: underline;
+}
+
+.rank-all-list .hv-live {
+    flex: none;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: #e3f4ee;
+    color: #11734f;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
 @media (max-width: 1100px) {
     .rank-card-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
