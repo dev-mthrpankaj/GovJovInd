@@ -23,36 +23,58 @@ function category(file) {
   return 'Pages';
 }
 const records = new Map();
-const add = record => { if (record.title && record.url && record.category) records.set(`${record.url}|${record.category}`, record); };
-const files = execFileSync('git', ['ls-files', '-z'], {cwd:root, encoding:'utf8'}).split('\0');
-for (const file of files) {
-  if (!/\.html$/i.test(file) || /(^|\/)(\.|node_modules|android-webview-app|reports|admin|backend)/i.test(file) || /(?:^|[\/_ .-])(backup|draft|old|copy|test-page)(?:[\/_ .-]|$)/i.test(file) || /(?:admin|checkout|order|profile|quiz-attempt|quiz-result|scorecard|404|payment|reset-password|store-product|recruitment-job|recruitment-selection|recruitment-status)/i.test(file)) continue;
-  const html = fs.readFileSync(path.join(root,file), 'utf8');
-  if (/noindex/i.test(metadata(html,'robots')) || /http-equiv\s*=\s*["']refresh/i.test(html)) continue;
-  const cat = category(file);
-  if (!cat) continue;
-  const title = decode((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]).replace(/\s*[|–-]\s*GovJobUpdates.*$/i,'');
-  if (!title) continue;
-  const description = metadata(html,'description').slice(0,260);
-  const headings = (html.match(/<h[12]\b[^>]*>[\s\S]*?<\/h[12]>/gi)||[]).map(decode).join(' ').slice(0,1200);
-  add({title,url:file,category:cat,description,keywords: `${metadata(html,'keywords').slice(0,650)} ${headings}`.trim()});
-}
-// Sheet-backed listings are the source of truth for Jobs / Admit / Answer / Results titles.
+// Sheet-backed listings are the source of truth for Jobs / Admit / Answer / Results.
 const listingSources = [
   ['jobs-data.js','GovJobUpdatesJobs','Jobs','HTML/latest-jobs.html'],
   ['admitcard-data.js','GovJobUpdatesAdmitCards','Admit Cards','HTML/admitcard.html'],
   ['answerkey-data.js','GovJobUpdatesAnswerKeys','Answer Keys','HTML/answer-key.html'],
   ['results-data.js','GovJobUpdatesResults','Results','HTML/results.html']
 ];
-for (const [file,globalName,group,fallback] of listingSources) {
+const listingRows = listingSources.map(([file,globalName,group,fallback]) => {
   const sandbox=vm.createContext({window:{}});
   vm.runInContext(fs.readFileSync(path.join(root,'JS',file),'utf8'),sandbox,{timeout:2000});
-  for(const row of sandbox.window[globalName] || []) {
-    if(!row.title) continue;
-    const link=new URL(row.detailPage || fallback,'https://govjobupdates.com/HTML/');
-    const relative=decodeURIComponent(link.pathname).replace(/^\//,'');
-    const url=link.origin==='https://govjobupdates.com' && fs.existsSync(path.join(root,relative)) ? link.pathname.slice(1)+link.search+link.hash : `${fallback}?q=${encodeURIComponent(row.title)}`;
-    add({title:decode(row.title),url,category:group,description:decode(row.organization || row.description || '').slice(0,260),keywords:decode([row.department,row.category,row.qualification,...(Array.isArray(row.tags)?row.tags:[])].filter(Boolean).join(' '))});
+  return {group,fallback,rows:(sandbox.window[globalName] || []).filter(row=>row && row.title)};
+});
+const pageOf = (row, fallback) => {
+  const link=new URL(row.detailPage || fallback,'https://govjobupdates.com/HTML/');
+  const relative=decodeURIComponent(link.pathname).replace(/^\//,'');
+  return {link, relative, exists: link.origin==='https://govjobupdates.com' && fs.existsSync(path.join(root,relative))};
+};
+// A recruitment page (jobs/x.html) moves through stages: job, admit card, answer key, result.
+// The sheet keeps it in exactly one stage, so the page gets one search entry, from that stage.
+const listedPages = new Set(listingRows.flatMap(({rows,fallback}) => rows.map(row => pageOf(row,fallback)).filter(p => p.exists).map(p => p.relative)));
+// A recruitment page no sheet lists any more keeps one entry, filed by what its title says it is.
+const stageFromTitle = title => /\bresult|merit list|score ?card|cut-?off/i.test(title) ? 'Results'
+  : /answer key|response sheet/i.test(title) ? 'Answer Keys'
+  : /admit card|hall ticket|exam city|call letter/i.test(title) ? 'Admit Cards' : 'Jobs';
+const pageText = new Map();
+const add = record => { if (record.title && record.url && record.category) records.set(`${record.url}|${record.category}`, record); };
+const files = execFileSync('git', ['ls-files', '-z'], {cwd:root, encoding:'utf8'}).split('\0');
+for (const file of files) {
+  if (!/\.html$/i.test(file) || /(^|\/)(\.|node_modules|android-webview-app|reports|admin|backend)/i.test(file) || /(?:^|[\/_ .-])(backup|draft|old|copy|test-page)(?:[\/_ .-]|$)/i.test(file) || /(?:admin|checkout|order|profile|quiz-attempt|quiz-result|scorecard|404|payment|reset-password|store-product|recruitment-job|recruitment-selection|recruitment-status)/i.test(file)) continue;
+  const html = fs.readFileSync(path.join(root,file), 'utf8');
+  if (/noindex/i.test(metadata(html,'robots')) || /http-equiv\s*=\s*["']refresh/i.test(html)) continue;
+  let cat = category(file);
+  if (!cat) continue;
+  const title = decode((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]).replace(/\s*[|–-]\s*GovJobUpdates.*$/i,'');
+  if (!title) continue;
+  const description = metadata(html,'description').slice(0,260);
+  const headings = (html.match(/<h[12]\b[^>]*>[\s\S]*?<\/h[12]>/gi)||[]).map(decode).join(' ').slice(0,1200);
+  const keywords = `${metadata(html,'keywords').slice(0,650)} ${headings}`.trim();
+  if (/^jobs\//i.test(file)) {
+    pageText.set(file, {description, keywords});
+    if (listedPages.has(file)) continue;
+    cat = stageFromTitle(title);
+  }
+  add({title,url:file,category:cat,description,keywords});
+}
+for (const {group,fallback,rows} of listingRows) {
+  for (const row of rows) {
+    const {link, relative, exists} = pageOf(row, fallback);
+    const url = exists ? link.pathname.slice(1)+link.search+link.hash : `${fallback}?q=${encodeURIComponent(row.title)}`;
+    const page = exists ? pageText.get(relative) : null;
+    const own = decode([row.department,row.category,row.qualification,...(Array.isArray(row.tags)?row.tags:[])].filter(Boolean).join(' '));
+    add({title:decode(row.title),url,category:group,description:decode(row.organization || row.description || '').slice(0,260),keywords:`${own} ${page ? page.keywords.slice(0,600) : ''}`.trim()});
   }
 }
 add({title:'My Dashboard and Performance Analysis',url:'HTML/dashboard.html',category:'Tools',description:'Sign in to review your quiz performance and preparation progress.',keywords:'accuracy score history analytics dashboard डैशबोर्ड'});
