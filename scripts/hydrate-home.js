@@ -224,6 +224,36 @@ const typingPages = fs
   .sort((a, b) => a.name.localeCompare(b.name));
 blocks.typing = typingPages.map((p) => `<li><a href="typing-test/${p.f}">${esc(p.name)}</a></li>`).join("\n");
 
+// Ticker: same picks as JS/home-ticker.js (4 per type), written as plain links so it shows
+// instantly, works without JavaScript and needs none of the large data files on the homepage.
+const CLOSED = new Set(["closed", "expired", "ended", "inactive"]);
+const SKIP = new Set(["upcoming", "closed", "expired", "ended", "inactive", "not available"]);
+const nearestFuture = (r, fields) => {
+  const t = fields.map((f) => parseDate(r[f])).filter((d) => d && d >= todayIST).sort((a, b) => a - b);
+  return t[0] || null;
+};
+const latestOf = (r, fields) => fields.map((f) => parseDate(r[f])).filter(Boolean).sort((a, b) => b - a)[0] || new Date(0);
+const rawStatus = (r) => text(r.status).toLowerCase();
+const tickerPicks = [
+  ["Latest Job", jobs.filter((r) => jobStatus(r) !== "closed" && !CLOSED.has(rawStatus(r)))
+    .map((r) => ({ r, near: nearestFuture(r, ["lastDate"]) })).filter((x) => x.near)
+    .sort((a, b) => a.near - b.near || latestOf(b.r, ["updatedAt", "startDate"]) - latestOf(a.r, ["updatedAt", "startDate"])).map((x) => x.r)],
+  ["Admit Card", admits.filter((r) => admitStatus(r) !== "exam-over" && !SKIP.has(rawStatus(r)))
+    .map((r) => ({ r, near: nearestFuture(r, ["examDate", "examEndDate"]) })).filter((x) => x.near)
+    .sort((a, b) => a.near - b.near || latestOf(b.r, ["updatedAt", "releaseDate"]) - latestOf(a.r, ["updatedAt", "releaseDate"])).map((x) => x.r)],
+  ["Answer Key", keys.filter((r) => !SKIP.has(rawStatus(r)))
+    .sort((a, b) => latestOf(b, ["updatedAt", "releaseDate", "examDate"]) - latestOf(a, ["updatedAt", "releaseDate", "examDate"]))],
+  ["Result", results.filter((r) => !SKIP.has(rawStatus(r)))
+    .sort((a, b) => latestOf(b, ["updatedAt", "resultDate", "releaseDate"]) - latestOf(a, ["updatedAt", "resultDate", "releaseDate"]))],
+].flatMap(([label, list]) => list.slice(0, 4).map((r) => ({ label, r })));
+const tickerLinks = (hidden) => tickerPicks
+  .map(({ label, r }) => `<a class="ticker-item" href="${esc(rootLink(r.detailPage))}"${hidden ? ' aria-hidden="true" tabindex="-1"' : ""}>${esc(label)}: ${esc(r.title)}</a>`)
+  .join("");
+// Two identical halves; the CSS loop moves exactly one half, so the scroll never jumps.
+blocks.ticker = tickerPicks.length
+  ? `<div class="ticker-track hv-ticker-track" data-dynamic-ticker="true" style="--ticker-duration:${Math.max(40, tickerPicks.length * 5)}s">${tickerLinks(false)}${tickerLinks(true)}</div>`
+  : '<div class="ticker-track ticker-track-welcome" data-dynamic-ticker="true"><span class="ticker-item ticker-welcome"><span class="ticker-welcome-full">Welcome to GovJobUpdates.com - Stay updated with government jobs, admit cards, answer keys and results.</span><span class="ticker-welcome-short">Welcome to GovJobUpdates.com</span></span></div>';
+
 blocks.updated = `<time datetime="${iso(todayIST)}">${fmt(iso(todayIST))}</time>`;
 
 /* ---------- write ---------- */
@@ -255,5 +285,5 @@ changed += hydrate("index.html", Object.entries(blocks));
 // exam page reachable as a plain link, including archived ones.
 changed += hydrate("HTML/rank-predictor.html", [["rank", rankPages.map((p) => rankItem(p, "../")).join("\n")]]);
 
-console.log(`jobs ${jobs.length}, admit ${admits.length}, results ${results.length}, keys ${keys.length}, due ${dueRows.length}, rank pages ${rankPages.length} (${liveFolders.size} live ids), articles ${blogs.length}, typing ${typingPages.length}`);
+console.log(`ticker ${tickerPicks.length}, jobs ${jobs.length}, admit ${admits.length}, results ${results.length}, keys ${keys.length}, due ${dueRows.length}, rank pages ${rankPages.length} (${liveFolders.size} live ids), articles ${blogs.length}, typing ${typingPages.length}`);
 console.log(WRITE ? `Wrote ${changed} file(s).` : `Dry run: ${changed} file(s) would change. Use --write.`);

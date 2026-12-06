@@ -82,10 +82,11 @@
     href = href.replace(/^\.\.\/AdmitCard_Details\/HTML\//, "AdmitCard_Details/HTML/");
     href = href.replace(/^\.\.\/AnswerKey_Details\/HTML\//, "AnswerKey_Details/HTML/");
     href = href.replace(/^\.\.\/Result_Details\/HTML\//, "Result_Details/HTML/");
+    href = href.replace(/^\.\.\/jobs\//, "jobs/");
     href = href.replace(/^\.\.\/HTML\//, "HTML/");
     href = href.replace(/^\/+/, "");
     if (/^(https?:|\.\/|\/)/i.test(href)) return href;
-    if (/^(Job_Details|AdmitCard_Details|AnswerKey_Details|Result_Details|HTML)\//i.test(href)) return href;
+    if (/^(jobs|Job_Details|AdmitCard_Details|AnswerKey_Details|Result_Details|HTML)\//i.test(href)) return href;
     return fallbackHref;
   }
 
