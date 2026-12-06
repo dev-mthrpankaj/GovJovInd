@@ -50,6 +50,22 @@ function isIndexableHtmlDocument(filePath) {
   const html = fs.readFileSync(filePath, "utf8");
   return /<html\b/i.test(html) && /<body\b/i.test(html) && /<title\b[\s\S]*?<\/title>/i.test(html);
 }
+// A page whose canonical names a different URL asks Google to index that other URL instead,
+// so listing it in the sitemap sends a mixed signal.
+function hasCanonicalElsewhere(relativePath, filePath) {
+  const html = fs.readFileSync(filePath, "utf8");
+  const tag = (html.match(/<link\b[^>]*>/gi) || []).find(t => /\brel\s*=\s*["']canonical["']/i.test(t));
+  const href = tag && (tag.match(/\bhref\s*=\s*["']([^"']+)["']/i) || [])[1];
+  if (!href) return false;
+  try {
+    const canonical = new URL(href.trim(), getPublicUrl(relativePath));
+    const own = new URL(getPublicUrl(relativePath));
+    const clean = u => (u.origin + u.pathname).replace(/\/index\.html$/i, "/").toLowerCase();
+    return clean(canonical) !== clean(own);
+  } catch (_) {
+    return false;
+  }
+}
 function shouldExcludeFile(relativePath, filePath) {
   if (relativePath.toLowerCase() === "404.html") return true;
   if (relativePath.split("/").some(segment => {
@@ -58,6 +74,7 @@ function shouldExcludeFile(relativePath, filePath) {
   })) return true;
   if (!isIndexableHtmlDocument(filePath)) return true;
   if (isMetaRefreshRedirectPage(filePath)) return true;
+  if (hasCanonicalElsewhere(relativePath, filePath)) return true;
   return isNoIndexPage(filePath);
 }
 function getPublicUrl(relativePath) {
@@ -71,8 +88,8 @@ function loadJson(filePath, fallback) { try { return JSON.parse(fs.readFileSync(
 function unescapeXml(value) { return value.replaceAll("&apos;", "'").replaceAll("&quot;", "\"").replaceAll("&gt;", ">").replaceAll("&lt;", "<").replaceAll("&amp;", "&"); }
 function escapeXml(value) { return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&apos;"); }
 function getExistingSitemapLastmods() {
-  if (!fs.existsSync(sitemapPath)) return new Map();
-  const xml = fs.readFileSync(sitemapPath, "utf8");
+  // sitemap.xml is only an index; the dated <url> entries live in the group files.
+  const xml = sitemapGroups.map(g => path.join(root, g.file)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, "utf8")).join("\n");
   const entries = new Map();
   for (const block of (xml.match(/<url>[\s\S]*?<\/url>/g) || [])) {
     const loc = block.match(/<loc>(.*?)<\/loc>/)?.[1];
@@ -96,8 +113,15 @@ function stripNonContentHtml(html) {
   return html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ").replace(/<header\b[\s\S]*?<\/header>/gi, " ").replace(/<footer\b[\s\S]*?<\/footer>/gi, " ").replace(/<nav\b[\s\S]*?<\/nav>/gi, " ");
 }
 function normalizeForSignature(value) { return value.replace(/&nbsp;/gi, " ").replace(/&#160;/g, " ").replace(/\s+/g, " ").trim(); }
+// Blocks rebuilt automatically from other pages (for example "Related Jobs" on every job page)
+// change whenever a new page is published. They are not this page's own content, so they must not
+// move its lastmod; otherwise one new job marks hundreds of old pages as updated.
+const GENERATED_BLOCKS = [
+  /<!--related-static:start-->[\s\S]*?<!--related-static:end-->/gi,
+];
+const SIGNATURE_VERSION = 2;
 function getIndexingSignature(filePath) {
-  const html = fs.readFileSync(filePath, "utf8");
+  const html = GENERATED_BLOCKS.reduce((h, rx) => h.replace(rx, " "), fs.readFileSync(filePath, "utf8"));
   const title = getMetaContent(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
   const description = getMetaContent(html, /<meta\b[^>]*\bname\s*=\s*["']description["'][^>]*\bcontent\s*=\s*["']([^"']*)["'][^>]*>/i);
   const canonical = getMetaContent(html, /<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*\bhref\s*=\s*["']([^"']*)["'][^>]*>/i);
@@ -110,7 +134,11 @@ function getIndexingSignature(filePath) {
 }
 function getStableLastmod({ relativePath, filePath, loc, signature, previousCache, existingLastmods }) {
   const cached = previousCache.pages?.[relativePath];
-  if (cached?.signature === signature && /^\d{4}-\d{2}-\d{2}$/.test(cached.lastmod)) return cached.lastmod;
+  const validDate = /^\d{4}-\d{2}-\d{2}$/.test(cached?.lastmod || "");
+  // When the signature method changes, every stored signature differs once. Keep the stored date
+  // for that run instead of re-dating every page.
+  if (validDate && (previousCache.version || 1) !== SIGNATURE_VERSION) return cached.lastmod;
+  if (cached?.signature === signature && validDate) return cached.lastmod;
   const old = existingLastmods.get(loc);
   if (!cached && /^\d{4}-\d{2}-\d{2}$/.test(old || "")) return old;
   return getLastModified(relativePath, filePath);
@@ -145,7 +173,7 @@ const sitemapIndex = [
 ].join("\n");
 fs.writeFileSync(sitemapPath, sitemapIndex, "utf8");
 
-const nextCache = { version: 1, pages: Object.fromEntries(pages.map(({ relativePath, signature, lastmod }) => [relativePath, { signature, lastmod }])) };
+const nextCache = { version: SIGNATURE_VERSION, pages: Object.fromEntries(pages.map(({ relativePath, signature, lastmod }) => [relativePath, { signature, lastmod }])) };
 fs.mkdirSync(path.dirname(signatureCachePath), { recursive: true });
 fs.writeFileSync(signatureCachePath, `${JSON.stringify(nextCache, null, 2)}\n`, "utf8");
 
