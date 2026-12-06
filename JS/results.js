@@ -160,10 +160,10 @@
     function renderInlineAdSlot(sequence) {
         if (!shouldRenderAds()) return "";
         return `
-            <div class="ad-slot ad-slot-inline" data-ad-location="inline" data-ad-placeholder="true" data-ad-sequence="${sequence}">
+            <li class="lr-ad ad-slot ad-slot-inline" data-ad-location="inline" data-ad-placeholder="true" data-ad-sequence="${sequence}">
                 <span class="ad-label">Advertisement</span>
                 <!-- Replace with Google AdSense ad unit after approval -->
-            </div>
+            </li>
         `;
     }
 
@@ -186,10 +186,7 @@
     }
 
     function isNew(item) {
-        const updatedAt = parseDate(item.updatedAt);
-        if (!updatedAt) return false;
-        const diff = dayDiff(updatedAt, today());
-        return diff >= 0 && diff <= 3;
+        return window.GJUListing.isNew("result", item, window.GJUListing.todayLocal());
     }
 
     function statusLabel(status) {
@@ -284,6 +281,7 @@
 
     function sortItems(filteredItems) {
         const sortBy = elements.sort ? elements.sort.value : "latest";
+        if (sortBy === "latest") return window.GJUListing.sortLatest("result", filteredItems, window.GJUListing.todayLocal());
         return [...filteredItems].sort((first, second) => {
             if (sortBy === "result") {
                 return (parseDate(second.resultDate) || new Date(0)) - (parseDate(first.resultDate) || new Date(0));
@@ -310,33 +308,9 @@
         return badges.join("");
     }
 
+    // Rows come from JS/listing-rows.js, the same file that writes the static rows into the HTML.
     function renderCard(item) {
-        const detailPage = getDetailPage(item);
-        const detailAction = detailPage
-            ? `<a href="${escapeHtml(detailPage)}" class="btn btn-primary record-detail-btn">View Details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>`
-            : "";
-        const statusText = statusLabel(getStatus(item));
-
-        return `
-            <article class="record-card">
-                <div class="record-card-accent" aria-hidden="true"></div>
-                <div class="record-card-header">
-                    <div class="record-title-block">
-                        <p class="record-organization">${escapeHtml(item.organization)}</p>
-                        <h3>${escapeHtml(item.title)}</h3>
-                    </div>
-                    <div class="record-badges">${renderBadges(item)}</div>
-                </div>
-                <dl class="record-meta">
-                    <div class="record-meta-item record-meta-release"><dt>Result Date</dt><dd>${formatDate(item.resultDate)}</dd></div>
-                    <div class="record-meta-item"><dt>Updated</dt><dd>${formatDate(item.updatedAt)}</dd></div>
-                </dl>
-                <div class="record-card-footer">
-                    <span class="record-footnote"><i class="fas fa-circle-info" aria-hidden="true"></i> ${escapeHtml(statusText)} update. Official result and cutoff links are on the detail page.</span>
-                    <div class="record-actions">${detailAction}</div>
-                </div>
-            </article>
-        `;
+        return window.GJUListing.row("result", item, window.GJUListing.todayLocal(), getDetailPage(item));
     }
 
     function renderEmptyState(message) {
@@ -384,7 +358,7 @@
         if (!currentItems.length) {
             renderEmptyState("No matching result updates");
         } else {
-            elements.listings.innerHTML = renderCardsWithAds(visibleItems, renderCard);
+            elements.listings.innerHTML = `<ul class="lr-list">${renderCardsWithAds(visibleItems, renderCard)}</ul>`;
         }
 
         if (elements.loadMoreButton) {
@@ -418,7 +392,9 @@
         [elements.search, elements.department, elements.year, elements.status, elements.sort].forEach((element) => {
             if (!element) return;
             element.addEventListener("input", leaveStatic);
-            element.addEventListener("change", leaveStatic);
+            // The search box re-renders on "input"; a second render on blur would replace the
+            // empty-state Reset button under the pointer and swallow the click.
+            if (element !== elements.search) element.addEventListener("change", leaveStatic);
         });
         if (elements.reset) elements.reset.addEventListener("click", leaveStatic);
         if (elements.loadMoreButton) elements.loadMoreButton.addEventListener("click", leaveStatic);
@@ -428,7 +404,9 @@
                 visibleCount = pageSize;
                 renderItems();
             });
-            element.addEventListener("change", () => {
+            // The search box re-renders on "input"; a second render on blur would replace the
+            // empty-state Reset button under the pointer and swallow the click.
+            if (element !== elements.search) element.addEventListener("change", () => {
                 visibleCount = pageSize;
                 renderItems();
             });
@@ -464,6 +442,7 @@
         hydrateFilters();
         bindEvents();
         renderItems();
+        window.GJUListing.refreshNotes(elements.listings);
         loadItemsFromSheet();
     });
 

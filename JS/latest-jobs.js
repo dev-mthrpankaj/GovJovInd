@@ -94,8 +94,7 @@
     }
 
     function isNewJob(job) {
-        const updatedAt = parseDate(job.updatedAt);
-        return updatedAt ? daysBetween(updatedAt, getToday()) <= 3 && daysBetween(updatedAt, getToday()) >= 0 : false;
+        return window.GJUListing.isNew("jobs", job, window.GJUListing.todayLocal());
     }
 
     function isLastDateSoon(job) {
@@ -155,10 +154,10 @@
     function renderInlineAdSlot(sequence) {
         if (!shouldRenderAds()) return "";
         return `
-            <div class="ad-slot ad-slot-inline" data-ad-location="inline" data-ad-placeholder="true" data-ad-sequence="${sequence}">
+            <li class="lr-ad ad-slot ad-slot-inline" data-ad-location="inline" data-ad-placeholder="true" data-ad-sequence="${sequence}">
                 <span class="ad-label">Advertisement</span>
                 <!-- Replace with Google AdSense ad unit after approval -->
-            </div>
+            </li>
         `;
     }
 
@@ -310,6 +309,7 @@
 
     function sortJobs(filteredJobs) {
         const sortBy = elements.sort ? elements.sort.value : "latest";
+        if (sortBy === "latest") return window.GJUListing.sortLatest("jobs", filteredJobs, window.GJUListing.todayLocal());
         return [...filteredJobs].sort((first, second) => {
             if (sortBy === "deadline") {
                 const firstClosed = getJobStatus(first) === "closed";
@@ -338,36 +338,9 @@
         return badges.join("");
     }
 
+    // Rows come from JS/listing-rows.js, the same file that writes the static rows into the HTML.
     function renderJobCard(job) {
-        const detailPage = getDetailPage(job);
-        const detailAction = detailPage
-            ? `<a href="${escapeHtml(detailPage)}" class="btn btn-primary job-detail-btn">View Details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>`
-            : "";
-        const status = getJobStatus(job);
-        const statusText = status.charAt(0).toUpperCase() + status.slice(1);
-
-        return `
-            <article class="job-card">
-                <div class="job-card-accent" aria-hidden="true"></div>
-                <div class="job-card-header">
-                    <div class="job-title-block">
-                        <p class="job-organization">${escapeHtml(job.organization)}</p>
-                        <h3>${escapeHtml(job.title)}</h3>
-                    </div>
-                    <div class="job-badges">${renderBadges(job)}</div>
-                </div>
-                <dl class="job-meta">
-                    <div class="job-meta-item job-meta-posts"><dt>Total Posts</dt><dd>${escapeHtml(job.totalPosts)}</dd></div>
-                    <div class="job-meta-item"><dt>Start Date</dt><dd>${formatDate(job.startDate)}</dd></div>
-                    <div class="job-meta-item job-meta-deadline"><dt>Last Date</dt><dd>${formatDate(job.lastDate)}</dd></div>
-                    <div class="job-meta-item"><dt>Updated</dt><dd>${formatDate(job.updatedAt)}</dd></div>
-                </dl>
-                <div class="job-card-footer">
-                    <span class="job-footnote"><i class="fas fa-circle-info" aria-hidden="true"></i> ${escapeHtml(statusText)} listing. Apply link is available on the detail page.</span>
-                    <div class="job-actions">${detailAction}</div>
-                </div>
-            </article>
-        `;
+        return window.GJUListing.row("jobs", job, window.GJUListing.todayLocal(), getDetailPage(job));
     }
 
     function renderEmptyState(message) {
@@ -404,7 +377,7 @@
         updateMobileFilterState();
 
         if (!currentJobs.length) renderEmptyState("No matching job updates");
-        else elements.listings.innerHTML = renderCardsWithAds(visibleJobs, renderJobCard);
+        else elements.listings.innerHTML = `<ul class="lr-list">${renderCardsWithAds(visibleJobs, renderJobCard)}</ul>`;
 
         if (elements.loadMore) elements.loadMore.hidden = visibleJobs.length >= currentJobs.length;
     }
@@ -430,14 +403,18 @@
         [elements.search, elements.department, elements.year, elements.status, elements.sort].forEach((element) => {
             if (!element) return;
             element.addEventListener("input", leaveStatic);
-            element.addEventListener("change", leaveStatic);
+            // The search box re-renders on "input"; a second render on blur would replace the
+            // empty-state Reset button under the pointer and swallow the click.
+            if (element !== elements.search) element.addEventListener("change", leaveStatic);
         });
         if (elements.reset) elements.reset.addEventListener("click", leaveStatic);
         if (elements.loadMore) elements.loadMore.addEventListener("click", leaveStatic);
         [elements.search, elements.department, elements.year, elements.status, elements.sort].forEach((element) => {
             if (!element) return;
             element.addEventListener("input", () => { visibleCount = pageSize; renderJobs(); });
-            element.addEventListener("change", () => { visibleCount = pageSize; renderJobs(); });
+            // The search box re-renders on "input"; a second render on blur would replace the
+            // empty-state Reset button under the pointer and swallow the click.
+            if (element !== elements.search) element.addEventListener("change", () => { visibleCount = pageSize; renderJobs(); });
         });
         if (elements.mobileFilterToggle && elements.filterSection) {
             elements.mobileFilterToggle.addEventListener("click", () => {
@@ -470,6 +447,7 @@
         hydrateFilters();
         bindEvents();
         renderJobs();
+        window.GJUListing.refreshNotes(elements.listings);
         loadJobsFromSheet();
     });
 
