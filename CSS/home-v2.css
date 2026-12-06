@@ -675,3 +675,18 @@ body.home-v2 {
 @media (prefers-reduced-motion: reduce) {
   .hv * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- ticker (static links written by scripts/hydrate-home.js) ---------- */
+/* The track holds the items twice; moving it by exactly half loops without a jump. */
+.ticker-track.hv-ticker-track {
+  animation-name: hv-ticker-loop;
+  --ticker-start: 0px;
+}
+@keyframes hv-ticker-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track.hv-ticker-track { animation: none; }
+  .ticker-viewport { overflow-x: auto; scrollbar-width: none; }
+}
