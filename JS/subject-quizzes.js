@@ -361,7 +361,7 @@
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Challenge: " + title, text: text, url: quizUrl });
+        await navigator.share({ title: "Challenge: " + title, text: text });
         return;
       } catch (err) {
         if (err && err.name === "AbortError") return;

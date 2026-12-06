@@ -401,8 +401,7 @@
       try {
         await navigator.share({
           title: `Challenge: ${title}`,
-          text: text,
-          url: quizUrl
+          text: text
         });
         return;
       } catch (err) {
