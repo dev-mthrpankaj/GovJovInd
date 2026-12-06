@@ -602,7 +602,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "301",
         "startDate": "2026-11-20",
         "lastDate": "2026-12-05",
-        "status": "active",
+        "status": "closed",
         "tags": [],
         "applyLink": "https://iforms.mponline.gov.in/",
         "officialNotification": "https://iforms.mponline.gov.in/Form/ViewDocs?rt=RuleBooks/288",
