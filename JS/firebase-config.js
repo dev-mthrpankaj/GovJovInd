@@ -217,13 +217,34 @@ window.GJU_FIREBASE_CONFIG = {
     return file + window.location.search + window.location.hash;
   }
 
+  const SUBJECT_PAGES = {
+    maths: "maths-quizzes.html",
+    reasoning: "reasoning-quizzes.html",
+    english: "english-quizzes.html",
+    hindi: "hindi-quizzes.html",
+    "gk-gs": "general-awareness-quizzes.html",
+    "general-awareness": "general-awareness-quizzes.html",
+    "general-science": "general-science-quizzes.html",
+    computer: "computer-quizzes.html",
+    "current-affairs": "current-affairs-quizzes.html"
+  };
+
   function getBackUrl() {
-    const family = String(new URLSearchParams(window.location.search).get("family") || "").trim().toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    const family = String(params.get("family") || "").trim().toLowerCase();
+    if (family === "topic-wise") {
+      return SUBJECT_PAGES[String(params.get("subject") || "").trim().toLowerCase()] || "quiz.html";
+    }
     return FAMILY_PAGES[family] || "quiz.html";
   }
 
+  // After login the student lands on the quiz with a "Start Quiz" button (ready=1),
+  // so a timed quiz never starts by itself.
   function getLoginUrl() {
-    return "login.html?redirect=" + encodeURIComponent(getCurrentAttemptRedirect());
+    const url = new URL(getCurrentAttemptRedirect(), window.location.href);
+    url.searchParams.set("ready", "1");
+    const file = url.pathname.split("/").filter(Boolean).pop() || "quiz-attempt.html";
+    return "login.html?redirect=" + encodeURIComponent(file + url.search + url.hash);
   }
 
   function injectStyles() {
@@ -273,7 +294,7 @@ window.GJU_FIREBASE_CONFIG = {
         <h2 id="gjuQuizAuthGateTitle">Sign in to start your free quiz</h2>
         <p>Login helps us securely save your score, rank and quiz progress so your performance stays available across attempts.</p>
         <div class="gju-auth-gate-benefits" aria-label="Benefits of signing in">
-          <div class="gju-auth-gate-benefit"><i class="fas fa-ranking-star" aria-hidden="true"></i><span>Score &amp; Rank</span></div>
+          <div class="gju-auth-gate-benefit"><i class="fas fa-medal" aria-hidden="true"></i><span>Score &amp; Rank</span></div>
           <div class="gju-auth-gate-benefit"><i class="fas fa-trophy" aria-hidden="true"></i><span>Best Score</span></div>
           <div class="gju-auth-gate-benefit"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Quiz Progress</span></div>
         </div>
@@ -308,6 +329,10 @@ window.GJU_FIREBASE_CONFIG = {
     document.body.classList.remove("gju-auth-gate-open");
     if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
   }
+
+  // Used by the quiz engine (JS/quizzes.js) when a signed-out student starts a quiz,
+  // instead of a browser alert.
+  window.GJU_SHOW_QUIZ_AUTH_GATE = showModal;
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape" || !modal || modal.hidden) return;

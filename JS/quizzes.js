@@ -594,7 +594,11 @@
             if (value) returnParams.set(key, value);
         });
         const returnTo = "quiz-attempt.html?" + returnParams.toString();
-        window.alert("Please log in or sign up to attempt this quiz. You will return to this quiz after login.");
+        // Show the in-page sign-in prompt (JS/firebase-config.js) rather than a browser alert.
+        if (typeof window.GJU_SHOW_QUIZ_AUTH_GATE === "function") {
+            window.GJU_SHOW_QUIZ_AUTH_GATE();
+            return;
+        }
         window.location.href = "login.html?redirect=" + encodeURIComponent(returnTo);
     }
 
@@ -1436,7 +1440,7 @@
             <section class="result-panel result-key-metrics">
                 <div class="result-metric-grid">
                     ${renderResultMetric("Score", formatMarks(result.score), `Out of ${formatMarks(result.maxScore)}`, "fa-trophy", "primary")}
-                    ${renderResultMetric("Rank", formatQuizRank(result), result.rankInfo?.status === "ready" ? "Among ranked attempts" : result.rankInfo?.status === "loading" ? "Fetching rank..." : "Not available", "fa-ranking-star", result.rankInfo?.status === "ready" ? "success" : "neutral")}
+                    ${renderResultMetric("Rank", formatQuizRank(result), result.rankInfo?.status === "ready" ? "Among ranked attempts" : result.rankInfo?.status === "loading" ? "Fetching rank..." : "Not available", "fa-medal", result.rankInfo?.status === "ready" ? "success" : "neutral")}
                     ${renderResultMetric("Accuracy", `${formatNumber(result.accuracy)}%`, `${result.correct} of ${result.attempted} attempted`, "fa-bullseye", result.accuracy >= 70 ? "success" : "warning")}
                     ${renderResultMetric("Attempt Rate", `${formatNumber(insights.attemptRate)}%`, `${result.unattempted} left unattempted`, "fa-list-check", insights.attemptRate >= 85 ? "success" : "warning")}
                     ${renderResultMetric("Average Pace", `${insights.secondsPerQuestion}s`, "Per question", "fa-stopwatch", "neutral")}
