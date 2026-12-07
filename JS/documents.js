@@ -5,6 +5,9 @@ const IMAGE_WARNING_PIXELS = 24 * 1000 * 1000;
 const IMAGE_MAX_PROCESS_PIXELS = 48 * 1000 * 1000;
 const IMAGE_MAX_OUTPUT_PIXELS = 36 * 1000 * 1000;
 const MM_TO_POINTS = 2.83465;
+// Resolve self-hosted vendor files relative to this script, so pages at any depth work.
+const DOCUMENTS_SCRIPT_SRC = (document.currentScript && document.currentScript.src) || window.location.href;
+const vendorUrl = (path) => new URL(`../Assets/vendor/${path}`, DOCUMENTS_SCRIPT_SRC).href;
 const READABLE_IMAGE_TYPES = new Set([
     'image/jpeg',
     'image/png',
@@ -317,10 +320,15 @@ function getPdfLibraryStatus() {
 }
 
 function showPdfLibraryWarnings() {
-    const missing = getPdfLibraryStatus();
-    if (!missing.length) return;
-    const message = `${missing.join(' and ')} library is still loading or unavailable. PDF tools need internet/CDN access; image resize can still work. Please retry the PDF action after the page settles.`;
-    ['#pdf-message', '#resize-pdf-message', '#pdf-manager-message'].forEach((selector) => showMessage($(selector), 'error', message));
+    const hasBuilder = !!(window.PDFLib && window.PDFLib.PDFDocument);
+    const hasRenderer = !!window.pdfjsLib;
+    const message = (name) => `${name} did not load. Reload the page and try again; your files are not uploaded anywhere.`;
+    if (!hasBuilder) {
+        ['#pdf-message', '#pdf-manager-message'].forEach((selector) => showMessage($(selector), 'error', message('The PDF builder')));
+    }
+    if ($('#pdf-resizer') && (!hasBuilder || !hasRenderer)) {
+        showMessage($('#resize-pdf-message'), 'error', message(hasBuilder ? 'The PDF renderer' : 'The PDF library'));
+    }
 }
 
 function handleFile(file, input, options) {
@@ -367,6 +375,21 @@ function canvasToBlob(canvas, mimeType, quality) {
             resolve(blob);
         }, mimeType, quality);
     });
+}
+
+// Canvas JPEGs carry a JFIF header with no real density. Write the chosen DPI into it,
+// so the file reports e.g. 300 DPI to portals and photo apps that read it.
+async function setJpegDpi(blob, dpi) {
+    if (!blob || blob.type !== 'image/jpeg' || !dpi) return blob;
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const isJfif = bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF && bytes[3] === 0xE0
+        && bytes[6] === 0x4A && bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46 && bytes[10] === 0x00;
+    if (!isJfif) return blob;
+    const d = Math.max(1, Math.min(65535, Math.round(dpi)));
+    bytes[13] = 1;
+    bytes[14] = d >> 8; bytes[15] = d & 255;
+    bytes[16] = d >> 8; bytes[17] = d & 255;
+    return new Blob([bytes], { type: 'image/jpeg' });
 }
 
 function getImageMime(format) {
@@ -552,8 +575,15 @@ function initImageResizer() {
         railwayPhoto: { label: 'Railway Photo', width: 35, height: 45, unit: 'mm', dpi: 300, format: 'jpg', quality: 86, target: 50, mode: 'exact', lockRatio: false },
         upssscPhoto: { label: 'UPSSSC Photo', width: 600, height: 800, unit: 'px', dpi: 300, format: 'jpg', quality: 84, target: 100, mode: 'cover', lockRatio: false },
         policePhoto: { label: 'Police Form Photo', width: 600, height: 800, unit: 'px', dpi: 300, format: 'jpg', quality: 84, target: 100, mode: 'cover', lockRatio: false },
-        aadhaarPan: { label: 'Aadhaar/PAN Upload', width: 1000, height: 700, unit: 'px', dpi: 200, format: 'jpg', quality: 82, target: 200, mode: 'contain', lockRatio: true }
+        aadhaarPan: { label: 'Aadhaar/PAN Upload', width: 1000, height: 700, unit: 'px', dpi: 200, format: 'jpg', quality: 82, target: 200, mode: 'contain', lockRatio: true },
+        // IBPS / SBI style uploads: each file has a minimum and a maximum size.
+        ibpsPhoto: { label: 'IBPS / SBI Photo', width: 200, height: 230, unit: 'px', dpi: 200, format: 'jpg', quality: 92, target: 49, min: 20, mode: 'cover', lockRatio: false },
+        ibpsSignature: { label: 'IBPS / SBI Signature', width: 140, height: 60, unit: 'px', dpi: 200, format: 'jpg', quality: 92, target: 19, min: 10, mode: 'contain', lockRatio: false },
+        ibpsThumb: { label: 'IBPS / SBI Left Thumb Impression', width: 240, height: 240, unit: 'px', dpi: 200, format: 'jpg', quality: 92, target: 49, min: 20, mode: 'contain', lockRatio: false },
+        ibpsDeclaration: { label: 'IBPS / SBI Handwritten Declaration', width: 800, height: 400, unit: 'px', dpi: 200, format: 'jpg', quality: 92, target: 99, min: 50, mode: 'contain', lockRatio: false }
     };
+    let minTargetBytes = 0;
+    let activePreset = '';
 
     setupUploadArea($('#image-upload-area'), fileInput, {
         maxBytes: IMAGE_MAX_BYTES,
@@ -569,10 +599,23 @@ function initImageResizer() {
     $$('.preset-btn').forEach((button) => {
         button.addEventListener('click', () => applyPreset(button.dataset.preset));
     });
+    ['#target-size-value', '#target-size-unit'].forEach((selector) => {
+        const field = $(selector);
+        if (field) field.addEventListener('input', () => { minTargetBytes = 0; });
+    });
 
     qualityInput.addEventListener('input', updateImageQualityLabel);
     formatSelect.addEventListener('change', updateImageFormatControls);
     backgroundSelect.addEventListener('change', updateBackgroundControls);
+    function clearActivePreset() {
+        if (!activePreset) return;
+        activePreset = '';
+        $$('#image-resizer [data-preset]').forEach((button) => {
+            button.classList.remove('is-selected');
+            button.setAttribute('aria-pressed', 'false');
+        });
+    }
+    [widthInput, heightInput, dpiInput].forEach((field) => field.addEventListener('input', (event) => { if (event.isTrusted) clearActivePreset(); }));
     widthInput.addEventListener('input', () => syncLockedImageDimension('width'));
     heightInput.addEventListener('input', () => syncLockedImageDimension('height'));
     lockRatioInput.addEventListener('change', () => {
@@ -691,9 +734,16 @@ function initImageResizer() {
         return 'jpg';
     }
 
-    function applyPreset(name) {
+    function applyPreset(name, silent) {
         const preset = presets[name];
         if (!preset) return;
+        minTargetBytes = preset.min ? preset.min * 1024 : 0;
+        activePreset = name;
+        $$('#image-resizer [data-preset]').forEach((button) => {
+            const on = button.dataset.preset === name;
+            button.classList.toggle('is-selected', on);
+            button.setAttribute('aria-pressed', String(on));
+        });
 
         const useOriginalDimensions = ['small', 'form'].includes(name) && originalImage;
         const width = useOriginalDimensions ? originalImage.width : preset.width;
@@ -713,7 +763,10 @@ function initImageResizer() {
         $('#target-size-unit').value = 'KB';
         updateImageFormatControls();
         updateBackgroundControls();
-        showMessage(messageBox, 'info', `${preset.label} preset applied. Official portal ki exact limit hamesha notification/portal se verify karein.`);
+        if (!silent) {
+            const range = preset.min ? `${preset.min}–${preset.target} KB` : `up to ${preset.target} KB`;
+            showMessage(messageBox, 'info', `${preset.label}: ${range}. Check the size in your exam notice before you upload.`);
+        }
     }
 
     async function handleImageUpload(file) {
@@ -727,7 +780,7 @@ function initImageResizer() {
 
             if (sourcePixels > IMAGE_MAX_PROCESS_PIXELS) {
                 resetImage();
-                showMessage(messageBox, 'error', `This image is very large (${formatPixelCount(sourcePixels)} pixels). Browser freeze ho sakta hai. Please pehle dimensions reduce karke smaller image upload karein.`);
+                showMessage(messageBox, 'error', `This image is very large (${formatPixelCount(sourcePixels)} pixels). Please choose a smaller image so your browser does not freeze.`);
                 return;
             }
 
@@ -735,10 +788,14 @@ function initImageResizer() {
             $('#image-file-name').textContent = file.name;
             $('#original-image-size').textContent = formatFileSize(file.size);
             $('#result-original-image-size').textContent = formatFileSize(file.size);
-            widthInput.value = originalImage.width;
-            heightInput.value = originalImage.height;
-            widthUnitSelect.value = 'px';
-            heightUnitSelect.value = 'px';
+            if (activePreset) {
+                applyPreset(activePreset, true);
+            } else {
+                widthInput.value = originalImage.width;
+                heightInput.value = originalImage.height;
+                widthUnitSelect.value = 'px';
+                heightUnitSelect.value = 'px';
+            }
             $('#new-image-size').textContent = '-';
             $('#new-image-dimensions').textContent = '-';
             $('#new-image-format').textContent = '-';
@@ -750,9 +807,10 @@ function initImageResizer() {
             previewContainer.classList.remove('hidden');
             actionBtns.classList.remove('hidden');
             const warning = sourcePixels > IMAGE_WARNING_PIXELS
-                ? ` Image dimensions are large (${formatPixelCount(sourcePixels)} pixels). Browser slow/freeze ho sakta hai; resize output ko smaller dimensions par rakhein.`
+                ? ` Image dimensions are large (${formatPixelCount(sourcePixels)} pixels). Processing may be slow on some phones.`
                 : '';
-            showMessage(messageBox, warning ? 'info' : 'success', `Image ready. Choose format, mode, dimensions, and target size.${warning}`);
+            const presetLabel = activePreset && presets[activePreset] ? presets[activePreset].label : '';
+            showMessage(messageBox, warning ? 'info' : 'success', `${presetLabel ? `Image ready for ${presetLabel}.` : 'Image ready.'} Press Resize image.${warning}`);
         } catch (error) {
             showMessage(messageBox, 'error', error.message || 'Unable to open this image.');
         }
@@ -834,6 +892,7 @@ function initImageResizer() {
 
             const initialQuality = qualityInput.disabled ? 1 : parseInt(qualityInput.value, 10) / 100;
             const result = await createTargetImageBlob(canvas, mimeType, initialQuality, targetBytes);
+            result.blob = await setJpegDpi(result.blob, dpi);
             resizedBlob = result.blob;
             resizedFormat = outputFormat;
 
@@ -844,7 +903,10 @@ function initImageResizer() {
             $('#new-image-dimensions').textContent = `${canvas.width} x ${canvas.height} px`;
             $('#new-image-format').textContent = getImageFormatLabel(outputFormat);
             $('#new-image-reduction').textContent = buildImageReductionText(originalFile.size, resizedBlob.size);
-            $('#new-image-target-status').textContent = buildImageTargetStatus(result, targetBytes, outputFormat);
+            const minNote = minTargetBytes && resizedBlob.size < minTargetBytes
+                ? ` Below the ${formatFileSize(minTargetBytes)} minimum: some portals reject files this small. Use a larger, clearer photo or increase the width and height.`
+                : '';
+            $('#new-image-target-status').textContent = buildImageTargetStatus(result, targetBytes, outputFormat) + minNote;
             downloadArea.classList.remove('hidden');
 
             const targetNote = targetBytes && resizedBlob.size > targetBytes * 1.12
@@ -939,30 +1001,39 @@ function initImageResizer() {
         return '#ffffff';
     }
 
+    // Highest quality that stays within the size limit. A file above the limit is
+    // returned only when even the lowest quality cannot fit.
     async function createTargetImageBlob(canvas, mimeType, initialQuality, targetBytes) {
-        let bestResult = {
-            blob: await canvasToBlob(canvas, mimeType, initialQuality),
-            quality: initialQuality
-        };
-        if (!targetBytes || !isLossyImageMime(mimeType)) return bestResult;
-
-        let low = 0.2;
-        let high = initialQuality;
-
-        for (let i = 0; i < 8; i++) {
-            const quality = (low + high) / 2;
-            const blob = await canvasToBlob(canvas, mimeType, quality);
-            if (Math.abs(blob.size - targetBytes) < Math.abs(bestResult.blob.size - targetBytes)) {
-                bestResult = { blob, quality };
+        if (!targetBytes || !isLossyImageMime(mimeType)) {
+            return { blob: await canvasToBlob(canvas, mimeType, initialQuality), quality: initialQuality };
+        }
+        const top = 0.95;
+        const topBlob = await canvasToBlob(canvas, mimeType, top);
+        if (topBlob.size <= targetBytes) {
+            if (minTargetBytes && topBlob.size < minTargetBytes) {
+                const maxBlob = await canvasToBlob(canvas, mimeType, 1);
+                if (maxBlob.size <= targetBytes && maxBlob.size > topBlob.size) return { blob: maxBlob, quality: 1 };
             }
-            if (blob.size > targetBytes) {
-                high = quality;
-            } else {
-                low = quality;
-            }
+            return { blob: topBlob, quality: top };
         }
 
-        return bestResult;
+        let low = 0.1;
+        let high = top;
+        let best = null;
+        const lowBlob = await canvasToBlob(canvas, mimeType, low);
+        if (lowBlob.size > targetBytes) return { blob: lowBlob, quality: low };
+        best = { blob: lowBlob, quality: low };
+        for (let i = 0; i < 9; i++) {
+            const quality = (low + high) / 2;
+            const blob = await canvasToBlob(canvas, mimeType, quality);
+            if (blob.size <= targetBytes) {
+                best = { blob, quality };
+                low = quality;
+            } else {
+                high = quality;
+            }
+        }
+        return best;
     }
 
     function buildImageTargetStatus(result, targetBytes, outputFormat) {
@@ -988,6 +1059,10 @@ function initImageResizer() {
         if (outputBytes === originalBytes) return 'Same size';
         return `${((outputBytes / originalBytes - 1) * 100).toFixed(1)}% larger`;
     }
+
+    // A tool page can preselect the preset that matches its purpose.
+    const defaultPreset = $('#image-resizer') && $('#image-resizer').dataset.defaultPreset;
+    if (defaultPreset) applyPreset(defaultPreset, true);
 }
 
 function initImageToPdf() {
@@ -1346,7 +1421,7 @@ function initImageToPdf() {
 }
 
 function initPdfResizer() {
-    const PDFJS_WORKER_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const PDFJS_WORKER_SRC = vendorUrl('pdfjs/pdf.worker.min.js');
     const messageBox = $('#resize-pdf-message');
     const fileInput = $('#resize-pdf-upload');
     const previewContainer = $('#resize-pdf-preview-container');
@@ -2071,14 +2146,15 @@ function initPdfManager() {
     }
 }
 
+// Each tool page carries only its own panel; start only the tools that are on the page.
 function initDocumentToolsPage() {
     initMobileMenu();
-    initToolTabs();
-    initImageResizer();
-    initImageToPdf();
-    initPdfResizer();
-    initPdfManager();
-    window.setTimeout(showPdfLibraryWarnings, 2500);
+    if ($$('.tab-btn').length) initToolTabs();
+    if ($('#image-resizer')) initImageResizer();
+    if ($('#image-to-pdf')) initImageToPdf();
+    if ($('#pdf-resizer')) initPdfResizer();
+    if ($('#pdf-manager')) initPdfManager();
+    if ($('#pdf-resizer') || $('#pdf-manager') || $('#image-to-pdf')) window.setTimeout(showPdfLibraryWarnings, 4000);
 }
 
 if (document.readyState === 'loading') {

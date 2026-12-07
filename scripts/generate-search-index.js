@@ -19,7 +19,7 @@ function category(file) {
   if (/^HTML\/student-hub\//.test(file)) return 'Articles';
   if (/typing-test\//.test(file)) return 'Typing';
   if (/quiz|live-test-info/.test(file)) return 'Quizzes';
-  if (/rank-predictor|documents|certificate/.test(file)) return 'Tools';
+  if (/rank-predictor|documents|certificate|photo-resizer|signature-resizer|photo-background-changer|photo-name-date|image-to-pdf|pdf-compressor|pdf-merge-split/.test(file)) return 'Tools';
   return 'Pages';
 }
 const records = new Map();

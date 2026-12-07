@@ -38,8 +38,8 @@
       "lastmod": "2026-08-28"
     },
     "HTML/documents.html": {
-      "signature": "b521ad3212470446e8ad995e9efda74293981ef82ffb7830f8cd3767114ed685",
-      "lastmod": "2026-08-12"
+      "signature": "b60030e6f26f6c350d0882ddbb34a9d8e3246db3353a8684d188467e9ae5d773",
+      "lastmod": "2026-12-07"
     },
     "HTML/download-app.html": {
       "signature": "ce275d658c7a42f2b1d7a2c6703260511957a23536a27ef440d9a5329856e6f9",
@@ -61,6 +61,10 @@
       "signature": "0af4090066345475c615807f277cad45beaf45a45a2515639ebdfe8629345a68",
       "lastmod": "2026-09-18"
     },
+    "HTML/image-to-pdf.html": {
+      "signature": "c615a8c95cbf65e273b18afbb270b80af934dac871ef245d5ba78a268061e723",
+      "lastmod": "2026-12-07"
+    },
     "HTML/latest-jobs.html": {
       "signature": "ed845a0b2e35b6da5d91cedf8aeba16efaf63f21cbb4a193da2ed8d4635af462",
       "lastmod": "2026-12-07"
@@ -72,6 +76,26 @@
     "HTML/maths-quizzes.html": {
       "signature": "b861a0c77b72349b82865aa9f33f94dca2d78e401cf7452b2d87d88fb72b1c25",
       "lastmod": "2026-09-18"
+    },
+    "HTML/pdf-compressor.html": {
+      "signature": "71de8974d55de3c661ca329ab407fdf5307f51378bde924453018f10286829f9",
+      "lastmod": "2026-12-07"
+    },
+    "HTML/pdf-merge-split.html": {
+      "signature": "823dd0c9f52fafd23fd44e31aa64781b2b80a068520d6f2fe69d2b4d49156876",
+      "lastmod": "2026-12-07"
+    },
+    "HTML/photo-background-changer.html": {
+      "signature": "9944ea23afbedb26b535c9f32015500ba48976cc33bc43a9fe121ce00df0a44b",
+      "lastmod": "2026-12-07"
+    },
+    "HTML/photo-name-date.html": {
+      "signature": "f3f8ec713602f56b89a35ccb3862a8fd4809cadded3e9c84d8176791734a6c1d",
+      "lastmod": "2026-12-07"
+    },
+    "HTML/photo-resizer.html": {
+      "signature": "c3feb573fb85556d9365798057723af4c815165e8343a106b7895cbf6553c095",
+      "lastmod": "2026-12-07"
     },
     "HTML/physical-academy-enroll.html": {
       "signature": "7deb5ee4b1c97c49d7f4ac961812dd28c705907877304783aa437adb97c1253e",
@@ -136,6 +160,10 @@
     "HTML/rrb-quizzes.html": {
       "signature": "80539be166ac988564e9c6402052019e889672bb89affd72a9466ebbebc9aca3",
       "lastmod": "2026-09-04"
+    },
+    "HTML/signature-resizer.html": {
+      "signature": "26dda5d3860c2e7f9007e94a4c48f46a090609ac3ea863077b2301eb9c30ce8a",
+      "lastmod": "2026-12-07"
     },
     "HTML/ssc-quizzes.html": {
       "signature": "922793785136805cbfefb356d032a1687e90742b5d2acec30b92ec520d0e3a12",
