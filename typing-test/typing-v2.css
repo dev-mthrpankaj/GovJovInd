@@ -252,3 +252,128 @@ body.typing-workspace-body { color: var(--ink); }
 }
 .tv2-body .typing-test-page .typing-breadcrumb ol { align-items: center; }
 .tv2-body .typing-test-page .typing-breadcrumb li, .tv2-body .typing-test-page .typing-breadcrumb a { display: inline-flex; align-items: center; margin: 0; min-height: 0; height: auto; vertical-align: middle; }
+
+/* =========================================================== CUSTOM TEST BUILDER (English / Hindi pages) */
+.tv2-body .typing-test-page .tc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1rem, 2.6vw, 1.75rem); display: grid; gap: 1.25rem; scroll-margin-top: 84px; }
+.tc-head h2 { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 800; line-height: 1.15; }
+.tc-head p { margin: .4rem 0 0; color: var(--muted); max-width: 64ch; line-height: 1.55; }
+.tc-body { display: grid; gap: 1.25rem; }
+.tc-sub { margin: 0 0 .6rem; font-family: var(--head); font-size: 1rem; font-weight: 800; color: var(--ink); }
+
+/* exam pattern radios */
+.tc-patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+.tc-patterns button, .tc-pattern-custom { display: grid; gap: .1rem; text-align: left; min-height: 58px; padding: .55rem .75rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; transition: border-color .12s, background-color .12s; }
+.tc-patterns button strong, .tc-pattern-custom strong { font-family: var(--head); font-size: .98rem; font-weight: 800; line-height: 1.2; }
+.tc-patterns button span, .tc-pattern-custom span { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.tc-patterns button:hover { border-color: #b6c6e3; }
+.tc-patterns button[aria-checked="true"] { border-color: var(--blue); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+.tc-patterns button[aria-checked="true"] span { color: var(--blue-deep); }
+.tc-pattern-custom { cursor: default; border-style: dashed; border-color: var(--blue); background: #f7f9ff; }
+.tc-pattern-custom[hidden] { display: none; }
+.tc-pattern-note { margin: .65rem 0 0; color: #33476b; font-size: .9rem; line-height: 1.5; max-width: 80ch; }
+.tc-pattern-note a { color: var(--blue); font-weight: 700; white-space: nowrap; }
+
+/* layout */
+.tc-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 1.25rem; align-items: start; }
+.tc-form { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.tc-row { margin: 0; padding: 1rem 1.1rem; border: 0; border-top: 1px solid var(--line); min-width: 0; }
+.tc-row:first-child { border-top: 0; }
+.tc-row legend { float: left; width: 100%; margin: 0 0 .6rem; padding: 0; font-family: var(--head); font-size: 1rem; font-weight: 800; color: var(--ink); }
+.tc-row legend + * { clear: both; }
+.tc-field { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.tc-field-stack { display: grid; gap: .8rem; align-items: start; }
+.tc-help { margin: .55rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.tc-help.is-error, .tc-error { color: #b42318; font-weight: 600; }
+.tc-help.is-warn { color: var(--amber); font-weight: 600; }
+
+/* segmented buttons */
+.tc-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 11px; background: var(--soft); }
+.tc-seg button { min-height: 38px; min-width: 44px; padding: .3rem .8rem; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.tc-seg button small { font-size: .72rem; font-weight: 600; color: var(--muted); }
+.tc-seg button:hover { background: rgba(255, 255, 255, .6); }
+.tc-seg button[aria-pressed="true"] { background: #fff; color: var(--blue); box-shadow: 0 1px 3px rgba(15, 35, 64, .18); }
+.tc-seg button[aria-pressed="true"] small { color: var(--blue); }
+
+/* number inputs */
+.tc-num { display: inline-flex; align-items: center; gap: .35rem; height: 44px; padding: 0 .7rem 0 .25rem; border: 1px solid #c5d0de; border-radius: 10px; background: #fff; }
+.tc-num:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29, 78, 216, .18); }
+.tc-num.is-invalid { border-color: #d92d20; box-shadow: 0 0 0 3px rgba(217, 45, 32, .14); }
+.tc-num input { width: 4.2ch; min-width: 0; height: 100%; padding: 0 .35rem; border: 0; background: transparent; color: var(--ink); font: inherit; font-family: var(--head); font-size: 1.15rem; font-weight: 800; text-align: right; outline: none; -moz-appearance: textfield; appearance: textfield; }
+.tc-num-wide input { width: 6.2ch; }
+.tc-num input::-webkit-outer-spin-button, .tc-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.tc-num input::placeholder { color: #94a3b8; font-weight: 700; }
+.tc-num > span { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.tc-select select { height: 44px; max-width: 100%; padding: 0 2.2rem 0 .8rem; border: 1px solid #c5d0de; border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23556274' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right .8rem center / 12px; color: var(--ink); font: inherit; font-weight: 600; -webkit-appearance: none; appearance: none; }
+.tc-select select:focus { border-color: var(--blue); outline: 0; box-shadow: 0 0 0 3px rgba(29, 78, 216, .18); }
+.tc-passage-pick { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.tc-passage-pick[hidden], .tc-own[hidden] { display: none; }
+
+/* switches */
+.tc-switches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.tc-switch { position: relative; display: flex; align-items: flex-start; gap: .7rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: #fff; }
+.tc-switch:hover { border-color: #b6c6e3; }
+.tc-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tc-switch-ui { position: relative; flex: 0 0 auto; width: 40px; height: 24px; margin-top: 1px; border-radius: 999px; background: #c5d0de; transition: background-color .15s; }
+.tc-switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(15, 35, 64, .3); transition: transform .15s; }
+.tc-switch input:checked + .tc-switch-ui { background: var(--blue); }
+.tc-switch input:checked + .tc-switch-ui::after { transform: translateX(16px); }
+.tc-switch input:focus-visible + .tc-switch-ui { outline: 3px solid rgba(29, 78, 216, .35); outline-offset: 2px; }
+.tc-switch input:disabled + .tc-switch-ui { opacity: .45; }
+.tc-switch:has(input:disabled) { cursor: not-allowed; background: #fafbfc; }
+.tc-switch-text { display: grid; gap: .15rem; }
+.tc-switch-text strong { font-size: .93rem; color: var(--ink); }
+.tc-switch-text small { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.tc-switch-inline { max-width: 560px; }
+.tc-own textarea { display: block; width: 100%; min-height: 150px; padding: .75rem .85rem; border: 1px solid #c5d0de; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.6; resize: vertical; box-sizing: border-box; }
+.tc-own textarea:focus { border-color: var(--blue); outline: 0; box-shadow: 0 0 0 3px rgba(29, 78, 216, .18); }
+
+/* summary: the one dark panel on the page, with the keycap equation */
+.tc-summary { position: sticky; top: 88px; display: grid; gap: .85rem; padding: 1.15rem; border-radius: 16px; background: var(--ink); color: #dbe4f3; }
+.tv2-body .typing-test-page .tc-summary h3 { margin: 0; color: #fff; font-size: 1.05rem; font-weight: 800; }
+.tc-eq { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.tc-key { display: inline-grid; justify-items: center; min-width: 62px; padding: .45rem .55rem .35rem; border-radius: 10px; background: #fff; border-bottom: 5px solid #9fb0c9; color: var(--ink); line-height: 1; }
+.tc-key b { font-family: var(--head); font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tc-key small { margin-top: .2rem; color: var(--muted); font-size: .72rem; font-weight: 700; }
+.tc-key:last-child { background: #ffd970; border-bottom-color: #c99a1c; }
+.tc-op { color: #c9d6ff; font-family: var(--head); font-size: 1.5rem; font-weight: 800; }
+.tc-eq-empty { margin: 0; color: #ffd970; font-size: .9rem; }
+.tc-eq-sub { margin: -.2rem 0 0; color: #9fb0c9; font-size: .85rem; }
+.tc-list { display: grid; gap: .45rem; margin: 0; padding: .8rem 0 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.tc-list div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: .5rem; }
+.tc-list dt { color: #9fb0c9; font-size: .82rem; }
+.tc-list dd { margin: 0; color: #fff; font-size: .88rem; font-weight: 600; line-height: 1.4; }
+.tc-start { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; border-radius: 12px; background: #fff; color: var(--ink); font-family: var(--head); font-size: 1.08rem; font-weight: 800; text-decoration: none; }
+.tc-start svg { width: 20px; height: 20px; color: var(--blue); }
+.tc-start:hover { background: #ffd970; }
+.tc-start:focus-visible { outline: 3px solid #ffd970; outline-offset: 2px; }
+.tc-start[aria-disabled="true"] { background: #3a4d6b; color: #b4c1d6; cursor: not-allowed; }
+.tc-start[aria-disabled="true"] svg { color: currentColor; }
+.tc-summary .tc-error { margin: -.3rem 0 0; color: #ffb4ab; font-size: .85rem; }
+.tc-summary .tc-error[hidden] { display: none; }
+.tc-fine { margin: 0; color: #9fb0c9; font-size: .8rem; line-height: 1.45; }
+.tc-reset { justify-self: start; padding: 0; border: 0; background: none; color: #c9d6ff; font: inherit; font-size: .85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+@media (max-width: 880px) {
+  .tc-layout { grid-template-columns: 1fr; }
+  .tc-summary { position: static; }
+}
+@media (max-width: 560px) {
+  .tc-patterns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-switches { grid-template-columns: 1fr; }
+  .tc-row { padding: .9rem .85rem; }
+  .tc-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; box-sizing: border-box; }
+  .tc-seg button { min-width: 0; padding: .3rem .25rem; }
+  .tc-seg button small { display: block; font-size: .66rem; line-height: 1; }
+  .tc-key { min-width: 54px; }
+  .tc-key b { font-size: 1.25rem; }
+}
+
+/* exam pages: link into the builder with that exam's numbers */
+.tv2-body .typing-test-page .gju-typing-hero-refined .gju-typing-hero-customize { color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* =========================================================== TEST SCREEN: custom modes */
+.gju-typing-attempt-page.is-blind .gju-typing-char.is-current,
+.gju-typing-attempt-page.is-blind .gju-typing-char.is-correct,
+.gju-typing-attempt-page.is-blind .gju-typing-char.is-incorrect { background: transparent; color: inherit; border-bottom-color: transparent; text-decoration: none; }
+.gju-typing-attempt-page.is-blind .gju-typing-line-break.is-current .gju-typing-enter-marker { background: transparent; color: inherit; }
+.gju-typing-attempt-page .gju-typing-live-card strong.is-hidden-metric { color: #8a97ab; font-size: .95em; }

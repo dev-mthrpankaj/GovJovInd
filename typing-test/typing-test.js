@@ -27,7 +27,11 @@
     finishedAt: 0,
     typed: "",
     composing: false,
-    lastResult: null
+    lastResult: null,
+    custom: null,
+    targetKeys: null,
+    ownPassage: "",
+    customNotice: ""
   };
 
   const dom = {};
@@ -42,6 +46,66 @@
     ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
   const routeParams = new URLSearchParams(window.location.search);
   const routePresetId = routeParams.get("preset") || app.dataset.presetId || config.defaultPresetId;
+  const customRoute = parseCustomRoute();
+  const OWN_TEXT_KEY = "gjuTypingOwnText.v1";
+
+  // Settings from the custom test builder (typing-customizer.js). Only used with general practice presets.
+  function parseCustomRoute() {
+    if (routeParams.get("custom") !== "1") return null;
+    const num = (key, min, max) => {
+      const raw = routeParams.get(key);
+      const value = Number(raw);
+      return raw !== null && raw !== "" && Number.isFinite(value) && value >= min && value <= max ? Math.round(value) : null;
+    };
+    const flag = (key, fallback) => {
+      const value = routeParams.get(key);
+      return value === "1" ? true : value === "0" ? false : fallback;
+    };
+    const goal = routeParams.get("goal") === "keys" ? "keys" : "wpm";
+    return {
+      pattern: String(routeParams.get("pattern") || "custom").replace(/[^a-z0-9-]/g, "").slice(0, 40) || "custom",
+      goal,
+      target: goal === "keys" ? num("target", 50, 100000) : num("target", 1, 300),
+      acc: num("acc", 0, 100),
+      edit: flag("edit", true),
+      marks: flag("marks", true),
+      live: flag("live", true),
+      repeat: flag("repeat", false),
+      own: routeParams.get("text") === "own"
+    };
+  }
+
+  function readOwnText(language) {
+    try {
+      const saved = JSON.parse(window.localStorage?.getItem(OWN_TEXT_KEY) || "null");
+      if (!saved || saved.language !== language || typeof saved.text !== "string") return "";
+      const text = saved.text.normalize("NFC").replace(/\r\n?/g, "\n").trim().slice(0, 10000);
+      return text.replace(/\s/g, "").length >= 20 ? text : "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function isEditingLocked() {
+    return state.custom ? state.custom.edit === false : state.preset?.editingAllowed === false;
+  }
+
+  function isRepeatOn() {
+    return state.custom ? state.custom.repeat === true : Boolean(state.preset?.repeatPassage);
+  }
+
+  function editingLockedMessage(suffix) {
+    return state.custom
+      ? `Backspace is off in this custom test. ${suffix}`
+      : `Editing is disabled in this CBTST practice. ${suffix}`;
+  }
+
+  function customPatternName() {
+    const id = state.custom?.pattern;
+    if (!id || id === "custom" || id === "free") return "";
+    const preset = (config.presets || []).find((item) => item.id === id);
+    return preset ? preset.shortName || preset.name : "";
+  }
 
   function trackTypingEvent(name, params = {}) {
     window.GJU_ANALYTICS?.track(name, {
@@ -50,6 +114,7 @@
       exam_name: state.preset?.name || "Typing Test",
       language: state.language,
       difficulty: state.difficulty,
+      custom_test: state.custom ? 1 : 0,
       ...params
     });
   }
@@ -148,13 +213,13 @@
       if (/insertFromPaste|insertFromDrop/.test(event.inputType || "")) {
         event.preventDefault(); return;
       }
-      if (state.preset?.editingAllowed === false && !state.composing) {
+      if (isEditingLocked() && !state.composing) {
         const input = dom.typingInput;
         if (/delete|history|Replacement/.test(event.inputType || "")
           || input.selectionStart !== input.value.length || input.selectionEnd !== input.value.length) {
           event.preventDefault();
           input.setSelectionRange(input.value.length, input.value.length);
-          showStatus("Editing is disabled in this CBTST practice. Continue at the end or restart.");
+          showStatus(editingLockedMessage("Continue at the end or restart."));
         }
       }
     });
@@ -198,6 +263,7 @@
     }
     state.targetWPM = getTargetWPMForLanguage(preset, state.language);
     state.targetAccuracy = preset.targetAccuracy == null ? null : Number(preset.targetAccuracy);
+    applyCustomRoute(preset);
     state.typed = "";
     state.lastResult = null;
     if (dom.presetSelect) dom.presetSelect.value = preset.id;
@@ -205,6 +271,37 @@
     prepareTest();
     setStatus("ready");
     render();
+  }
+
+  function applyCustomRoute(preset) {
+    state.custom = null;
+    state.targetKeys = null;
+    state.ownPassage = "";
+    state.customNotice = "";
+    app.classList.remove("is-custom", "is-blind", "is-live-hidden");
+    delete app.dataset.custom;
+    if (!customRoute || (preset.evaluationType || "general") !== "general") return;
+    state.custom = { ...customRoute, ownText: false };
+    if (customRoute.goal === "keys") {
+      state.targetWPM = null;
+      state.targetKeys = customRoute.target ?? 2000;
+    } else if (customRoute.target != null) {
+      state.targetWPM = customRoute.target;
+    }
+    if (customRoute.acc != null) state.targetAccuracy = customRoute.acc === 0 ? null : Math.max(1, customRoute.acc);
+    if (customRoute.own) {
+      const text = readOwnText(state.language);
+      if (text) {
+        state.ownPassage = text;
+        state.custom.ownText = true;
+      } else {
+        state.customNotice = "Your own text was not found on this device, so a standard passage is loaded.";
+      }
+    }
+    app.dataset.custom = "1";
+    app.classList.add("is-custom");
+    app.classList.toggle("is-blind", !state.custom.marks);
+    app.classList.toggle("is-live-hidden", !state.custom.live);
   }
 
   function renderControlsForPreset() {
@@ -309,6 +406,7 @@
   }
 
   function choosePassage(preset, language, difficulty) {
+    if (state.ownPassage) return state.ownPassage;
     const category = preset?.passageCategory || preset?.category || "general";
     const exam = preset?.passageExam || "general";
     const pool = passages?.[language]?.[category]?.[exam]?.[difficulty]
@@ -384,16 +482,16 @@
     }
     if (state.composing) return;
     const nextTyped = dom.typingInput?.value || "";
-    if (state.preset?.editingAllowed === false && !nextTyped.startsWith(state.typed)) {
+    if (isEditingLocked() && !nextTyped.startsWith(state.typed)) {
       dom.typingInput.value = state.typed;
       dom.typingInput.setSelectionRange?.(state.typed.length, state.typed.length);
-      showStatus("Editing is disabled in this CBTST practice. Continue typing or restart.");
+      showStatus(editingLockedMessage("Continue typing or restart."));
       return;
     }
     if (state.status === "ready" && nextTyped) startClock();
     state.typed = nextTyped;
     if (splitTextUnits(getScoredTypedText()).length >= splitTextUnits(state.passage).length) {
-      if (state.preset?.repeatPassage) {
+      if (isRepeatOn()) {
         state.completedTyped += getScoredTypedText() + "\n";
         const extraUnits = Math.max(0, splitTextUnits(getScoredTypedText()).length - splitTextUnits(state.passage).length);
         state.completedReference += state.passage + "\u0000".repeat(extraUnits) + "\n";
@@ -485,17 +583,23 @@
       else incorrectWords += 1;
     });
 
+    const keyDepressions = Math.max(0, Array.from(typed).length - state.passageRounds);
+    const keysPerHour = typedChars ? keyDepressions / elapsedMinutes * 60 : 0;
     const grossWPM = typedChars / 5 / elapsedMinutes;
     const errors = incorrectChars;
     const netWPM = Math.max(0, (typedChars / 5 - errors / 5) / elapsedMinutes);
     const accuracy = typedChars ? correctChars / typedChars * 100 : 0;
-    const speedPass = state.targetWPM != null && netWPM >= state.targetWPM;
+    const speedPass = state.targetKeys != null
+      ? keyDepressions >= state.targetKeys
+      : state.targetWPM != null && netWPM >= state.targetWPM;
     const accuracyPass = state.targetAccuracy == null || accuracy >= state.targetAccuracy;
 
     const result = {
       id: `${Date.now()}-${Math.round(netWPM * 10)}`,
       presetId: state.preset?.id || "general",
-      exam: state.preset?.name || "Typing Test",
+      exam: state.custom
+        ? `Custom ${label(state.language)} test${customPatternName() ? ` (${customPatternName()} pattern)` : ""}`
+        : state.preset?.name || "Typing Test",
       mode: state.preset?.mode || "practice",
       language: state.language,
       difficulty: state.difficulty,
@@ -516,7 +620,22 @@
       accuracyPass,
       targetAchieved: speedPass && accuracyPass,
       completedAt: new Date().toISOString(),
-      passageRounds: state.passageRounds
+      passageRounds: state.passageRounds,
+      keyDepressions,
+      keysPerHour: Math.round(keysPerHour),
+      targetKeys: state.targetKeys,
+      ...(state.custom ? {
+        custom: {
+          pattern: state.custom.pattern,
+          goal: state.custom.goal,
+          edit: state.custom.edit,
+          marks: state.custom.marks,
+          live: state.custom.live,
+          repeat: state.custom.repeat,
+          ownText: state.custom.ownText
+        },
+        customQuery: customQueryString()
+      } : {})
     };
 
     const isFinal = state.finishedAt > 0 || state.status === "finished";
@@ -540,6 +659,13 @@
         : result;
   }
 
+  function customQueryString() {
+    const params = new URLSearchParams(window.location.search);
+    params.delete("challengeWpm");
+    params.delete("challengeAccuracy");
+    return params.toString();
+  }
+
   function render() {
     renderLiveMetrics();
     renderPassage();
@@ -554,22 +680,31 @@
     setText(dom.liveWPM, preview.netWPM.toFixed(1));
     setText(dom.liveAccuracy, `${preview.accuracy.toFixed(1)}%`);
     const isDest = preview.evaluationType === "ssc-dest";
+    const isKeysGoal = !isDest && state.targetKeys != null;
+    const hideLive = state.custom?.live === false && state.status !== "finished";
     const isExam = state.preset?.practiceOnly === false;
     metricLabel(dom.liveAccuracy, isExam ? "Character Accuracy" : "Accuracy");
     metricLabel(dom.liveWPM, isExam ? "Practice WPM" : "Net WPM");
-    metricLabel(dom.liveWords, isDest ? "Output Keys" : "Typed Words");
-    metricLabel(dom.targetWPMText, isDest ? "Target Keys" : "Target WPM");
-    metricLabel(dom.targetAccuracyText, state.targetAccuracy == null ? "Scoring" : isExam ? "Notified Accuracy" : "Practice Accuracy");
-    setText(dom.targetWPMText, String(isDest ? preview.targetKeyDepressions : state.targetWPM));
-    setText(dom.targetAccuracyText, state.targetAccuracy == null ? "See rules" : `${state.targetAccuracy}%`);
+    metricLabel(dom.liveWords, isDest || isKeysGoal ? "Output Keys" : "Typed Words");
+    metricLabel(dom.targetWPMText, isDest || isKeysGoal ? "Target Keys" : "Target WPM");
+    metricLabel(dom.targetAccuracyText, state.custom ? "Accuracy Goal" : state.targetAccuracy == null ? "Scoring" : isExam ? "Notified Accuracy" : "Practice Accuracy");
+    setText(dom.targetWPMText, isDest ? String(preview.targetKeyDepressions) : isKeysGoal ? state.targetKeys.toLocaleString("en-IN") : String(state.targetWPM));
+    setText(dom.targetAccuracyText, state.targetAccuracy == null ? (state.custom ? "Off" : "See rules") : `${state.targetAccuracy}%`);
+    if (hideLive) {
+      setText(dom.liveWPM, "Hidden");
+      setText(dom.liveAccuracy, "Hidden");
+    }
+    dom.liveWPM?.classList.toggle("is-hidden-metric", hideLive);
+    dom.liveAccuracy?.classList.toggle("is-hidden-metric", hideLive);
     const scoredTyped = state.completedTyped + getScoredTypedText();
     const typedLength = splitTextUnits(scoredTyped).length;
     const typedWords = scoredTyped.trim().split(/\s+/).filter(Boolean).length;
     const passageLength = splitTextUnits(state.passage || "").length;
-    const progress = isDest ? preview.progress : passageLength ? Math.min(100, (splitTextUnits(getScoredTypedText()).length / passageLength) * 100) : 0;
+    const keyProgress = isKeysGoal ? Math.min(100, preview.keyDepressions / state.targetKeys * 100) : 0;
+    const progress = isDest ? preview.progress : isKeysGoal ? keyProgress : passageLength ? Math.min(100, (splitTextUnits(getScoredTypedText()).length / passageLength) * 100) : 0;
     if (dom.progressBar) dom.progressBar.style.width = `${progress}%`;
-    setText(dom.progressText, `${Math.round(progress)}% ${isDest ? "of key target" : "of passage"}${state.passageRounds ? ` · round ${state.passageRounds + 1}` : ""}`);
-    setText(dom.liveWords, String(isDest ? preview.keyDepressions : typedWords));
+    setText(dom.progressText, `${Math.round(progress)}% ${isDest || isKeysGoal ? "of key target" : "of passage"}${state.passageRounds ? ` · round ${state.passageRounds + 1}` : ""}`);
+    setText(dom.liveWords, isDest || isKeysGoal ? Number(preview.keyDepressions || 0).toLocaleString("en-IN") : String(typedWords));
     const speedProgress = Math.min(100, preview.netWPM / (state.targetWPM || Infinity) * 100);
     const accuracyProgress = Math.min(100, preview.accuracy / (state.targetAccuracy || 100) * 100);
     if (dom.speedGoal) dom.speedGoal.value = speedProgress;
@@ -577,7 +712,10 @@
     setText(dom.speedGoalText, `${Math.round(speedProgress)}%`);
     setText(dom.accuracyGoalText, `${Math.round(accuracyProgress)}%`);
     app.classList.toggle("is-time-low", state.status === "running" && getRemainingSeconds() <= 60);
-    setText(dom.coachText, isExam ? (isDest ? "Build accurate output toward 2,000 keys. Volume alone is not an official pass." : "Live WPM and accuracy are practice feedback. See Rules & sources for exam evaluation.") : !typedLength ? "Build a steady rhythm, one word at a time."
+    setText(dom.coachText, hideLive ? "Live speed and accuracy are hidden for this test. You'll see them in the result."
+      : state.custom && !state.custom.marks && !isExam ? "Colour hints are off, like the real exam. Check your mistakes in the result."
+      : isKeysGoal ? `Aim for ${state.targetKeys.toLocaleString("en-IN")} keys with steady accuracy.`
+      : isExam ? (isDest ? "Build accurate output toward 2,000 keys. Volume alone is not an official pass." : "Live WPM and accuracy are practice feedback. See Rules & sources for exam evaluation.") : !typedLength ? "Build a steady rhythm, one word at a time."
       : !preview.accuracyPass ? "Slow down slightly. Check the highlighted mismatches before building speed."
       : !preview.speedPass ? "Your accuracy is on target. Build speed with a steady rhythm."
       : "Both targets reached so far. Keep your rhythm through the rest of the test.");
@@ -638,22 +776,46 @@
     updateHindiInputModeVisibility();
     if (dom.hindiInputMode) dom.hindiInputMode.value = state.hindiInputMode;
     if (dom.typingInput) dom.typingInput.placeholder = getTypingPlaceholder();
-    setText(dom.modeLabel, label(preset?.mode || "practice"));
-    setText(dom.examLabel, preset?.name || "Typing Test");
+    setText(dom.modeLabel, state.custom ? "Custom" : label(preset?.mode || "practice"));
+    const badge = app.querySelector(".workspace-badge");
+    if (badge) badge.textContent = state.custom ? "Custom test" : "Practice workspace";
+    const legend = app.querySelector(".workspace-legend");
+    if (legend) legend.textContent = state.custom && !state.custom.marks
+      ? "Colour hints off · exam-like"
+      : "Underline = current character · Red = mismatch";
+    setText(dom.examLabel, state.custom ? `Custom ${label(state.language)} test${customPatternName() ? ` · ${customPatternName()} pattern` : ""}` : preset?.name || "Typing Test");
     setText(dom.languageLabel, state.language === "hindi" ? `Hindi (${getHindiInputModeLabel()})` : label(state.language));
-    setText(dom.disclaimerText, preset?.officialRuleNote || preset?.disclaimer || "Practice settings only.");
-    setText(dom.rulesVerified, preset?.lastVerified ? `Sources checked: ${preset.lastVerified}. Applies to the recruitment cycle named above.` : preset?.sourceStatus || "Personal practice benchmarks; no official qualification claimed.");
+    setText(dom.disclaimerText, state.custom ? customRulesText() : preset?.officialRuleNote || preset?.disclaimer || "Practice settings only.");
+    setText(dom.rulesVerified, state.custom ? "Custom tests are practice only and are not ranked. Exam patterns copy the time and targets from our exam pages; always check your official notice." : preset?.lastVerified ? `Sources checked: ${preset.lastVerified}. Applies to the recruitment cycle named above.` : preset?.sourceStatus || "Personal practice benchmarks; no official qualification claimed.");
     if (dom.rulesSources) {
       const sources = [preset?.officialSource, ...(preset?.additionalSources || [])].filter(Boolean);
       dom.rulesSources.innerHTML = sources.map((url, index) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${index ? "Additional official source" : "Official source"}</a>`).join(" · ");
     }
     setText(dom.keyboardNote, getKeyboardNote(preset, state.language));
     setText(dom.storageText, storage?.isPersistent ? "Completed results are saved on this device. Unfinished attempts are not saved." : "Results cannot be saved on this device. Keep this tab open to review your result.");
-    setText(dom.statusText, label(state.status));
+    setText(dom.statusText, state.customNotice && state.status === "ready" ? state.customNotice : label(state.status));
     setText(dom.practiceHint, state.status === "finished" ? "Attempt complete. Review your feedback below."
       : state.status === "running" ? "Keep a steady rhythm. The underlined character shows your position."
       : "Start typing to begin the timer. Aim for accuracy first.");
     if (dom.passageText) dom.passageText.lang = state.language === "hindi" ? "hi" : "en";
+  }
+
+  function customRulesText() {
+    const c = state.custom;
+    const goal = state.targetKeys != null
+      ? `${state.targetKeys.toLocaleString("en-IN")} key depressions`
+      : `${state.targetWPM} WPM`;
+    const parts = [
+      `${state.durationMinutes} min`,
+      goal,
+      state.targetAccuracy == null ? "no accuracy goal" : `${state.targetAccuracy}% accuracy goal`,
+      c.edit ? "backspace on" : "backspace off",
+      c.marks ? "colour hints on" : "colour hints off",
+      c.live ? "live meter on" : "live meter hidden",
+      c.repeat ? "passage repeats" : "stops at passage end",
+      c.ownText ? "your own text" : `${label(state.difficulty)} passage`
+    ];
+    return `Your custom test: ${parts.join(" · ")}.`;
   }
 
   function getKeyboardNote(preset, language) {
@@ -777,6 +939,13 @@
       } else {
         advice = "Slow down slightly, fix red mismatches, then rebuild speed. Accuracy first.";
       }
+    } else if (result.targetKeys != null && result.evaluationType === "general") {
+      const left = Math.max(0, result.targetKeys - (result.keyDepressions || 0));
+      advice = result.targetAchieved
+        ? "You reached your key target with the accuracy you set. Try a longer passage or a shorter time next."
+        : !result.speedPass
+          ? `Type about ${left.toLocaleString("en-IN")} more keys to reach ${result.targetKeys.toLocaleString("en-IN")}. Keep your hands moving at an even pace.`
+          : `Key target reached. Now bring accuracy up to ${result.targetAccuracy}% by slowing down slightly.`;
     } else if (result.evaluationType && result.evaluationType !== "general") {
       advice = result.assessmentNote || "Practice feedback only — not an official exam result.";
     } else if (result.targetAchieved) {
@@ -841,11 +1010,29 @@
         </div>`;
     }
 
+    if (result.custom) {
+      const c = result.custom;
+      sscBlock = `
+        <div class="gju-result-section">
+          <h3 class="gju-result-section-title">Your custom test</h3>
+          <p class="gju-result-section-note">${escapeHtml(`${result.durationMinutes} min · ${c.edit ? "backspace on" : "backspace off"} · ${c.marks ? "colour hints on" : "colour hints off"} · ${c.ownText ? "your own text" : `${label(result.difficulty)} passage`}. Practice only, not ranked.`)}</p>
+          <div class="gju-typing-result-grid gju-result-grid-ssc">
+            ${metric("Key depressions", (result.keyDepressions || 0).toLocaleString("en-IN"), "Typed")}
+            ${result.targetKeys != null
+              ? metric("Key target", result.targetKeys.toLocaleString("en-IN"), result.speedPass ? "Reached" : "Not reached")
+              : metric("Speed goal", `${result.targetWPM} WPM`, result.speedPass ? "Reached" : "Not reached")}
+            ${metric("Keys per hour", (result.keysPerHour || 0).toLocaleString("en-IN"), "At your pace")}
+            ${metric("Accuracy goal", result.targetAccuracy == null ? "Off" : `${result.targetAccuracy}%`, result.targetAccuracy == null ? null : result.accuracyPass ? "Reached" : "Not reached")}
+          </div>
+        </div>`;
+    }
+
     const detailMetrics = [
       metric("Gross speed", `${result.grossWPM.toFixed(1)} WPM`),
       metric("Correct characters", result.correctCharacters.toLocaleString("en-IN")),
       metric("Incorrect characters", result.incorrectCharacters.toLocaleString("en-IN")),
       metric("Total typed", result.totalTypedCharacters.toLocaleString("en-IN")),
+      ...(result.custom || result.keyDepressions == null ? [] : [metric("Keys per hour", (result.keysPerHour || 0).toLocaleString("en-IN"))]),
       metric("Correct words", result.correctWords.toLocaleString("en-IN")),
       metric("Incorrect words", result.incorrectWords.toLocaleString("en-IN")),
       ...(result.targetWPM == null ? [] : [metric("Speed goal", String(result.targetWPM), "Practice")]),

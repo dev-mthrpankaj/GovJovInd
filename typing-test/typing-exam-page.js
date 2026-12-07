@@ -363,6 +363,23 @@
     }
 
     bindLanguage(main);
+    addCustomizeLink(main, presetId);
+  }
+
+  // Exam pages link to the English/Hindi builder with this exam's time and targets filled in.
+  function addCustomizeLink(main, presetId) {
+    if (/^general-/.test(presetId)) return;
+    const actions = main.querySelector(".gju-typing-hero-actions");
+    if (!actions || actions.querySelector("[data-customize-link]")) return;
+    const preset = window.GJU_TYPING_CONFIG?.getPreset?.(presetId);
+    if (!preset || preset.id !== presetId) return;
+    const language = preset.defaultLanguage === "hindi" ? "hindi" : "english";
+    const link = document.createElement("a");
+    link.className = "gju-typing-hero-customize";
+    link.dataset.customizeLink = "";
+    link.href = `${language}-typing-test.html?pattern=${encodeURIComponent(presetId)}#customizeTest`;
+    link.textContent = "Change time or target";
+    actions.appendChild(link);
   }
 
   function buildPage(presetId, exam) {

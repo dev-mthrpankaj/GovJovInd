@@ -65,6 +65,13 @@
   }
 
   function buildChallengeUrl(result) {
+    if (result.customQuery) {
+      // Same custom settings and passage for the friend.
+      const custom = new URLSearchParams(result.customQuery);
+      custom.set("challengeWpm", Number(result.netWPM || 0).toFixed(1));
+      custom.set("challengeAccuracy", Number(result.accuracy || 0).toFixed(1));
+      return new URL(`app.html?${custom.toString()}`, window.location.href).href;
+    }
     const params = new URLSearchParams();
     params.set("preset", result.presetId || config.defaultPresetId);
     params.set("language", result.language || "english");
@@ -247,7 +254,9 @@
 
     ensureStyles();
     const existing = document.getElementById("typingChallengeButton");
-    if (existing) existing.remove();
+    if (existing) existing.closest(".gju-typing-challenge-actions")?.remove() || existing.remove();
+    // A friend can't receive text that only exists on this device.
+    if (result.custom?.ownText) return;
 
     const actionRow = document.createElement("div");
     actionRow.className = "gju-typing-challenge-actions";

@@ -16,6 +16,8 @@
   let currentStats = null;
   let lastSubmittedResultId = "";
   let rankedAttemptUserId = null;
+  // Custom tests (built on the English/Hindi pages) are practice only and never ranked.
+  const customTest = new URLSearchParams(window.location.search).get("custom") === "1";
 
   function injectStyles() {
     if (document.getElementById("gjuTypingCompetitionStyles")) return;
@@ -85,6 +87,7 @@
       input.removeAttribute("aria-disabled");
       return;
     }
+    if (customTest) { gate.hidden = true; return; }
     gate.hidden = false;
 
     if (state === "checking") {
@@ -264,7 +267,25 @@
     if(link)link.hidden=Boolean(authUser);
   }
 
+  function renderCustomResult() {
+    const card = document.getElementById("typingCompetitionResult");
+    if (!card) return;
+    card.hidden = false;
+    const title = document.getElementById("typingCompetitionResultTitle");
+    const status = document.getElementById("typingCompetitionResultStatus");
+    const grid = document.getElementById("typingCompetitionResultGrid");
+    const note = document.getElementById("typingCompetitionResultNote");
+    const link = document.getElementById("typingResultLogin");
+    const language = new URLSearchParams(window.location.search).get("language") === "hindi" ? "hindi" : "english";
+    if (title) title.textContent = "Custom tests are not ranked";
+    if (status) { status.textContent = "Your result is saved on this device."; status.className = "gju-typing-competition-status"; }
+    if (grid) grid.innerHTML = "";
+    if (note) note.innerHTML = `Everyone on the leaderboard types the same passage with the same time. To get a rank, <a href="${language}-typing-test.html#typingPassagesTitle">pick a standard passage</a>.`;
+    if (link) { link.hidden = true; link.style.display = "none"; }
+  }
+
   async function submitRankedResult(result) {
+    if (customTest) { if (result) renderCustomResult(); return; }
     if(result && (!authUser || rankedAttemptUserId !== authUser.uid)){renderGuestResult();return;}
     const title=document.getElementById("typingCompetitionResultTitle");
     if(title)title.textContent="Your competitive standing";
@@ -320,7 +341,19 @@
     storage.__competitionHooked = true;
   }
 
+  function initCustomMode() {
+    setGate("custom");
+    const status = document.getElementById("typingCompetitionStatus");
+    const heading = document.querySelector("#typingCompetitionCard h3");
+    if (heading) heading.textContent = "Custom test";
+    if (status) {
+      status.textContent = "Practice only. Custom tests are not ranked, so your settings can be anything you like.";
+      status.className = "gju-typing-competition-status";
+    }
+  }
+
   async function initAuth() {
+    if (customTest) { initCustomMode(); return; }
     setGate("checking");
     const firebaseConfig = window.GJU_FIREBASE_CONFIG;
     if (!firebaseConfig?.apiKey) {
