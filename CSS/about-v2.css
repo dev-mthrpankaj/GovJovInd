@@ -268,3 +268,51 @@ body.ab-page {
   .ab-ledger-list a { grid-template-columns: 4.2rem minmax(0, 1fr); }
   .ab-ledger-list b { font-size: 1.7rem; }
 }
+
+/* ---------- motion (only when JS/about-v2.js adds .ab-motion; off for reduced motion) ---------- */
+.ab-motion .ab-ledger-list li {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.ab-motion .ab-ledger.is-in .ab-ledger-list li { opacity: 1; transform: none; }
+
+/* Steps: the line draws from 1 to 4, and each step lights up as the line reaches it. */
+.ab-steps::after {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 2px;
+  background: var(--ab-blue);
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+.ab-motion .ab-steps::after { transform: scaleX(0); transition: transform 1.6s cubic-bezier(.45, 0, .2, 1) .2s; }
+.ab-motion .ab-steps.is-in::after { transform: scaleX(1); }
+.ab-motion .ab-step-no { background: #fff; color: var(--ab-muted); box-shadow: 0 0 0 6px var(--ab-bg), inset 0 0 0 2px var(--ab-line); transition: background .35s ease, color .35s ease, box-shadow .35s ease, transform .35s ease; }
+.ab-motion .ab-steps li:last-child .ab-step-no { background: #fff; }
+.ab-motion .ab-steps li > :not(.ab-step-no) { opacity: .45; transition: opacity .5s ease; }
+.ab-motion .ab-steps.is-in .ab-step-no { background: var(--ab-blue); color: #fff; box-shadow: 0 0 0 6px var(--ab-bg); animation: ab-pop .5s ease both; }
+.ab-motion .ab-steps.is-in li:last-child .ab-step-no { background: var(--ab-ink); }
+.ab-motion .ab-steps.is-in li > :not(.ab-step-no) { opacity: 1; }
+.ab-motion .ab-steps.is-in li:nth-child(1) .ab-step-no, .ab-motion .ab-steps.is-in li:nth-child(1) > :not(.ab-step-no) { transition-delay: .2s; animation-delay: .2s; }
+.ab-motion .ab-steps.is-in li:nth-child(2) .ab-step-no, .ab-motion .ab-steps.is-in li:nth-child(2) > :not(.ab-step-no) { transition-delay: .7s; animation-delay: .7s; }
+.ab-motion .ab-steps.is-in li:nth-child(3) .ab-step-no, .ab-motion .ab-steps.is-in li:nth-child(3) > :not(.ab-step-no) { transition-delay: 1.2s; animation-delay: 1.2s; }
+.ab-motion .ab-steps.is-in li:nth-child(4) .ab-step-no, .ab-motion .ab-steps.is-in li:nth-child(4) > :not(.ab-step-no) { transition-delay: 1.7s; animation-delay: 1.7s; }
+@keyframes ab-pop { 0% { transform: scale(.85); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* On narrow screens the steps stack; draw a vertical line instead. */
+@media (max-width: 1000px) {
+  .ab-steps::after { display: none; }
+}
+
+/* Team photos: a small zoom that answers the pointer. */
+.ab-person img { transition: transform .4s ease, box-shadow .4s ease; }
+.ab-person:hover img { transform: scale(1.03); box-shadow: 0 12px 28px rgba(15, 35, 64, .16); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-person img { transition: none; }
+  .ab-person:hover img { transform: none; }
+}
