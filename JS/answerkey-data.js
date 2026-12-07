@@ -94,7 +94,7 @@ window.GovJobUpdatesAnswerKeys = [
         "department": "BSEB",
         "category": "State Government",
         "year": "2026",
-        "examDate": "",
+        "examDate": "2026-10-25",
         "examEndDate": "2026-11-20",
         "releaseDate": "2026-12-05",
         "objectionLastDate": "",
