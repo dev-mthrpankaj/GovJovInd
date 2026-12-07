@@ -62,7 +62,7 @@ function subjectCards(list) {
   return Object.entries(C.SUBJECTS).map(([key, s]) => {
     const items = C.forSubject(list, key);
     const topics = C.facets(items, { type: "subject" }).slice(0, 3).map((t) => t.name);
-    return `<a class="qz-subject" href="${s.page}"><i class="fas ${s.icon}" aria-hidden="true"></i><span class="qz-subject-text"><strong>${C.esc(s.name)}</strong><span>${C.esc(topics.length ? topics.join(" · ") : s.short)}</span></span><span class="qz-subject-count">${items.length ? items.length : ""}</span></a>`;
+    return `<a class="qz-subject" href="${s.page}" data-subject="${key}"><span class="qz-subject-icon">${C.icon(key)}</span><span class="qz-subject-text"><strong>${C.esc(s.name)}</strong><span>${C.esc(topics.length ? topics.join(" · ") : s.short)}</span></span><span class="qz-subject-count">${items.length ? items.length : ""}</span></a>`;
   }).join("\n");
 }
 

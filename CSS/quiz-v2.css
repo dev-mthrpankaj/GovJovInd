@@ -81,9 +81,9 @@ body.qz-body {
 .qz-family:hover { border-color: var(--blue); transform: translateY(-2px); }
 .qz-family-icon { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 14px; background: var(--blue-soft); color: var(--blue); }
 .qz-family-icon .qz-icon { width: 42px; height: 42px; }
-.qz-family[data-family="banking"] .qz-family-icon { background: #e3f5ee; color: #0f7b4d; }
-.qz-family[data-family="police"] .qz-family-icon { background: #fdf1de; color: #9a5b00; }
-.qz-family[data-family="rrb"] .qz-family-icon { background: #fde8e8; color: #b42318; }
+[data-family="banking"] .qz-family-icon { background: #e3f5ee; color: #0f7b4d; }
+[data-family="police"] .qz-family-icon { background: #fdf1de; color: #9a5b00; }
+[data-family="rrb"] .qz-family-icon { background: #fde8e8; color: #b42318; }
 .qz-family-text { display: grid; gap: .2rem; }
 .qz-family-text strong { font-family: var(--head); font-size: 1.2rem; font-weight: 800; }
 .qz-family-text span { font-size: .9rem; color: var(--muted); }
@@ -93,7 +93,19 @@ body.qz-body {
 .qz-subjects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
 .qz-subject { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink) !important; transition: border-color .15s; }
 .qz-subject:hover { border-color: var(--blue); }
-.qz-subject > i { width: 2.4rem; height: 2.4rem; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--blue-soft); color: var(--blue); }
+.qz-subject-icon { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: var(--blue-soft); color: var(--blue); }
+.qz-subject-icon .qz-icon { width: 34px; height: 34px; }
+/* One muted tint per subject and exam, shared by the hub cards and the page headers. */
+[data-subject="reasoning"] .qz-subject-icon { background: #f0eafd; color: #6d28d9; }
+[data-subject="english"] .qz-subject-icon { background: #def3f1; color: #0f766e; }
+[data-subject="hindi"] .qz-subject-icon { background: #fdebdc; color: #c2410c; }
+[data-subject="general-awareness"] .qz-subject-icon { background: #e3f5ee; color: #0f7b4d; }
+[data-subject="general-science"] .qz-subject-icon { background: #e2f1fa; color: #0369a1; }
+[data-subject="computer"] .qz-subject-icon { background: #e9edf3; color: #334155; }
+[data-subject="current-affairs"] .qz-subject-icon { background: #fde8e8; color: #b42318; }
+.qz-top-title { display: flex; align-items: center; gap: .9rem; }
+.qz-top-title .qz-subject-icon, .qz-top-title .qz-family-icon { width: 60px; height: 60px; border-radius: 16px; }
+.qz-top-title .qz-icon { width: 44px; height: 44px; }
 .qz-subject-text { display: grid; gap: .1rem; flex: 1; min-width: 0; }
 .qz-subject-text strong { font-family: var(--head); font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
 .qz-subject-text span { font-size: .82rem; color: var(--muted); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -209,6 +221,8 @@ body.qz-body {
 }
 @media (max-width: 560px) {
   .qz-subjects { grid-template-columns: 1fr; }
+  .qz-top-title .qz-subject-icon, .qz-top-title .qz-family-icon { width: 50px; height: 50px; border-radius: 13px; }
+  .qz-top-title .qz-icon { width: 36px; height: 36px; }
   .qz-families { gap: .5rem; }
   .qz-family { padding: .9rem; }
   .qz-family-icon { width: 48px; height: 48px; border-radius: 12px; }

@@ -22,6 +22,14 @@
     ssc: '<rect x="11" y="7" width="22" height="30" rx="3"/><path d="M16 15h12M16 21h12M16 27h7"/><path d="M30 41l1.6-5.4 9-9 3.8 3.8-9 9z"/>',
     banking: '<path d="M7 19 24 9l17 10z"/><path d="M11 23v11M19 23v11M29 23v11M37 23v11"/><path d="M7 38h34"/><circle cx="24" cy="15.5" r="1.6"/>',
     police: '<path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z"/><path d="m24 16 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+    maths: '<rect x="7" y="7" width="34" height="34" rx="8"/><path d="M13 17h8M17 13v8M28 17h8M14 29l6 6M20 29l-6 6M28 32h8"/><circle cx="32" cy="28.3" r=".9"/><circle cx="32" cy="35.7" r=".9"/>',
+    reasoning: '<path d="M18 31c-3.2-2.2-5.2-5.8-5.2-9.8a11.2 11.2 0 0 1 22.4 0c0 4-2 7.6-5.2 9.8V35H18z"/><path d="M19 39.5h10M21.5 43.5h5"/><path d="M21 19.5a3.2 3.2 0 1 1 4.6 2.9c-1 .5-1.6 1.3-1.6 2.4v.9"/><circle cx="24" cy="29.3" r=".9"/>',
+    english: '<path d="M7 35 14.5 13 22 35M9.8 28h9.4"/><circle cx="32" cy="29.5" r="5.5"/><path d="M37.5 23.5V35"/><path d="M7 40.5h34"/>',
+    hindi: '<rect x="7" y="7" width="34" height="34" rx="8"/><text x="24" y="34" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor" stroke="none" font-family="Mukta, Noto Sans Devanagari, sans-serif">अ</text>',
+    "general-awareness": '<circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c4.4 4.7 6.6 10 6.6 16S28.4 35.3 24 40c-4.4-4.7-6.6-10-6.6-16S19.6 12.7 24 8z"/>',
+    "general-science": '<path d="M19 7h10M21 7v12L12 35.5A4 4 0 0 0 15.5 41.5h17A4 4 0 0 0 36 35.5L27 19V7"/><path d="M15.5 31h17"/><circle cx="21.5" cy="36" r="1"/><circle cx="27" cy="34.5" r="1"/>',
+    computer: '<rect x="6" y="8" width="36" height="25" rx="3"/><path d="M17 41h14M24 33v8"/><path d="m18 16.5-4.5 4 4.5 4M30 16.5l4.5 4-4.5 4M26.2 14.5l-4.4 12"/>',
+    "current-affairs": '<path d="M8 10h24v27a3.5 3.5 0 0 0 3.5 3.5h-24A3.5 3.5 0 0 1 8 37z"/><path d="M32 17h7v20a3.5 3.5 0 0 1-7 0"/><path d="M13 16h14M13 22h14M13 28h14M13 34h8"/>',
     rrb: '<rect x="12" y="6" width="24" height="29" rx="6"/><rect x="16" y="10" width="16" height="9" rx="2"/><path d="M12 23h24"/><circle cx="18" cy="29" r="1.8"/><circle cx="30" cy="29" r="1.8"/><path d="m17 35-4 6M31 35l4 6M14.5 41h19"/>'
   };
   const icon = (key) => `<svg class="qz-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[key] || ""}</svg>`;
