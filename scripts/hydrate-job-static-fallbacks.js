@@ -574,12 +574,20 @@ function buildSchemas(job) {
   return { primary, breadcrumb, faq };
 }
 
+// Google shows about 60 characters of a title and adds the site name by itself, so a long title
+// loses its " | GovJobUpdates" ending instead of being cut off mid-word in search results.
+function searchTitle(title) {
+  const clean = String(title || '').trim();
+  return clean.length > 60 ? clean.replace(/\s*[|\-\u2013\u2014]\s*GovJobUpdates\s*$/i, '') : clean;
+}
+
 function syncHeadMeta(html, job) {
   if (!job.seo) return html;
   if (job.seo.title) {
-    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(job.seo.title)}</title>`);
-    html = html.replace(/(<meta\s+property=["']og:title["']\s+content=["'])[^"']*(["'])/i, `$1${esc(job.seo.title)}$2`);
-    html = html.replace(/(<meta\s+name=["']twitter:title["']\s+content=["'])[^"']*(["'])/i, `$1${esc(job.seo.title)}$2`);
+    const title = searchTitle(job.seo.title);
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
+    html = html.replace(/(<meta\s+property=["']og:title["']\s+content=["'])[^"']*(["'])/i, `$1${esc(title)}$2`);
+    html = html.replace(/(<meta\s+name=["']twitter:title["']\s+content=["'])[^"']*(["'])/i, `$1${esc(title)}$2`);
   }
   if (job.seo.description) {
     html = html.replace(/(<meta\s+name=["']description["']\s+content=["'])[^"']*(["'])/i, `$1${esc(job.seo.description)}$2`);
@@ -874,6 +882,12 @@ for (const file of files) {
     if (!job) {
       skipped += 1;
       continue;
+    }
+    // A canonical that names another jobs/ file which does not exist (e.g. the admin changed the
+    // title after the file was saved) makes the page unindexable: point it at this page instead.
+    const canonicalFile = /\/jobs\/([^/?#]+\.html)$/.exec(String(job.seo?.canonical || ''));
+    if (canonicalFile && canonicalFile[1] !== file && !fs.existsSync(path.join(jobsDir, canonicalFile[1]))) {
+      job.seo.canonical = `https://govjobupdates.com/jobs/${file}`;
     }
 
     const html = hydratePage(original, job, buildRelatedHtml(file, relatedIndex));

@@ -1,0 +1,58 @@
+name: Font Awesome subset
+
+# Pages load only the icons the site uses (scripts/subset-fontawesome.py).
+# When a push adds an icon that is not in the subset yet, rebuild it and commit.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.html'
+      - 'JS/**'
+      - 'CSS/**'
+      - 'typing-test/**'
+      - 'scripts/subset-fontawesome.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fontawesome-subset-main
+  cancel-in-progress: false
+
+jobs:
+  subset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install fonttools
+        run: pip install fonttools brotli
+
+      - name: Rebuild subset if an icon is missing (retry on push race)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if python3 scripts/subset-fontawesome.py --check; then
+              exit 0
+            fi
+            python3 scripts/subset-fontawesome.py
+            git add -A Assets/vendor/fontawesome
+            git commit -m "Rebuild Font Awesome subset"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1

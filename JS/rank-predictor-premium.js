@@ -204,6 +204,10 @@
     /* Backend answers (duplicate / network / not found) must never be hidden
        below the sticky bar: bring them into view. Validation errors keep the
        original behaviour (focus on the first bad field). */
+    // Only scroll to a message after the student has done something on the form.
+    // On page load an "opens after the answer key" notice used to pull the page down to the Submit step.
+    var userActed = false;
+
     function surfaceMessages() {
         $$(".form-message", app).forEach(function (box) {
             if (box.classList.contains("hidden")) { delete seenMessages[box.id]; return; }
@@ -215,7 +219,7 @@
             if (!/\b(error|warning|success)\b/.test(box.className)) return;
             var r = box.getBoundingClientRect();
             var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-            if (r.top < 80 || r.bottom > vh - 120) {
+            if (userActed && (r.top < 80 || r.bottom > vh - 120)) {
                 safe(function () { box.scrollIntoView({ behavior: "smooth", block: "center" }); });
             }
         });
@@ -370,6 +374,11 @@
      * ---------------------------------------------------------------- */
     function init() {
         app = byId("rankPredictorApp") || $("main.rank-predictor-page");
+        if (app) {
+            ["pointerdown", "keydown", "submit", "change"].forEach(function (type) {
+                app.addEventListener(type, function (event) { if (event.isTrusted) userActed = true; }, true);
+            });
+        }
         if (!app) return;
         forms = ["rankSubmitForm", "rankCheckForm"].map(byId).filter(Boolean);
         if (!forms.length) return;

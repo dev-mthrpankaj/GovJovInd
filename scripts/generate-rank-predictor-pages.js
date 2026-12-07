@@ -60,6 +60,7 @@ const categoryLandingPages = [
   },
   {
     dir: 'ssc-cpo',
+    retired: true, // answered with 410 by the Cloudflare Worker; kept noindex and unlinked
     name: 'SSC CPO',
     match: ['ssc-cpo', 'ssc cpo'],
     links: ['ssc-cpo-2025-paper-1', 'ssc-cpo'],
@@ -68,6 +69,7 @@ const categoryLandingPages = [
   },
   {
     dir: 'up-police',
+    retired: true, // answered with 410 by the Cloudflare Worker; kept noindex and unlinked
     name: 'UP Police',
     match: ['up-police', 'up-constable', 'up police'],
     links: ['up-police-si-2025', 'up-constable-2026'],
@@ -84,6 +86,7 @@ const categoryLandingPages = [
   },
   {
     dir: 'up-home-guard',
+    retired: true, // answered with 410 by the Cloudflare Worker; kept noindex and unlinked
     name: 'UP Home Guard',
     match: ['up-homeguard', 'up-home-guard', 'home guard'],
     links: ['up-homeguard-2026'],
@@ -588,7 +591,7 @@ function buildPage(exam, template) {
   const name = getDisplayName(exam);
   const shortName = getShortName(exam);
   const rankTitle = getRankTitle(shortName, exam);
-  const title = `${rankTitle} | GovJobUpdates`;
+  const title = searchTitle(`${rankTitle} | GovJobUpdates`);
   const description = getDescription(exam);
   const url = getPageUrl(exam);
   const jsonLd = buildJsonLd(exam);
@@ -727,9 +730,15 @@ function buildCategorySchema(page, year) {
   };
 }
 
+// Google shows about 60 characters of a title and adds the site name itself (same rule as the job pages).
+function searchTitle(title) {
+  const clean = String(title || '').trim();
+  return clean.length > 60 ? clean.replace(/\s*[|\-\u2013\u2014]\s*GovJobUpdates\s*$/i, '') : clean;
+}
+
 function buildCategoryLandingPage(page, exams) {
   const year = CURRENT_YEAR;
-  const title = page.title || `${page.name} Rank Predictor ${year} | GovJobUpdates`;
+  const title = searchTitle(page.title || `${page.name} Rank Predictor ${year} | GovJobUpdates`);
   const description = page.description
     || `Use ${page.name} Rank Predictor to estimate expected marks, overall rank, category rank and cutoff chances after checking the official answer key.`;
   const url = `${baseUrl}/rank-predictor/${page.dir}/`;
@@ -738,7 +747,7 @@ function buildCategoryLandingPage(page, exams) {
   const examLinks = exams
     .map((exam) => {
       const label = escapeHtml(getRankTitle(getShortName(exam), exam));
-      return `<a class="primary-btn" href="/rank-predictor/${escapeHtml(getDir(exam))}/">Open Rank Predictor - ${label}</a>`;
+      return `<a class="primary-btn" href="/rank-predictor/${escapeHtml(getDir(exam))}/">${label}</a>`;
     })
     .join('\n                ');
 
@@ -752,7 +761,7 @@ function buildCategoryLandingPage(page, exams) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="${page.retired ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
     <link rel="canonical" href="${escapeHtml(url)}">
     <meta property="og:site_name" content="GovJobUpdates">
     <meta property="og:title" content="${escapeHtml(title)}">
@@ -772,7 +781,7 @@ function buildCategoryLandingPage(page, exams) {
     <link rel="shortcut icon" href="/Assets/Home%20Page/favicon.ico">
     <link rel="apple-touch-icon" href="/Assets/Home%20Page/apple-icon.png">
     <link rel="stylesheet" href="/CSS/style.css">
-    <link rel="stylesheet" href="/CSS/rank-predictor.css?v=20260820-lifecycle-phase3">
+    <link rel="stylesheet" href="/CSS/rank-predictor.css?v=20261207-fixes">
     <link rel="stylesheet" href="/Assets/vendor/fontawesome/css/all.min.css">
 </head>
 <body>

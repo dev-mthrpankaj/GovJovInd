@@ -19,6 +19,7 @@
     "generate:up-police-pyq": "node scripts/generate-up-police-pyq.js",
     "generate:sitemap": "node scripts/generate-sitemap.js",
     "generate:search-index": "node scripts/generate-search-index.js",
-    "submit:indexnow": "node scripts/indexnow-submit.js"
+    "submit:indexnow": "node scripts/indexnow-submit.js",
+    "icons:subset": "python3 scripts/subset-fontawesome.py"
   }
 }

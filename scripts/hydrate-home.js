@@ -163,6 +163,9 @@ const liveFolders = new Set(
 const rankPages = fs
   .readdirSync(path.join(ROOT, "rank-predictor"), { withFileTypes: true })
   .filter((d) => d.isDirectory() && fs.existsSync(path.join(ROOT, "rank-predictor", d.name, "index.html")))
+  // Retired pages (noindex; the Cloudflare Worker answers them with 410) are never linked.
+  .filter((d) => !/<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(
+    fs.readFileSync(path.join(ROOT, "rank-predictor", d.name, "index.html"), "utf8")))
   .map((d) => {
     const html = fs.readFileSync(path.join(ROOT, "rank-predictor", d.name, "index.html"), "utf8");
     // The h1 tells similar pages apart better than the title (for example "SSC CGL" and "SSC CGL 2026").

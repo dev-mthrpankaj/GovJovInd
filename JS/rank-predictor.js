@@ -413,8 +413,8 @@
         const activeDate = formatDisplayDate(exam?.activeDate);
         if (status === "upcoming") {
             return activeDate
-                ? `This rank predictor opens on ${activeDate}. The page is ready, but candidate data entry is disabled until activation.`
-                : "This rank predictor page is ready for indexing. Candidate data entry will open after the answer key is released.";
+                ? `Marks entry opens on ${activeDate}. Come back then to submit your marks and see your expected rank.`
+                : "Marks entry opens after the official answer key is released. Bookmark this page and come back then.";
         }
         if (status === "archived") {
             return action === "check"

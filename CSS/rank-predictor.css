@@ -2561,3 +2561,30 @@ body:has(main.rank-cards-page),
 body:has(main.rank-predictor-page) {
   overflow-x: visible;
 }
+
+/* Category pages (Railway, SSC CGL): the exam buttons get their own row under the heading.
+   Before, long button text took the whole grid and squeezed the heading column to 0px. */
+.rank-cards-heading:has(> .rank-card-actions) {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+.rank-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.rank-card-actions .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--primary, #2563eb);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: normal;
+}
+.rank-card-actions .primary-btn:hover { background: #1e40af; }
+.rank-card-actions .primary-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
