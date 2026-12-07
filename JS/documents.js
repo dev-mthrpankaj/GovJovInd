@@ -1916,6 +1916,97 @@ function initPdfResizer() {
     }
 }
 
+// Small JPEG previews of PDF pages, rendered one by one with pdf.js.
+async function renderPdfThumbnails(bytes, onThumb, options = {}) {
+    const pdfjs = window.pdfjsLib;
+    if (!pdfjs) return false;
+    if (pdfjs.GlobalWorkerOptions && !pdfjs.GlobalWorkerOptions.workerSrc) pdfjs.GlobalWorkerOptions.workerSrc = vendorUrl('pdfjs/pdf.worker.min.js');
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)), isEvalSupported: false }).promise;
+    const width = options.width || 200;
+    const limit = Math.min(doc.numPages, options.maxPages || doc.numPages);
+    try {
+        for (let i = 0; i < limit; i++) {
+            if (options.isCancelled && options.isCancelled()) break;
+            const page = await doc.getPage(i + 1);
+            const base = page.getViewport({ scale: 1 });
+            const viewport = page.getViewport({ scale: width / base.width });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(viewport.width);
+            canvas.height = Math.round(viewport.height);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            onThumb(i, canvas.toDataURL('image/jpeg', 0.82), base.width > base.height);
+            page.cleanup();
+            canvas.width = 0;
+            canvas.height = 0;
+        }
+    } finally {
+        doc.destroy();
+    }
+    return true;
+}
+
+// Drag to reorder with mouse, pen or touch. Touch drags start from the handle so the page can still scroll.
+function makeSortable(container, options) {
+    let drag = null;
+    const items = () => Array.from(container.querySelectorAll(options.item));
+    const onMove = (event) => {
+        if (!drag) return;
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+        if (!drag.active) {
+            if (Math.hypot(dx, dy) < 6) return;
+            drag.active = true;
+            drag.el.classList.add('is-dragging');
+            container.classList.add('is-sorting');
+        }
+        event.preventDefault();
+        drag.el.style.transform = `translate(${dx}px, ${dy}px)`;
+        drag.el.style.pointerEvents = 'none';
+        const under = document.elementFromPoint(event.clientX, event.clientY);
+        const target = under && under.closest(options.item);
+        if (target && target !== drag.el && container.contains(target)) {
+            const list = items();
+            const from = list.indexOf(drag.el);
+            const to = list.indexOf(target);
+            const before = drag.el.getBoundingClientRect();
+            container.insertBefore(drag.el, from < to ? target.nextSibling : target);
+            const after = drag.el.getBoundingClientRect();
+            // Keep the card under the finger after it jumps to its new slot.
+            drag.x += after.left - before.left;
+            drag.y += after.top - before.top;
+            drag.el.style.transform = `translate(${event.clientX - drag.x}px, ${event.clientY - drag.y}px)`;
+        }
+        if (event.clientY < 90) window.scrollBy(0, -12);
+        else if (event.clientY > window.innerHeight - 90) window.scrollBy(0, 12);
+    };
+    const onUp = () => {
+        if (!drag) return;
+        const { el, active } = drag;
+        drag = null;
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        document.removeEventListener('pointercancel', onUp);
+        el.style.transform = '';
+        el.style.pointerEvents = '';
+        el.classList.remove('is-dragging');
+        container.classList.remove('is-sorting');
+        if (active) options.onDrop(items().map((node) => node.dataset.key));
+    };
+    container.addEventListener('pointerdown', (event) => {
+        const el = event.target.closest(options.item);
+        if (!el || !container.contains(el) || event.button > 0) return;
+        if (event.target.closest('button:not([data-drag-handle])')) return;
+        if (event.pointerType === 'touch' && !event.target.closest('[data-drag-handle]')) return;
+        drag = { el, x: event.clientX, y: event.clientY, active: false };
+        document.addEventListener('pointermove', onMove, { passive: false });
+        document.addEventListener('pointerup', onUp);
+        document.addEventListener('pointercancel', onUp);
+    });
+}
+
 function initPdfManager() {
     const messageBox = $('#pdf-manager-message');
     const mergeInput = $('#merge-pdf-upload');
@@ -1941,6 +2032,10 @@ function initPdfManager() {
     let organizeBytes = null;
     let organizePageCount = 0;
     let pageOrder = [];
+    let pageRotation = {};
+    let pageThumbs = [];
+    let pageLandscape = [];
+    let thumbJob = 0;
     let organizedPdfBlob = null;
     let organizedFilename = 'GovJobUpdates_Organized_PDF.pdf';
 
@@ -1967,6 +2062,25 @@ function initPdfManager() {
 
     mergeList.addEventListener('click', handleMergeListClick);
     pageOrderList.addEventListener('click', handlePageOrderClick);
+    makeSortable(pageOrderList, {
+        item: '.pg-card',
+        onDrop: (keys) => {
+            pageOrder = keys.map(Number);
+            organizedPdfBlob = null;
+            organizeDownloadArea.classList.add('hidden');
+            renderPageOrderList();
+        }
+    });
+    makeSortable(mergeList, {
+        item: '.file-row',
+        onDrop: (keys) => {
+            const byKey = new Map(mergeItems.map((item) => [item.key, item]));
+            mergeItems = keys.map((key) => byKey.get(key)).filter(Boolean);
+            mergedPdfBlob = null;
+            mergeDownloadArea.classList.add('hidden');
+            renderMergeList();
+        }
+    });
     mergeBtn.addEventListener('click', mergePdfs);
     clearMergeBtn.addEventListener('click', resetMerge);
     extractBtn.addEventListener('click', extractPages);
@@ -2011,10 +2125,20 @@ function initPdfManager() {
             for (const file of files) {
                 const bytes = await file.arrayBuffer();
                 const pdfDoc = await window.PDFLib.PDFDocument.load(bytes.slice(0), { ignoreEncryption: true });
-                mergeItems.push({ file, bytes, pageCount: pdfDoc.getPageCount() });
+                mergeItems.push({ file, bytes, pageCount: pdfDoc.getPageCount(), key: `m${Date.now()}${mergeItems.length}`, thumb: '' });
             }
 
             renderMergeList();
+            const job = mergeItems.slice();
+            (async () => {
+                for (const item of job) {
+                    try {
+                        await renderPdfThumbnails(item.bytes, (i, url) => { item.thumb = url; }, { width: 120, maxPages: 1 });
+                        const img = mergeList.querySelector(`[data-key="${item.key}"] .file-thumb`);
+                        if (img) img.innerHTML = `<img src="${item.thumb}" alt="">`;
+                    } catch (error) { /* preview is optional */ }
+                }
+            })();
             mergeList.classList.remove('hidden');
             showMessage(messageBox, 'success', `${mergeItems.length} PDFs ready. Arrange order and click Merge PDFs.`);
         } catch (error) {
@@ -2027,7 +2151,9 @@ function initPdfManager() {
 
     function renderMergeList() {
         mergeList.innerHTML = mergeItems.map((item, index) => `
-            <div class="file-row" data-index="${index}">
+            <div class="file-row has-thumb" data-index="${index}" data-key="${item.key}">
+                <button type="button" class="drag-handle" data-drag-handle aria-label="Drag to reorder" tabindex="-1"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
+                <span class="file-thumb">${item.thumb ? `<img src="${item.thumb}" alt="">` : '<i class="fas fa-file-pdf" aria-hidden="true"></i>'}</span>
                 <div class="file-row-info">
                     <strong>${index + 1}. ${escapeHtml(item.file.name)}</strong>
                     <span>${item.pageCount} page${item.pageCount === 1 ? '' : 's'} | ${formatFileSize(item.file.size)}</span>
@@ -2054,7 +2180,7 @@ function initPdfManager() {
         mergeDownloadArea.classList.add('hidden');
         if (mergeItems.length < 2) {
             renderMergeList();
-            showMessage(messageBox, 'info', 'Merge ke liye kam se kam 2 PDFs chahiye.');
+            showMessage(messageBox, 'info', 'Add at least 2 PDFs to merge.');
             return;
         }
         renderMergeList();
@@ -2125,6 +2251,9 @@ function initPdfManager() {
             const pdfDoc = await window.PDFLib.PDFDocument.load(organizeBytes.slice(0), { ignoreEncryption: true });
             organizePageCount = pdfDoc.getPageCount();
             pageOrder = Array.from({ length: organizePageCount }, (_, index) => index);
+            pageRotation = {};
+            pageThumbs = [];
+            pageLandscape = [];
             $('#organize-pdf-name').textContent = file.name;
             $('#organize-pdf-page-count').textContent = String(organizePageCount);
             $('#split-page-range').value = `1-${organizePageCount}`;
@@ -2133,24 +2262,40 @@ function initPdfManager() {
             splitActions.classList.remove('hidden');
             pageOrderList.classList.remove('hidden');
             renderPageOrderList();
-            showMessage(messageBox, 'success', `${organizePageCount} pages ready. Extract range or reorder/delete pages.`);
+            showMessage(messageBox, 'success', `${organizePageCount} pages ready. Drag pages to reorder, rotate or delete them, or extract a range.`);
+            const job = ++thumbJob;
+            renderPdfThumbnails(organizeBytes, (i, url, landscape) => {
+                pageThumbs[i] = url;
+                pageLandscape[i] = landscape;
+                const holder = pageOrderList.querySelector(`.pg-card[data-key="${i}"] .pg-thumb`);
+                if (holder) holder.innerHTML = thumbImg(i);
+            }, { width: 220, isCancelled: () => job !== thumbJob }).catch((error) => console.warn('[GovJobUpdates] Page previews unavailable:', error && error.message));
         } catch (error) {
             resetOrganize();
             showMessage(messageBox, 'error', getPdfErrorMessage(error));
         }
     }
 
+    function thumbImg(pageIndex) {
+        const rot = pageRotation[pageIndex] || 0;
+        if (!pageThumbs[pageIndex]) return '<span class="pg-loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i></span>';
+        return `<img src="${pageThumbs[pageIndex]}" alt="Page ${pageIndex + 1}" draggable="false" style="transform: rotate(${rot}deg)${rot % 180 ? ' scale(.72)' : ''}">`;
+    }
+
     function renderPageOrderList() {
         pageOrderList.innerHTML = pageOrder.map((pageIndex, index) => `
-            <div class="page-order-row" data-index="${index}">
-                <div class="page-order-info">
-                    <strong>Output page ${index + 1}</strong>
-                    <span>Original page ${pageIndex + 1}</span>
+            <div class="pg-card" data-index="${index}" data-key="${pageIndex}">
+                <div class="pg-thumb">${thumbImg(pageIndex)}</div>
+                <div class="pg-meta">
+                    <button type="button" class="drag-handle" data-drag-handle aria-label="Drag page ${index + 1}" tabindex="-1"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
+                    <strong>${index + 1}</strong>
+                    ${pageIndex !== index ? `<span>was ${pageIndex + 1}</span>` : ''}
                 </div>
-                <div class="page-order-actions">
-                    <button type="button" data-action="up" aria-label="Move page up" ${index === 0 ? 'disabled' : ''}><i class="fas fa-arrow-up"></i></button>
-                    <button type="button" data-action="down" aria-label="Move page down" ${index === pageOrder.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-down"></i></button>
-                    <button type="button" data-action="delete" aria-label="Delete page"><i class="fas fa-trash"></i></button>
+                <div class="pg-actions">
+                    <button type="button" data-action="up" aria-label="Move page ${index + 1} earlier" ${index === 0 ? 'disabled' : ''}><i class="fas fa-arrow-left"></i></button>
+                    <button type="button" data-action="rotate" aria-label="Rotate page ${index + 1}"><i class="fas fa-rotate-right"></i></button>
+                    <button type="button" data-action="delete" aria-label="Delete page ${index + 1}"><i class="fas fa-trash"></i></button>
+                    <button type="button" data-action="down" aria-label="Move page ${index + 1} later" ${index === pageOrder.length - 1 ? 'disabled' : ''}><i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
         `).join('');
@@ -2158,20 +2303,28 @@ function initPdfManager() {
 
     function handlePageOrderClick(event) {
         const button = event.target.closest('button[data-action]');
-        const row = event.target.closest('.page-order-row');
+        const row = event.target.closest('.pg-card');
         if (!button || !row) return;
         const index = Number(row.dataset.index);
         const action = button.dataset.action;
         if (action === 'up') pageOrder = moveArrayItem(pageOrder, index, index - 1);
         if (action === 'down') pageOrder = moveArrayItem(pageOrder, index, index + 1);
-        if (action === 'delete') pageOrder.splice(index, 1);
+        if (action === 'rotate') {
+            const key = pageOrder[index];
+            pageRotation[key] = ((pageRotation[key] || 0) + 90) % 360;
+        }
+        if (action === 'delete') {
+            if (pageOrder.length === 1) {
+                showMessage(messageBox, 'error', 'At least one page must remain.');
+                return;
+            }
+            pageOrder.splice(index, 1);
+        }
         organizedPdfBlob = null;
         organizeDownloadArea.classList.add('hidden');
-        if (!pageOrder.length) {
-            showMessage(messageBox, 'error', 'At least one page must remain.');
-            pageOrder = Array.from({ length: organizePageCount }, (_, pageIndex) => pageIndex);
-        }
         renderPageOrderList();
+        const again = pageOrderList.querySelector(`.pg-card[data-index="${Math.min(index + (action === 'down' ? 1 : action === 'up' ? -1 : 0), pageOrder.length - 1)}"] [data-action="${action === 'delete' ? 'rotate' : action}"]`);
+        if (again && !again.disabled) again.focus();
     }
 
     async function extractPages() {
@@ -2227,7 +2380,11 @@ function initPdfManager() {
             const sourcePdf = await PDFDocument.load(organizeBytes.slice(0), { ignoreEncryption: true });
             const outputPdf = await PDFDocument.create();
             const pages = await outputPdf.copyPages(sourcePdf, pageIndexes);
-            pages.forEach((page) => outputPdf.addPage(page));
+            pages.forEach((page, i) => {
+                const extra = pageRotation[pageIndexes[i]] || 0;
+                if (extra) page.setRotation(window.PDFLib.degrees((page.getRotation().angle + extra) % 360));
+                outputPdf.addPage(page);
+            });
             const bytes = await outputPdf.save({ useObjectStreams: true, addDefaultPage: false });
             organizedPdfBlob = new Blob([bytes], { type: 'application/pdf' });
             organizedFilename = withExtension(filename, 'pdf');
@@ -2245,6 +2402,9 @@ function initPdfManager() {
         organizeBytes = null;
         organizePageCount = 0;
         pageOrder = [];
+        pageRotation = {};
+        pageThumbs = [];
+        thumbJob++;
         organizedPdfBlob = null;
         organizedFilename = 'GovJobUpdates_Organized_PDF.pdf';
         organizeSummary.classList.add('hidden');
