@@ -15,6 +15,7 @@
     "hydrate:job-fallbacks": "node scripts/hydrate-job-static-fallbacks.js --write",
     "hydrate:student-hub": "node scripts/hydrate-student-hub.js --write",
     "hydrate:home": "node scripts/hydrate-home.js --write",
+    "hydrate:quizzes": "node scripts/hydrate-quiz-pages.js --write",
     "generate:up-police-pyq": "node scripts/generate-up-police-pyq.js",
     "generate:sitemap": "node scripts/generate-sitemap.js",
     "generate:search-index": "node scripts/generate-search-index.js",

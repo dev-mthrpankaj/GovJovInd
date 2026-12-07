@@ -1,0 +1,262 @@
+/*
+ * Shared quiz catalogue for the quiz hub, the four exam pages and the eight subject pages.
+ *
+ * Used in two places so the page Google reads and the page a visitor filters look the same:
+ *   - scripts/hydrate-quiz-pages.js (Node) writes the lists into the HTML from the published quiz index;
+ *   - JS/quiz-pages.js (browser) re-renders them with the visitor's scores, filters and pages.
+ *
+ * Quiz keys stay `admin-<subject>-<quiz slug>` so saved attempts, ranks and challenges keep working.
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.GJUQuizCatalog = api;
+}(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const NEW_DAYS = 7;
+
+  const FAMILIES = {
+    ssc: { name: "SSC", title: "SSC quizzes", page: "ssc-quizzes.html", short: "CGL, CHSL, MTS, CPO", icon: "../Assets/quiz/ssc.webp" },
+    banking: { name: "Banking", title: "Banking quizzes", page: "banking-quizzes.html", short: "IBPS, SBI, RRB bank exams", icon: "../Assets/quiz/bank.webp" },
+    police: { name: "Police", title: "Police quizzes", page: "police-quizzes.html", short: "UP Police and state police", icon: "../Assets/quiz/police.webp" },
+    rrb: { name: "Railway", title: "Railway quizzes", page: "rrb-quizzes.html", short: "RRB NTPC, Group D, ALP", icon: "../Assets/quiz/railway.webp" }
+  };
+  const FAMILY_ALIASES = { railway: "rrb", rrb: "rrb" };
+
+  // Subject pages: `subjects` are subject slugs; `exams` are topic-wise exam slugs (older quizzes).
+  const SUBJECTS = {
+    maths: { name: "Maths", page: "maths-quizzes.html", subjects: ["maths", "mathematics", "quant"], exams: ["maths"], icon: "fa-square-root-variable", short: "Arithmetic, algebra, geometry, trigonometry" },
+    reasoning: { name: "Reasoning", page: "reasoning-quizzes.html", subjects: ["reasoning"], exams: ["reasoning"], icon: "fa-puzzle-piece", short: "Series, coding, puzzles, syllogism" },
+    english: { name: "English", page: "english-quizzes.html", subjects: ["english"], exams: ["english"], icon: "fa-spell-check", short: "Grammar, voice, vocabulary" },
+    hindi: { name: "Hindi", page: "hindi-quizzes.html", subjects: ["hindi"], exams: ["hindi"], icon: "fa-language", short: "व्याकरण, शब्द शुद्धि, विराम चिह्न" },
+    "general-awareness": { name: "General Awareness", page: "general-awareness-quizzes.html", subjects: ["gk-gs", "general-awareness", "gk", "general-knowledge"], exams: ["gk-gs", "general-awareness"], icon: "fa-landmark", short: "History, polity, geography, economy" },
+    "general-science": { name: "General Science", page: "general-science-quizzes.html", subjects: ["general-science", "science"], exams: ["general-science"], icon: "fa-flask", short: "Physics, chemistry, biology" },
+    computer: { name: "Computer", page: "computer-quizzes.html", subjects: ["computer", "computer-awareness"], exams: ["computer"], icon: "fa-microchip", short: "Hardware, networks, MS Office" },
+    "current-affairs": { name: "Current Affairs", page: "current-affairs-quizzes.html", subjects: ["current-affairs"], exams: ["current-affairs"], icon: "fa-newspaper", short: "National, international, schemes" }
+  };
+
+  const text = (v, f = "") => (v === undefined || v === null || String(v).trim() === "" ? f : String(v).trim());
+  const esc = (v) => text(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
+  const slugify = (v) => text(v).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const num = (v, f = 0) => { const n = Number(v); return Number.isFinite(n) ? n : f; };
+
+  function rawList(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (payload && Array.isArray(payload.quizzes)) return payload.quizzes;
+    if (payload && Array.isArray(payload.items)) return payload.items;
+    if (payload && Array.isArray(payload.data)) return payload.data;
+    return [];
+  }
+
+  function parseDate(v) {
+    if (!v) return 0;
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(String(v));
+    if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+    const t = Date.parse(v);
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function fmtDate(ms) {
+    if (!ms) return "";
+    const d = new Date(ms);
+    return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  }
+
+  function level(title) {
+    const t = text(title).toLowerCase();
+    if (/medium\s*(to|-)\s*hard/.test(t)) return { key: "hard", label: "Medium to hard", dots: 3 };
+    if (/easy\s*(to|-)\s*medium/.test(t)) return { key: "medium", label: "Easy to medium", dots: 2 };
+    if (/\bhard\b/.test(t)) return { key: "hard", label: "Hard", dots: 3 };
+    if (/\bmedium\b|\bmoderate\b/.test(t)) return { key: "medium", label: "Medium", dots: 2 };
+    if (/\beasy\b|\bbasic\b/.test(t)) return { key: "easy", label: "Easy", dots: 1 };
+    return null;
+  }
+
+  function cleanTopicName(name) {
+    const fixes = { "Computer Abbrebiations": "Computer Abbreviations", "Venn Daigram": "Venn Diagram", "Shabd Suddhi": "Shabd Shuddhi", "Vakya Suddhi": "Vakya Shuddhi", "Odd one Out": "Odd One Out", "computer fundamental terminology": "Computer Fundamentals Terminology" };
+    const n = text(name);
+    return fixes[n] || n;
+  }
+
+  function normalize(item, index) {
+    const subjectSlug = slugify(item.subjectSlug || (item.subject && item.subject.slug) || item.subject || "practice") || "practice";
+    const subjectName = text((item.subject && item.subject.name) || item.subjectName, subjectSlug);
+    const quizSlug = slugify(item.quizSlug || item.slug || item.id || item.title) || "quiz";
+    let family = slugify(item.examFamilySlug || (item.examFamily && item.examFamily.slug));
+    family = FAMILY_ALIASES[family] || family;
+    const examSlug = slugify(item.examSlug || (item.exam && item.exam.slug));
+    const seen = new Set();
+    const topics = (Array.isArray(item.topics) ? item.topics : [])
+      .map((t) => (typeof t === "string" ? { slug: slugify(t), name: t } : { slug: slugify(t && t.slug), name: cleanTopicName((t && (t.name || t.slug)) || "") }))
+      .filter((t) => t.slug && !seen.has(t.slug) && seen.add(t.slug));
+    const title = text(item.title, quizSlug);
+    return {
+      id: `admin-${subjectSlug}-${quizSlug}`.replace(/-+/g, "-"),
+      title,
+      description: text(item.description),
+      subjectSlug,
+      subjectName,
+      family,
+      examSlug,
+      examName: text(item.exam && item.exam.name),
+      topics,
+      questions: num(item.totalQuestions || item.targetQuestions, 0),
+      duration: num(item.durationMinutes, 0) || 15,
+      marks: num(item.marksPerQuestion, 1) || 1,
+      negative: num(item.negativeMarks, 0),
+      published: parseDate(item.publishedAt),
+      level: level(title),
+      order: index
+    };
+  }
+
+  // Which subject page a quiz belongs to (one at most).
+  function subjectKey(q) {
+    for (const [key, s] of Object.entries(SUBJECTS)) {
+      if (s.subjects.includes(q.subjectSlug)) return key;
+      if (q.family === "topic-wise" && s.exams.includes(q.examSlug)) return key;
+    }
+    return "";
+  }
+
+  const naturalKey = (title) => text(title).toLowerCase().replace(/(\d+)/g, (_, n) => n.padStart(6, "0"));
+  function sortNewest(list) {
+    return list.slice().sort((a, b) => (b.published - a.published) || naturalKey(b.title).localeCompare(naturalKey(a.title)));
+  }
+
+  // Newest quizzes, taking turns between subjects so one busy subject does not fill the list.
+  function newestMixed(list, n) {
+    const groups = new Map();
+    sortNewest(list).forEach((q) => {
+      const k = subjectKey(q) || q.subjectSlug;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(q);
+    });
+    const queues = Array.from(groups.values()).sort((a, b) => b[0].published - a[0].published);
+    const out = [];
+    while (out.length < n && queues.some((g) => g.length)) queues.forEach((g) => { if (g.length && out.length < n) out.push(g.shift()); });
+    return out;
+  }
+
+  function all(payload) {
+    return rawList(payload).filter((x) => x && typeof x === "object").map(normalize);
+  }
+
+  function forFamily(list, family) { return sortNewest(list.filter((q) => q.family === family)); }
+  function forSubject(list, key) { return sortNewest(list.filter((q) => subjectKey(q) === key)); }
+
+  // Where the attempt page should send the visitor back to.
+  function attemptHref(q, page) {
+    const base = `quiz-attempt.html?quiz=${encodeURIComponent(q.id)}`;
+    if (page && page.type === "family") return `${base}&family=${encodeURIComponent(page.key)}`;
+    if (page && page.type === "subject") return `${base}&family=topic-wise&subject=${encodeURIComponent(SUBJECTS[page.key].exams[0])}`;
+    if (q.family && q.family !== "topic-wise" && FAMILIES[q.family]) return `${base}&family=${encodeURIComponent(q.family)}`;
+    const sk = subjectKey(q);
+    return sk ? `${base}&family=topic-wise&subject=${encodeURIComponent(SUBJECTS[sk].exams[0])}` : base;
+  }
+
+  function marking(q) {
+    const neg = q.negative ? `−${q.negative}` : "no negative";
+    return `+${q.marks} / ${neg}`;
+  }
+
+  function familyLabel(q) {
+    if (FAMILIES[q.family]) return FAMILIES[q.family].name;
+    return "";
+  }
+
+  // One row. `ctx`: { page, now (ms), progress (optional record), loggedIn }
+  function rowHtml(q, ctx) {
+    const c = ctx || {};
+    const page = c.page || {};
+    const isNew = c.now && q.published && (c.now - q.published) < NEW_DAYS * 86400000;
+    const lv = q.level;
+    const subjectChip = page.type === "subject" ? (familyLabel(q) ? `<span class="qz-tag">${esc(familyLabel(q))}</span>` : "") : `<span class="qz-tag">${esc(subjectDisplay(q))}</span>`;
+    const topicNames = q.topics.map((t) => t.name);
+    const topicLine = topicNames.length
+      ? `<p class="qz-topics">${esc(topicNames.slice(0, 3).join(" · "))}${topicNames.length > 3 ? ` <span>+${topicNames.length - 3} more</span>` : ""}</p>`
+      : "";
+    const p = c.progress;
+    const attempted = !!(p && num(p.attemptCount, 0) > 0);
+    const best = attempted ? Math.max(0, Math.min(100, Math.round(num(p.bestPercentage, p.percentage)))) : null;
+    const rank = attempted && num(p.rank) > 0 && num(p.rankedUsers) > 0 ? `#${num(p.rank)} of ${num(p.rankedUsers)}` : "";
+    const status = attempted
+      ? `<span class="qz-score" data-tone="${best >= 70 ? "good" : best >= 40 ? "mid" : "low"}"><b>${best}%</b> best${rank ? ` · ${esc(rank)}` : ""}</span>`
+      : (isNew ? '<span class="qz-new">New</span>' : "");
+    const challenge = attempted && c.loggedIn && q.questions > 0
+      ? (() => {
+        const max = Number.isFinite(Number(p.bestMaxScore)) ? Number(p.bestMaxScore) : q.questions * q.marks;
+        const score = Number.isFinite(Number(p.bestScore)) ? Number(p.bestScore) : Math.round((best / 100) * max * 100) / 100;
+        return `<button type="button" class="qz-challenge" data-challenge data-quiz-id="${esc(q.id)}" data-quiz-title="${esc(q.title)}" data-score="${score}" data-max-score="${max}" data-percent="${best}" data-href="${esc(attemptHref(q, page))}"><i class="fas fa-user-group" aria-hidden="true"></i><span>Challenge</span></button>`;
+      })()
+      : "";
+    const facetAttr = page.type ? ` data-facets="${esc(facetKeysOf(q, page).join(" "))}"` : "";
+    const searchText = [q.title, subjectDisplay(q), familyLabel(q), ...topicNames].join(" ").toLowerCase();
+    return `<article class="qz-row${attempted ? " is-done" : ""}" data-quiz="${esc(q.id)}"${facetAttr} data-search="${esc(searchText)}" data-published="${q.published || 0}">
+  <div class="qz-row-head">${subjectChip}${lv ? `<span class="qz-level" data-level="${lv.key}" title="${esc(lv.label)}"><i></i><i></i><i></i><span>${esc(lv.label)}</span></span>` : ""}${status}</div>
+  <h3 class="qz-title"><a href="${esc(attemptHref(q, page))}">${esc(q.title)}</a></h3>
+  <p class="qz-meta"><span>${q.questions || "—"} questions</span><span>${q.duration} min</span><span>${esc(marking(q))}</span></p>
+  ${topicLine}
+  <div class="qz-row-foot">${challenge}<a class="qz-start" href="${esc(attemptHref(q, page))}" aria-label="${attempted ? "Try again" : "Start"}: ${esc(q.title)}">${attempted ? "Try again" : "Start"}<i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+</article>`;
+  }
+
+  function subjectDisplay(q) {
+    const key = subjectKey(q);
+    return key ? SUBJECTS[key].name : (q.subjectName || "Practice");
+  }
+
+  // Filter chips: subjects on exam pages, topics on subject pages. Counts include every quiz on the page.
+  function facets(list, page) {
+    const map = new Map();
+    if (page.type === "family") {
+      list.forEach((q) => {
+        const key = subjectKey(q) || q.subjectSlug;
+        const cur = map.get(key) || { key, name: subjectDisplay(q), count: 0 };
+        cur.count++;
+        map.set(key, cur);
+      });
+    } else {
+      list.forEach((q) => q.topics.forEach((t) => {
+        const cur = map.get(t.slug) || { key: t.slug, name: t.name, count: 0 };
+        cur.count++;
+        map.set(t.slug, cur);
+      }));
+    }
+    return Array.from(map.values()).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }
+
+  function facetKeysOf(q, page) {
+    if (page.type === "family") return [subjectKey(q) || q.subjectSlug];
+    return q.topics.map((t) => t.slug);
+  }
+
+  function chipsHtml(list, page, active) {
+    const f = facets(list, page);
+    if (!f.length) return "";
+    const label = page.type === "family" ? "Subjects" : "Topics";
+    const chip = (key, name, count, on) => `<button type="button" class="qz-chip" data-facet="${esc(key)}" aria-pressed="${on ? "true" : "false"}">${esc(name)}<span>${count}</span></button>`;
+    return `<div class="qz-chips" role="group" aria-label="${label}">${chip("", "All", list.length, !active)}${f.map((x) => chip(x.key, x.name, x.count, active === x.key)).join("")}</div>`;
+  }
+
+  function totals(list) {
+    return {
+      quizzes: list.length,
+      questions: list.reduce((a, q) => a + (q.questions || 0), 0),
+      latest: list.reduce((a, q) => Math.max(a, q.published || 0), 0)
+    };
+  }
+
+  function statsHtml(list, extra) {
+    const t = totals(list);
+    if (!t.quizzes) return '<p class="qz-stats"><span>New practice sets are being added</span></p>';
+    const parts = [`<span><b>${t.quizzes.toLocaleString("en-IN")}</b> ${t.quizzes === 1 ? "quiz" : "quizzes"}</span>`, `<span><b>${t.questions.toLocaleString("en-IN")}</b> questions</span>`];
+    if (extra) parts.push(extra);
+    if (t.latest) parts.push(`<span>Updated <time datetime="${new Date(t.latest).toISOString().slice(0, 10)}">${fmtDate(t.latest)}</time></span>`);
+    return `<p class="qz-stats">${parts.join("")}</p>`;
+  }
+
+  return { FAMILIES, SUBJECTS, NEW_DAYS, newestMixed, esc, slugify, normalize, all, subjectKey, subjectDisplay, forFamily, forSubject, sortNewest, attemptHref, rowHtml, facets, facetKeysOf, chipsHtml, totals, statsHtml, fmtDate, level };
+}));

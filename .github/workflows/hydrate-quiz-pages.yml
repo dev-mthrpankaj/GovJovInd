@@ -1,0 +1,58 @@
+name: Hydrate quiz pages
+
+# Writes the published quizzes into the quiz hub, the four exam pages and the eight subject pages,
+# so Google and visitors without JavaScript see every quiz. Runs every three hours, when the
+# script or the shared catalogue changes, and on demand.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'JS/quiz-catalog.js'
+      - 'scripts/hydrate-quiz-pages.js'
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hydrate-quiz-pages-main
+  cancel-in-progress: false
+
+jobs:
+  hydrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Output depends only on the quiz index, so on a push race start again from the newest main.
+      - name: Hydrate quiz pages and push (retry on race)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/hydrate-quiz-pages.js --write
+            git add HTML/quiz.html HTML/*-quizzes.html
+            if git diff --cached --quiet; then
+              echo "Quiz pages are already current."
+              exit 0
+            fi
+            git commit -m "Update quiz lists from the published quiz index"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push raced with another update, retrying ($attempt)…"
+            sleep $((attempt * 5))
+          done
+          exit 1
