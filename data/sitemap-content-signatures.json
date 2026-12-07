@@ -2,16 +2,16 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "ffa2abbef1e20235e86ccf175a02b8338af76b9ddef3ed8ab15ea7b175c805ef",
-      "lastmod": "2026-12-06"
+      "signature": "ed24ddb548c7a89eb4083fa289ac2de0562ef9b0e4971453c6d01c917b97f9cd",
+      "lastmod": "2026-12-07"
     },
     "HTML/about-us.html": {
       "signature": "1fc17036bd3dab92bdd9da48dff7822b5c51024e10aace3d202336a6c5f14482",
       "lastmod": "2026-08-12"
     },
     "HTML/admitcard.html": {
-      "signature": "1001041235eaffaf0532a174e76b618bcf0bfd10203d74da5d8e140231c6202a",
-      "lastmod": "2026-12-06"
+      "signature": "805b7f863ce2c6457275ea59255486b5f3fd990471490890fd6de268e1284c4c",
+      "lastmod": "2026-12-07"
     },
     "HTML/answer-key.html": {
       "signature": "6a3a738bcf511ec2dccbc3229b916e039fbddb5add5db3fb4559aac9c197b235",
@@ -62,8 +62,8 @@
       "lastmod": "2026-09-18"
     },
     "HTML/latest-jobs.html": {
-      "signature": "ed9bac276c919c75734ba03350742eb8116ab387e76cd93b8a52345a3cdfdd13",
-      "lastmod": "2026-12-06"
+      "signature": "ed845a0b2e35b6da5d91cedf8aeba16efaf63f21cbb4a193da2ed8d4635af462",
+      "lastmod": "2026-12-07"
     },
     "HTML/live-test-info.html": {
       "signature": "3bf87c2bbe59464652bd3dd88e1f059d01db92cc1172418e6cb708ee187e739f",
@@ -934,8 +934,8 @@
       "lastmod": "2026-12-06"
     },
     "jobs/jssc-jilcce-inter-level-2026.html": {
-      "signature": "bf105b808de1dfb35c41360feb77e469a305997ec43c46861778d558de867f8b",
-      "lastmod": "2026-12-06"
+      "signature": "fb5cbf66b8d8d678ea3af632eff547aa009a2bc56a4f2de16bae7dac6f750f72",
+      "lastmod": "2026-12-07"
     },
     "jobs/kea-textile-inspector-2026.html": {
       "signature": "3118f7fbbbda8ca5df59b33f1d00288cc912ce1dd23a84f9dc43e0a7bc4bda81",
