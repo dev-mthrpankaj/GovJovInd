@@ -17,11 +17,20 @@
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const NEW_DAYS = 7;
 
+  // Icons are drawn here (under 1 KB each) instead of photos or official logos.
+  const ICONS = {
+    ssc: '<rect x="11" y="7" width="22" height="30" rx="3"/><path d="M16 15h12M16 21h12M16 27h7"/><path d="M30 41l1.6-5.4 9-9 3.8 3.8-9 9z"/>',
+    banking: '<path d="M7 19 24 9l17 10z"/><path d="M11 23v11M19 23v11M29 23v11M37 23v11"/><path d="M7 38h34"/><circle cx="24" cy="15.5" r="1.6"/>',
+    police: '<path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z"/><path d="m24 16 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+    rrb: '<rect x="12" y="6" width="24" height="29" rx="6"/><rect x="16" y="10" width="16" height="9" rx="2"/><path d="M12 23h24"/><circle cx="18" cy="29" r="1.8"/><circle cx="30" cy="29" r="1.8"/><path d="m17 35-4 6M31 35l4 6M14.5 41h19"/>'
+  };
+  const icon = (key) => `<svg class="qz-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[key] || ""}</svg>`;
+
   const FAMILIES = {
-    ssc: { name: "SSC", title: "SSC quizzes", page: "ssc-quizzes.html", short: "CGL, CHSL, MTS, CPO", icon: "../Assets/quiz/ssc.webp" },
-    banking: { name: "Banking", title: "Banking quizzes", page: "banking-quizzes.html", short: "IBPS, SBI, RRB bank exams", icon: "../Assets/quiz/bank.webp" },
-    police: { name: "Police", title: "Police quizzes", page: "police-quizzes.html", short: "UP Police and state police", icon: "../Assets/quiz/police.webp" },
-    rrb: { name: "Railway", title: "Railway quizzes", page: "rrb-quizzes.html", short: "RRB NTPC, Group D, ALP", icon: "../Assets/quiz/railway.webp" }
+    ssc: { name: "SSC", title: "SSC quizzes", page: "ssc-quizzes.html", short: "CGL, CHSL, MTS, CPO" },
+    banking: { name: "Banking", title: "Banking quizzes", page: "banking-quizzes.html", short: "IBPS, SBI, RRB bank exams" },
+    police: { name: "Police", title: "Police quizzes", page: "police-quizzes.html", short: "UP Police and state police" },
+    rrb: { name: "Railway", title: "Railway quizzes", page: "rrb-quizzes.html", short: "RRB NTPC, Group D, ALP" }
   };
   const FAMILY_ALIASES = { railway: "rrb", rrb: "rrb" };
 
@@ -258,5 +267,5 @@
     return `<p class="qz-stats">${parts.join("")}</p>`;
   }
 
-  return { FAMILIES, SUBJECTS, NEW_DAYS, newestMixed, esc, slugify, normalize, all, subjectKey, subjectDisplay, forFamily, forSubject, sortNewest, attemptHref, rowHtml, facets, facetKeysOf, chipsHtml, totals, statsHtml, fmtDate, level };
+  return { FAMILIES, SUBJECTS, NEW_DAYS, newestMixed, icon, esc, slugify, normalize, all, subjectKey, subjectDisplay, forFamily, forSubject, sortNewest, attemptHref, rowHtml, facets, facetKeysOf, chipsHtml, totals, statsHtml, fmtDate, level };
 }));
