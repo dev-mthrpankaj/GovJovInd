@@ -69,7 +69,7 @@ function subjectCards(list) {
 function topicCloud(list) {
   const map = new Map();
   list.forEach((q) => {
-    const sk = C.subjectKey(q);
+    const sk = C.pageSubject(q);
     if (!sk) return;
     q.topics.forEach((t) => {
       const k = `${sk}|${t.slug}`;
@@ -115,7 +115,7 @@ function build(page, html, list, now) {
   let out = html;
   if (page.type === "hub") {
     const newest = C.newestMixed(list, 8);
-    out = replaceBlock(out, "stats", C.statsHtml(list, `<span><b>${Object.keys(C.SUBJECTS).filter((k) => C.forSubject(list, k).length).length}</b> subjects</span>`), page.file);
+    out = replaceBlock(out, "stats", C.statsHtml(list, `<span><b>${new Set(list.map((q) => C.subjectKey(q)).filter(Boolean)).size}</b> subjects</span>`), page.file);
     out = replaceBlock(out, "paper", newestCard(list), page.file);
     out = replaceBlock(out, "families", familyCards(list), page.file);
     out = replaceBlock(out, "subjects", subjectCards(list), page.file);

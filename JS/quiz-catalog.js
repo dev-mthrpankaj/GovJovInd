@@ -129,7 +129,17 @@
     };
   }
 
-  // Which subject page a quiz belongs to (one at most).
+  // Subject pages list the topic-wise quizzes only, as published in the admin under that subject.
+  // (Exam sets such as "SSC Maths Quiz 3" mix many topics and stay on their exam page.)
+  function pageSubject(q) {
+    if (q.family !== "topic-wise") return "";
+    for (const [key, s] of Object.entries(SUBJECTS)) {
+      if (s.exams.includes(q.examSlug) || s.subjects.includes(q.subjectSlug)) return key;
+    }
+    return "";
+  }
+
+  // Which subject a quiz is about, for labels and the subject filter on exam pages.
   function subjectKey(q) {
     for (const [key, s] of Object.entries(SUBJECTS)) {
       if (s.subjects.includes(q.subjectSlug)) return key;
@@ -162,7 +172,7 @@
   }
 
   function forFamily(list, family) { return sortNewest(list.filter((q) => q.family === family)); }
-  function forSubject(list, key) { return sortNewest(list.filter((q) => subjectKey(q) === key)); }
+  function forSubject(list, key) { return sortNewest(list.filter((q) => pageSubject(q) === key)); }
 
   // Where the attempt page should send the visitor back to.
   function attemptHref(q, page) {
@@ -170,7 +180,7 @@
     if (page && page.type === "family") return `${base}&family=${encodeURIComponent(page.key)}`;
     if (page && page.type === "subject") return `${base}&family=topic-wise&subject=${encodeURIComponent(SUBJECTS[page.key].exams[0])}`;
     if (q.family && q.family !== "topic-wise" && FAMILIES[q.family]) return `${base}&family=${encodeURIComponent(q.family)}`;
-    const sk = subjectKey(q);
+    const sk = pageSubject(q);
     return sk ? `${base}&family=topic-wise&subject=${encodeURIComponent(SUBJECTS[sk].exams[0])}` : base;
   }
 
@@ -275,5 +285,5 @@
     return `<p class="qz-stats">${parts.join("")}</p>`;
   }
 
-  return { FAMILIES, SUBJECTS, NEW_DAYS, newestMixed, icon, esc, slugify, normalize, all, subjectKey, subjectDisplay, forFamily, forSubject, sortNewest, attemptHref, rowHtml, facets, facetKeysOf, chipsHtml, totals, statsHtml, fmtDate, level };
+  return { FAMILIES, SUBJECTS, NEW_DAYS, newestMixed, icon, esc, slugify, normalize, all, subjectKey, pageSubject, subjectDisplay, forFamily, forSubject, sortNewest, attemptHref, rowHtml, facets, facetKeysOf, chipsHtml, totals, statsHtml, fmtDate, level };
 }));
