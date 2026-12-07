@@ -608,7 +608,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "108",
         "startDate": "2026-11-06",
         "lastDate": "2026-12-06",
-        "status": "active",
+        "status": "closed",
         "tags": [],
         "applyLink": "https://www.dvc.gov.in/cms-web/recruitment_dvc",
         "officialNotification": "https://www.dvc.gov.in/storage/app/notice_qr/notice_5819639c38e595d23131b6afea0d29f2295.pdf",
