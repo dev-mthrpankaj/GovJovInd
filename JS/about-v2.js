@@ -29,6 +29,8 @@
       }
       requestAnimationFrame(frame);
     }, delay);
+    // Browsers pause animation frames in hidden tabs; never leave a half-counted number behind.
+    setTimeout(function () { el.textContent = target.toLocaleString("en-IN"); }, delay + duration + 400);
   }
 
   function playLedger() {
