@@ -198,7 +198,7 @@
     const p = c.progress;
     const attempted = !!(p && num(p.attemptCount, 0) > 0);
     const best = attempted ? Math.max(0, Math.min(100, Math.round(num(p.bestPercentage, p.percentage)))) : null;
-    const rank = attempted && num(p.rank) > 0 && num(p.rankedUsers) > 0 ? `#${num(p.rank)} of ${num(p.rankedUsers)}` : "";
+    const rank = attempted && num(p.rank) > 0 && num(p.rankedUsers) > 0 ? `Rank #${num(p.rank)} of ${num(p.rankedUsers)}` : "";
     const status = attempted
       ? `<span class="qz-score" data-tone="${best >= 70 ? "good" : best >= 40 ? "mid" : "low"}"><b>${best}%</b> best${rank ? ` · ${esc(rank)}` : ""}</span>`
       : (isNew ? '<span class="qz-new">New</span>' : "");
@@ -206,7 +206,7 @@
       ? (() => {
         const max = Number.isFinite(Number(p.bestMaxScore)) ? Number(p.bestMaxScore) : q.questions * q.marks;
         const score = Number.isFinite(Number(p.bestScore)) ? Number(p.bestScore) : Math.round((best / 100) * max * 100) / 100;
-        return `<button type="button" class="qz-challenge" data-challenge data-quiz-id="${esc(q.id)}" data-quiz-title="${esc(q.title)}" data-score="${score}" data-max-score="${max}" data-percent="${best}" data-href="${esc(attemptHref(q, page))}"><i class="fas fa-user-group" aria-hidden="true"></i><span>Challenge</span></button>`;
+        return `<button type="button" class="qz-challenge" data-challenge data-quiz-id="${esc(q.id)}" data-quiz-title="${esc(q.title)}" data-score="${score}" data-max-score="${max}" data-percent="${best}" data-href="${esc(attemptHref(q, page))}"><i class="fas fa-user-group" aria-hidden="true"></i><span>Challenge a friend</span></button>`;
       })()
       : "";
     const facetAttr = page.type ? ` data-facets="${esc(facetKeysOf(q, page).join(" "))}"` : "";
