@@ -279,8 +279,24 @@ function hydrate(file, entries) {
   return after !== before;
 }
 
+// About page: a few real counts, rebuilt with the homepage so they never go stale.
+const jobPages = fs.readdirSync(path.join(ROOT, "jobs")).filter((f) => f.endsWith(".html")).length;
+const openForms = jobs.filter((r) => jobStatus(r) !== "closed").length;
+const liveArticles = blogs.filter((b) => text(b.url) && fs.existsSync(path.join(ROOT, "HTML", text(b.url)))).length;
+const aboutStat = (value, label, href) =>
+  `<li><a href="${href}"><b>${Number(value).toLocaleString("en-IN")}</b><span>${esc(label)}</span></a></li>`;
+const aboutStats = [
+  aboutStat(jobPages, "recruitments followed from notice to result", "HTML/latest-jobs.html"),
+  aboutStat(openForms, "job forms open or opening soon", "HTML/latest-jobs.html"),
+  aboutStat(liveArticles, "free study guides and syllabus pages", "HTML/student-hub.html"),
+  aboutStat(typingPages.length, "exam-style typing tests", "typing-test/index.html"),
+  aboutStat(rankPages.length, "rank predictors", "HTML/rank-predictor.html"),
+].map((li) => li.replace(/href="/, 'href="../'))
+  .join("\n");
+
 let changed = 0;
 changed += hydrate("index.html", Object.entries(blocks));
+changed += hydrate("HTML/about-us.html", [["about-stats", aboutStats], ["updated", blocks.updated]]);
 // The rank predictor hub builds its cards with JavaScript; this list keeps every
 // exam page reachable as a plain link, including archived ones.
 changed += hydrate("HTML/rank-predictor.html", [["rank", rankPages.map((p) => rankItem(p, "../")).join("\n")]]);

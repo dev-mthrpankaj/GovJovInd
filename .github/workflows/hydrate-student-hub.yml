@@ -53,7 +53,7 @@ jobs:
             npm run hydrate:student-hub
             npm run hydrate:home
 
-            git add HTML/student-hub.html HTML/student-hub index.html HTML/rank-predictor.html
+            git add HTML/student-hub.html HTML/student-hub index.html HTML/rank-predictor.html HTML/about-us.html
             if git diff --cached --quiet; then
               echo "Student Hub links are already current."
               exit 0
