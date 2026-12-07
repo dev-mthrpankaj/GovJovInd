@@ -172,8 +172,8 @@
 
     const score = challengeWpm.toFixed(1);
     const accuracy = challengeAccuracy.toFixed(1);
-    const target = resultPanel.parentNode === app ? resultPanel : app;
-    target.insertBefore(banner, resultPanel);
+    if (resultPanel.parentNode) resultPanel.parentNode.insertBefore(banner, resultPanel);
+    else app.prepend(banner);
 
     banner.innerHTML =
       `⚔️ <strong>Challenge accepted?</strong> Your friend scored ${escapeHtml(score)} WPM with ${escapeHtml(accuracy)}% accuracy. Take the same typing test and try to beat the score.`;
@@ -263,7 +263,7 @@
     actionRow.appendChild(button);
     const nextLink = resultPanel.querySelector(".workspace-next");
     if (nextLink) nextLink.insertAdjacentElement("afterend", actionRow);
-    else resultPanel.insertBefore(actionRow, resultPanel.firstChild);
+    else resultPanel.prepend(actionRow);
   }
 
   function scheduleResultInjection(result) {

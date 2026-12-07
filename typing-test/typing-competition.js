@@ -64,7 +64,7 @@
       card.hidden = true;
       card.innerHTML = `<h3 id="typingCompetitionResultTitle">Your competitive standing</h3><p class="gju-typing-competition-status" id="typingCompetitionResultStatus">Saving ranked result…</p><div class="gju-typing-competition-grid" id="typingCompetitionResultGrid"></div><p class="gju-typing-competition-result-note" id="typingCompetitionResultNote"></p><a id="typingResultLogin" class="gju-typing-button gju-typing-button-primary" href="../HTML/login.html?redirect=typing-return.html" hidden>Sign in for your next ranked attempt</a>`;
       const grid = document.getElementById("resultGrid");
-      resultPanel.insertBefore(card, grid || null);
+      resultPanel.insertBefore(card, grid && grid.parentNode === resultPanel ? grid : null);
       card.querySelector("#typingResultLogin")?.addEventListener("click",()=>{try{sessionStorage.setItem("gju:typing-return",window.location.pathname+window.location.search);}catch(error){}});
     }
   }
