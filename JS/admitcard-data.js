@@ -23,7 +23,7 @@ window.GovJobUpdatesAdmitCards = [
         ],
         "downloadLink": "https://sletregistration.cbrt.co.in/login",
         "detailPage": "../jobs/bihar-blet-2026.html",
-        "updatedAt": "2026-12-06",
+        "updatedAt": "2026-12-07",
         "telegramStatus": "draft",
         "telegramReady": "no",
         "detailPageSource": "sheet",
