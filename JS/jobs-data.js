@@ -2917,36 +2917,6 @@ window.GovJobUpdatesJobs = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "job-sheet-0237-20260912081626-74913cde",
-        "title": "UPSC EPFO APFC Recruitment 2026 Applications Closed",
-        "organization": "Union Public Service Commission (UPSC)",
-        "department": "UPSC",
-        "category": "Central Government",
-        "year": "2026",
-        "qualification": "Bachelor's Degree",
-        "totalPosts": "80",
-        "startDate": "2026-08-22",
-        "lastDate": "2026-09-14",
-        "status": "closed",
-        "tags": [
-            "UPSC EPFO APFC",
-            "EPFO Recruitment",
-            "Central Government",
-            "Group A",
-            "2026"
-        ],
-        "applyLink": "https://upsconline.nic.in/ora/",
-        "officialNotification": "https://www.upsc.gov.in/sites/default/files/AdvtNo-52-2026-Special-Engl-210826.pdf",
-        "detailPage": "../jobs/upsc-epfo-apfc-2026.html",
-        "updatedAt": "2026-09-12",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "needsReview": "no",
-        "qualificationSource": "qualification",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "job-sheet-0232-20260910133252-6206416a",
         "title": "HP High Court Various Post Online Form 2026 for 388 Post",
         "organization": "The High Court of Himachal Pradesh",

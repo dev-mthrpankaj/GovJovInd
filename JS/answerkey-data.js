@@ -4,6 +4,62 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0111-20261207212758-ff848f2c",
+        "title": "Supreme Court of India Junior Court Assistant (JCA) 2026 Answer Key",
+        "organization": "Supreme Court of India",
+        "department": "SCI",
+        "category": "Central Government",
+        "year": "2026",
+        "examDate": "2026-11-20",
+        "examEndDate": "",
+        "releaseDate": "2026-11-14",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "Supreme Court JCA",
+            "Junior Court Assistant",
+            "SCI Recruitment 2026",
+            "Exam City Intimation",
+            "250 Posts"
+        ],
+        "downloadLink": "https://cdnbbsr.s3waas.gov.in/s3ec0490f1f4972d133619a60c30f3559e/uploads/2026/12/2026120763.pdf",
+        "objectionLink": "",
+        "detailPage": "../jobs/supreme-court-of-india-jca-oct26.html",
+        "updatedAt": "2026-12-07",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "answerkey-sheet-0112-20261207212925-ac535704",
+        "title": "UPPSC Combined State / Upper Subordinate Services (PCS) 2026 Answer Key",
+        "organization": "Uttar Pradesh Public Service Commission (UPPSC)",
+        "department": "UPPSC",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-12-06",
+        "examEndDate": "",
+        "releaseDate": "2026-12-07",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "UPPSC Pre 2026",
+            "UPPSC PCS Admit Card",
+            "UPPSC Exam City 2026",
+            "UP Government Jobs",
+            "Graduate Jobs"
+        ],
+        "downloadLink": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+        "objectionLink": "",
+        "detailPage": "../jobs/uppsc-pre-2026.html",
+        "updatedAt": "2026-12-07",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0108-20261206093815-51922b12",
         "title": "MPESB MP Police ASI Subedar & Steno Recruitment 2026 Answer Key",
         "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
