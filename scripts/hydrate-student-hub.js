@@ -11,9 +11,10 @@
  *
  * What it writes (all between marker comments, so it is safe to re-run):
  *   1. HTML/student-hub.html
- *        - the first 18 article cards inside #blogGrid (identical to what JS renders)
- *        - "Showing 18 of N articles" in #blogResultCount
- *        - a plain "All Student Hub articles" index, grouped by category (indexable articles only)
+ *        - the first 18 article cards inside #blogGrid, newest first (same markup as JS/student-hub.js)
+ *        - "Showing 18 of N articles", topic tiles, latest, collections, filter chips, stats and JSON-LD
+ *          (markup comes from JS/student-hub-catalog.js, shared with the browser)
+ *        - a plain index of every indexable article, grouped by topic
  *   2. HTML/student-hub/*.html
  *        - the "Recommended Reading" section (#articleRelated) with 3 topical article cards
  *        - a small "Related recruitment pages & tools" list (matching /jobs/ pages, rank predictor)
@@ -29,6 +30,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const catalog = require('../JS/student-hub-catalog.js');
 
 const root = path.resolve(__dirname, '..');
 const WRITE = process.argv.includes('--write');
@@ -39,7 +41,7 @@ const ARTICLES_DIR = path.join(root, 'HTML', 'student-hub');
 const JOBS_DIR = path.join(root, 'jobs');
 const RANK_DIR = path.join(root, 'rank-predictor');
 
-const PAGE_SIZE = 18;            // must match PAGE_SIZE in JS/blog.js
+const PAGE_SIZE = catalog.PAGE_SIZE; // shared with JS/student-hub.js
 const RELATED_COUNT = 3;         // cards in the existing 3-column grid
 const MIN_INLINKS = 3;           // every indexable article should get at least this many article links
 const MAX_INLINKS = 7;           // spread links instead of piling them on a few articles
@@ -56,13 +58,6 @@ const readFile = (file) => fs.readFileSync(file, 'utf8');
 const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
-
-// Same output as formatDate() in JS/blog.js
-const formatDate = (dateValue) => {
-  const date = new Date(`${dateValue}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return dateValue;
-  return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
-};
 
 const isNoindex = (html) => {
   const m = html.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']*)["']/i);
@@ -315,49 +310,6 @@ function matchResources(article, jobs, keyStats, tools) {
 
 /* ---------------- markup builders ---------------- */
 
-// Mirrors createBlogCard() in JS/blog.js so the static cards are identical to the rendered ones.
-function hubCard(blog, index) {
-  const featured = index === 0 ? ' blog-card-featured' : '';
-  return `<article class="blog-card${featured}">
-      <div class="blog-card-thumb">
-        <img src="${escapeHtml(blog.image)}" alt="${escapeHtml(blog.title)}" loading="lazy" decoding="async">
-        <span class="blog-card-category">${escapeHtml(blog.category)}</span>
-      </div>
-      <div class="blog-card-body">
-        <span class="blog-card-date">${escapeHtml(formatDate(blog.date))}</span>
-        <h3>${escapeHtml(blog.title)}</h3>
-        <p>${escapeHtml(blog.excerpt)}</p>
-        <a class="btn btn-outline" href="${escapeHtml(blog.url)}">Read More</a>
-      </div>
-    </article>`;
-}
-
-const PREFERRED_CATEGORIES = ['SSC', 'State Exams', 'Current Affairs', 'Career Guidance', 'Education News', 'Technology', 'Rank Predictor', 'Student Safety'];
-
-function hubIndex(articles) {
-  const indexable = articles.filter((a) => !a.noindex);
-  const cats = Array.from(new Set(indexable.map((a) => a.blog.category).filter(Boolean)));
-  const ordered = PREFERRED_CATEGORIES.filter((c) => cats.includes(c))
-    .concat(cats.filter((c) => !PREFERRED_CATEGORIES.includes(c)).sort());
-  const groups = ordered.map((cat) => {
-    const list = indexable.filter((a) => a.blog.category === cat)
-      .sort((x, y) => String(y.blog.date).localeCompare(String(x.blog.date)) || x.slug.localeCompare(y.slug));
-    return `<div class="student-hub-index-group">
-<h3>${escapeHtml(cat)}</h3>
-<ul>
-${list.map((a) => `<li><a href="${escapeHtml(a.blog.url)}">${escapeHtml(a.blog.title)}</a></li>`).join('\n')}
-</ul>
-</div>`;
-  });
-  return `
-<h2 id="studentHubIndexTitle">All Student Hub Articles</h2>
-<p>Browse every GovJobUpdates Student Hub article by topic: exam preparation, career guidance, current affairs and student services.</p>
-<div class="student-hub-index-grid">
-${groups.join('\n')}
-</div>
-`;
-}
-
 // Mirrors the card produced by JS/article-modern.js (paths resolved for HTML/student-hub/ pages).
 function articleImagePath(value) {
   const v = String(value || '').trim();
@@ -420,32 +372,53 @@ const HUB_INDEX_END = '<!--hub-index:end-->';
 const ART_START = '<!--student-hub-links:start-->';
 const ART_END = '<!--student-hub-links:end-->';
 
+// Optional blocks: written only when the page has their markers.
+const HUB_BLOCKS = [
+  ['<!--hub-stats:start-->', '<!--hub-stats:end-->', (blogs) => catalog.statsHtml(blogs)],
+  ['<!--hub-topics:start-->', '<!--hub-topics:end-->', (blogs) => `\n${catalog.topicsHtml(blogs)}\n`],
+  ['<!--hub-latest:start-->', '<!--hub-latest:end-->', (blogs) => `\n${catalog.latestHtml(blogs)}\n`],
+  ['<!--hub-collections:start-->', '<!--hub-collections:end-->', (blogs) => `\n${catalog.collectionsHtml(blogs)}\n`],
+  ['<!--hub-chips:start-->', '<!--hub-chips:end-->', (blogs) => catalog.chipsHtml(blogs)]
+];
+
 function hydrateHub(original, articles, blogs) {
   let html = original;
 
-  // 1. cards inside #blogGrid
-  const cards = blogs.slice(0, PAGE_SIZE).map(hubCard).join('\n');
+  // 1. first page of article cards inside #blogGrid (same markup JS/student-hub.js renders)
+  const cards = catalog.gridHtml(blogs);
   const swapped = replaceBetween(html, HUB_GRID_START, HUB_GRID_END, `\n${cards}\n`);
   if (swapped !== null) {
     html = swapped;
   } else {
-    const rx = /(<div class="blog-grid" id="blogGrid">)(\s*)(<\/div>)/;
+    const rx = /(<div class="[^"]*" id="blogGrid"[^>]*>)(\s*)(<\/div>)/;
     if (!rx.test(html)) throw new Error('#blogGrid not found in HTML/student-hub.html');
     html = html.replace(rx, (m, open, ws, close) => `${open}${HUB_GRID_START}\n${cards}\n${HUB_GRID_END}${close}`);
   }
 
   // 2. result count text (matches what JS prints on first render)
-  const total = blogs.length;
-  html = html.replace(/(<p id="blogResultCount">)[^<]*(<\/p>)/, `$1Showing ${Math.min(PAGE_SIZE, total)} of ${total} articles$2`);
+  const total = catalog.sortBlogs(blogs).length;
+  html = html.replace(/(<p id="blogResultCount"[^>]*>)[^<]*(<\/p>)/, `$1${catalog.countText(Math.min(PAGE_SIZE, total), total)}$2`);
 
-  // 3. crawlable article index, placed just before </main>
-  const indexBlock = hubIndex(articles);
+  // 3. topics, latest, collections, stats, filter chips
+  for (const [start, end, build] of HUB_BLOCKS) {
+    const next = replaceBetween(html, start, end, build(blogs));
+    if (next !== null) html = next;
+  }
+
+  // 4. structured data
+  const schema = replaceBetween(html, '<!--hub-schema:start-->', '<!--hub-schema:end-->',
+    `<script type="application/ld+json">${catalog.schemaJson(blogs)}</script>`);
+  if (schema !== null) html = schema;
+
+  // 5. crawlable article index, grouped by topic (indexable articles only)
+  const noindex = new Set(articles.filter((a) => a.noindex).map((a) => a.blog.url));
+  const indexBlock = `\n${catalog.indexHtml(blogs, (b) => !noindex.has(b.url))}\n`;
   const swapped2 = replaceBetween(html, HUB_INDEX_START, HUB_INDEX_END, indexBlock);
   if (swapped2 !== null) {
     html = swapped2;
   } else {
     if (!/<\/main>/.test(html)) throw new Error('</main> not found in HTML/student-hub.html');
-    const section = `<section class="page-guide student-hub-index" aria-labelledby="studentHubIndexTitle">${HUB_INDEX_START}${indexBlock}${HUB_INDEX_END}</section>`;
+    const section = `<section class="sh-index" aria-labelledby="studentHubIndexTitle"><h2 id="studentHubIndexTitle">Every Student Hub article</h2>${HUB_INDEX_START}${indexBlock}${HUB_INDEX_END}</section>`;
     html = html.replace(/<\/main>/, `${section}</main>`);
   }
   return html;

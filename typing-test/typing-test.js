@@ -278,8 +278,8 @@
     state.targetKeys = null;
     state.ownPassage = "";
     state.customNotice = "";
-    app.classList.remove("is-custom", "is-blind", "is-live-hidden");
-    delete app.dataset.custom;
+    app.classList?.remove("is-custom", "is-blind", "is-live-hidden");
+    if (app.dataset) delete app.dataset.custom;
     if (!customRoute || (preset.evaluationType || "general") !== "general") return;
     state.custom = { ...customRoute, ownText: false };
     if (customRoute.goal === "keys") {
@@ -299,9 +299,9 @@
       }
     }
     app.dataset.custom = "1";
-    app.classList.add("is-custom");
-    app.classList.toggle("is-blind", !state.custom.marks);
-    app.classList.toggle("is-live-hidden", !state.custom.live);
+    app.classList?.add("is-custom");
+    app.classList?.toggle("is-blind", !state.custom.marks);
+    app.classList?.toggle("is-live-hidden", !state.custom.live);
   }
 
   function renderControlsForPreset() {
@@ -777,9 +777,9 @@
     if (dom.hindiInputMode) dom.hindiInputMode.value = state.hindiInputMode;
     if (dom.typingInput) dom.typingInput.placeholder = getTypingPlaceholder();
     setText(dom.modeLabel, state.custom ? "Custom" : label(preset?.mode || "practice"));
-    const badge = app.querySelector(".workspace-badge");
+    const badge = app.querySelector?.(".workspace-badge");
     if (badge) badge.textContent = state.custom ? "Custom test" : "Practice workspace";
-    const legend = app.querySelector(".workspace-legend");
+    const legend = app.querySelector?.(".workspace-legend");
     if (legend) legend.textContent = state.custom && !state.custom.marks
       ? "Colour hints off · exam-like"
       : "Underline = current character · Red = mismatch";
