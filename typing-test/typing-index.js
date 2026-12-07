@@ -2,7 +2,7 @@
   "use strict";
 
   const searchInput = document.getElementById("typingExamSearch");
-  const cards = Array.from(document.querySelectorAll(".gju-typing-exam-card"));
+  const cards = Array.from(document.querySelectorAll(".tv2-exam, .gju-typing-exam-card"));
   const filters = Array.from(document.querySelectorAll("[data-typing-filter]"));
   const empty = document.getElementById("typingExamEmpty");
   let activeFilter = "all";
@@ -12,7 +12,7 @@
     railway: "Railway",
     up: "UP Govt",
     banking: "Banking",
-    general: "General"
+    general: "Hindi / English"
   };
 
   const categoryDescriptions = {
@@ -93,7 +93,7 @@
 
     if (empty) empty.hidden = visibleCount > 0;
     const count = document.getElementById("typingExamCount");
-    if (count) count.textContent = `${visibleCount} practice options${activeFilter === "all" ? "" : ` in ${categoryLabels[activeFilter] || activeFilter}`}`;
+    if (count) count.textContent = `${visibleCount} ${visibleCount === 1 ? "test" : "tests"}${activeFilter === "all" ? "" : ` in ${categoryLabels[activeFilter] || activeFilter}`}`;
     const reset = document.getElementById("typingResetFilters");
     if (reset) reset.hidden = !query && activeFilter === "all";
   }
@@ -123,8 +123,6 @@
     searchInput?.focus();
   });
   searchInput?.addEventListener("input", syncCards);
-  syncLandingTrustCopy();
-  enhanceCards();
   syncCards();
 
   function escapeHtml(value) {
@@ -150,4 +148,35 @@
   el.defer = true;
   el.dataset.adcashTypingCategory = "1";
   document.body.appendChild(el);
+})();
+// Hero demo: types one sentence once, lighting each key, then rests.
+(function () {
+  const text = document.querySelector("[data-demo-text]");
+  if (!text) return;
+  const full = text.dataset.demoText || "";
+  const done = text.querySelector(".tv2-demo-done");
+  const cur = text.querySelector(".tv2-demo-cur");
+  const rest = text.querySelector(".tv2-demo-rest");
+  const wpm = document.querySelector("[data-demo-wpm]");
+  const keys = Array.from(document.querySelectorAll(".tv2-demo-keys kbd"));
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (i) => {
+    done.textContent = full.slice(0, i);
+    cur.textContent = full.charAt(i) || "";
+    rest.textContent = full.slice(i + 1);
+  };
+  if (reduce) { show(full.length); if (wpm) wpm.textContent = "38"; return; }
+  let i = 0;
+  const started = performance.now();
+  const step = () => {
+    show(i);
+    const ch = full.charAt(i).toLowerCase();
+    keys.forEach((k) => k.classList.toggle("is-on", k.dataset.k === ch));
+    const minutes = (performance.now() - started) / 60000;
+    if (wpm && minutes > 0.02) wpm.textContent = String(Math.min(99, Math.round((i / 5) / minutes)));
+    i += 1;
+    if (i <= full.length) setTimeout(step, ch === " " ? 150 : 95 + Math.random() * 70);
+    else keys.forEach((k) => k.classList.remove("is-on"));
+  };
+  setTimeout(step, 700);
 })();
