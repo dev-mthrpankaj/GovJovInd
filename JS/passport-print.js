@@ -98,7 +98,7 @@
     function newItem() {
         return {
             id: Math.random().toString(36).slice(2),
-            src: null, conf: null, cutout: null, face: null,
+            src: null, orig: null, conf: null, cutout: null, face: null, enhance: 0, dull: null,
             frame: null, zoom: 1, edge: 55,
             bg: 'white', custom: '#ffe08a', preset: 'auto', adj: { ...ZERO },
             copies: 0, photo: null, thumb: ''
@@ -349,6 +349,189 @@
             d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
         }
         ctx.putImageData(img, 0, 0);
+    }
+
+    // ---------- enhancer (for dull, dark, hazy or colour-cast photos) ----------
+    // How dull a photo is (0 fine, 1 very dull), judged on the face, not the clothes.
+    function measureDullness(item) {
+        const src = item.orig;
+        const w = src.width, h = src.height;
+        const d = src.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+        let box;
+        if (item.face) {
+            const f = item.face, dd = f.chin - f.eyesY;
+            box = [f.cx - f.width * 0.35, f.eyesY - dd * 0.35, f.cx + f.width * 0.35, f.chin - dd * 0.1];
+        } else {
+            box = [w * 0.3, h * 0.2, w * 0.7, h * 0.6];
+        }
+        const [x0, y0, x1, y1] = box.map((v, i) => Math.round(Math.max(0, Math.min(i % 2 ? h - 1 : w - 1, v))));
+        const lum = [];
+        let sr = 0, sg = 0, sb = 0, sat = 0;
+        for (let y = y0; y <= y1; y += 2) {
+            for (let x = x0; x <= x1; x += 2) {
+                const i = (y * w + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+                lum.push(0.299 * r + 0.587 * g + 0.114 * b);
+                sr += r; sg += g; sb += b;
+                const mx = Math.max(r, g, b);
+                sat += mx ? (mx - Math.min(r, g, b)) / mx : 0;
+            }
+        }
+        if (lum.length < 30) return { score: 0 };
+        lum.sort((p, q) => p - q);
+        const faceMid = lum[lum.length >> 1];
+        // Whole-photo tonal range.
+        const hist = new Uint32Array(256);
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4 * 11) { hist[(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) | 0]++; n++; }
+        const pct = (q) => { let acc = 0; for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= n * q) return i; } return 255; };
+        const range = pct(0.99) - pct(0.01);
+        const bg = sb / Math.max(1, sg);
+        const faceSat = sat / lum.length;
+        let score = 0;
+        if (faceMid < 105) score += (105 - faceMid) / 60;
+        if (faceMid > 215) score += (faceMid - 215) / 40;
+        if (range < 190) score += (190 - range) / 110;
+        if (faceSat < 0.15) score += 0.25;
+        if (bg < 0.62) score += (0.62 - bg) * 4;
+        if (bg > 1.0) score += (bg - 1.0) * 4;
+        return { score: Math.min(1, score), faceMid: Math.round(faceMid), range, bg: Number(bg.toFixed(2)), faceSat: Number(faceSat.toFixed(2)) };
+    }
+
+    // Contrast-limited adaptive histogram equalisation on brightness, 8 × 8 tiles.
+    function clahe(Y, w, h, clip) {
+        const TX = 8, TY = 8;
+        const tw = Math.ceil(w / TX), th = Math.ceil(h / TY);
+        const maps = [];
+        for (let ty = 0; ty < TY; ty++) {
+            for (let tx = 0; tx < TX; tx++) {
+                const hist = new Float32Array(256);
+                const x0 = tx * tw, y0 = ty * th, x1 = Math.min(w, x0 + tw), y1 = Math.min(h, y0 + th);
+                let cnt = 0;
+                for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { hist[Y[y * w + x] | 0]++; cnt++; }
+                const limit = Math.max(1, (clip * cnt) / 256);
+                let excess = 0;
+                for (let i = 0; i < 256; i++) if (hist[i] > limit) { excess += hist[i] - limit; hist[i] = limit; }
+                const add = excess / 256;
+                const map = new Float32Array(256);
+                let acc = 0;
+                for (let i = 0; i < 256; i++) { acc += hist[i] + add; map[i] = cnt ? (acc / cnt) * 255 : i; }
+                maps.push(map);
+            }
+        }
+        const out = new Float32Array(w * h);
+        for (let y = 0; y < h; y++) {
+            const gy = Math.min(TY - 1, Math.max(0, (y - th / 2) / th));
+            const y0 = Math.floor(gy), y1 = Math.min(TY - 1, y0 + 1), fy = gy - y0;
+            for (let x = 0; x < w; x++) {
+                const gx = Math.min(TX - 1, Math.max(0, (x - tw / 2) / tw));
+                const x0 = Math.floor(gx), x1 = Math.min(TX - 1, x0 + 1), fx = gx - x0;
+                const v = Y[y * w + x] | 0;
+                const a = maps[y0 * TX + x0][v], b = maps[y0 * TX + x1][v], c = maps[y1 * TX + x0][v], e = maps[y1 * TX + x1][v];
+                out[y * w + x] = (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + e * fx) * fy;
+            }
+        }
+        return out;
+    }
+
+    function enhanceCanvas(src, strength, conf) {
+        const w = src.width, h = src.height, N = w * h;
+        const out = document.createElement('canvas');
+        out.width = w;
+        out.height = h;
+        const octx = out.getContext('2d', { willReadFrequently: true });
+        octx.drawImage(src, 0, 0);
+        if (strength <= 0) return out;
+        const img = octx.getImageData(0, 0, w, h);
+        const d = img.data;
+        const R = new Float32Array(N), G = new Float32Array(N), B = new Float32Array(N);
+        for (let p = 0, i = 0; p < N; p++, i += 4) { R[p] = d[i]; G[p] = d[i + 1]; B[p] = d[i + 2]; }
+
+        // 1. White balance (grey world on the person, gently clamped) and levels per channel.
+        const hr = new Uint32Array(256), hg = new Uint32Array(256), hb = new Uint32Array(256);
+        let n = 0, sr = 0, sg = 0, sb = 0;
+        for (let p = 0; p < N; p += 3) {
+            if (conf && conf[p] < 0.5) continue;
+            hr[R[p] | 0]++; hg[G[p] | 0]++; hb[B[p] | 0]++; n++;
+            sr += R[p]; sg += G[p]; sb += B[p];
+        }
+        if (n < 100) { n = 0; sr = sg = sb = 0; hr.fill(0); hg.fill(0); hb.fill(0); for (let p = 0; p < N; p += 3) { hr[R[p] | 0]++; hg[G[p] | 0]++; hb[B[p] | 0]++; n++; sr += R[p]; sg += G[p]; sb += B[p]; } }
+        const pct = (hist, q) => { let a = 0; for (let i = 0; i < 256; i++) { a += hist[i]; if (a >= n * q) return i; } return 255; };
+        const avg = (sr + sg + sb) / 3;
+        // Skin is naturally warm, so only correct half of the cast.
+        const gain = (s) => Math.max(0.85, Math.min(1.18, 1 + ((avg / Math.max(1, s)) - 1) * 0.5));
+        const gR = gain(sr), gG = gain(sg), gB = gain(sb);
+        const lv = (hist, gn) => {
+            const lo = Math.min(45, pct(hist, 0.006) * gn);
+            const hi = Math.max(185, pct(hist, 0.996) * gn);
+            const k = Math.min(1.7, 255 / Math.max(40, hi - lo));
+            return [lo, k];
+        };
+        const [loR, kR] = lv(hr, gR), [loG, kG] = lv(hg, gG), [loB, kB] = lv(hb, gB);
+        for (let p = 0; p < N; p++) {
+            R[p] = (R[p] * gR - loR) * kR; G[p] = (G[p] * gG - loG) * kG; B[p] = (B[p] * gB - loB) * kB;
+        }
+
+        // 2. Local contrast on brightness only, so colours do not shift.
+        const Y = new Float32Array(N);
+        for (let p = 0; p < N; p++) Y[p] = Math.max(0, Math.min(255, 0.299 * R[p] + 0.587 * G[p] + 0.114 * B[p]));
+        const Y2 = clahe(Y, w, h, 2.2);
+        for (let p = 0; p < N; p++) {
+            const y = Y[p];
+            const t = y + (Y2[p] - y) * 0.55; // keep it natural
+            const k = (t + 1) / (y + 1);
+            R[p] *= k; G[p] *= k; B[p] *= k;
+        }
+
+        // 3. Clean noise in flat areas, then restore crisp detail.
+        const r = Math.max(1, Math.round(Math.min(w, h) / 500));
+        const bR = boxBlur(R, w, h, r), bG = boxBlur(G, w, h, r), bB = boxBlur(B, w, h, r);
+        for (let p = 0; p < N; p++) {
+            const diff = Math.abs(R[p] - bR[p]) + Math.abs(G[p] - bG[p]) + Math.abs(B[p] - bB[p]);
+            const wgt = 0.6 * Math.max(0, 1 - diff / 45);
+            R[p] += (bR[p] - R[p]) * wgt; G[p] += (bG[p] - G[p]) * wgt; B[p] += (bB[p] - B[p]) * wgt;
+        }
+        const sR = boxBlur(R, w, h, r + 1), sG = boxBlur(G, w, h, r + 1), sB = boxBlur(B, w, h, r + 1);
+        const amt = 0.7;
+        for (let p = 0; p < N; p++) {
+            R[p] += (R[p] - sR[p]) * amt; G[p] += (G[p] - sG[p]) * amt; B[p] += (B[p] - sB[p]) * amt;
+        }
+
+        // 4. A little colour life, more for washed-out pixels; then mix with the original by strength.
+        const s = strength / 100;
+        for (let p = 0, i = 0; p < N; p++, i += 4) {
+            let rr = R[p], gg = G[p], bb = B[p];
+            const l = 0.299 * rr + 0.587 * gg + 0.114 * bb;
+            const mx = Math.max(rr, gg, bb), mn = Math.min(rr, gg, bb);
+            const cur = mx > 0 ? (mx - mn) / mx : 0;
+            const v = 1 + 0.25 * (1 - cur);
+            rr = l + (rr - l) * v; gg = l + (gg - l) * v; bb = l + (bb - l) * v;
+            const o0 = d[i], o1 = d[i + 1], o2 = d[i + 2];
+            const f0 = o0 + (rr - o0) * s, f1 = o1 + (gg - o1) * s, f2 = o2 + (bb - o2) * s;
+            d[i] = f0 < 0 ? 0 : f0 > 255 ? 255 : f0;
+            d[i + 1] = f1 < 0 ? 0 : f1 > 255 ? 255 : f1;
+            d[i + 2] = f2 < 0 ? 0 : f2 > 255 ? 255 : f2;
+        }
+        octx.putImageData(img, 0, 0);
+        return out;
+    }
+
+    function setEnhance(item, strength) {
+        item.enhance = Math.max(0, Math.min(100, strength));
+        item.src = item.enhance ? enhanceCanvas(item.orig, item.enhance, item.conf) : item.orig;
+        if (item.conf) item.cutout = KIT.buildCutout(item.src, item.conf, item.edge);
+        item.photo = null;
+        if (item.preset === 'auto') applyPreset(item, 'auto');
+        syncEnhance();
+    }
+
+    function syncEnhance() {
+        if (!active || !els.enhanceBtn) return;
+        const on = active.enhance > 0;
+        els.enhanceBtn.setAttribute('aria-pressed', String(on));
+        els.enhanceBtn.querySelector('span').textContent = on ? 'Enhanced' : 'Enhance photo';
+        els.enhanceStrength.value = String(active.enhance || 60);
+        els.enhanceStrength.disabled = !on;
+        els.enhanceOut.textContent = on ? `${active.enhance}%` : 'Off';
     }
 
     // ---------- rendering ----------
@@ -656,7 +839,9 @@
         const item = active;
         try {
             const img = await KIT.loadImageFromBlob(blob);
-            item.src = KIT.toSourceCanvas(img);
+            item.orig = KIT.toSourceCanvas(img);
+            item.src = item.orig;
+            item.enhance = 0;
         } catch (e) { setStatus(e.message, 'error'); return; }
         item.name = name || 'photo';
         item.conf = null; item.cutout = null; item.face = null; item.photo = null;
@@ -680,9 +865,18 @@
             item.conf = null; item.cutout = null;
             setStatus('Background tools could not load. You can still frame, adjust and print the photo with its own background.', 'error');
         }
+        // Dull, dark or colour-cast photo: switch the enhancer on by itself.
+        item.dull = measureDullness(item);
+        if (item.dull.score >= 0.3) {
+            setBusy('Enhancing a dull photo…');
+            await new Promise((r) => setTimeout(r, 30));
+            setEnhance(item, Math.round(45 + item.dull.score * 40));
+        }
         setBusy('');
         autoFrame(item);
+        syncEnhance();
         if (!item.face) setStatus('No face was found automatically. Use Zoom and drag the photo to frame it yourself.', 'warn');
+        else if (item.enhance) setStatus('This photo looked dull, so Enhance was switched on. Hold Compare to see the original.', 'ok');
         if (item.preset === 'auto') applyPreset(item, 'auto');
         refreshThumb(item);
         queueRender();
@@ -734,6 +928,7 @@
         });
         els.edge.value = String(active.edge);
         els.zoom.value = String(active.zoom);
+        syncEnhance();
     }
 
     function invalidateAll() {
@@ -858,6 +1053,47 @@
             syncControls();
             queueRender();
         });
+        els.enhanceBtn = $('[data-pp="enhance"]');
+        els.enhanceStrength = $('[data-pp="enhance-strength"]');
+        els.enhanceOut = $('[data-pp="enhance-out"]');
+        const compare = $('[data-pp="compare"]');
+        els.enhanceBtn.addEventListener('click', async () => {
+            if (!active || !active.orig) return;
+            setBusy(active.enhance ? '' : 'Enhancing…');
+            await new Promise((r) => setTimeout(r, 30));
+            setEnhance(active, active.enhance ? 0 : Number(els.enhanceStrength.value) || 60);
+            setBusy('');
+            refreshThumb(active);
+            queueRender();
+        });
+        let strengthTimer = null;
+        els.enhanceStrength.addEventListener('input', () => {
+            els.enhanceOut.textContent = `${els.enhanceStrength.value}%`;
+            clearTimeout(strengthTimer);
+            strengthTimer = setTimeout(() => {
+                if (!active || !active.orig || !active.enhance) return;
+                setEnhance(active, Number(els.enhanceStrength.value));
+                refreshThumb(active);
+                queueRender();
+            }, 180);
+        });
+        // Hold to see the photo without enhancement and filters.
+        const showOriginal = (on) => {
+            if (!active || !active.orig) return;
+            if (on) {
+                const prev = renderPhoto({ ...active, src: active.orig, cutout: active.conf ? KIT.buildCutout(active.orig, active.conf, active.edge) : null, adj: { ...ZERO }, preset: 'original' }, 0.9);
+                els.stage.getContext('2d').drawImage(prev, 0, 0, els.stage.width, els.stage.height);
+                compare.classList.add('is-on');
+            } else {
+                compare.classList.remove('is-on');
+                queueRender();
+            }
+        };
+        compare.addEventListener('pointerdown', (e) => { e.preventDefault(); showOriginal(true); });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => compare.addEventListener(t, () => showOriginal(false)));
+        compare.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); showOriginal(true); } });
+        compare.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') showOriginal(false); });
+
         $('[data-pp="reset-filters"]').addEventListener('click', () => { if (!active) return; applyPreset(active, 'original'); queueRender(); });
 
         // Size, strip, paper, layout.

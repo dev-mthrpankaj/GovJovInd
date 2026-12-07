@@ -476,3 +476,16 @@ body.dt-page {
   .pp-bgs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pp-downloads { grid-template-columns: 1fr; }
 }
+
+/* passport: enhancer */
+.st-status.is-ok { background: var(--ok-bg); color: var(--ok); }
+.st-status.is-warn { background: var(--warn-bg); color: var(--warn); }
+.pp-enhance { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+.pp-enhance-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: .6rem 1.1rem; border-radius: 12px; border: 1.5px solid var(--blue); background: #fff; color: var(--blue); font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; }
+.pp-enhance-btn:hover { background: var(--blue-soft); }
+.pp-enhance-btn[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.pp-enhance-note { margin-top: .5rem !important; margin-bottom: 1rem !important; }
+.pp-sub { font-weight: 800; font-size: .9rem; color: var(--muted); margin-bottom: .5rem !important; }
+.pp-compare.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pp-compare { user-select: none; -webkit-user-select: none; touch-action: none; }
+@media (max-width: 560px) { .pp-enhance { grid-template-columns: 1fr; gap: .5rem; } }
