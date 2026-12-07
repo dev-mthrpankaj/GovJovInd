@@ -538,3 +538,4 @@
 .cert-form>.cert-step-head,.cert-form>.cert-next{animation:certStepIn .35s ease both}
 @keyframes certStepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.cert-form>*{animation:none!important}}
+.safety-card.warning span{color:#556274}

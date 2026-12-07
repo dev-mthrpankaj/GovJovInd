@@ -285,7 +285,8 @@ header {
 }
 
 .logo span {
-  color: var(--primary);
+  /* #1d4ed8 keeps 4.5:1 on the light blue header (var(--primary) #2563eb was 4.3:1) */
+  color: #1d4ed8;
 }
 
 .header-tiranga {
@@ -590,7 +591,7 @@ main {
   display: inline-block;
   padding: .35rem .7rem;
   background: #e7efff;
-  color: var(--primary);
+  color: #1d4ed8;
   border-radius: 999px;
   font-weight: 700;
   font-size: .8rem;

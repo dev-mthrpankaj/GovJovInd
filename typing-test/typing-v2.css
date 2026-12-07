@@ -63,7 +63,7 @@ body.tv2-body, body.typing-workspace-body {
 .tv2-demo { margin: 0; padding: 1.1rem 1.1rem 1.2rem; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 48px -28px rgba(15, 35, 64, .55); }
 .tv2-demo-top { display: flex; justify-content: space-between; font-size: .8rem; font-weight: 700; color: var(--muted); }
 .tv2-demo-time { font-family: var(--head); font-size: 1rem; color: var(--ink); font-variant-numeric: tabular-nums; }
-.tv2-demo-text { margin-top: .7rem !important; padding: .8rem .9rem; border-radius: 10px; background: var(--soft); font-size: 1.1rem; line-height: 1.55; min-height: 4.2em; color: #8a97a9; }
+.tv2-demo-text { margin-top: .7rem !important; padding: .8rem .9rem; border-radius: 10px; background: var(--soft); font-size: 1.1rem; line-height: 1.55; min-height: 4.2em; color: #5e6d80; }
 .tv2-demo-done { color: var(--ink); }
 .tv2-demo-cur { color: var(--ink); background: #ffe9a8; border-bottom: 2px solid var(--ink); }
 .tv2-demo-stats { display: flex; gap: 1.2rem; margin-top: .7rem; font-size: .88rem; color: var(--muted); }
@@ -337,7 +337,7 @@ body.typing-workspace-body { color: var(--ink); }
 .tc-key:last-child { background: #ffd970; border-bottom-color: #c99a1c; }
 .tc-op { color: #c9d6ff; font-family: var(--head); font-size: 1.5rem; font-weight: 800; }
 .tc-eq-empty { margin: 0; color: #ffd970; font-size: .9rem; }
-.tc-eq-sub { margin: -.2rem 0 0; color: #9fb0c9; font-size: .85rem; }
+.tv2-body .tc-summary .tc-eq-sub { margin: -.2rem 0 0; color: #b4c3da; font-size: .85rem; }
 .tc-list { display: grid; gap: .45rem; margin: 0; padding: .8rem 0 0; border-top: 1px solid rgba(255, 255, 255, .14); }
 .tc-list div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: .5rem; }
 .tc-list dt { color: #9fb0c9; font-size: .82rem; }
@@ -350,7 +350,7 @@ body.typing-workspace-body { color: var(--ink); }
 .tc-start[aria-disabled="true"] svg { color: currentColor; }
 .tc-summary .tc-error { margin: -.3rem 0 0; color: #ffb4ab; font-size: .85rem; }
 .tc-summary .tc-error[hidden] { display: none; }
-.tc-fine { margin: 0; color: #9fb0c9; font-size: .8rem; line-height: 1.45; }
+.tv2-body .tc-summary .tc-fine { margin: 0; color: #b4c3da; font-size: .8rem; line-height: 1.45; }
 .tc-reset { justify-self: start; padding: 0; border: 0; background: none; color: #c9d6ff; font: inherit; font-size: .85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 @media (max-width: 880px) {

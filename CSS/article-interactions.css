@@ -257,7 +257,7 @@
 
 .comment-auth-prompt-btn {
   padding: 0.7rem 2rem;
-  background: #3b82f6;
+  background: #1d4ed8;
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -267,7 +267,7 @@
 }
 
 .comment-auth-prompt-btn:hover {
-  background: #2563eb;
+  background: #1e3a8a;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 

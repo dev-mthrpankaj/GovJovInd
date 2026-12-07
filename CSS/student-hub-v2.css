@@ -17,7 +17,7 @@
 .sh .sh-icon { width: 22px; height: 22px; flex: 0 0 auto; }
 
 .sh [data-tone="blue"] { --tbg: #e8efff; --tfg: #1d4ed8; }
-.sh [data-tone="orange"] { --tbg: #fdebdc; --tfg: #c2410c; }
+.sh [data-tone="orange"] { --tbg: #fdebdc; --tfg: #b03a0b; }
 .sh [data-tone="violet"] { --tbg: #f0eafd; --tfg: #6d28d9; }
 .sh [data-tone="red"] { --tbg: #fde8e8; --tfg: #b42318; }
 .sh [data-tone="green"] { --tbg: #e3f5ee; --tfg: #0f7b4d; }
