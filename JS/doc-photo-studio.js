@@ -666,6 +666,12 @@
         $$('[data-studio]').forEach(initStudio);
     }
 
+    // Shared with the passport photo print tool.
+    window.GJUPhotoKit = {
+        VENDOR_BASE, canvasToBlob, setJpegDpi, encodeJpeg, loadImageFromBlob, toSourceCanvas,
+        loadScriptOnce, getSegmenter, segmentPerson, buildCutout, formatSize
+    };
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init, { once: true });
     } else {

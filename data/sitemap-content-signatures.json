@@ -38,7 +38,7 @@
       "lastmod": "2026-08-28"
     },
     "HTML/documents.html": {
-      "signature": "b60030e6f26f6c350d0882ddbb34a9d8e3246db3353a8684d188467e9ae5d773",
+      "signature": "f4c80f41b1ba60450b149daf948fd271747c2b6ea1aaebbc0bae525c3aff67bc",
       "lastmod": "2026-12-07"
     },
     "HTML/download-app.html": {
@@ -62,7 +62,7 @@
       "lastmod": "2026-09-18"
     },
     "HTML/image-to-pdf.html": {
-      "signature": "c615a8c95cbf65e273b18afbb270b80af934dac871ef245d5ba78a268061e723",
+      "signature": "f76bbf462ac701aa0092b67660e81e62ee60e28fb29986d7bd5e0245245aa231",
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
@@ -77,24 +77,28 @@
       "signature": "b861a0c77b72349b82865aa9f33f94dca2d78e401cf7452b2d87d88fb72b1c25",
       "lastmod": "2026-09-18"
     },
+    "HTML/passport-photo-print.html": {
+      "signature": "e5df211d6f6f30ecc3c6b421d6e115e6f9d7d9f126ab5b87069366f5d6bbb694",
+      "lastmod": "2026-12-07"
+    },
     "HTML/pdf-compressor.html": {
-      "signature": "71de8974d55de3c661ca329ab407fdf5307f51378bde924453018f10286829f9",
+      "signature": "366614cdbb75939587a3eaf25cf6d85f606edbb5f5ec5434fa5cb38635a933de",
       "lastmod": "2026-12-07"
     },
     "HTML/pdf-merge-split.html": {
-      "signature": "823dd0c9f52fafd23fd44e31aa64781b2b80a068520d6f2fe69d2b4d49156876",
+      "signature": "94095325a15790eda7d44feb3a6e4a4dcb0d5f730ec96a958b3d6755f5fc7a32",
       "lastmod": "2026-12-07"
     },
     "HTML/photo-background-changer.html": {
-      "signature": "9944ea23afbedb26b535c9f32015500ba48976cc33bc43a9fe121ce00df0a44b",
+      "signature": "cd49a57053e5c196500df7deab01fe0e49e261d5f8a1e6c0e7d5452ebe8a48bf",
       "lastmod": "2026-12-07"
     },
     "HTML/photo-name-date.html": {
-      "signature": "f3f8ec713602f56b89a35ccb3862a8fd4809cadded3e9c84d8176791734a6c1d",
+      "signature": "6f37ad3931d91606b0c398c7844620ca83978ebb38fd853684d018ae88085f82",
       "lastmod": "2026-12-07"
     },
     "HTML/photo-resizer.html": {
-      "signature": "c3feb573fb85556d9365798057723af4c815165e8343a106b7895cbf6553c095",
+      "signature": "2c9ee25a65d06a9029e934832c8f9c301c008670e4a54125cdda335256d3d6f4",
       "lastmod": "2026-12-07"
     },
     "HTML/physical-academy-enroll.html": {
@@ -162,7 +166,7 @@
       "lastmod": "2026-09-04"
     },
     "HTML/signature-resizer.html": {
-      "signature": "26dda5d3860c2e7f9007e94a4c48f46a090609ac3ea863077b2301eb9c30ce8a",
+      "signature": "a35336dbb7912050be5a79bb3159d261b667e9d1400a7fbf9034ca4ae067d895",
       "lastmod": "2026-12-07"
     },
     "HTML/ssc-quizzes.html": {
