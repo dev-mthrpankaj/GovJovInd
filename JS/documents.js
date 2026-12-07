@@ -1077,6 +1077,18 @@ function initImageToPdf() {
     const downloadBtn = $('#download-pdf-btn');
     const pageSizeSelect = $('#pdf-page-size');
     const qualityInput = $('#image-pdf-quality');
+    const modeSelect = $('#image-pdf-mode');
+    if (modeSelect) {
+        const syncMode = () => {
+            $$('[data-image-pdf-target]').forEach((el) => el.classList.toggle('hidden', modeSelect.value === 'original'));
+            if (pdfBlob) {
+                pdfBlob = null;
+                downloadArea.classList.add('hidden');
+            }
+        };
+        modeSelect.addEventListener('change', syncMode);
+        window.setTimeout(syncMode, 0);
+    }
     const qualityValue = $('#image-pdf-quality-value');
     const imageList = $('#image-pdf-list');
     const orderActions = $('#image-pdf-order-actions');
@@ -1131,7 +1143,7 @@ function initImageToPdf() {
                 const sourcePixels = getImagePixelCount(image);
                 if (sourcePixels > IMAGE_MAX_PROCESS_PIXELS) {
                     resetPdf();
-                    showMessage(messageBox, 'error', `${file.name} is very large (${formatPixelCount(sourcePixels)} pixels). Browser freeze ho sakta hai. Please pehle dimensions reduce karke smaller image upload karein.`);
+                    showMessage(messageBox, 'error', `${file.name} is very large (${formatPixelCount(sourcePixels)} pixels). Please choose a smaller image so your browser does not freeze.`);
                     return;
                 }
                 loaded.push({ file, dataUrl, image, sourcePixels });
@@ -1153,9 +1165,9 @@ function initImageToPdf() {
             actionBtns.classList.remove('hidden');
             const largest = Math.max(...imageItems.map((item) => item.sourcePixels));
             const warning = largest > IMAGE_WARNING_PIXELS
-                ? ` One or more images are large. Browser slow/freeze ho sakta hai; lower quality or smaller source image use karein.`
+                ? ` One or more images are large. Creating the PDF may take a few seconds.`
                 : '';
-            showMessage(messageBox, warning ? 'info' : 'success', `${imageItems.length} image${imageItems.length === 1 ? '' : 's'} ready. Arrange order, choose page size, and convert.${warning}`);
+            showMessage(messageBox, warning ? 'info' : 'success', `${imageItems.length} image${imageItems.length === 1 ? '' : 's'} ready. Arrange the order, then press Create PDF.${warning}`);
         } catch (error) {
             showMessage(messageBox, 'error', error.message || 'Unable to open this image.');
         }
@@ -1240,9 +1252,12 @@ function initImageToPdf() {
 
         try {
             const pageSize = getPdfPageSize();
-            const targetBytes = bytesFromTarget('#image-pdf-target-size-value', '#image-pdf-target-size-unit');
+            const keepOriginal = isKeepQualityMode();
+            const targetBytes = keepOriginal ? 0 : bytesFromTarget('#image-pdf-target-size-value', '#image-pdf-target-size-unit');
             const initialQuality = clampPdfQuality(parseInt(qualityInput.value, 10) / 100);
-            const result = await createTargetImagePdf(pageSize, targetBytes, initialQuality);
+            const result = keepOriginal
+                ? await buildImagePdf(pageSize, 1, 1, true)
+                : await createTargetImagePdf(pageSize, targetBytes, initialQuality);
             pdfBlob = result.blob;
             $('#new-pdf-size').textContent = formatFileSize(pdfBlob.size);
             $('#new-pdf-dimensions').textContent = `${Math.round(pageSize.width / MM_TO_POINTS)} x ${Math.round(pageSize.height / MM_TO_POINTS)} mm`;
@@ -1318,31 +1333,32 @@ function initImageToPdf() {
         return Math.min(1, Math.max(0.3, value));
     }
 
+    // Highest quality (then largest pixel size) whose PDF fits the target.
     async function createTargetImagePdf(pageSize, targetBytes, initialQuality) {
-        const maxPasses = targetBytes ? 7 : 1;
-        let bestResult = null;
+        const first = await buildImagePdf(pageSize, initialQuality, 1);
+        if (!targetBytes || first.blob.size <= targetBytes) return first;
+
         let scale = 1;
-        let quality = initialQuality;
-
-        for (let pass = 1; pass <= maxPasses; pass++) {
-            const result = await buildImagePdf(pageSize, quality, scale);
-            bestResult = chooseBetterImagePdfCandidate(bestResult, result, targetBytes);
-
-            if (!targetBytes || result.blob.size <= targetBytes) {
-                return result;
+        let smallest = first;
+        for (let round = 0; round < 5; round++) {
+            let lo = 0.4;
+            let hi = round === 0 ? initialQuality : 0.92;
+            const floor = await buildImagePdf(pageSize, lo, scale);
+            if (floor.blob.size < smallest.blob.size) smallest = floor;
+            if (floor.blob.size <= targetBytes) {
+                let best = floor;
+                for (let i = 0; i < 6 && hi - lo > 0.02; i++) {
+                    const quality = (lo + hi) / 2;
+                    const candidate = await buildImagePdf(pageSize, quality, scale);
+                    if (candidate.blob.size <= targetBytes) { best = candidate; lo = quality; } else { hi = quality; }
+                }
+                return best;
             }
-
-            const sizeRatio = Math.max(0.16, targetBytes / result.blob.size);
-            if (quality > 0.44) {
-                quality = Math.max(0.44, quality - (sizeRatio < 0.55 ? 0.16 : 0.1));
-                continue;
-            }
-
-            scale = Math.max(0.28, scale * Math.max(0.62, Math.sqrt(sizeRatio) * 0.96));
-            quality = 0.42;
+            // Even low quality is too big: use fewer pixels and search again.
+            scale *= Math.max(0.5, Math.min(0.85, Math.sqrt(targetBytes / floor.blob.size) * 1.05));
+            if (scale < 0.2) break;
         }
-
-        return bestResult;
+        return smallest;
     }
 
     function chooseBetterImagePdfCandidate(bestResult, candidate, targetBytes) {
@@ -1357,14 +1373,80 @@ function initImageToPdf() {
         return candidate.blob.size < bestResult.blob.size ? candidate : bestResult;
     }
 
-    async function buildImagePdf(pageSize, quality, scale) {
+    function isKeepQualityMode() {
+        const mode = $('#image-pdf-mode');
+        return !!mode && mode.value === 'original';
+    }
+
+    // EXIF orientation of a JPEG (1 = upright). Browsers rotate on display, PDFs do not.
+    function getJpegOrientation(bytes) {
+        const view = new DataView(bytes);
+        if (view.byteLength < 4 || view.getUint16(0) !== 0xFFD8) return 1;
+        let offset = 2;
+        while (offset + 4 < view.byteLength) {
+            const marker = view.getUint16(offset);
+            const length = view.getUint16(offset + 2);
+            if (marker === 0xFFE1 && view.getUint32(offset + 4) === 0x45786966) {
+                const tiff = offset + 10;
+                const little = view.getUint16(tiff) === 0x4949;
+                const ifd = tiff + view.getUint32(tiff + 4, little);
+                const count = view.getUint16(ifd, little);
+                for (let i = 0; i < count; i++) {
+                    const entry = ifd + 2 + i * 12;
+                    if (entry + 10 > view.byteLength) break;
+                    if (view.getUint16(entry, little) === 0x0112) return view.getUint16(entry + 8, little);
+                }
+                return 1;
+            }
+            if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA) break;
+            offset += 2 + length;
+        }
+        return 1;
+    }
+
+    // Put the image into the PDF without re-compressing it whenever the format allows.
+    async function embedOriginalImage(pdfDoc, item) {
+        const bytes = await item.file.arrayBuffer();
+        const type = (item.file.type || '').toLowerCase();
+        const ext = getFileExtension(item.file.name);
+        try {
+            if ((type === 'image/jpeg' || ext === 'jpg' || ext === 'jpeg') && getJpegOrientation(bytes) === 1) {
+                return await pdfDoc.embedJpg(bytes);
+            }
+            if (type === 'image/png' || ext === 'png') {
+                return await pdfDoc.embedPng(bytes);
+            }
+        } catch (error) {
+            // Unusual JPEG/PNG variants fall through to a near-lossless copy.
+        }
+        const photoLike = /jpe?g|webp|avif|heic/.test(type + ext);
+        if (photoLike) return pdfDoc.embedJpg(await getImageBytesForPdf(item.image, 0.97, 1));
+        return pdfDoc.embedPng(await getImagePngBytes(item.image));
+    }
+
+    async function getImagePngBytes(image) {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth || image.width;
+        canvas.height = image.naturalHeight || image.height;
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0);
+        const blob = await canvasToBlob(canvas, 'image/png');
+        canvas.width = 0;
+        canvas.height = 0;
+        return blob.arrayBuffer();
+    }
+
+    async function buildImagePdf(pageSize, quality, scale, keepOriginal) {
         const { PDFDocument } = window.PDFLib;
         const pdfDoc = await PDFDocument.create();
         for (const item of imageItems) {
             const page = pdfDoc.addPage([pageSize.width, pageSize.height]);
             const layout = getImagePdfLayout(pageSize, item.image);
-            const imageBytes = await getImageBytesForPdf(item.image, quality, scale);
-            const embeddedImage = await pdfDoc.embedJpg(imageBytes);
+            const embeddedImage = keepOriginal
+                ? await embedOriginalImage(pdfDoc, item)
+                : await pdfDoc.embedJpg(await getImageBytesForPdf(item.image, quality, scale));
 
             page.drawImage(embeddedImage, {
                 x: layout.x,
@@ -1378,7 +1460,8 @@ function initImageToPdf() {
         return {
             blob: new Blob([bytes], { type: 'application/pdf' }),
             quality,
-            scale
+            scale,
+            original: !!keepOriginal
         };
     }
 
@@ -1405,6 +1488,7 @@ function initImageToPdf() {
     }
 
     function buildImagePdfTargetStatus(result, targetBytes) {
+        if (result.original) return 'Full quality: your images were placed in the PDF without re-compressing.';
         const qualityText = `${Math.round(result.quality * 100)}% quality`;
         const scaleText = result.scale < 0.99 ? `, ${Math.round(result.scale * 100)}% pixels` : '';
 
@@ -1579,25 +1663,40 @@ function initPdfResizer() {
         try {
             const targetBytes = bytesFromTarget('#pdf-target-size-value', '#pdf-target-size-unit');
             const originalBytes = await originalPdf.arrayBuffer();
-            const rasterResult = await createRasterCompressedPdf(originalBytes, targetBytes, getCompressionSettings());
-            setProgress(96, 'Checking final PDF size...');
 
-            const structureBlob = await optimizePdfStructure(originalBytes);
-            const candidates = [rasterResult];
-            if (structureBlob) {
-                candidates.push({
-                    blob: structureBlob,
-                    method: 'structure',
-                    pages: rasterResult.pages,
-                    dpi: 0,
-                    quality: 1,
-                    attempts: rasterResult.attempts
-                });
+            // Already inside the limit: hand back the untouched file.
+            if (targetBytes && originalPdf.size <= targetBytes) {
+                resizedPdf = originalPdf;
+                downloadBtn.disabled = false;
+                $('#new-resize-pdf-size').textContent = formatFileSize(originalPdf.size);
+                $('#pdf-reduction').textContent = `Already under ${formatFileSize(targetBytes)}. This is your original file, unchanged.`;
+                downloadArea.classList.remove('hidden');
+                setProgress(100, 'No compression needed.');
+                showMessage(messageBox, 'success', `Your PDF is already under ${formatFileSize(targetBytes)}, so nothing was changed and full quality is kept.`);
+                return;
             }
 
-            const bestResult = candidates.reduce((best, candidate) => (
-                candidate.blob.size < best.blob.size ? candidate : best
-            ));
+            // Lossless clean-up first; keep it when it already fits.
+            setProgress(6, 'Trying lossless optimisation...');
+            const structureBlob = await optimizePdfStructure(originalBytes);
+            const structureFits = structureBlob && structureBlob.size < originalPdf.size && (!targetBytes || structureBlob.size <= targetBytes);
+            let bestResult;
+            if (structureFits && targetBytes) {
+                bestResult = { blob: structureBlob, method: 'structure', pages: 0, dpi: 0, quality: 1, attempts: 0 };
+            } else {
+                const rasterResult = await createRasterCompressedPdf(originalBytes, targetBytes, getCompressionSettings());
+                setProgress(96, 'Checking final PDF size...');
+                const candidates = [rasterResult];
+                if (structureBlob) {
+                    candidates.push({ blob: structureBlob, method: 'structure', pages: rasterResult.pages, dpi: 0, quality: 1, attempts: rasterResult.attempts });
+                }
+                // Prefer anything that fits the target with the best quality; the lossless copy wins ties.
+                const fitting = targetBytes ? candidates.filter((c) => c.blob.size <= targetBytes) : [];
+                const rank = (c) => (c.method === 'structure' ? 10 : (c.dpi || 0) * (c.quality || 0));
+                bestResult = fitting.length
+                    ? fitting.reduce((best, c) => (rank(c) > rank(best) ? c : best))
+                    : candidates.reduce((best, c) => (c.blob.size < best.blob.size ? c : best));
+            }
             const isReduced = bestResult.blob.size < originalPdf.size;
             const reduction = isReduced ? ((1 - bestResult.blob.size / originalPdf.size) * 100) : 0;
 
@@ -1643,7 +1742,7 @@ function initPdfResizer() {
 
     async function createRasterCompressedPdf(originalBytes, targetBytes, settings) {
         const attempts = [];
-        const maxAttempts = targetBytes ? 4 : 1;
+        const maxAttempts = targetBytes ? 7 : 1;
         let dpi = settings.dpi;
         let quality = settings.quality;
 
@@ -1662,16 +1761,30 @@ function initPdfResizer() {
             attempts.push(result);
 
             const targetReached = targetBytes && result.blob.size <= targetBytes;
-            const cannotReduceMore = dpi <= 72 && quality <= settings.minQuality;
-            if (!targetBytes || targetReached || cannotReduceMore) break;
+            const cannotReduceMore = dpi <= 60 && quality <= 0.32;
+            if (!targetBytes || cannotReduceMore) break;
+            if (targetReached) {
+                // Lots of room left on the first pass: try one sharper pass.
+                if (attempt === 1 && result.blob.size < targetBytes * 0.55 && (dpi < 220 || quality < 0.9)) {
+                    dpi = Math.min(220, Math.round(dpi * 1.3));
+                    quality = Math.min(0.92, Number((quality + 0.12).toFixed(2)));
+                    continue;
+                }
+                break;
+            }
+            if (attempts.some((a) => a.blob.size <= targetBytes)) break;
 
-            dpi = Math.max(72, Math.round(dpi * 0.82));
-            quality = Math.max(settings.minQuality, Number((quality - 0.12).toFixed(2)));
+            const ratio = targetBytes / result.blob.size;
+            // Lower quality to the level's floor first, then go below it only if the target still needs it.
+            const qualityFloor = quality > settings.minQuality ? settings.minQuality : 0.32;
+            dpi = Math.max(dpi > 72 ? 72 : 60, Math.round(dpi * (ratio < 0.5 ? 0.72 : 0.85)));
+            quality = Math.max(qualityFloor, Number((quality - (ratio < 0.5 ? 0.14 : 0.08)).toFixed(2)));
         }
 
-        const best = attempts.reduce((smallest, candidate) => (
-            candidate.blob.size < smallest.blob.size ? candidate : smallest
-        ));
+        const fitting = targetBytes ? attempts.filter((a) => a.blob.size <= targetBytes) : [];
+        const best = fitting.length
+            ? fitting.reduce((top, c) => ((c.dpi * c.quality) > (top.dpi * top.quality) ? c : top))
+            : attempts.reduce((smallest, candidate) => (candidate.blob.size < smallest.blob.size ? candidate : smallest));
 
         return {
             ...best,
@@ -1785,7 +1898,7 @@ function initPdfResizer() {
             : '';
 
         if (result.method === 'structure') {
-            return `${reductionText}. PDF structure optimized without rasterizing.${targetText}`;
+            return `${reductionText}. Lossless: text and images unchanged.${targetText}`;
         }
 
         return `${reductionText}. ${result.pages} page${result.pages === 1 ? '' : 's'}, ${result.dpi} DPI, ${Math.round(result.quality * 100)}% JPEG quality.${targetText}`;

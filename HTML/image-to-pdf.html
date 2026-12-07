@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Convert JPG, PNG and WEBP images into a single PDF for certificate and marksheet uploads. Set page size, margins and a KB target. Free, runs in your browser.">
     <meta name="twitter:image" content="https://govjobupdates.com/Assets/Home%20Page/Government%20Job%20Banner.webp">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image to PDF","url":"https://govjobupdates.com/HTML/image-to-pdf.html","description":"Convert JPG, PNG and WEBP images into a single PDF for certificate and marksheet uploads. Set page size, margins and a KB target. Free, runs in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"GovJobUpdates","url":"https://govjobupdates.com/"}}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I combine several photos into one PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose all the images together, arrange them with the up and down arrows, and press Create PDF. Each image becomes one page."}},{"@type":"Question","name":"How do I keep the PDF under 200 KB?","acceptedAnswer":{"@type":"Answer","text":"Set the target to 200 KB before creating the PDF. The tool lowers image quality only as much as needed."}},{"@type":"Question","name":"Are my documents uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is built inside your browser."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I combine several photos into one PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose all the images together, arrange them with the up and down arrows, and press Create PDF. Each image becomes one page."}},{"@type":"Question","name":"Will my photos lose quality in the PDF?","acceptedAnswer":{"@type":"Answer","text":"Not in Full quality mode. JPG and PNG files are placed in the PDF byte for byte, without re-compressing, so the PDF looks exactly like your photos. Other formats are copied at near-lossless quality."}},{"@type":"Question","name":"How do I keep the PDF under 200 KB?","acceptedAnswer":{"@type":"Answer","text":"Choose Fit a file size limit and set 200 KB. The tool starts at high quality and lowers it only as much as needed to fit."}},{"@type":"Question","name":"Are my documents uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is built inside your browser."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://govjobupdates.com/"},{"@type":"ListItem","position":2,"name":"Document tools","item":"https://govjobupdates.com/HTML/documents.html"},{"@type":"ListItem","position":3,"name":"Image to PDF","item":"https://govjobupdates.com/HTML/image-to-pdf.html"}]}</script>
     <link rel="icon" type="image/png" sizes="32x32" href="../Assets/Home%20Page/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../Assets/Home%20Page/favicon-16x16.png">
@@ -36,7 +36,7 @@
         <div class="dt-top">
             <div class="dt-crumbs" role="navigation" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="documents.html">Document tools</a><span aria-hidden="true">/</span><span aria-current="page">Image to PDF</span></div>
             <h1>Image to PDF</h1>
-            <p class="dt-lede">Put photos of your certificates, marksheets or ID into one PDF, in the order you want, at a size the portal accepts.</p>
+            <p class="dt-lede">Put photos of your certificates, marksheets or ID into one PDF, in the order you want. Full quality by default, or squeezed to the size the portal accepts.</p>
             <p class="dt-private"><i class="fas fa-lock" aria-hidden="true"></i> Runs in your browser. Your files are never uploaded to GovJobUpdates.</p>
         </div>
         <noscript><p class="dt-noscript">This tool needs JavaScript. Turn it on in your browser settings and reload the page.</p></noscript>
@@ -101,12 +101,19 @@
                         </div>
                         <div class="control-group checkbox-group">
                             <input type="checkbox" id="pdf-fit-page" checked>
-                            <label for="pdf-fit-page">Fit image to page</label>
+                            <label for="pdf-fit-page">Fill the page (inside the margin)</label>
                         </div>
-                        <div class="control-group">
-                            <label for="image-pdf-target-size-value">Target PDF Size</label>
+                        <div class="control-group control-group-wide">
+                            <label for="image-pdf-mode">Quality</label>
+                            <select id="image-pdf-mode">
+                                <option value="original" selected>Full quality (images are not re-compressed)</option>
+                                <option value="target">Fit a file size limit</option>
+                            </select>
+                        </div>
+                        <div class="control-group" data-image-pdf-target>
+                            <label for="image-pdf-target-size-value">Maximum PDF size</label>
                             <div class="input-group">
-                                <input type="number" id="image-pdf-target-size-value" min="10" value="100" inputmode="decimal">
+                                <input type="number" id="image-pdf-target-size-value" min="10" value="500" inputmode="decimal">
                                 <select id="image-pdf-target-size-unit" aria-label="Image to PDF target size unit">
                                     <option value="KB">KB</option>
                                     <option value="MB">MB</option>
@@ -121,9 +128,9 @@
                                 <button type="button" data-target-value="1" data-target-unit="MB">1 MB</button>
                             </div>
                         </div>
-                        <div class="control-group">
-                            <label for="image-pdf-quality">Image Quality <span id="image-pdf-quality-value">85%</span></label>
-                            <input type="range" id="image-pdf-quality" min="30" max="100" value="85">
+                        <div class="control-group" data-image-pdf-target>
+                            <label for="image-pdf-quality">Starting quality <span id="image-pdf-quality-value">92%</span></label>
+                            <input type="range" id="image-pdf-quality" min="30" max="100" value="92">
                         </div>
                     </div>
                 </div>
@@ -153,12 +160,12 @@
         </div>
         <section class="dt-sec" aria-labelledby="how-title">
             <h2 id="how-title">How to use it</h2>
-            <ol class="dt-steps"><li><h3>Choose the images</h3><p>Select one or more photos or scans. Use the arrows to put the pages in order.</p></li><li><h3>Set the page</h3><p>A4 portrait suits most documents. Keep <em>Fit image to page</em> on so nothing is cut off.</p></li><li><h3>Create the PDF</h3><p>Set the size limit and press <em>Create PDF</em>. Open the downloaded file once to check every page is readable.</p></li></ol>
+            <ol class="dt-steps"><li><h3>Choose the images</h3><p>Select one or more photos or scans. Use the arrows to put the pages in order.</p></li><li><h3>Set the page</h3><p>A4 portrait suits most documents. Keep <em>Fit image to page</em> on so nothing is cut off.</p></li><li><h3>Create the PDF</h3><p>Keep <em>Full quality</em> to place your images exactly as they are, or choose <em>Fit a file size limit</em> when the portal sets a maximum. Then press <em>Create PDF</em>.</p></li></ol>
         </section>
         
         <section class="dt-sec" aria-labelledby="faq-title">
             <h2 id="faq-title">Questions</h2>
-            <div class="dt-faq"><details><summary>How do I combine several photos into one PDF?</summary><p>Choose all the images together, arrange them with the up and down arrows, and press Create PDF. Each image becomes one page.</p></details><details><summary>How do I keep the PDF under 200 KB?</summary><p>Set the target to 200 KB before creating the PDF. The tool lowers image quality only as much as needed.</p></details><details><summary>Are my documents uploaded?</summary><p>No. The PDF is built inside your browser.</p></details></div>
+            <div class="dt-faq"><details><summary>How do I combine several photos into one PDF?</summary><p>Choose all the images together, arrange them with the up and down arrows, and press Create PDF. Each image becomes one page.</p></details><details><summary>Will my photos lose quality in the PDF?</summary><p>Not in Full quality mode. JPG and PNG files are placed in the PDF byte for byte, without re-compressing, so the PDF looks exactly like your photos. Other formats are copied at near-lossless quality.</p></details><details><summary>How do I keep the PDF under 200 KB?</summary><p>Choose <em>Fit a file size limit</em> and set 200 KB. The tool starts at high quality and lowers it only as much as needed to fit.</p></details><details><summary>Are my documents uploaded?</summary><p>No. The PDF is built inside your browser.</p></details></div>
         </section>
         <section class="dt-sec" aria-labelledby="more-title">
             <h2 id="more-title">Other document tools</h2>
