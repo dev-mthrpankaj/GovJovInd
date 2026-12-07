@@ -78,14 +78,7 @@ for (const {group,fallback,rows} of listingRows) {
   }
 }
 add({title:'My Dashboard and Performance Analysis',url:'HTML/dashboard.html',category:'Tools',description:'Sign in to review your quiz performance and preparation progress.',keywords:'accuracy score history analytics dashboard डैशबोर्ड'});
-// Add published local quiz titles without reading their question banks.
-const context = vm.createContext({window:{location:{href:'https://govjobupdates.com/'}},document:{currentScript:{src:'https://govjobupdates.com/JS/quiz-registry.js'}},URL,console});
-vm.runInContext(fs.readFileSync(path.join(root,'JS/quiz-registry.js'),'utf8'), context, {timeout:2000});
-for (const file of fs.readdirSync(path.join(root,'JS/quiz-registry-data')).filter(n=>n.endsWith('.js')).sort()) vm.runInContext(fs.readFileSync(path.join(root,'JS/quiz-registry-data',file),'utf8'),context,{timeout:2000});
-for (const q of context.window.GJU_QUIZZES.quizzes) {
-  if (!fs.existsSync(path.join(root,'JS',q.path))) continue;
-  add({title:q.title,url:`HTML/quiz-attempt.html?quiz=${encodeURIComponent(q.id)}`,category:'Quizzes',description:decode(q.description).slice(0,260),keywords:[q.subject,...(q.tags||[])].join(' ')});
-}
+// Quizzes are published from the admin and listed on the quiz pages, which are indexed above.
 // Tool names and Hindi aliases lead to the document workspace.
 const documents = records.get('HTML/documents.html|Tools');
 if (documents) documents.keywords += ' photo signature image resizer image to pdf converter pdf compressor merger page manager दस्तावेज फोटो';
