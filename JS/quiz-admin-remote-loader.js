@@ -162,7 +162,7 @@
             durationMinutes,
             totalQuestions,
             marksPerQuestion: Number(item.marksPerQuestion || item.marks_per_question) || 1,
-            negativeMarks: Number(item.negativeMarks || item.negative_marks) || 0.25,
+            negativeMarks: firstNumber([item.negativeMarks, item.negative_marks], 0.25),
             difficulty: item.difficulty || "Mixed",
             tags: Array.isArray(item.tags) ? item.tags : ["GovJobUpdates", "Practice", "Admin Published"],
             path: forceHttpsUrl(appendCacheBust(remoteFileUrl, version)),
@@ -264,7 +264,7 @@
             durationMinutes: toPositiveInt(adminData.durationMinutes || adminData.duration_minutes || meta.durationMinutes, 30),
             totalQuestions: convertedQuestions.length || meta.totalQuestions,
             marksPerQuestion: Number(adminData.marksPerQuestion || adminData.marks_per_question || meta.marksPerQuestion) || 1,
-            negativeMarks: Number(adminData.negativeMarks || adminData.negative_marks || meta.negativeMarks) || 0.25,
+            negativeMarks: firstNumber([adminData.negativeMarks, adminData.negative_marks, meta.negativeMarks], 0.25),
             difficulty: adminData.difficulty || meta.difficulty || "Mixed",
             tags: Array.isArray(adminData.tags) ? adminData.tags : meta.tags,
             source: "admin-quiz-manager",
@@ -366,7 +366,7 @@
             explanationImage: normalizeMedia(question.explanation?.image || question.explanationImage || question.explanation_image || question.solutionImage, `Question ${number} explanation image`),
             explanationImageAlt: question.explanation?.alt || question.explanationImageAlt || `Question ${number} explanation image`,
             marks: Number(question.marks || meta.marksPerQuestion) || 1,
-            negativeMarks: Number(question.negativeMarks || question.negative_marks || meta.negativeMarks) || 0.25
+            negativeMarks: firstNumber([question.negativeMarks, question.negative_marks, meta.negativeMarks], 0.25)
         };
     }
 
@@ -538,6 +538,16 @@
         if (!normalizedVersion) return url;
         const separator = url.includes("?") ? "&" : "?";
         return `${url}${separator}v=${encodeURIComponent(normalizedVersion)}`;
+    }
+
+    // First usable number in the list. Unlike `a || b`, a real 0 (no negative marking) counts.
+    function firstNumber(values, fallback) {
+        for (const value of values) {
+            if (value === null || value === undefined || value === "") continue;
+            const number = Number(value);
+            if (Number.isFinite(number)) return number;
+        }
+        return fallback;
     }
 
     function toPositiveInt(value, fallback) {
