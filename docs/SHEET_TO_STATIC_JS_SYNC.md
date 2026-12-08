@@ -238,14 +238,3 @@ Then check:
 ```bash
 git diff JS/jobs-data.js JS/admitcard-data.js JS/answerkey-data.js JS/results-data.js
 ```
-
-## Recommended final speed step
-
-After the workflow successfully updates the static JS data files, public listing pages can remove live Google Sheet script loading:
-
-```html
-<script src="../JS/google-sheet-updates-config.js"></script>
-<script src="../JS/google-sheet-updates.js"></script>
-```
-
-Keep them only if live fallback is still needed.

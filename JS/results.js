@@ -91,10 +91,6 @@
         return date;
     }
 
-    function dayDiff(fromDate, toDate) {
-        return Math.ceil((toDate - fromDate) / 86400000);
-    }
-
     function getText(value, fallback = "Not specified") {
         if (value === undefined || value === null || String(value).trim() === "") return fallback;
         return String(value).trim();
@@ -139,12 +135,6 @@
         }[character]));
     }
 
-    function formatDate(value) {
-        const date = parseDate(value);
-        if (!date) return "Not specified";
-        return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-    }
-
     function getInlineAdFrequency() {
         const configuredFrequency = Number(window.ADS_CONFIG && window.ADS_CONFIG.inlineFrequency);
         return Number.isFinite(configuredFrequency) && configuredFrequency > 0 ? configuredFrequency : 6;
@@ -187,13 +177,6 @@
 
     function isNew(item) {
         return window.GJUListing.isNew("result", item, window.GJUListing.todayLocal());
-    }
-
-    function statusLabel(status) {
-        return {
-            "released": "Released",
-            "upcoming": "Upcoming"
-        }[status] || "Released";
     }
 
     function populateSelect(select, values) {
@@ -296,16 +279,6 @@
     function getDetailPage(item) {
         if (!item || !item.id) return "";
         return normalizeDetailPage(item.detailPage);
-    }
-
-    function renderBadges(item) {
-        const status = getStatus(item);
-        const badges = [
-            `<span class="record-badge badge-${status}">${statusLabel(status)}</span>`,
-            `<span class="record-badge badge-category">${escapeHtml(item.department || item.category)}</span>`
-        ];
-        if (isNew(item)) badges.push('<span class="record-badge badge-new">New</span>');
-        return badges.join("");
     }
 
     // Rows come from JS/listing-rows.js, the same file that writes the static rows into the HTML.

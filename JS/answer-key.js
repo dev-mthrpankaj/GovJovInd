@@ -78,10 +78,6 @@
         return date;
     }
 
-    function dayDiff(fromDate, toDate) {
-        return Math.ceil((toDate - fromDate) / 86400000);
-    }
-
     function getText(value, fallback = "Not specified") {
         if (value === undefined || value === null || String(value).trim() === "") return fallback;
         return String(value).trim();
@@ -226,14 +222,6 @@
         return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
     }
 
-    function statusLabel(status) {
-        return {
-            "available": "Available",
-            "upcoming": "Upcoming",
-            "objection-closed": "Objection Closed"
-        }[status] || "Available";
-    }
-
     function populateSelect(select, values) {
         if (!select) return;
         const firstOption = select.options[0] ? select.options[0].outerHTML : "";
@@ -343,16 +331,6 @@
     function getDetailPage(item) {
         if (!item || !item.id) return "";
         return detailPageOverrides[item.id] || normalizeDetailPage(item.detailPage);
-    }
-
-    function renderBadges(item) {
-        const status = getStatus(item);
-        const badges = [
-            `<span class="record-badge badge-${status}">${statusLabel(status)}</span>`,
-            `<span class="record-badge badge-category">${escapeHtml(item.department || item.category)}</span>`
-        ];
-        if (isNew(item)) badges.push('<span class="record-badge badge-new">New</span>');
-        return badges.join("");
     }
 
     // Rows come from JS/listing-rows.js, the same file that writes the static rows into the HTML.

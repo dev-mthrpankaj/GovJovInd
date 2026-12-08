@@ -1037,10 +1037,6 @@ document.querySelectorAll('.ticker-wrap').forEach((ticker) => {
     document.head.appendChild(style);
   }
 
-  function getPageName() {
-    return decodeURIComponent(window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  }
-
   function isQuizExamMode() {
     const examView = document.getElementById('examView');
     return document.body.classList.contains('gju-quiz-exam-mode') || document.body.classList.contains('quiz-exam-active') || Boolean(examView && !examView.classList.contains('hidden'));

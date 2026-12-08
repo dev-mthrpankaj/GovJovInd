@@ -1393,15 +1393,6 @@
         liveSummary?.classList.toggle("is-warning", warning);
     }
 
-    function scheduleMarksCalculation() {
-        if (state.marksFrame && window.cancelAnimationFrame) window.cancelAnimationFrame(state.marksFrame);
-        if (!window.requestAnimationFrame) {
-            calculateMarks();
-            return;
-        }
-        state.marksFrame = window.requestAnimationFrame(calculateMarks);
-    }
-
     function handleSubmit(event) {
         event.preventDefault();
         calculateMarks();
@@ -2094,34 +2085,6 @@
         setText("resultNote", "No matching record found for the selected exam, roll number, and DOB.");
     }
 
-    function renderResult(data, payload) {
-        const total = Number(data.totalSubmissions || data.total || 0);
-        const marks = data.rawMarks ?? data.marks;
-        const normalizedMarks = calculateNormalizedMarks(data, payload, marks);
-        setText("resultExpectedMarks", marks !== undefined && marks !== null && marks !== "" ? formatMarks(marks) : "Pending");
-        setText("resultNormalizedMarks", normalizedMarks !== null ? formatMarks(normalizedMarks) : "Pending");
-        setText("resultPercentile", formatPercentile(data.percentile));
-        setText("overallRank", formatRank(data.overallRank));
-        setText("categoryRank", formatRank(data.categoryRank));
-        setText("stateRank", formatRank(data.stateRank));
-        setText("shiftRank", formatRank(data.shiftRank));
-        setText("genderRank", formatRank(data.genderRank));
-        setText("genderCategoryRank", formatRank(data.genderCategoryRank));
-        setText("genderStateRank", formatRank(data.genderStateRank));
-        setText("genderShiftRank", formatRank(data.genderShiftRank));
-        setText("averageMarks", formatOptionalMarks(data.averageMarks));
-        setText("averageShiftMarks", formatOptionalMarks(data.averageShiftMarks));
-        setText("categoryAverageMarks", formatOptionalMarks(data.categoryAverageMarks));
-        setText("totalSubmissions", total ? String(total) : "0");
-        setText("accuracyIndicator", data.accuracyIndicator || getAccuracyIndicator(total));
-        setText("lastUpdated", formatDateTime(data.lastUpdated));
-        renderSubjectAnalysis(data.subjectAnalysis || []);
-        updateShareResult(data, payload, normalizedMarks);
-        setText("resultNote", data.rankBasis === "normalized"
-            ? "Rank and percentile are based on normalised marks for the selected exam."
-            : "Rank and percentile are based on submitted raw marks for the selected exam.");
-    }
-
     function updateShareResult(data = null, payload = null, normalizedMarks = null) {
         const percentile = data ? formatPercentile(data.percentile) : "pending";
         const examName = payload?.examName || getSelectedExam()?.examName || "my exam";
@@ -2168,16 +2131,6 @@
         return scoringTotal > 0 ? scoringTotal : getExamNumber(exam, "totalQuestions");
     }
 
-    function getAccuracyIndicator(totalSubmissions) {
-        if (totalSubmissions >= 1000) return "High";
-        if (totalSubmissions >= 100) return "Medium";
-        return "Low";
-    }
-
-    function formatRank(value) {
-        return value ? `#${value}` : "Pending";
-    }
-
     function formatPercentile(value) {
         if (value === undefined || value === null || value === "") return "Pending";
         const number = Number(value);
@@ -2205,13 +2158,6 @@
                 <td data-label="Accuracy">${formatPercentile(subject.accuracy)}</td>
             </tr>
         `).join("");
-    }
-
-    function formatDateTime(value) {
-        if (!value) return "Just now";
-        const date = new Date(value);
-        if (Number.isNaN(date.getTime())) return String(value);
-        return date.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
     }
 
     function setSelectedExam(exam, options = {}) {
@@ -2446,10 +2392,6 @@
         const digits = String(value || "").replace(/\D/g, "");
         if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
         return digits;
-    }
-
-    function normalizeDob(value) {
-        return String(value || "").trim();
     }
 
     function setValue(id, value) {

@@ -312,13 +312,6 @@ function parsePageRange(rangeText, pageCount) {
     return pages;
 }
 
-function getPdfLibraryStatus() {
-    const missing = [];
-    if (!window.PDFLib || !window.PDFLib.PDFDocument) missing.push('PDF builder');
-    if (!window.pdfjsLib) missing.push('PDF renderer');
-    return missing;
-}
-
 function showPdfLibraryWarnings() {
     const hasBuilder = !!(window.PDFLib && window.PDFLib.PDFDocument);
     const hasRenderer = !!window.pdfjsLib;
@@ -1359,18 +1352,6 @@ function initImageToPdf() {
             if (scale < 0.2) break;
         }
         return smallest;
-    }
-
-    function chooseBetterImagePdfCandidate(bestResult, candidate, targetBytes) {
-        if (!bestResult) return candidate;
-        if (!targetBytes) return candidate;
-
-        const candidateIsUnderTarget = candidate.blob.size <= targetBytes;
-        const bestIsUnderTarget = bestResult.blob.size <= targetBytes;
-
-        if (candidateIsUnderTarget && !bestIsUnderTarget) return candidate;
-        if (candidateIsUnderTarget && bestIsUnderTarget) return bestResult;
-        return candidate.blob.size < bestResult.blob.size ? candidate : bestResult;
     }
 
     function isKeepQualityMode() {

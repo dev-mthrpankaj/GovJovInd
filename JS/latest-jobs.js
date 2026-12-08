@@ -129,16 +129,6 @@
         }[character]));
     }
 
-    function formatDate(value) {
-        const date = parseDate(value);
-        if (!date) return "Not specified";
-        return date.toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-        });
-    }
-
     function getInlineAdFrequency() {
         const configuredFrequency = Number(window.ADS_CONFIG && window.ADS_CONFIG.inlineFrequency);
         return Number.isFinite(configuredFrequency) && configuredFrequency > 0 ? configuredFrequency : 6;
@@ -324,18 +314,6 @@
 
             return (parseDate(second.updatedAt) || new Date(0)) - (parseDate(first.updatedAt) || new Date(0));
         });
-    }
-
-    function renderBadges(job) {
-        const status = getJobStatus(job);
-        const badges = [
-            `<span class="job-badge badge-${status}">${status.charAt(0).toUpperCase()}${status.slice(1)}</span>`,
-            `<span class="job-badge badge-category">${escapeHtml(job.category || job.department)}</span>`
-        ];
-
-        if (isNewJob(job)) badges.push('<span class="job-badge badge-new">New</span>');
-        if (isLastDateSoon(job)) badges.push('<span class="job-badge badge-soon">Last Date Soon</span>');
-        return badges.join("");
     }
 
     // Rows come from JS/listing-rows.js, the same file that writes the static rows into the HTML.
