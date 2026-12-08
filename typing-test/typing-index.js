@@ -24,57 +24,8 @@
   };
 
 
-  function syncLandingTrustCopy() {
-    const benefits = document.querySelector(".typing-benefits");
-    const first = benefits?.querySelector("span");
-    if (first) first.textContent = "No login needed for practice";
-  }
-
   function normalize(value) {
     return String(value || "").trim().toLowerCase();
-  }
-
-  function enhanceCards() {
-    cards.forEach((card) => {
-      if (card.dataset.typingEnhanced === "true") return;
-      const category = card.dataset.typingCategory || "general";
-      const title = card.querySelector("h3, h2")?.textContent?.trim() || "Typing Test";
-      const link = card.querySelector("a");
-      const logo = card.querySelector(".gju-typing-exam-logo");
-      const href = link?.getAttribute("href") || "#";
-      const iconClass = logo?.querySelector("i")?.className || "fas fa-keyboard";
-      const logoClass = Array.from(logo?.classList || []).filter((className) => className !== "gju-typing-exam-logo").join(" ");
-      const language = getLanguageMeta(title, category);
-      const label = categoryLabels[category] || "Typing";
-      const description = categoryDescriptions[category] || categoryDescriptions.general;
-
-      card.dataset.typingEnhanced = "true";
-      card.innerHTML = `
-        <div class="gju-typing-quiz-card-head">
-          <span class="gju-typing-card-kicker">${escapeHtml(label)}</span>
-          <div class="gju-typing-card-title-row">
-            <div class="gju-typing-exam-logo ${escapeHtml(logoClass)}"><i class="${escapeHtml(iconClass)}" aria-hidden="true"></i></div>
-            <h3>${escapeHtml(title)}</h3>
-          </div>
-          <p>${escapeHtml(description)}</p>
-          <div class="gju-typing-set-meta">
-            <span class="gju-typing-meta-pill">${escapeHtml(language)}</span>
-            <span class="gju-typing-meta-pill">Passage wise</span>
-            <span class="gju-typing-meta-pill">Timed test</span>
-          </div>
-        </div>
-        <div class="gju-typing-card-foot">
-          <a href="${escapeHtml(href)}"><i class="fas fa-play" aria-hidden="true"></i> Start Practice</a>
-        </div>
-      `;
-    });
-  }
-
-  function getLanguageMeta(title, category) {
-    const value = normalize(title);
-    if (value.includes("hindi")) return "Hindi";
-    if (value.includes("english") || value.includes("dest")) return "English";
-    return category === "general" ? "Typing" : "Hindi + English";
   }
 
   function syncCards() {
@@ -125,15 +76,6 @@
   searchInput?.addEventListener("input", syncCards);
   syncCards();
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char]));
-  }
 })();
 
 // Adcash Display - typing category pages

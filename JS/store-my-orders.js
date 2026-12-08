@@ -73,7 +73,6 @@ function renderTimeline(history) {
 }
 
 function pendingRequest(order, type){return (Array.isArray(order.requests)?order.requests:[]).find(r=>r.type===type&&r.status==='pending')||null}
-function latestRequest(order,type){return (Array.isArray(order.requests)?order.requests:[]).find(r=>r.type===type)||null}
 function requestButton(order,index){
   const st=clean(order.order_status).toLowerCase();
   const cancel=pendingRequest(order,'cancel'), ret=pendingRequest(order,'return');

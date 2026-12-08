@@ -227,7 +227,7 @@ const typingPages = fs
   .sort((a, b) => a.name.localeCompare(b.name));
 blocks.typing = typingPages.map((p) => `<li><a href="typing-test/${p.f}">${esc(p.name)}</a></li>`).join("\n");
 
-// Ticker: same picks as JS/home-ticker.js (4 per type), written as plain links so it shows
+// Ticker: 4 picks per type, written as plain links so it shows
 // instantly, works without JavaScript and needs none of the large data files on the homepage.
 const CLOSED = new Set(["closed", "expired", "ended", "inactive"]);
 const SKIP = new Set(["upcoming", "closed", "expired", "ended", "inactive", "not available"]);
