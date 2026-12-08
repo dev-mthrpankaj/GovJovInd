@@ -4,6 +4,32 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0227-20261208104726-fd6a609b",
+        "title": "SKAU Non Teaching Post Recruitment 2026 Result",
+        "organization": "Shri Krishna Ayush University (SKAU) Kurukshetra, Haryana",
+        "department": "SKAU",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-08",
+        "status": "released",
+        "tags": [
+            "SKAU Non Teaching",
+            "Staff Nurse",
+            "Ayurvedic Pharmacist",
+            "Clerk",
+            "SKAU Recruitment 2026",
+            "Haryana Government Job",
+            "SKAU Clerk Admit Card"
+        ],
+        "resultLink": "https://skau.eapplynow.com/PDFs/DV/01_WT_List_SN.pdf",
+        "detailPage": "../jobs/skau-non-teaching-2026.html",
+        "updatedAt": "2026-12-08",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0225-20261206092110-9c0ac99c",
         "title": "Chandigarh GMCH Various Post Recruitment 2026 Result",
         "organization": "Government Medical College & Hospital, Chandigarh",
