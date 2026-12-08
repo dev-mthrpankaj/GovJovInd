@@ -134,7 +134,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "186",
         "startDate": "2026-12-08",
         "lastDate": "2027-01-07",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "UKSSSC Draughtsman & Other Post 2026",
             "UKSSSC Draughtsman & Other Post 2026 Online Form",
@@ -164,7 +164,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "1694",
         "startDate": "2026-12-08",
         "lastDate": "2026-12-30",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "UKSSSC Constable Various Post 2026",
             "UKSSSC Constable Various Post 2026 Online Form",
