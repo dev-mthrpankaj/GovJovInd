@@ -4,6 +4,62 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0115-20261208092606-87ec504f",
+        "title": "IIM CAT 2026 Admit Card Released – Download Hall Ticket Answer Key",
+        "organization": "Indian Institutes of Management (IIMs)",
+        "department": "IIMS",
+        "category": "Central Government",
+        "year": "2026",
+        "examDate": "2026-11-29",
+        "examEndDate": "",
+        "releaseDate": "2026-12-03",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "IIM CAT 2026",
+            "CAT Admit Card",
+            "Common Admission Test",
+            "MBA Entrance Exam",
+            "IIM Admission 2026"
+        ],
+        "downloadLink": "https://cdn.digialm.com/EForms/configuredHtml/32842/101262/login.html",
+        "objectionLink": "",
+        "detailPage": "../jobs/iim-cat-2026.html",
+        "updatedAt": "2026-12-08",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "answerkey-sheet-0116-20261208093855-64a21286",
+        "title": "Rajasthan RPSC RAS State & Subordinate Services Exam 2026 Answer Key",
+        "organization": "Rajasthan Public Service Commission (RPSC)",
+        "department": "RPSC",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-12-06",
+        "examEndDate": "",
+        "releaseDate": "2026-12-06",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "Rajasthan RPSC RAS 2026",
+            "RPSC RAS Pre Admit Card 2026",
+            "RPSC State Service Exam",
+            "Rajasthan Government Jobs",
+            "RPSC 607 Posts"
+        ],
+        "downloadLink": "https://rpsc.rajasthan.gov.in/Static/PreviousQuestionPaper/2D0E8EFA-D5E1-485E-BF68-094C883E46C7.pdf",
+        "objectionLink": "",
+        "detailPage": "../jobs/rajasthan-rpsc-ras-2026.html",
+        "updatedAt": "2026-12-08",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0111-20261207212758-ff848f2c",
         "title": "Supreme Court of India Junior Court Assistant (JCA) 2026 Answer Key",
         "organization": "Supreme Court of India",
