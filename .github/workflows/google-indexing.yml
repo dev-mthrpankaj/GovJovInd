@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: google-indexing-main
@@ -24,8 +25,6 @@ concurrency:
 jobs:
   submit:
     runs-on: ubuntu-latest
-    env:
-      GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
 
     steps:
       - name: Checkout repository
@@ -38,7 +37,21 @@ jobs:
         with:
           node-version: '20'
 
+      # No key file: GitHub proves it is this repository, and Google lets it
+      # act as indexing-bot (Workload Identity Federation, project gsc-api).
+      - name: Sign in to Google
+        id: google
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/633975979968/locations/global/workloadIdentityPools/github/providers/govjovind
+          service_account: indexing-bot@gsc-api-516310.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/indexing
+          create_credentials_file: false
+
       - name: Send new or changed job pages to Google
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
         run: node scripts/google-indexing-submit.js
 
       # Save what was sent so the same page is not sent again. Merge with the

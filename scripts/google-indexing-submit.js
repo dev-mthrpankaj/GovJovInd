@@ -6,8 +6,10 @@
  * for JobPosting pages only. A page is sent again only when its JobPosting
  * changes; data/google-indexing-state.json remembers what was sent.
  *
- * Needs the GOOGLE_INDEXING_KEY secret (the service account JSON key).
- * Without it the script exits quietly.
+ * Needs a Google access token in GOOGLE_ACCESS_TOKEN. The workflow gets one
+ * through Workload Identity Federation, so no key file is stored anywhere.
+ * GOOGLE_INDEXING_KEY (a service account JSON key) also works. With neither,
+ * the script exits quietly.
  *
  *   node scripts/google-indexing-submit.js            send new or changed pages
  *   node scripts/google-indexing-submit.js --dry-run  list them, send nothing
@@ -75,12 +77,14 @@ async function main() {
   if (!due.length) return;
   if (dryRun) { due.forEach((p) => console.log(`  ${p.url}`)); return; }
 
-  const raw = process.env.GOOGLE_INDEXING_KEY;
-  if (!raw) { console.log("GOOGLE_INDEXING_KEY is not set; nothing sent."); return; }
-  let key;
-  try { key = JSON.parse(raw); } catch { throw new Error("GOOGLE_INDEXING_KEY is not valid JSON. Paste the whole key file."); }
-
-  const token = await accessToken(key);
+  let token = process.env.GOOGLE_ACCESS_TOKEN;
+  if (!token) {
+    const raw = process.env.GOOGLE_INDEXING_KEY;
+    if (!raw) { console.log("No Google credentials; nothing sent."); return; }
+    let key;
+    try { key = JSON.parse(raw); } catch { throw new Error("GOOGLE_INDEXING_KEY is not valid JSON. Paste the whole key file."); }
+    token = await accessToken(key);
+  }
   let sent = 0;
   for (const page of due.slice(0, DAILY_LIMIT)) {
     const res = await fetch("https://indexing.googleapis.com/v3/urlNotifications:publish", {
