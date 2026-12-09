@@ -282,22 +282,35 @@ function buildSchemaJobLocation(location) {
   return places.length === 1 ? places[0] : places;
 }
 
+// Reads pay amounts from text like "Pay Level 10 (Rs.56,100 - Rs.1,77,500)".
+// Only money counts: a number after Rs/₹/INR, the other end of such a range
+// ("Rs.5,200-20,200"), or a number written with commas. Pay levels, CPC
+// numbers, years and "Grade Pay" are left out. Returns undefined when no
+// amount is found, so Google gets no salary rather than a wrong one.
 function buildSchemaBaseSalary(salary) {
   const text = String(salary || '');
-  const matches = [...text.matchAll(/\d[\d,]*/g)]
-    .map((m) => Number(m[0].replace(/,/g, '')))
-    .filter(Number.isFinite);
-  if (!matches.length) return undefined;
-  const value = {
-    '@type': 'QuantitativeValue',
-    unitText: /year|annual|annum|p\.a\./i.test(text) ? 'YEAR' : 'MONTH',
-  };
-  if (matches.length >= 2) {
-    value.minValue = Math.min(matches[0], matches[1]);
-    value.maxValue = Math.max(matches[0], matches[1]);
-  } else {
-    value.value = matches[0];
+  const unitText = /per\s*day|daily/i.test(text) ? 'DAY' : /year|annual|annum|p\.a\./i.test(text) ? 'YEAR' : 'MONTH';
+  const amounts = [];
+  let lastEnd = -1;
+  for (const m of text.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
+    const before = text.slice(Math.max(0, m.index - 16), m.index);
+    const after = text.slice(m.index + m[0].length, m.index + m[0].length + 8);
+    const value = Number(m[0].replace(/,/g, ''));
+    const currency = /(?:rs\.?|₹|inr)\s*$/i.test(before);
+    const rangeEnd = lastEnd >= 0 && /^\s*(?:-|–|—|to)\s*(?:rs\.?|₹|inr)?\s*$/i.test(text.slice(lastEnd, m.index));
+    const isMoney = (currency || rangeEnd || (m[0].includes(',') && value >= 1000)) &&
+      !/grade\s*pay\s*(?:rs\.?|₹)?\s*$|\bgp\s*(?:rs\.?|₹)?\s*$/i.test(before) &&
+      !/^\s*(?:lakh|lac|crore)/i.test(after) &&
+      Number.isFinite(value) && (value >= 1000 || (unitText === 'DAY' && value > 0));
+    if (isMoney) { amounts.push(value); lastEnd = m.index + m[0].length; }
+    else lastEnd = -1;
   }
+  if (!amounts.length) return undefined;
+  const value = { '@type': 'QuantitativeValue', unitText };
+  const min = Math.min(...amounts);
+  const max = Math.max(...amounts);
+  if (min === max) value.value = min;
+  else { value.minValue = min; value.maxValue = max; }
   return { '@type': 'MonetaryAmount', currency: 'INR', value };
 }
 
