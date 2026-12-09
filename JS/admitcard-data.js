@@ -117,7 +117,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-08",
         "examEndDate": "",
         "releaseDate": "2026-12-05",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "RPSC School Lecturer",
             "Special Education 2026",

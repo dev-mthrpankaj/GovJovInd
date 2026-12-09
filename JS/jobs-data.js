@@ -254,7 +254,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "177",
         "startDate": "2026-12-09",
         "lastDate": "2027-01-08",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "National Seeds NSCL Various Post 2026",
             "National Seeds NSCL Various Post 2026 Online Form",
