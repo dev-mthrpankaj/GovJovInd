@@ -1,0 +1,66 @@
+name: Google Indexing API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'jobs/**/*.html'
+  # Pages changed by the hydrate bot do not start a push run, so follow it too.
+  workflow_run:
+    workflows: ['Hydrate Job Static Fallbacks']
+    types: [completed]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-indexing-main
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_INDEXING_KEY: ${{ secrets.GOOGLE_INDEXING_KEY }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Send new or changed job pages to Google
+        run: node scripts/google-indexing-submit.js
+
+      # Save what was sent so the same page is not sent again. Merge with the
+      # newest main so a push that landed meanwhile is not lost.
+      - name: Save sent list
+        run: |
+          [ -f data/google-indexing-state.json ] || exit 0
+          cp data/google-indexing-state.json /tmp/sent.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            node -e '
+              const fs = require("fs"), p = "data/google-indexing-state.json";
+              let cur = {}; try { cur = JSON.parse(fs.readFileSync(p, "utf8")); } catch {}
+              fs.writeFileSync(p, JSON.stringify({ ...cur, ...JSON.parse(fs.readFileSync("/tmp/sent.json", "utf8")) }, null, 2) + "\n");
+            '
+            git add data/google-indexing-state.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Record pages sent to Google Indexing API"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
