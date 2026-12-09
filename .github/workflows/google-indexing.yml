@@ -1,0 +1,79 @@
+name: Google Indexing API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'jobs/**/*.html'
+  # Pages changed by the hydrate bot do not start a push run, so follow it too.
+  workflow_run:
+    workflows: ['Hydrate Job Static Fallbacks']
+    types: [completed]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: google-indexing-main
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # No key file: GitHub proves it is this repository, and Google lets it
+      # act as mcp-gsc (Workload Identity Federation, project gsc-api).
+      - name: Sign in to Google
+        id: google
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/633975979968/locations/global/workloadIdentityPools/github/providers/govjovind
+          service_account: mcp-gsc@gsc-api-516310.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/indexing
+          create_credentials_file: false
+
+      - name: Send new or changed job pages to Google
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: node scripts/google-indexing-submit.js
+
+      # Save what was sent so the same page is not sent again. Merge with the
+      # newest main so a push that landed meanwhile is not lost.
+      - name: Save sent list
+        run: |
+          [ -f data/google-indexing-state.json ] || exit 0
+          cp data/google-indexing-state.json /tmp/sent.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            node -e '
+              const fs = require("fs"), p = "data/google-indexing-state.json";
+              let cur = {}; try { cur = JSON.parse(fs.readFileSync(p, "utf8")); } catch {}
+              fs.writeFileSync(p, JSON.stringify({ ...cur, ...JSON.parse(fs.readFileSync("/tmp/sent.json", "utf8")) }, null, 2) + "\n");
+            '
+            git add data/google-indexing-state.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Record pages sent to Google Indexing API"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
