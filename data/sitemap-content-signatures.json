@@ -2,15 +2,15 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "c7f3f13aa811853e30a4f7f86ec12eaef444eda06ed957ee1ddcc394dae4faad",
-      "lastmod": "2026-12-08"
+      "signature": "11f565a50d0af7124b211211b9539bc914ca0d181f341fc48bc4a1b10d839b97",
+      "lastmod": "2026-12-09"
     },
     "HTML/about-us.html": {
       "signature": "9050107fd57fc9d4a1f750ebea9ed327e02fc60d2c2dc6c1cf2e589b88464960",
       "lastmod": "2026-12-08"
     },
     "HTML/admitcard.html": {
-      "signature": "c75cd85877ed621b3b56878e14ac57803a893ba9adcc538fcc052d537d08c7f2",
+      "signature": "090588edc849d93393c7b6f91083eb42214398ac7ba63b0b3f63c3ad0b3e5871",
       "lastmod": "2026-12-09"
     },
     "HTML/answer-key.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "e75680a8a611b918e8f225116b69603910e039a918ec6df63c3361ea1fd454a5",
+      "signature": "3db14a2a2bae906ef0f8e57154579e51af43cdc48a72a1de1e47034e0a6bceea",
       "lastmod": "2026-12-09"
     },
     "HTML/live-test-info.html": {
@@ -1042,8 +1042,8 @@
       "lastmod": "2026-12-08"
     },
     "jobs/mpesb-mspstet-2026.html": {
-      "signature": "e18ace582ab0e492f2239f5339e4e12d6e4524952cc0e6b7756b2b1fdd87b521",
-      "lastmod": "2026-12-08"
+      "signature": "457c4cf1e0082bbaa74f3c60103eeb0bca468cfa5fa33b3ece73e78e801db793",
+      "lastmod": "2026-12-10"
     },
     "jobs/mpesb-naib-tehsildar-2026.html": {
       "signature": "696c73f6b6be1294052777bb55e1488fde3b09c6e05d9bb2b20097e30cc7dd2f",
