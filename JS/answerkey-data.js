@@ -925,28 +925,6 @@ window.GovJobUpdatesAnswerKeys = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "answerkey-sheet-0039-20260720173744-1370f07e",
-        "title": "RSSB Forester Final Answer Key 2026 – OUT",
-        "organization": "Rajasthan Staff Selection Board (RSSB)",
-        "department": "RSSB",
-        "category": "State Government",
-        "year": "2026",
-        "examDate": "2026-06-28",
-        "examEndDate": "",
-        "releaseDate": "2026-08-18",
-        "objectionLastDate": "",
-        "status": "objection-closed",
-        "tags": [],
-        "downloadLink": "https://rssb.rajasthan.gov.in/answerkeys",
-        "objectionLink": "",
-        "detailPage": "../jobs/rssb-forester-2026-for-259-post.html",
-        "updatedAt": "2026-10-14",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "answerkey-sheet-0082-20261009174851-c1039edb",
         "title": "SSC Selection Post 14th Answer Key 2026 for 3003 Post",
         "organization": "Staff Selection Commission",
