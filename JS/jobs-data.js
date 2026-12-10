@@ -4,6 +4,36 @@
 
 window.GovJobUpdatesJobs = [
     {
+        "id": "job-sheet-0368-20261210053434-b17f1699",
+        "title": "UPSSSC Preliminary Eligibility Test (PET) 2026  for Various (Group C posts) Post",
+        "organization": "Uttar Pradesh Subordinate Services Selection Commission (UPSSSC)",
+        "department": "UPSSSC",
+        "category": "State Government",
+        "year": "2026",
+        "qualification": "10th (High School) Pass",
+        "totalPosts": "Various (Group C posts)",
+        "startDate": "2026-08-03",
+        "lastDate": "2026-09-07",
+        "status": "closed",
+        "tags": [
+            "UPSSSC PET 2026",
+            "UP PET Answer Key 2026",
+            "Preliminary Eligibility Test",
+            "UPSSSC Group C",
+            "Uttar Pradesh"
+        ],
+        "applyLink": "https://upsssc.gov.in/",
+        "officialNotification": "https://upsssc.gov.in/",
+        "detailPage": "../jobs/upsssc-pet-2026.html",
+        "updatedAt": "2026-12-10",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "needsReview": "no",
+        "qualificationSource": "qualification",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "job-sheet-0366-20261209233230-21b74174",
         "title": "CRPF Constable Tradesman Recruitment 2026  for 9175 Post",
         "organization": "Central Reserve Police Force (CRPF)",
@@ -603,7 +633,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "DK",
         "startDate": "2026-11-26",
         "lastDate": "2026-12-09",
-        "status": "active",
+        "status": "closed",
         "tags": [],
         "applyLink": "https://r.pau-apms.in/form/register.php",
         "officialNotification": "https://r.pau-apms.in/advertisements/Adv03-26.pdf",

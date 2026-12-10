@@ -4,6 +4,30 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0228-20261210052600-d72eb58a",
+        "title": "NICL Administrative Officer (AO) Recruitment 2026 Result",
+        "organization": "National Insurance Company Limited (NICL)",
+        "department": "NICL",
+        "category": "Banking",
+        "year": "2026",
+        "resultDate": "2026-12-09",
+        "status": "released",
+        "tags": [
+            "NICL AO 2026",
+            "Administrative Officer",
+            "Insurance Jobs",
+            "NICL Recruitment",
+            "AO Admit Card"
+        ],
+        "resultLink": "https://nationalinsurance.nic.co.in/",
+        "detailPage": "../jobs/national-insurance-nicl-ao-2026.html",
+        "updatedAt": "2026-12-10",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0227-20261208104726-fd6a609b",
         "title": "SKAU Non Teaching Post Recruitment 2026 Result",
         "organization": "Shri Krishna Ayush University (SKAU) Kurukshetra, Haryana",
