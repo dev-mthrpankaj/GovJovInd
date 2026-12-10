@@ -1282,7 +1282,7 @@ window.GovJobUpdatesResults = [
     },
     {
         "id": "result-sheet-0138-20260907222553-009d784c",
-        "title": "DDA Result 2026 for Various Post",
+        "title": "DDA Result 2026",
         "organization": "Delhi Development Authority",
         "department": "DDA",
         "category": "State Government",

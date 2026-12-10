@@ -5,7 +5,7 @@
 window.GovJobUpdatesJobs = [
     {
         "id": "job-sheet-0214-20260901090859-ae630e8a",
-        "title": "Southern Railway RRC SR Apprentices Online Form 2026 for 4471 Post  for 4471 Post",
+        "title": "Southern Railway RRC SR Apprentices Online Form 2026 for 4471 Post",
         "organization": "Southern Railway (RRC SR)",
         "department": "SRRS",
         "category": "Railway",
@@ -66,7 +66,7 @@ window.GovJobUpdatesJobs = [
     },
     {
         "id": "job-sheet-0368-20261210053434-b17f1699",
-        "title": "UPSSSC Preliminary Eligibility Test (PET) 2026  for Various (Group C posts) Post",
+        "title": "UPSSSC Preliminary Eligibility Test (PET) 2026",
         "organization": "Uttar Pradesh Subordinate Services Selection Commission (UPSSSC)",
         "department": "UPSSSC",
         "category": "State Government",
@@ -247,7 +247,7 @@ window.GovJobUpdatesJobs = [
     },
     {
         "id": "job-sheet-0284-20261016210730-773542d2",
-        "title": "UPSSSC Lower PCS 10+2 Online Form 2026 for 1784 Post  for 1784 Post",
+        "title": "UPSSSC Lower PCS 10+2 Online Form 2026 for 1784 Post",
         "organization": "Uttar Pradesh Subordinate Services Selection Commission (UPSSSC)",
         "department": "UPSSSC",
         "category": "State Government",
@@ -839,7 +839,7 @@ window.GovJobUpdatesJobs = [
         "organization": "National Hydroelectric Power Corporation of India (NHPC)",
         "department": "NHPC",
         "category": "National Hydroelectric Power Corporation of India (NHPC)",
-        "year": "NHPC",
+        "year": "2026",
         "qualification": "Full time regular B.E./B.Tech (Environmental Engineering)/ M.Sc. (Environmental Science) from recognized Indian University / Institute approved by AICTE with minimum 60% marks or equivalent grade. (Any other discipline /equivalent disciplines are not eligible to apply.) More Details Read the Notification.",
         "totalPosts": "47",
         "startDate": "2026-11-27",

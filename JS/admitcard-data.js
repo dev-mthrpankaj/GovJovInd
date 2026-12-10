@@ -31,7 +31,7 @@ window.GovJobUpdatesAdmitCards = [
     },
     {
         "id": "admit-sheet-0277-20261128091443-3aa82c3a",
-        "title": "CBSE Central Teacher Eligibility Test (CTET) December 2026 Admit Card for Not Applicable (Eligibility Test) Post",
+        "title": "CBSE Central Teacher Eligibility Test (CTET) December 2026 Admit Card",
         "organization": "Central Board of Secondary Education (CBSE)",
         "department": "CBSE",
         "category": "Central Government",
@@ -109,7 +109,7 @@ window.GovJobUpdatesAdmitCards = [
     },
     {
         "id": "admit-sheet-0255-20261121163728-25b7af1e",
-        "title": "NTA CSIR UGC NET December 2026 Examination (JRF & Lectureship) Admit Card for Not Applicable (Eligibility Test) Post",
+        "title": "NTA CSIR UGC NET December 2026 Examination (JRF & Lectureship) Admit Card",
         "organization": "National Testing Agency (NTA) – CSIR",
         "department": "NTA",
         "category": "Central Government",
