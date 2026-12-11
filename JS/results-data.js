@@ -4,6 +4,31 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0233-20261211225503-0a5067e1",
+        "title": "IBPS RRB XV Gramin Bank Recruitment 2026 (CRP RRBs-XV) Result",
+        "organization": "Institute of Banking Personnel Selection (IBPS)",
+        "department": "IBPS",
+        "category": "Banking",
+        "year": "2026",
+        "resultDate": "2026-12-11",
+        "status": "released",
+        "tags": [
+            "IBPS RRB XV 2026",
+            "Office Assistant Admit Card",
+            "Gramin Bank Recruitment",
+            "CRP RRBs-XV",
+            "Officer Scale I II III",
+            "Bank Jobs 2026"
+        ],
+        "resultLink": "https://www.ibps.in/index.php/rural-bank-xv/",
+        "detailPage": "../jobs/ibps-rrb-xv-2026.html",
+        "updatedAt": "2026-12-11",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0198-20261105195727-41aae281",
         "title": "SSC Combined Hindi Translator Examination 2025 Result",
         "organization": "Staff Selection Commission (SSC)",
