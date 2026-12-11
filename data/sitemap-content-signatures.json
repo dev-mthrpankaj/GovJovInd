@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "bd57441edac75df7d5e1b6119681b0e9144f726f36d43cb48ea5027d748ad405",
-      "lastmod": "2026-12-10"
+      "signature": "45991e56639776cef3851ce80f1260538389e9632661a647cdd5654a68874aa1",
+      "lastmod": "2026-12-11"
     },
     "HTML/about-us.html": {
-      "signature": "cf23c15942edff759aa68b826b3aba44968a7dcf7cb9fc1ca3b4ae855d722305",
-      "lastmod": "2026-12-10"
+      "signature": "e4e57cdd4c794de64f5a7d70bd8ae0044582b561cd163573993cea9f8b74edf4",
+      "lastmod": "2026-12-11"
     },
     "HTML/admitcard.html": {
-      "signature": "c72515ebe7c2733afb6769c3f8f1d2933adc5029e8efd31ae2cd6ab190aa2425",
-      "lastmod": "2026-12-10"
+      "signature": "baaec25a86eac055b1888e8b8c52d9aaf6116a5af6679e202c56f74962fa1a7b",
+      "lastmod": "2026-12-11"
     },
     "HTML/answer-key.html": {
-      "signature": "e900a919a5113a0d0a21619ee20216ff9f0579264408992bdc8c176383b97cb9",
-      "lastmod": "2026-12-10"
+      "signature": "64679a414f000332eb7f9f4a26be1abf5a2d07d475a680f6ea63d7e885bf96a8",
+      "lastmod": "2026-12-11"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -50,8 +50,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/general-awareness-quizzes.html": {
-      "signature": "d731bdaa6b87ff6eeeb33fb3835839745c73d75886632067845907765c5ff69e",
-      "lastmod": "2026-12-07"
+      "signature": "9254cfdc9656b30877f72298858aecd165df92d1d6b346648949c7bac4dfc210",
+      "lastmod": "2026-12-11"
     },
     "HTML/general-science-quizzes.html": {
       "signature": "89e469d43de81b48e8cf6afa41e61351f1c6930d92fc6d149ec7a1608799839e",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "61548eaeee96284ba5a5a4eec68c7a9483a1e1565d83511eb584ad5fdf3b5dc4",
-      "lastmod": "2026-12-10"
+      "signature": "d6790b8ad759023644e199935fa502d86be90ea92c9f971c85f476b4fe2b2426",
+      "lastmod": "2026-12-11"
     },
     "HTML/live-test-info.html": {
       "signature": "3bf87c2bbe59464652bd3dd88e1f059d01db92cc1172418e6cb708ee187e739f",
@@ -118,8 +118,8 @@
       "lastmod": "2026-11-04"
     },
     "HTML/quiz.html": {
-      "signature": "1e53a53861d8606cfcb785d4d4e044ec618734ec5dbce1c8d47ddc77e977dee9",
-      "lastmod": "2026-12-10"
+      "signature": "7763896598cb2cf006fa3fe92c37aa2abee1e9221a69e53ce65aa5067c2e5265",
+      "lastmod": "2026-12-11"
     },
     "HTML/rank-predictor.html": {
       "signature": "a9c41e06852ec8f8da74244b8e6f3d163a201f579e99033efb86ab9188282703",
@@ -438,16 +438,16 @@
       "lastmod": "2026-12-10"
     },
     "HTML/student-hub/up-police-constable-answer-key-2026-marks-vs-selection-chance.html": {
-      "signature": "e8e764b5f06f85b65a5065808a944a0d2610f95573f59f293093ba0091c3eaf1",
-      "lastmod": "2026-12-07"
+      "signature": "4a935c7e2d8034f057c86fd83629003918ec6de2698710005d62f3ed6ed2bf52",
+      "lastmod": "2026-12-11"
     },
     "HTML/student-hub/up-police-constable-last-10-days-exam-strategy.html": {
-      "signature": "4fcd93f7ce609ba958115863542ec92e97d1b26dfbe7c5da6539cc8f87e75762",
-      "lastmod": "2026-12-07"
+      "signature": "5099170167f38c9ff3a6f7d1669a00aa551d35b514a97820bcf4e5ebb0d796ba",
+      "lastmod": "2026-12-11"
     },
     "HTML/student-hub/up-police-si-previous-year-question-papers.html": {
-      "signature": "5fe69c52de22a43a7d0882980cca56dda9847123a8de6a4a35ef9bd4e2a18339",
-      "lastmod": "2026-12-07"
+      "signature": "2c5397f2672a6e590167605307fb6486a0c61d8640e4333e44d3177f3cc773c2",
+      "lastmod": "2026-12-11"
     },
     "HTML/student-hub/up-super-tet-syllabus-2026-exam-pattern.html": {
       "signature": "ee9d5badda4f7a24553d0eb89f9176cf1fe3ca02cda4628207b06a3d5b432b54",
@@ -630,8 +630,8 @@
       "lastmod": "2026-12-07"
     },
     "jobs/bpsc-bihar-teacher-tre-4-0-2026.html": {
-      "signature": "e45bf4d2639f9fff07e040ee5f66f36a891a1a2fdfb3e3fe9096cdaccc79bbf1",
-      "lastmod": "2026-12-05"
+      "signature": "3f226d1c523e2994c0acf8cdad33b61ee86548fd18564d29aa4d99dba635d1b8",
+      "lastmod": "2026-12-11"
     },
     "jobs/bpsc-district-arts-culture-officer-2026.html": {
       "signature": "3bf223e192b9e223369c1b9c2652aa80f61657706cc70882c9c12b4eef4751b1",
@@ -1374,8 +1374,8 @@
       "lastmod": "2026-12-10"
     },
     "jobs/sbi-sco-2026-2.html": {
-      "signature": "62ff6bc1a071ea8f80b1d1a567a4f9bba386417ae54764f497c2eda8fb4cc95e",
-      "lastmod": "2026-12-05"
+      "signature": "f1f6811b68e3b843bcdf0156f2901818f0c6e30b19210c5b2bf5dffbbc9312f1",
+      "lastmod": "2026-12-11"
     },
     "jobs/sbi-sco-2026.html": {
       "signature": "0cc384a5956771e890816003d97e959708b5854517ac250de7dd9c81d40eeb94",
