@@ -4,6 +4,34 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0121-20261211092603-b3f2870d",
+        "title": "CLAT 2027 Common Law Admission Test (UG & PG) Admissions Answer Key",
+        "organization": "Consortium of National Law Universities",
+        "department": "CNLU",
+        "category": "Central Government",
+        "year": "2027",
+        "examDate": "2026-12-06",
+        "examEndDate": "",
+        "releaseDate": "2026-12-10",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "CLAT 2027",
+            "CLAT Admit Card 2027",
+            "Consortium of NLUs",
+            "Law Admission",
+            "CLAT UG PG"
+        ],
+        "downloadLink": "https://consortiumofnlus.ac.in/clat-2027/",
+        "objectionLink": "",
+        "detailPage": "../jobs/clat-2026.html",
+        "updatedAt": "2026-12-11",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0120-20261210053016-fb4cc46f",
         "title": "Supreme Court of India Court Master Recruitment 2026 Answer Key",
         "organization": "Supreme Court of India (SCI)",
