@@ -30,6 +30,30 @@ window.GovJobUpdatesResults = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "result-sheet-0234-20261212224131-6cf681bd",
+        "title": "UPESSC Assistant Professor Recruitment 2026 (1,936 Posts) Result",
+        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+        "department": "UPESSC",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-12",
+        "status": "released",
+        "tags": [
+            "UPESSC Assistant Professor 2026",
+            "UPESSC Answer Key 2026",
+            "UP Higher Education Jobs",
+            "Advt No. 04/2026",
+            "Uttar Pradesh Govt Jobs"
+        ],
+        "resultLink": "https://upessc.up.gov.in/",
+        "detailPage": "../jobs/upessc-up-assistant-professor-2026.html",
+        "updatedAt": "2026-12-12",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0233-20261211225503-0a5067e1",
         "title": "IBPS RRB XV Gramin Bank Recruitment 2026 (CRP RRBs-XV) Result",
         "organization": "Institute of Banking Personnel Selection (IBPS)",
@@ -96,30 +120,6 @@ window.GovJobUpdatesResults = [
         ],
         "resultLink": "https://nationalinsurance.nic.co.in/",
         "detailPage": "../jobs/national-insurance-nicl-ao-2026.html",
-        "updatedAt": "2026-12-10",
-        "telegramStatus": "draft",
-        "telegramReady": "no",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "result-sheet-0229-20261210092054-8c823ceb",
-        "title": "IBPS Specialist Officer (SO) XVI Recruitment 2026 Result",
-        "organization": "Institute of Banking Personnel Selection (IBPS)",
-        "department": "IBPS",
-        "category": "Banking",
-        "year": "2026",
-        "resultDate": "2026-12-08",
-        "status": "released",
-        "tags": [
-            "IBPS SO XVI",
-            "Specialist Officer",
-            "Banking Jobs 2026",
-            "Mains Admit Card 2026",
-            "CRP SPL-XVI"
-        ],
-        "resultLink": "https://ibpsreg.ibps.in/crpspxvimy26/rstfa_dece26/login.php?appid=1bd91b91e0149ce2829532bed6e2e499",
-        "detailPage": "../jobs/ibps-so-2026.html",
         "updatedAt": "2026-12-10",
         "telegramStatus": "draft",
         "telegramReady": "no",

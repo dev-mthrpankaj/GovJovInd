@@ -82,6 +82,32 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "admit-sheet-0311-20261212223940-8d2566a6",
+        "title": "MPESB MP Police Constable Driver Recruitment 2026 Admit Card for 1000 Post",
+        "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
+        "department": "MPESB",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2027-01-04",
+        "examEndDate": "",
+        "releaseDate": "2026-12-12",
+        "status": "available",
+        "tags": [
+            "MP Police Driver",
+            "Constable Driver",
+            "MPESB Recruitment 2026",
+            "MP Police Bharti 2026",
+            "MPESB Driver Vacancy 2026"
+        ],
+        "downloadLink": "https://esb.mp.gov.in/e_default.html",
+        "detailPage": "../jobs/mpesb-mp-police-constable-driver-2026.html",
+        "updatedAt": "2026-12-12",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "admit-sheet-0308-20261211224623-4579f42a",
         "title": "BPSC Bihar Teacher TRE 4.0 Recruitment 2026 Admit Card for 33320 Post",
         "organization": "Bihar Public Service Commission (BPSC)",
