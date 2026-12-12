@@ -2,15 +2,15 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "45991e56639776cef3851ce80f1260538389e9632661a647cdd5654a68874aa1",
+      "signature": "171848417809f31e6842c2bc5e68af897ac3f42978448a7c092b611866c8bae6",
       "lastmod": "2026-12-11"
     },
     "HTML/about-us.html": {
-      "signature": "e4e57cdd4c794de64f5a7d70bd8ae0044582b561cd163573993cea9f8b74edf4",
+      "signature": "77e78713976b2a59a2aa7bf7648264220ef534963284cfcb1e9915adfdc4e1a5",
       "lastmod": "2026-12-11"
     },
     "HTML/admitcard.html": {
-      "signature": "baaec25a86eac055b1888e8b8c52d9aaf6116a5af6679e202c56f74962fa1a7b",
+      "signature": "fb3c188dc754f4ce90a8d1befe9a6b6964bf54399790cc1af4870f15541e2090",
       "lastmod": "2026-12-11"
     },
     "HTML/answer-key.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "d6790b8ad759023644e199935fa502d86be90ea92c9f971c85f476b4fe2b2426",
+      "signature": "316244c7c3c10020c55387eb30dadefdafd5ba18369c69be09308d3d00663aa0",
       "lastmod": "2026-12-11"
     },
     "HTML/live-test-info.html": {
@@ -158,8 +158,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "34cd0806ec64429a5d790a1dfcf29da88b1df83b7f50c35abdfc50cfff677108",
-      "lastmod": "2026-12-10"
+      "signature": "b059872a1c95a5f6ed908988c837bb668d5112be99dfe66ddf57cae561b194f3",
+      "lastmod": "2026-12-11"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -682,8 +682,8 @@
       "lastmod": "2026-12-06"
     },
     "jobs/cbse-kvs-nvs-various-post-2025.html": {
-      "signature": "4da8adc6422409a864d9f0ec845c94e869d8208c219298ed49f1721a5aa139fd",
-      "lastmod": "2026-12-05"
+      "signature": "ab142c11140790ca7ca3090073588a32d7a1647d57da9d570945a70d8abf6236",
+      "lastmod": "2026-12-12"
     },
     "jobs/cci-various-post-2026.html": {
       "signature": "35b320771064b92c095305a65a45918c38825f1db0a224a3d39a4b55c86590b5",
