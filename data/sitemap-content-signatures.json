@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "171848417809f31e6842c2bc5e68af897ac3f42978448a7c092b611866c8bae6",
-      "lastmod": "2026-12-11"
+      "signature": "2231c230558d8647c4af07eab2e6dab1f7a80b36ed864fccf8bb7a399aea26c2",
+      "lastmod": "2026-12-12"
     },
     "HTML/about-us.html": {
-      "signature": "77e78713976b2a59a2aa7bf7648264220ef534963284cfcb1e9915adfdc4e1a5",
-      "lastmod": "2026-12-11"
+      "signature": "c73b6f500e26d58d5e3636e7a57767cbf3c397ecdbb09eefb8e420a1b1946566",
+      "lastmod": "2026-12-12"
     },
     "HTML/admitcard.html": {
-      "signature": "fb3c188dc754f4ce90a8d1befe9a6b6964bf54399790cc1af4870f15541e2090",
-      "lastmod": "2026-12-11"
+      "signature": "41a140c6d02c3d7ef59774028f9376c56bceff129194e50b851c32b50d1e6fee",
+      "lastmod": "2026-12-12"
     },
     "HTML/answer-key.html": {
-      "signature": "64679a414f000332eb7f9f4a26be1abf5a2d07d475a680f6ea63d7e885bf96a8",
-      "lastmod": "2026-12-11"
+      "signature": "3caffe049ef941c7227e284153e24fff6a011026b80b221596d1ba8718b59eab",
+      "lastmod": "2026-12-12"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "316244c7c3c10020c55387eb30dadefdafd5ba18369c69be09308d3d00663aa0",
-      "lastmod": "2026-12-11"
+      "signature": "0b40bedbcf4fa48055f8440bf8dd2fe7231b560eabc4463132fdd9a10dd1fe94",
+      "lastmod": "2026-12-12"
     },
     "HTML/live-test-info.html": {
       "signature": "3bf87c2bbe59464652bd3dd88e1f059d01db92cc1172418e6cb708ee187e739f",
@@ -158,8 +158,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "b059872a1c95a5f6ed908988c837bb668d5112be99dfe66ddf57cae561b194f3",
-      "lastmod": "2026-12-11"
+      "signature": "f3d7d2e4fcb394702c9ae72ce499790b969fa2ad503dc038a11b67f952bbb07e",
+      "lastmod": "2026-12-12"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -846,7 +846,7 @@
       "lastmod": "2026-12-07"
     },
     "jobs/exim-bank-mt-manager-2026.html": {
-      "signature": "e9e9afe90c634153a8bc033fa71e0cced56f8c25faf6ffc9ad67264f57995ec7",
+      "signature": "93339302b8b4a0004b3dd47db6a820829478c3d9bd4d544f2d506068eaa490a2",
       "lastmod": "2026-12-12"
     },
     "jobs/gims-staff-nurse-2026.html": {
@@ -1334,8 +1334,8 @@
       "lastmod": "2026-12-07"
     },
     "jobs/rrc-nr-apprentice-2026.html": {
-      "signature": "e733efff95849e338328c2f83a5080615b76a8350f167df12bc20484b919ee10",
-      "lastmod": "2026-12-06"
+      "signature": "0018340837dbaf868bb8f02bb4a63ff3bac00cc2a64f39a633d4afed414b4c8c",
+      "lastmod": "2026-12-12"
     },
     "jobs/rssb-cet-2026.html": {
       "signature": "53b57c17d0fa4e83d6d45ab547c9080186fcde2171916c35fc2e9de5016bd6de",
