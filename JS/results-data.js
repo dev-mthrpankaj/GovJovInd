@@ -4,6 +4,32 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0147-20260911225444-4c8653f4",
+        "title": "CBSE KVS NVS Teaching and Non Teaching Recruitment 2025-2026 Final Result",
+        "organization": "Central Board of Secondary Education (CBSE)",
+        "department": "CBSE",
+        "category": "Education",
+        "year": "2025",
+        "resultDate": "2026-12-05",
+        "status": "released",
+        "tags": [
+            "CBSE",
+            "KVS",
+            "NVS",
+            "Teaching",
+            "Non-Teaching",
+            "Tier II Result",
+            "Final Answer Key"
+        ],
+        "resultLink": "https://kvs.gov.in/%e0%a4%85%e0%a4%a6%e0%a5%8d%e0%a4%af%e0%a4%a4%e0%a4%a8%e0%a5%80%e0%a4%95%e0%a4%b0%e0%a4%a3/",
+        "detailPage": "../jobs/cbse-kvs-nvs-various-post-2025.html",
+        "updatedAt": "2026-12-12",
+        "telegramStatus": "ready",
+        "telegramReady": "yes",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0233-20261211225503-0a5067e1",
         "title": "IBPS RRB XV Gramin Bank Recruitment 2026 (CRP RRBs-XV) Result",
         "organization": "Institute of Banking Personnel Selection (IBPS)",
@@ -244,32 +270,6 @@ window.GovJobUpdatesResults = [
         "updatedAt": "2026-12-06",
         "telegramStatus": "draft",
         "telegramReady": "no",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "result-sheet-0147-20260911225444-4c8653f4",
-        "title": "CBSE KVS NVS Teaching and Non Teaching Recruitment 2025-2026 Final Result",
-        "organization": "Central Board of Secondary Education (CBSE)",
-        "department": "CBSE",
-        "category": "Education",
-        "year": "2025",
-        "resultDate": "2026-12-05",
-        "status": "released",
-        "tags": [
-            "CBSE",
-            "KVS",
-            "NVS",
-            "Teaching",
-            "Non-Teaching",
-            "Tier II Result",
-            "Final Answer Key"
-        ],
-        "resultLink": "https://kvs.gov.in/%e0%a4%85%e0%a4%a6%e0%a5%8d%e0%a4%af%e0%a4%a4%e0%a4%a8%e0%a5%80%e0%a4%95%e0%a4%b0%e0%a4%a3/",
-        "detailPage": "../jobs/cbse-kvs-nvs-various-post-2025.html",
-        "updatedAt": "2026-12-05",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
         "detailPageSource": "sheet",
         "detailPageNeedsReview": "no"
     },
