@@ -4,6 +4,30 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0234-20261212224131-6cf681bd",
+        "title": "UPESSC Assistant Professor Recruitment 2026 (1,936 Posts) Result",
+        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+        "department": "UPESSC",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-12",
+        "status": "released",
+        "tags": [
+            "UPESSC Assistant Professor 2026",
+            "UPESSC Answer Key 2026",
+            "UP Higher Education Jobs",
+            "Advt No. 04/2026",
+            "Uttar Pradesh Govt Jobs"
+        ],
+        "resultLink": "https://upessc.up.gov.in/",
+        "detailPage": "../jobs/upessc-up-assistant-professor-2026.html",
+        "updatedAt": "2026-12-13",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0147-20260911225444-4c8653f4",
         "title": "CBSE KVS NVS Teaching and Non Teaching Recruitment 2025-2026 Final Result",
         "organization": "Central Board of Secondary Education (CBSE)",
@@ -26,30 +50,6 @@ window.GovJobUpdatesResults = [
         "updatedAt": "2026-12-12",
         "telegramStatus": "ready",
         "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "result-sheet-0234-20261212224131-6cf681bd",
-        "title": "UPESSC Assistant Professor Recruitment 2026 (1,936 Posts) Result",
-        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
-        "department": "UPESSC",
-        "category": "State Government",
-        "year": "2026",
-        "resultDate": "2026-12-12",
-        "status": "released",
-        "tags": [
-            "UPESSC Assistant Professor 2026",
-            "UPESSC Answer Key 2026",
-            "UP Higher Education Jobs",
-            "Advt No. 04/2026",
-            "Uttar Pradesh Govt Jobs"
-        ],
-        "resultLink": "https://upessc.up.gov.in/",
-        "detailPage": "../jobs/upessc-up-assistant-professor-2026.html",
-        "updatedAt": "2026-12-12",
-        "telegramStatus": "draft",
-        "telegramReady": "no",
         "detailPageSource": "sheet",
         "detailPageNeedsReview": "no"
     },
