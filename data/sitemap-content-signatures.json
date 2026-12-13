@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "be17c53b98008b6b5efd4c698eea17757fc09ba318e6091043762ad445a87828",
-      "lastmod": "2026-12-12"
+      "signature": "e475a3844f34b6e4213e8d9e0277b3ea9470e525e7c9f3147f5a06b667515e1a",
+      "lastmod": "2026-12-13"
     },
     "HTML/about-us.html": {
-      "signature": "e9c6f8cac4cbf2cf18f889786cb99283c5677b5d6ef0389aaee771eff15a9c21",
-      "lastmod": "2026-12-12"
+      "signature": "6012631d2a9dd138734876c773e4dd77761562924afa92fae1602c5c3d7c4e08",
+      "lastmod": "2026-12-13"
     },
     "HTML/admitcard.html": {
-      "signature": "6f6ddc73243b18a5c24b7f865be702837427d3c73eca560952e5c36ce48668b4",
-      "lastmod": "2026-12-12"
+      "signature": "c95b0ffa0e90032f0ef75ac252f69200c5d1e153c07bf3be338c47ce72609e28",
+      "lastmod": "2026-12-13"
     },
     "HTML/answer-key.html": {
-      "signature": "f33975d714d09060094c5cf9b0432202b3af4ea02dd3026ec9f35f7f27d6616e",
-      "lastmod": "2026-12-12"
+      "signature": "22eac1fecd8cc2f71055b7edb43d4f2ba882fee685b9c86693359e0e0f7f94d1",
+      "lastmod": "2026-12-13"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "b569f1443e1fb3006aa47e709099768690c35e564bdf84d61bec508409dc6673",
-      "lastmod": "2026-12-12"
+      "signature": "0755b2c6b00afe00d1cd5dc41cd5e09dde7694aa3695c6fddbc3c7d076ac6a81",
+      "lastmod": "2026-12-13"
     },
     "HTML/live-test-info.html": {
       "signature": "3bf87c2bbe59464652bd3dd88e1f059d01db92cc1172418e6cb708ee187e739f",
@@ -158,8 +158,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "5395e1f3114a02a9d2011884fae9483bac780268ce43c3c94d455e495c4424de",
-      "lastmod": "2026-12-12"
+      "signature": "d5588fb2234e851442032e358451e15c128a8b861e65b9ace24cf7530dfaa4d5",
+      "lastmod": "2026-12-13"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
