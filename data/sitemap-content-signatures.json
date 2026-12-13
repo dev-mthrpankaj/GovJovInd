@@ -2,19 +2,19 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "2231c230558d8647c4af07eab2e6dab1f7a80b36ed864fccf8bb7a399aea26c2",
+      "signature": "be17c53b98008b6b5efd4c698eea17757fc09ba318e6091043762ad445a87828",
       "lastmod": "2026-12-12"
     },
     "HTML/about-us.html": {
-      "signature": "c73b6f500e26d58d5e3636e7a57767cbf3c397ecdbb09eefb8e420a1b1946566",
+      "signature": "e9c6f8cac4cbf2cf18f889786cb99283c5677b5d6ef0389aaee771eff15a9c21",
       "lastmod": "2026-12-12"
     },
     "HTML/admitcard.html": {
-      "signature": "41a140c6d02c3d7ef59774028f9376c56bceff129194e50b851c32b50d1e6fee",
+      "signature": "6f6ddc73243b18a5c24b7f865be702837427d3c73eca560952e5c36ce48668b4",
       "lastmod": "2026-12-12"
     },
     "HTML/answer-key.html": {
-      "signature": "3caffe049ef941c7227e284153e24fff6a011026b80b221596d1ba8718b59eab",
+      "signature": "f33975d714d09060094c5cf9b0432202b3af4ea02dd3026ec9f35f7f27d6616e",
       "lastmod": "2026-12-12"
     },
     "HTML/banking-quizzes.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "0b40bedbcf4fa48055f8440bf8dd2fe7231b560eabc4463132fdd9a10dd1fe94",
+      "signature": "b569f1443e1fb3006aa47e709099768690c35e564bdf84d61bec508409dc6673",
       "lastmod": "2026-12-12"
     },
     "HTML/live-test-info.html": {
@@ -158,7 +158,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "f3d7d2e4fcb394702c9ae72ce499790b969fa2ad503dc038a11b67f952bbb07e",
+      "signature": "5395e1f3114a02a9d2011884fae9483bac780268ce43c3c94d455e495c4424de",
       "lastmod": "2026-12-12"
     },
     "HTML/rrb-quizzes.html": {
@@ -1014,8 +1014,8 @@
       "lastmod": "2026-12-10"
     },
     "jobs/mp-police-asi-and-head-constable-computer-2026.html": {
-      "signature": "ae2e141243bea794d3f596da626713310a44a62e922447fd13a74cabe17d74ac",
-      "lastmod": "2026-12-12"
+      "signature": "f84bcfa9a8c622da1f8751296e83eac4abfca00df397304110d4bcb76d39103e",
+      "lastmod": "2026-12-13"
     },
     "jobs/mp-police-si-subedar-2026.html": {
       "signature": "62f051001264cdab73622f479442f225d97e9d5c7fa5eb3f0c531c0ed6da08d3",
