@@ -10,6 +10,9 @@ const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 const DEFAULT_LOOKBACK_HOURS = 48;
 const MAX_BATCH_SIZE = 500;
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+// Remembers the lastmod each URL was last submitted with, so an unchanged page
+// is never sent twice. IndexNow asks for URLs only when their content changes.
+const STATE_PATH = path.join(ROOT, "data", "indexnow-state.json");
 
 const args = new Set(process.argv.slice(2));
 const forceAll = args.has("--all");
@@ -142,8 +145,23 @@ function isRecentlyModified(entry) {
   return timestamp >= Date.now() - (DEFAULT_LOOKBACK_HOURS * 60 * 60 * 1000);
 }
 
-function getEligibleEntries(entries) {
-  const stats = { nonGovDomain: 0, blocked: 0, oldLastmod: 0, duplicate: 0 };
+function readState() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(STATE_PATH, "utf8"));
+    return parsed && typeof parsed.urls === "object" ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeState(state) {
+  const sorted = {};
+  for (const url of Object.keys(state.urls).sort()) sorted[url] = state.urls[url];
+  fs.writeFileSync(STATE_PATH, JSON.stringify({ urls: sorted }, null, 2) + "\n");
+}
+
+function getEligibleEntries(entries, state) {
+  const stats = { nonGovDomain: 0, blocked: 0, oldLastmod: 0, duplicate: 0, alreadySent: 0 };
   const seen = new Set();
   const eligible = [];
 
@@ -153,6 +171,7 @@ function getEligibleEntries(entries) {
     if (!isRecentlyModified(entry)) { stats.oldLastmod += 1; continue; }
     if (seen.has(entry.url)) { stats.duplicate += 1; continue; }
     seen.add(entry.url);
+    if (!forceAll && state && state.urls[entry.url] === entry.lastmod) { stats.alreadySent += 1; continue; }
     eligible.push(entry);
   }
   return { eligible, stats };
@@ -195,16 +214,30 @@ async function submitBatch(key, urlList, batchNumber, totalBatches) {
 
 async function main() {
   const entries = readAllSitemapEntries();
-  const { eligible, stats } = getEligibleEntries(entries);
+  let state = readState();
+  if (!state) {
+    // First run with no state: the old workflow already sent every URL changed in
+    // the last 48 hours (many times over), so start by treating all current URLs
+    // as sent. From here on only new or changed pages go out.
+    state = { urls: {} };
+    for (const entry of entries) state.urls[entry.url] = entry.lastmod;
+    console.log(`No IndexNow state yet: seeded ${Object.keys(state.urls).length} current URLs as already sent.`);
+  }
+  const { eligible, stats } = getEligibleEntries(entries, state);
   const urls = eligible.map((entry) => entry.url);
 
   console.log(`IndexNow mode: ${forceAll ? "full sitemap (--all)" : `last ${DEFAULT_LOOKBACK_HOURS} hours`}`);
   console.log(`Found URLs across sitemaps: ${entries.length}`);
   console.log(`Eligible URLs: ${urls.length}`);
   console.log(`Skipped URLs: ${entries.length - urls.length}`);
-  console.log(`Skipped breakdown: non-govjobupdates=${stats.nonGovDomain}, blocked=${stats.blocked}, old-lastmod=${stats.oldLastmod}, duplicates=${stats.duplicate}`);
+  console.log(`Skipped breakdown: non-govjobupdates=${stats.nonGovDomain}, blocked=${stats.blocked}, old-lastmod=${stats.oldLastmod}, duplicates=${stats.duplicate}, already-sent-unchanged=${stats.alreadySent}`);
+
+  // Forget URLs that left the sitemaps, so a page that comes back is sent again.
+  const live = new Set(entries.map((entry) => entry.url));
+  for (const url of Object.keys(state.urls)) if (!live.has(url)) delete state.urls[url];
 
   if (!urls.length) {
+    writeState(state);
     console.log("Submitted URLs: 0");
     console.log("Failed URLs: 0");
     return;
@@ -220,12 +253,15 @@ async function main() {
     try {
       await submitBatch(key, batch, index + 1, batches.length);
       submitted += batch.length;
+      const lastmodByUrl = new Map(eligible.map((entry) => [entry.url, entry.lastmod]));
+      for (const url of batch) state.urls[url] = lastmodByUrl.get(url) || "";
     } catch (error) {
       failed += batch.length;
       console.error(error.message);
     }
   }
 
+  writeState(state);
   console.log(`Submitted URLs: ${submitted}`);
   console.log(`Failed URLs: ${failed}`);
   if (failed > 0) process.exitCode = 1;
