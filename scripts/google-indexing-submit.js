@@ -30,6 +30,9 @@ function jobPostings() {
   for (const name of fs.readdirSync(dir).sort()) {
     if (!name.endsWith(".html")) continue;
     const html = fs.readFileSync(path.join(dir, name), "utf8");
+    // A page kept out of Google (noindex, e.g. a duplicate) is not sent.
+    const robots = (html.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']*)["']/i) || [])[1] || "";
+    if (/noindex/i.test(robots)) continue;
     for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
       let data;
       try { data = JSON.parse(m[1]); } catch { continue; }
