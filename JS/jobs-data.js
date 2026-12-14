@@ -66,6 +66,36 @@ window.GovJobUpdatesJobs = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "job-sheet-0377-20261214212258-a590646b",
+        "title": "Indian Navy 10+2 B.Tech Cadet Entry July 2027 Online Form for 60 Post",
+        "organization": "Join Indian Navy (Nausena Bharti)",
+        "department": "JINNB",
+        "category": "Central Government",
+        "year": "2027",
+        "qualification": "Post-wise educational qualification as specified in the official notification.",
+        "totalPosts": "60",
+        "startDate": "2026-12-18",
+        "lastDate": "2027-01-11",
+        "status": "upcoming",
+        "tags": [
+            "Indian Navy 10+2 B.Tech Cadet Entry July 2027",
+            "Indian Navy 10+2 B.Tech Cadet Entry July 2027 Online Form",
+            "JINNB Recruitment",
+            "JINNB Notification",
+            "Government Jobs"
+        ],
+        "applyLink": "https://joinindiannavy.gov.in/",
+        "officialNotification": "",
+        "detailPage": "../jobs/indian-navy-102-b-tech-july-2027.html",
+        "updatedAt": "2026-12-14",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "needsReview": "yes",
+        "qualificationSource": "fallback",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "job-sheet-0376-20261213092327-3fa123cd",
         "title": "RUHS Medical Officer Recruitment 2026 for 600 Post",
         "organization": "Rajasthan University of Health Sciences (RUHS)",

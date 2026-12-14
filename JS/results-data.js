@@ -4,6 +4,54 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0198-20261105195727-41aae281",
+        "title": "SSC Combined Hindi Translator Examination 2025 Final Result",
+        "organization": "Staff Selection Commission (SSC)",
+        "department": "SSC",
+        "category": "Central Government",
+        "year": "2025",
+        "resultDate": "2025-12-14",
+        "status": "released",
+        "tags": [
+            "SSC CHT",
+            "Combined Hindi Translator",
+            "SSC JHT",
+            "Hindi Translator Recruitment 2025",
+            "SSC CHT Result 2026"
+        ],
+        "resultLink": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Final%20Result_Write-Up_CHTE_2025_14122026.pdf",
+        "detailPage": "../jobs/ssc-combined-hindi-translator.html",
+        "updatedAt": "2026-12-14",
+        "telegramStatus": "ready",
+        "telegramReady": "yes",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "result-sheet-0235-20261214212601-3a4104df",
+        "title": "UPESSC UP Primary Teacher (Assistant Teacher) Recruitment 2026 Result",
+        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+        "department": "UPESSC",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-14",
+        "status": "released",
+        "tags": [
+            "UPESSC Primary Teacher 2026",
+            "UP Assistant Teacher 12405",
+            "UPESSC Exam City 2026",
+            "Advt No 05/2026",
+            "UP Teaching Jobs"
+        ],
+        "resultLink": "https://upessc.up.gov.in/",
+        "detailPage": "../jobs/upessc-up-primary-teacher-2026.html",
+        "updatedAt": "2026-12-14",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0234-20261212224131-6cf681bd",
         "title": "UPESSC Assistant Professor Recruitment 2026 (1,936 Posts) Result",
         "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
@@ -75,30 +123,6 @@ window.GovJobUpdatesResults = [
         "updatedAt": "2026-12-11",
         "telegramStatus": "draft",
         "telegramReady": "no",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "result-sheet-0198-20261105195727-41aae281",
-        "title": "SSC Combined Hindi Translator Examination 2025 Result",
-        "organization": "Staff Selection Commission (SSC)",
-        "department": "SSC",
-        "category": "Central Government",
-        "year": "2025",
-        "resultDate": "2025-11-04",
-        "status": "released",
-        "tags": [
-            "SSC CHT",
-            "Combined Hindi Translator",
-            "SSC JHT",
-            "Hindi Translator Recruitment 2025",
-            "SSC CHT Result 2026"
-        ],
-        "resultLink": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/ROLL_05112026.pdf",
-        "detailPage": "../jobs/ssc-combined-hindi-translator.html",
-        "updatedAt": "2026-12-10",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
         "detailPageSource": "sheet",
         "detailPageNeedsReview": "no"
     },
