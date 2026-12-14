@@ -245,7 +245,7 @@
 
   function renderOverview() {
     setHTML('overviewGrid', (job.overview || []).map(([a,b]) => `<div class="gjd-info-item"><span>${esc(a)}</span><strong>${esc(b)}</strong></div>`).join(''));
-    if (job.overviewNote) setText('overviewNote', job.overviewNote);
+    if (job.overviewNote && !/^This (?:is a )?permanent (?:recruitment|examination) lifecycle page\b/i.test(job.overviewNote)) setText('overviewNote', job.overviewNote);
   }
 
   function renderLifecycle() {
