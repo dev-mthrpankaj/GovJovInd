@@ -21,17 +21,9 @@
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
       "lastmod": "2026-12-07"
     },
-    "HTML/computer-quizzes.html": {
-      "signature": "9e244e8eb0cc697fde0b33b3203b7507f13e442bfcd24e6db6ce130c3dafb38a",
-      "lastmod": "2026-12-07"
-    },
     "HTML/contact.html": {
       "signature": "ba763573d6607cca2748fc11afa87b6e315383e046fda62c6b9e0dc7f57efebe",
       "lastmod": "2026-10-04"
-    },
-    "HTML/current-affairs-quizzes.html": {
-      "signature": "5c7039eb14119a931f9276a85e3f9ab3dceda52a828bcec98ba3e8ad6a8fc863",
-      "lastmod": "2026-12-07"
     },
     "HTML/disclaimer.html": {
       "signature": "9de76a7103467faeb25fdd3c51b4cf1f1a70905642c8c083425a8389df892aff",
@@ -52,10 +44,6 @@
     "HTML/general-awareness-quizzes.html": {
       "signature": "9254cfdc9656b30877f72298858aecd165df92d1d6b346648949c7bac4dfc210",
       "lastmod": "2026-12-11"
-    },
-    "HTML/general-science-quizzes.html": {
-      "signature": "89e469d43de81b48e8cf6afa41e61351f1c6930d92fc6d149ec7a1608799839e",
-      "lastmod": "2026-12-07"
     },
     "HTML/hindi-quizzes.html": {
       "signature": "a1e59b2963ee51d23688bcdbf7b0a5f748ccaca6745b54a1db236de1f7f2dd18",
@@ -125,10 +113,6 @@
       "signature": "a9c41e06852ec8f8da74244b8e6f3d163a201f579e99033efb86ab9188282703",
       "lastmod": "2026-12-07"
     },
-    "HTML/reasoning-quizzes.html": {
-      "signature": "53b04bb9bd65d75941ef0c97446d15f3b47995a9af4f3e526a0222f0072b6635",
-      "lastmod": "2026-12-07"
-    },
     "HTML/recruitment-apply.html": {
       "signature": "e64b49a6462adfbbeb0ff183890402a5a3cfb923aa93107fbc2810b25351533b",
       "lastmod": "2026-08-28"
@@ -160,10 +144,6 @@
     "HTML/results.html": {
       "signature": "7258f0f640be75992b32bee09264209ccd87d1e6a2302f017f02c392a9551658",
       "lastmod": "2026-12-14"
-    },
-    "HTML/rrb-quizzes.html": {
-      "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
-      "lastmod": "2026-12-07"
     },
     "HTML/signature-resizer.html": {
       "signature": "6debeda6277cf5c542113d9e21c8a05881e880ffe9def1b6439072d3fad760ad",
