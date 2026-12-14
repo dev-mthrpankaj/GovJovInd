@@ -486,6 +486,38 @@
       "url": "https://files.govjobupdates.com/up-constable/uppoliceconstable-10-june-2026-s2.pdf",
       "details": "Question Paper PDF",
       "added": "2026-12-14"
+    },
+    {
+      "exam": "si",
+      "date": "2026-03-14",
+      "shift": "SHIFT-1",
+      "url": "https://files.govjobupdates.com/upsi/upsi14032026-s1.pdf",
+      "details": "Question Paper PDF",
+      "added": "2026-12-14"
+    },
+    {
+      "exam": "si",
+      "date": "2026-03-14",
+      "shift": "SHIFT-2",
+      "url": "https://files.govjobupdates.com/upsi/upsi14032026-s2.pdf",
+      "details": "Question Paper PDF",
+      "added": "2026-12-14"
+    },
+    {
+      "exam": "si",
+      "date": "2026-03-15",
+      "shift": "SHIFT-1",
+      "url": "https://files.govjobupdates.com/upsi/upsi15032026-s1.pdf",
+      "details": "Question Paper PDF",
+      "added": "2026-12-14"
+    },
+    {
+      "exam": "si",
+      "date": "2026-03-15",
+      "shift": "SHIFT-2",
+      "url": "https://files.govjobupdates.com/upsi/upsi15032026-s2.pdf",
+      "details": "Question Paper PDF",
+      "added": "2026-12-14"
     }
   ]
 }
