@@ -252,17 +252,6 @@
   url: "student-hub/ssc-cgl-2026-exam-date.html",
   excerpt: "SSC CGL 2026 Tier 1 exam is expected in August-September, but the exact date is still awaited. Here's what's changed in the exam pattern — sectional timing, new AAO paper — and how to prepare."
 },
-    {
-  id: "rssb-ldc-rank-predictor",
-  title: "RSSB LDC Rank Predictor 2026: अपनी संभावित रैंक और सिलेक्शन की संभावना जानें",
-  category: "Rank Predictor",
-  date: "2026-07-30",
-  image: "../Assets/Home%20Page/GovJobUpdates_Resized_1785474954540.webp",
-  url: "student-hub/rssb-ldc-rank-predictor.html",
-  excerpt: "RSSB LDC (Clerk Grade-II) और Junior Assistant परीक्षा 2026 की प्रोविजनल आंसर की जारी होने के बाद अपनी संभावित रैंक और चयन की संभावना जानने के लिए Rank Predictor टूल का पूरा उपयोग तरीका।"
-},
-
-
 {
   id: "sir-electoral-rolls-revision-current-affairs",
   title: "SIR (Special Intensive Revision) of Electoral Rolls: Full Explainer for Exam Aspirants",
@@ -317,15 +306,6 @@
   url: "student-hub/cjp-jantar-mantar-protest-dharmendra-pradhan-resignation.html",
   excerpt: "कॉकरोच जनता पार्टी (CJP) के जंतर मंतर आंदोलन की पूरी टाइमलाइन: NEET-UG पेपर लीक, सोनम वांगचुक की भूख हड़ताल, संसद मार्च पर पुलिस कार्रवाई और शिक्षा मंत्री धर्मेंद्र प्रधान के इस्तीफे तक की पूरी जानकारी।"
 },  
-{  
-  id: "rrb-ntpc-graduate-cbt2-rank-predictor",
-  title: "RRB NTPC Graduate Level CBT-2 Rank Predictor 2026: सटीक रैंक और सेफ स्कोर विश्लेषण",
-  category: "Rank Prediction",
-  date: "2026-07-19",
-  image: "../Assets/Home%20Page/GovJobUpdates_Resized_1784475406038.webp",
-  url: "student-hub/rrb-ntpc-graduate-cbt2-rank-predictor.html",
-  excerpt: "RRB NTPC Graduate Level CBT-2 परीक्षा के बाद अपनी सटीक रैंक और संभावित कटऑफ जानने के लिए हमारे Rank Predictor टूल का उपयोग करें। जानिए सेफ स्कोर, रैंकिंग पैटर्न और चयन की संभावनाएं।"
-},
     
     {
   id: "how-cutoffs-merit-lists-decided-in-government-exams",
@@ -419,15 +399,6 @@
   excerpt: "RRB JE CBT-2 2026 परीक्षा 2 जुलाई को हो चुकी है। जानिए अपनी संभावित रैंक कैसे निकालें, पूरा एग्जाम पैटर्न, नॉर्मलाइजेशन, कटऑफ को प्रभावित करने वाले कारक और फ्री रैंक प्रेडिक्टर टूल यहां देखें।"
 },
     {
-  id: "mpesb-hospital-assistant-rank-predictor",
-  title: "MPESB Hospital Assistant Rank Predictor 2026: सुरक्षित स्कोर और सटीक रैंक विश्लेषण",
-  category: "Rank Prediction",
-  date: "2026-07-10",
-  image: "../Assets/Home%20Page/GovJobUpdates_Resized_1783701728305.webp",
-  url: "student-hub/mpesb-hospital-assistant-rank-predictor.html",
-  excerpt: "MPESB Hospital Assistant CBT परीक्षा समाप्त होने के बाद अपनी सटीक रैंक, संभावित कटऑफ और मार्क्स-वर्सेज-रैंक विश्लेषण जानने के लिए हमारे Rank Predictor टूल का उपयोग करें।"
-},
-    {
   id: "uppsc-assistant-town-planner-2026-rank-predictor",
   title: "UPPSC Assistant Town Planner (ATP) 2026 Rank Predictor: अपनी अपेक्षित रैंक और चयन संभावना जानें",
   category: "Rank Prediction",
@@ -435,15 +406,6 @@
   image: "../Assets/Home%20Page/GovJobUpdates_Resized_1783617454950.webp",
   url: "student-hub/uppsc-assistant-town-planner-2026-rank-predictor.html",
   excerpt: "UPPSC ATP 2026 प्रारंभिक परीक्षा (7 जुलाई 2026) के बाद जानिए अपनी संभावित रैंक कैसे पता करें। पूरा एग्जाम पैटर्न, मार्किंग स्कीम, सिलेक्शन प्रोसेस और फ्री रैंक प्रेडिक्टर टूल यहां देखें।"
-},
-    {
-  id: "ssb-hc-ministerial-rank-predictor",
-  title: "SSB Head Constable Ministerial 2026 Rank Predictor: सुरक्षित स्कोर और सटीक रैंक विश्लेषण",
-  category: "Rank Prediction",
-  date: "2026-07-09",
-  image: "../Assets/Home%20Page/GovJobUpdates_Resized_1783588180608.webp",
-  url: "student-hub/ssb-hc-ministerial-rank-predictor.html",
-  excerpt: "SSB Head Constable (Ministerial) 2026 की कंप्यूटर आधारित लिखित परीक्षा (CBT) समाप्त होने के बाद अपनी संभावित रैंक, शिफ्ट विश्लेषण और सटीक सुरक्षित स्कोर जानने के लिए हमारे विशेष लाइव रैंक प्रेडिक्टर का उपयोग करें।"
 },
     {
   id: "data-science-and-its-future",
@@ -518,15 +480,6 @@
       excerpt: "Global warming 2026 पर research-level guide: heatwaves, floods, wildfires, India economy, farmers, students, health और exam-ready climate notes."
     },
     {
-      id: "ethanol-blending-e20-fuel-india-vehicle-impact-price-debate",
-      title: "Ethanol Blending E20 Fuel: गाड़ियों, Mileage, Price और Public Choice पर बड़ा सवाल",
-      category: "Current Affairs",
-      date: "2026-06-29",
-      image: "../Assets/Home%20Page/GovJobUpdates_Resized_1782705020165.webp",
-      url: "student-hub/ethanol-blending-e20-fuel-india-vehicle-impact-price-debate.html",
-      excerpt: "E20 petrol और ethanol blending पर detailed analysis: vehicles, mileage, older cars, fuel price, farmers, oil companies, environment और consumer concerns."
-    },
-    {
       id: "ketan-agarwal-case-student-safety-relationship-red-flags",
       title: "Ketan Agarwal Murder Case से Students क्या सीखें? Relationship Red Flags, Digital Safety और Campus Awareness Guide",
       category: "Student Safety",
@@ -534,15 +487,6 @@
       image: "../Assets/Home%20Page/GovJobUpdates_Resized_1782661168613.webp",
       url: "student-hub/ketan-agarwal-case-student-safety-relationship-red-flags.html",
       excerpt: "Ketan Agarwal case और recent student incidents से relationship red flags, digital safety, travel safety, campus safety, mental health और legal awareness की practical guide."
-    },
-    {
-      id: "israel-iran-war-impact-on-india-students-trade-study",
-      title: "Israel-Iran War Impact on India: Study, Trade, Oil, Shipping और Students पर असर",
-      category: "Current Affairs",
-      date: "2026-06-28",
-      image: "../Assets/Home%20Page/GovJobUpdates_Resized_1782634452576.webp",
-      url: "student-hub/israel-iran-war-impact-on-india-students-trade-study.html",
-      excerpt: "Israel-Iran war और Middle East tension का India पर impact: students, study abroad, trade, oil, shipping, inflation, exports और exam-ready analysis."
     },
     {
       id: "government-exams-2026-complete-calendar-vacancy-eligibility-guide",
@@ -562,15 +506,6 @@
       image: "../Assets/Home%20Page/GovJobUpdates_Resized_1782403065885.webp",
       url: "student-hub/ncert-emergency-syllabus-1975-democracy-political-analysis.html",
       excerpt: "NCERT Class 9 में Emergency topic जुड़ने के बाद 1975-77 Emergency, 1976 के बदलाव, लोकतंत्र, rights और current politics को neutral तरीके से समझें."
-    },
-    {
-      id: "uptet-2026-city-slip-admit-card-travel-checklist",
-      title: "UPTET 2026 City Slip, Admit Card और Travel Checklist: Exam City आने के बाद क्या करें?",
-      category: "State Exams",
-      date: "2026-06-25",
-      image: "../Assets/Home%20Page/GovJobUpdates_Resized_1782394694498.webp",
-      url: "student-hub/uptet-2026-city-slip-admit-card-travel-checklist.html",
-      excerpt: "UPTET 2026 city intimation slip aur admit card ke baad travel, documents, exam city planning aur exam-day mistakes se bachne ki complete guide."
     },
     {
       id: "ssc-cgl-2026-15-minute-section-timing-strategy",
@@ -609,33 +544,6 @@
       excerpt: "UP Home Guard candidates ke liye marks vs rank, district-wise competition, physical preparation aur document verification checklist."
     },
     {
-      id: "up-police-constable-answer-key-2026-marks-vs-selection-chance",
-      title: "UP Police Constable Answer Key 2026: Marks vs Selection Chance, Expected Cut Off और Previous Cut Off Comparison",
-      category: "State Exams",
-      date: "2026-06-25",
-      image: "../Assets/Home%20Page/GovJobUpdates_Resized_1782389979696.webp",
-      url: "student-hub/up-police-constable-answer-key-2026-marks-vs-selection-chance.html",
-      excerpt: "UP Police answer key 2026 ke baad marks vs selection chance, expected cut off, previous cut off, paper level aur category-wise safe score का practical analysis."
-    },
-    {
-      id: "lucknow-coaching-centre-fire-student-safety",
-      title: "Lucknow Coaching Centre Fire: पढ़ाई की जगहों पर safety अब optional नहीं रह सकती",
-      category: "Student Safety",
-      date: "2026-06-23",
-      image: "../Assets/Home%20Page/GovJobUpdates_Resized_1782189931876.webp",
-      url: "student-hub/lucknow-coaching-centre-fire-student-safety.html",
-      excerpt: "Lucknow fire tragedy के बाद coaching centres, commercial buildings, प्रशासनिक inspection और students-parents के लिए practical fire safety checklist."
-    },
-    {
-      id: "online-test-vs-offline-coaching-test-govt-exam",
-      title: "Online Test vs Offline Coaching Test: Government Exam Students के लिए Best Option कौन सा है?",
-      category: "Career Guidance",
-      date: "2026-06-22",
-      image: "../Assets/Home%20Page/GovJobUpdates_Resized_1782103488312.webp",
-      url: "student-hub/online-test-vs-offline-coaching-test-govt-exam.html",
-      excerpt: "Online test aur offline coaching test me real difference kya hai? Rank, speed, pressure, analysis aur Sunday Live Test strategy ka complete practical guide."
-    },
-    {
       id: "best-running-shoes-physical-test-delhi-police-cpo",
       title: "Best Running Shoes for Physical Test: Delhi Police, SSC CPO, Army aur Police Bharti Guide",
       category: "Fitness",
@@ -672,24 +580,6 @@
       excerpt: "Telegram ban in India, paper leak और social media misuse की पूरी logical सच्चाई: app जिम्मेदार है या उसे गलत इस्तेमाल करने वाले लोग?"
     },
     {
-      id: "khan-sir-faisal-khan-controversy-analysis",
-      title: "Khan Sir (Faisal Khan) Controversy Analysis: छात्रों के लिए सोशल मीडिया विवाद और करियर गाइडेंस",
-      category: "Career Guidance",
-      date: "2026-06-14",
-      image: "../Assets/Home%20Page/GovJobUpdates_Resized_1781411696353.webp",
-      url: "student-hub/khan-sir-faisal-khan-controversy-analysis.html",
-      excerpt: "पटना के प्रसिद्ध शिक्षक खान सर (फैसेल खान) से जुड़े सोशल मीडिया विवादों का एक निष्पक्ष विश्लेषण। जानिए कैसे प्रतियोगी परीक्षाओं की तैयारी करने वाले छात्र इन डिजिटल विकर्षणों से बचकर अपने लक्ष्य पर केंद्रित रह सकते हैं।"
-    },
-    {
-      id: "kyu-nahi-ho-rahi-padhai-distraction-control",
-      title: "क्यों नहीं हो रही पढ़ाई? Distraction से बचने की Funny लेकिन Practical Guide",
-      category: "Guidance",
-      date: "2026-06-13",
-      image: "../Assets/Home%20Page/GovJobUpdates_Resized_1781330379602.webp",
-      url: "student-hub/kyu-nahi-ho-rahi-padhai-distraction-control.html",
-      excerpt: "पढ़ाई शुरू होते ही mobile, reels, overthinking और नींद क्यों आने लगती है? जानिए government exam aspirants के लिए distraction रोकने की मजेदार लेकिन practical strategy।"
-    },
-    {
       id: "best-ssc-cgl-books-2026",
       title: "Best SSC CGL Books 2026: Maths, English, Reasoning, GK & Computer की Best Books",
       category: "SSC",
@@ -709,25 +599,7 @@
       excerpt: "12 जून को लखनऊ के इको गार्डन में प्रतियोगी परीक्षाओं में धांधली और पेपर लीक के खिलाफ होने जा रहे ऐतिहासिक छात्र महाआंदोलन की पूरी ग्राउंड रिपोर्ट और विश्लेषण।"
     },
   
-    {
-      id: "up-police-constable-last-10-days-exam-strategy",
-      title: "UP Police Constable Last 10 Days Exam Strategy: आखिरी दिनों की अचूक रणनीति और माइंडसेट",
-      category: "Career Guidance",
-      date: "2026-06-01",
-      image: "../Assets/Home%20Page/up-police-strategy.webp",
-      url: "student-hub/up-police-constable-last-10-days-exam-strategy.html",
-      excerpt: "UP पुलिस कांस्टेबल परीक्षा की सिटी इंटीमेशन स्लिप आउट होने के बाद बचे हुए आखिरी 10 दिनों में कैसे करें सटीक रिवीजन? जानिए पूरा सिलेबस प्रिव्यू और बिना नेगेटिव मार्किंग के परीक्षा के दिन का बेस्ट माइंडसेट।"
-    },
   
-    {
-      id: "ssc-gd-exam-malpractice-ground-report",
-      title: "SSC GD Pariksha Dhandhli 2026: क्या सच में लीक हुआ पेपर? सॉल्वर गैंग और सेंटर्स की पूरी सच्चाई",
-      category: "SSC",
-      date: "2026-06-01",
-      image: "../Assets/Home%20Page/sscgdserverhack.webp",
-      url: "student-hub/ssc-gd-exam-malpractice-ground-report.html",
-      excerpt: "SSC GD 2026 परीक्षा में हुई कथित धांधली, यूपी एसटीएफ (UP STF) के रिमोट एक्सेस स्क्रीन शेयरिंग खुलासे और आयोग के री-शेड्यूल नोटिसों की एक विस्तृत ग्राउंड रिपोर्ट।"
-    }
   
   ];
 })();
