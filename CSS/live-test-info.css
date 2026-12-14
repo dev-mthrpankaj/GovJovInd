@@ -236,3 +236,7 @@
 .lti .lti-btn--green { background: linear-gradient(180deg, #34d399, #059669); color: #fff; box-shadow: 0 10px 26px rgba(5,150,105,.32); }
 .lti .lti-btn--green:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(5,150,105,.45); }
 #free-tests, #paid-tests { scroll-margin-top: 130px; }
+
+/* 14 Dec 2026: 7th journey card fills the empty slot on wide screens */
+@media (min-width: 961px) { .lti-journey li:last-child { grid-column: span 2; } }
+.lti-fact p a, .lti-hi a { color: var(--lti-blue); font-weight: 700; }
