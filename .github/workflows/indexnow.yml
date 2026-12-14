@@ -17,15 +17,21 @@ on:
     paths:
       - sitemap.xml
       - sitemap-*.xml
+  # Sitemap commits are pushed by the bot, which does not fire "push" events,
+  # so also run once the sitemap workflow has finished.
+  workflow_run:
+    workflows: ["Generate Sitemap"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: "30 20 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: indexnow-main
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   submit-indexnow:
@@ -36,6 +42,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -52,3 +60,21 @@ jobs:
       - name: Submit full sitemap to IndexNow
         if: ${{ github.event.inputs.submit_all == 'true' }}
         run: npm run submit:indexnow -- --all
+
+      - name: Save IndexNow state (which URLs were already sent)
+        run: |
+          git add data/indexnow-state.json
+          if git diff --cached --quiet; then
+            echo "IndexNow state unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update IndexNow state"
+          for attempt in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            echo "Push rejected, rebasing (attempt $attempt)"
+            git pull --rebase origin main || { git rebase --abort; exit 1; }
+            sleep $((attempt * 5))
+          done
+          exit 1
