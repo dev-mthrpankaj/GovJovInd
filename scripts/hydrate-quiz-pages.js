@@ -111,6 +111,16 @@ function categorySchema(page, items) {
   })}</script>`;
 }
 
+// An exam or subject page with no quizzes yet is kept out of Google (and so out of the
+// sitemap) until its first quiz is published; then it is indexed again.
+const ROBOTS_INDEX = "index, follow, max-image-preview:large, max-snippet:-1";
+const ROBOTS_EMPTY = "noindex, follow";
+function setRobots(html, hasQuizzes) {
+  const re = /(<meta\s+name=["']robots["']\s+content=["'])[^"']*(["'])/i;
+  if (!re.test(html)) return html;
+  return html.replace(re, `$1${hasQuizzes ? ROBOTS_INDEX : ROBOTS_EMPTY}$2`);
+}
+
 function build(page, html, list, now) {
   let out = html;
   if (page.type === "hub") {
@@ -133,7 +143,7 @@ function build(page, html, list, now) {
     : '<p class="qz-empty-note">Practice sets for this section are being prepared. Meanwhile, try the <a href="quiz.html">other quiz categories</a>.</p>', page.file);
   out = replaceBlock(out, "count", String(items.length), page.file);
   out = replaceBlock(out, "schema", categorySchema(page, items), page.file);
-  return out;
+  return setRobots(out, items.length > 0);
 }
 
 (async () => {
