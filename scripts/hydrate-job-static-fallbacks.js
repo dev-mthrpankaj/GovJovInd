@@ -418,6 +418,27 @@ function buildOverview(job) {
     .join('');
 }
 
+// The note under "Recruitment Overview". The old default ("This is a permanent recruitment
+// lifecycle page ... canonical URL") spoke to search engines, not students, and was the
+// same on most pages. Use the current stage's own summary and the next stage instead.
+const BOILERPLATE_NOTE = /^This (?:is a )?permanent (?:recruitment|examination) lifecycle page\b/i;
+const BOILERPLATE_SMALL = '<small>Refer to official notification for detailed conditions.</small>';
+function buildOverviewNote(job, currentStage) {
+  if (job.overviewNote && !BOILERPLATE_NOTE.test(job.overviewNote)) return job.overviewNote;
+  const lifecycle = Array.isArray(job.lifecycle) ? job.lifecycle : [];
+  const name = job.shortTitle || job.title || 'this recruitment';
+  const parts = [];
+  if (currentStage && currentStage.summary) parts.push(String(currentStage.summary).trim().replace(/([^.!?])$/, '$1.'));
+  const at = currentStage ? lifecycle.indexOf(currentStage) : -1;
+  const next = lifecycle.slice(at + 1).find((x) => !/completed|closed|released|declared|over/i.test(x.status || ''));
+  if (next) {
+    const when = next.date ? fmtDate(next.date) : '';
+    parts.push(`Next update: ${next.shortLabel || next.label}${when ? ` (${when})` : ''}.`);
+  }
+  parts.push(`Every new ${name} update and its official link is added on this page, so bookmark it.`);
+  return parts.join(' ');
+}
+
 function buildLifecycle(job, currentStage) {
   const lifecycle = Array.isArray(job.lifecycle) ? job.lifecycle : [];
   if (!lifecycle.length) {
@@ -819,7 +840,8 @@ function hydratePage(original, job, relatedHtml) {
   }
 
   html = setInner(html, 'overviewGrid', buildOverview(job));
-  if (job.overviewNote) html = setText(html, 'overviewNote', job.overviewNote);
+  html = setText(html, 'overviewNote', buildOverviewNote(job, currentStage));
+  html = html.split(BOILERPLATE_SMALL).join('');
 
   html = setInner(html, 'lifecycleTimeline', buildLifecycle(job, currentStage));
 
