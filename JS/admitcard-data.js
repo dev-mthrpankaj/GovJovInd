@@ -4,6 +4,32 @@
 
 window.GovJobUpdatesAdmitCards = [
     {
+        "id": "admit-sheet-0313-20261214092223-bff467fd",
+        "title": "CWC Assistant Manager & Junior Executive Recruitment 2026 Admit Card for 327 Post",
+        "organization": "Central Warehousing Corporation (CWC)",
+        "department": "CWC",
+        "category": "Public Sector",
+        "year": "2026",
+        "examDate": "",
+        "examEndDate": "",
+        "releaseDate": "2026-12-14",
+        "status": "available",
+        "tags": [
+            "CWC Assistant Manager",
+            "CWC Junior Executive",
+            "CWC Recruitment 2026",
+            "Central Warehousing Corporation",
+            "PSU Jobs 2026"
+        ],
+        "downloadLink": "https://cwceportal.com/careers",
+        "detailPage": "../jobs/cwc-assistant-manager-2026.html",
+        "updatedAt": "2026-12-14",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "admit-sheet-0295-20261204183917-fab2af53",
         "title": "UPESSC UP PGT Teacher Recruitment 2026 (2,607 Posts) Admit Card for 2607 Post",
         "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
@@ -195,7 +221,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-12",
         "examEndDate": "2026-12-13",
         "releaseDate": "2026-12-09",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "CTET December 2026",
             "CBSE CTET 2026",
@@ -589,7 +615,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-13",
         "examEndDate": "",
         "releaseDate": "2026-12-02",
-        "status": "available",
+        "status": "exam-over",
         "tags": [],
         "downloadLink": "https://hppsconline.hp.gov.in/HPPSC/ApplicantRegistration/Home/Login",
         "detailPage": "../jobs/hppsc-hpas-2026.html",
