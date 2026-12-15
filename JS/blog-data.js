@@ -3,6 +3,15 @@
 
   window.GOVJOB_BLOGS = [
     {
+  id: "how-to-read-and-fill-government-job-application-form-online",
+  title: "How to Read and Fill a Government Job Application Form Online (Field-by-Field Guide)",
+  category: "Career Guidance",
+  date: "2026-12-15",
+  image: "../Assets/Home%20Page/how-to-fill-government-job-form-online-cover.webp",
+  url: "student-hub/how-to-read-and-fill-government-job-application-form-online.html",
+  excerpt: "What every field of a government job form really asks: OTR, name and date of birth, category, domicile, photo and signature, fee, final submit and the correction window."
+},
+    {
     id: "what-happens-after-clearing-sarkari-naukri-exam",
     title: "What Happens After Clearing a Sarkari Naukri Exam? From Result to Final Appointment",
     category: "Career Guidance",
