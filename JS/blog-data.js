@@ -3,6 +3,46 @@
 
   window.GOVJOB_BLOGS = [
     {
+    id: "up-income-certificate-aay-praman-patra-online-apply",
+    title: "UP आय प्रमाण पत्र (Income Certificate) ऑनलाइन कैसे बनवाएँ: दस्तावेज़, फीस और स्टेटस",
+    category: "Citizen Services",
+    date: "2026-12-15",
+    image: "../Assets/Home%20Page/up-income-certificate-aay-praman-patra-online-apply-cover.webp",
+    url: "student-hub/up-income-certificate-aay-praman-patra-online-apply.html",
+    excerpt: "उत्तर प्रदेश में आय प्रमाण पत्र ई-साथी से ₹15 में खुद बनवाएँ: ज़रूरी दस्तावेज़, स्टेप-बाय-स्टेप तरीका, फोटो साइज़ और स्टेटस चेक।"
+},
+
+    {
+    id: "up-caste-certificate-jati-praman-patra-online-apply",
+    title: "UP जाति प्रमाण पत्र (Caste Certificate) ऑनलाइन कैसे बनवाएँ: SC, ST, OBC के दस्तावेज़ और फीस",
+    category: "Citizen Services",
+    date: "2026-12-15",
+    image: "../Assets/Home%20Page/up-caste-certificate-jati-praman-patra-online-apply-cover.webp",
+    url: "student-hub/up-caste-certificate-jati-praman-patra-online-apply.html",
+    excerpt: "उत्तर प्रदेश में SC, ST, OBC जाति प्रमाण पत्र ई-साथी से ऑनलाइन बनवाएँ: दस्तावेज़, ₹15 शुल्क, OBC State बनाम Central फ़ॉर्मेट और स्टेटस चेक।"
+},
+
+    {
+    id: "up-domicile-certificate-niwas-praman-patra-online-apply",
+    title: "UP निवास प्रमाण पत्र (Domicile Certificate) ऑनलाइन कैसे बनवाएँ: दस्तावेज़, फीस और स्टेटस",
+    category: "Citizen Services",
+    date: "2026-12-15",
+    image: "../Assets/Home%20Page/up-domicile-certificate-niwas-praman-patra-online-apply-cover.webp",
+    url: "student-hub/up-domicile-certificate-niwas-praman-patra-online-apply.html",
+    excerpt: "उत्तर प्रदेश में निवास (अधिवास) प्रमाण पत्र ई-साथी से ऑनलाइन बनवाएँ: ज़रूरी दस्तावेज़, ₹15 शुल्क, स्टेप-बाय-स्टेप तरीका और स्टेटस चेक।"
+},
+
+    {
+    id: "up-ews-certificate-online-apply-aay-sampatti-praman-patra",
+    title: "UP EWS प्रमाण पत्र (आय एवं संपत्ति प्रमाण पत्र) ऑनलाइन कैसे बनवाएँ: पात्रता और दस्तावेज़",
+    category: "Citizen Services",
+    date: "2026-12-15",
+    image: "../Assets/Home%20Page/up-ews-certificate-online-apply-aay-sampatti-praman-patra-cover.webp",
+    url: "student-hub/up-ews-certificate-online-apply-aay-sampatti-praman-patra.html",
+    excerpt: "UP में EWS (आय एवं संपत्ति) प्रमाण पत्र अब ऑनलाइन: 8 लाख आय सीमा, ज़मीन-मकान की शर्तें, Central बनाम State फ़ॉर्मेट और आवेदन का तरीका।"
+},
+
+    {
     id: "best-free-typing-websites-government-exams",
     title: "10 Best Free Typing Websites for Government Exams (Hindi + English)",
     category: "Career Guidance",
