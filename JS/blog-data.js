@@ -3,6 +3,16 @@
 
   window.GOVJOB_BLOGS = [
     {
+    id: "what-happens-after-clearing-sarkari-naukri-exam",
+    title: "What Happens After Clearing a Sarkari Naukri Exam? From Result to Final Appointment",
+    category: "Career Guidance",
+    date: "2026-12-15",
+    image: "../Assets/Home%20Page/what-happens-after-clearing-sarkari-naukri-exam-cover.webp",
+    url: "student-hub/what-happens-after-clearing-sarkari-naukri-exam.html",
+    excerpt: "After the result: next stages, document verification, medical, police verification, final merit list, cadre allocation, appointment letter, training, probation and the mistakes that cost candidates their seat."
+},
+
+    {
     id: "up-income-certificate-aay-praman-patra-online-apply",
     title: "UP आय प्रमाण पत्र (Income Certificate) ऑनलाइन कैसे बनवाएँ: दस्तावेज़, फीस और स्टेटस",
     category: "Citizen Services",
