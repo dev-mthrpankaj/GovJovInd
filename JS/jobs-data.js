@@ -4,6 +4,36 @@
 
 window.GovJobUpdatesJobs = [
     {
+        "id": "job-sheet-0378-20261215091551-588aaffa",
+        "title": "UP CM Kamal Yojana 2026 Online Form for 3 Post",
+        "organization": "Not mentioned in the available notification",
+        "department": "N",
+        "category": "Central Government",
+        "year": "2026",
+        "qualification": "Post-wise educational qualification as specified in the official notification.",
+        "totalPosts": "3",
+        "startDate": "2026-12-15",
+        "lastDate": "",
+        "status": "active",
+        "tags": [
+            "UP CM Kamal Yojana 2026",
+            "UP CM Kamal Yojana 2026 Online Form",
+            "N Recruitment",
+            "N Notification",
+            "Government Jobs"
+        ],
+        "applyLink": "https://cmkamal.up.gov.in/",
+        "officialNotification": "",
+        "detailPage": "../jobs/up-cm-kamal-yojana-2026.html",
+        "updatedAt": "2026-12-15",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "needsReview": "yes",
+        "qualificationSource": "fallback",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "job-sheet-0367-20261209234636-974195eb",
         "title": "MP Police ASI and Head Constable Computer Recruitment 2026 for 89 Post",
         "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
@@ -483,7 +513,7 @@ window.GovJobUpdatesJobs = [
     },
     {
         "id": "job-sheet-0263-20261001061821-8bee06db",
-        "title": "Assam Rifle Rally Recruitment 2026  for 354 Post",
+        "title": "Assam Rifle Rally Recruitment 2026 Applications Closed",
         "organization": "Directorate General Assam Rifles, Shillong",
         "department": "DGARS",
         "category": "State Government",
@@ -492,7 +522,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "354",
         "startDate": "2026-11-15",
         "lastDate": "2026-12-14",
-        "status": "active",
+        "status": "closed",
         "tags": [
             "Assam Rifles",
             "Rally",
@@ -673,7 +703,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "6",
         "startDate": "2026-12-15",
         "lastDate": "2027-01-14",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "BPSC AGEQD 2026",
             "BPSC AGEQD 2026 Online Form",
@@ -1543,7 +1573,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "143",
         "startDate": "2026-11-13",
         "lastDate": "2026-12-14",
-        "status": "active",
+        "status": "closed",
         "tags": [],
         "applyLink": "https://web.nlcindia.in/rec102026/index.php",
         "officialNotification": "https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/96733",
