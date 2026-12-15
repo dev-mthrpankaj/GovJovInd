@@ -24,7 +24,7 @@ const SITE = "https://govjobupdates.com/";
 const PROPERTY = "sc-domain:govjobupdates.com";
 const OUT = path.join(ROOT, "data", "index-status.json");
 const DAILY_CAP = 1900; // Google allows 2,000 inspections a day per property
-const PARALLEL = 4; // well under the 600-a-minute limit
+const PARALLEL = 10; // about 200-300 a minute, under the 600-a-minute limit
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
