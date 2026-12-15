@@ -2,16 +2,16 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "c1d5ad5f9b62d11f5c2e59d8faf2c8d957729f311f3f76b6a79be0d8898c3c58",
+      "signature": "bac49b8b74049acff6c1d3bfc2e5c6023a0d05df7e1f93f4e6575f219e927b61",
       "lastmod": "2026-12-15"
     },
     "HTML/about-us.html": {
-      "signature": "04848973ab456ec284872b96f85bd522da31824b8ef25a9f14b54b8bea555f5f",
+      "signature": "b831dde198ff9bd2a4403d4b7fcd0c925e7c2594812af3025c0d7d8790e0ffd3",
       "lastmod": "2026-12-15"
     },
     "HTML/admitcard.html": {
-      "signature": "ae29ef85ed5134e9e843cc0cf5e5c05bee9a29c0beafd5ce5c638cb2e66386b8",
-      "lastmod": "2026-12-14"
+      "signature": "ecffe5d55af2dbb9d0e22c428fa16289b58ddbeea9ceda6898f5d3f628dcf0ad",
+      "lastmod": "2026-12-15"
     },
     "HTML/answer-key.html": {
       "signature": "6c609cee10a99f70d455cb82f470a1ebd0a5043eb63798f83fdc84deae6b3d90",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "214033b09aca7091306c7ba6f2ad6b66c2fc64370c86d5f8c0f9e11c11849977",
-      "lastmod": "2026-12-14"
+      "signature": "bf4cfd69665c8ed8c3ebe5c885d0a4dbed5b5824330b5617f7615b24b1dfeded",
+      "lastmod": "2026-12-15"
     },
     "HTML/live-test-info.html": {
       "signature": "48239af6cf446e86e9b59df87599339f5b89c81b2462373779e596fb675d2065",
@@ -158,8 +158,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "5b87aa59bdda36f62828f9257eee57d8e5011884fd80f9693bf027e25d11b3e7",
-      "lastmod": "2026-12-14"
+      "signature": "6918cec5f990d23c910e65876475e51fd2fd8e355fa68b11fef29cafd3e525fd",
+      "lastmod": "2026-12-15"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -1513,10 +1513,6 @@
       "signature": "cb5eb4ef7cc98fa8740689018ee18d94390d6946ae4ae9a5af705166b5e6137c",
       "lastmod": "2026-12-14"
     },
-    "jobs/up-cm-kamal-yojana-2026.html": {
-      "signature": "d7b8c05520c071ce64b5c89d2ef5a528cbc0e74fd28c00784f60599fd2ec8bbe",
-      "lastmod": "2026-12-15"
-    },
     "jobs/up-police-constable-2027.html": {
       "signature": "4d055b4e8123b1dba9be14d300bbf50e393990ce12af4a4f026bad10554529c1",
       "lastmod": "2026-12-14"
@@ -1574,8 +1570,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/upessc-up-primary-teacher-2026.html": {
-      "signature": "9eee96d9cf409be9aef83f99a7b485f702ea796c8488ce032499147d2f66629c",
-      "lastmod": "2026-12-14"
+      "signature": "62523c972c7882ab9a30914c132cb71e11c53148467d7e4e3deff8d52cfc66aa",
+      "lastmod": "2026-12-15"
     },
     "jobs/upessc-up-principal-2026.html": {
       "signature": "96bac4fcdb16823e467647041b6976a32d2655699082b5c1012ca08b6bcac325",
