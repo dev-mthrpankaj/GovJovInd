@@ -3360,29 +3360,5 @@ window.GovJobUpdatesJobs = [
         "qualificationSource": "qualification",
         "detailPageSource": "resolved",
         "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "job-sheet-0208-20260829172855-d5487e0e",
-        "title": "Punjab and Haryana High Court Driver Online Form 2026",
-        "organization": "Punjab and Haryana High Court PHHC",
-        "department": "PHHC",
-        "category": "Judiciary",
-        "year": "2026",
-        "qualification": "Intermediate 10+2 Passed from Recognized Board Punjabi/Hindi as one of the subjects in matriculation examination The candidate should possess a valid licence of ‘Light Motor Vehicle (LMV)’ More Details Read the Notification",
-        "totalPosts": "25",
-        "startDate": "2026-08-28",
-        "lastDate": "2026-09-18",
-        "status": "closed",
-        "tags": [],
-        "applyLink": "https://phconapp.formflix.org/driver/",
-        "officialNotification": "https://highcourtchd.gov.in/sub_pages/left_menu/recruitments/staff/openings_pdf/drivr_advt_28082026_b8a83.pdf",
-        "detailPage": "../jobs/punjab-and-haryana-high-court-driver-2026.html",
-        "updatedAt": "2026-08-29",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "needsReview": "no",
-        "qualificationSource": "qualification",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
     }
 ];
