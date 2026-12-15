@@ -1,0 +1,68 @@
+name: Google Index Status
+
+# Checks every sitemap page with the Search Console URL Inspection API (read-only)
+# and saves data/index-status.json for the admin "Index Status" page.
+# It never requests indexing; that stays manual in Search Console.
+
+on:
+  schedule:
+    - cron: '47 0 * * *'   # 06:17 IST every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: gsc-index-status
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Same identity as the Indexing API workflow, read-only Search Console scope.
+      - name: Sign in to Google
+        id: google
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/633975979968/locations/global/workloadIdentityPools/github/providers/govjovind
+          service_account: mcp-gsc@gsc-api-516310.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+
+      - name: Check index status of every sitemap page
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: node scripts/gsc-index-status.js
+
+      - name: Save results
+        run: |
+          [ -f data/index-status.json ] || exit 0
+          cp data/index-status.json /tmp/index-status.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/index-status.json data/index-status.json
+            git add data/index-status.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Update Google index status"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
