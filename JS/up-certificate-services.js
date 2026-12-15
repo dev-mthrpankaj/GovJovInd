@@ -701,7 +701,29 @@
     $("#dismissResume")?.addEventListener("click", () => { C.clearPending(); banner.hidden = true; });
   }
 
+  // Guide pages link here with ?service=<key> so the matching certificate is already ticked.
+  // Other boxes stay free to tick, so several certificates can still be requested together.
+  const SERVICE_PRESELECT = {
+    income: "Income Certificate",
+    domicile: "Domicile Certificate",
+    sc: "SC Caste Certificate",
+    st: "ST Caste Certificate",
+    "obc-state": "OBC State Caste Certificate",
+    "obc-central": "OBC Central Caste Certificate",
+    "ews-state": "EWS State Certificate",
+    "ews-central": "EWS Central Certificate"
+  };
+  function preselectFromUrl() {
+    let key = "";
+    try { key = new URLSearchParams(window.location.search).get("service") || ""; } catch (_) { return; }
+    const value = SERVICE_PRESELECT[key.toLowerCase()];
+    if (!value) return;
+    const input = $$('#serviceChoices input[name="services"]').find((el) => el.value === value);
+    if (input && !input.checked) input.checked = true;
+  }
+
   function init() {
+    preselectFromUrl();
     showResumeBanner();
     loadPricing().catch((error) => {
       pricingReady = false;
