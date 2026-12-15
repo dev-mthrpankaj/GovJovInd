@@ -43,14 +43,17 @@
     var c = el('article', 'lti-test ' + (free ? 'lti-test--free' : 'lti-test--paid'));
     var top = el('div', 'lti-test__top');
     top.appendChild(el('span', 'lti-badge ' + (free ? 'lti-badge--free' : 'lti-badge--paid'), free ? 'FREE ENTRY' : 'Entry ' + inr(t.fee_rupees)));
-    top.appendChild(el('span', 'lti-badge' + (t.status === 'live' ? ' lti-badge--live' : ''), t.status_label));
+    var live = t.status === 'live';
+    var stateLabel = live ? 'LIVE NOW' : (t.registration_open ? 'Registration Open' : t.status_label);
+    top.appendChild(el('span', 'lti-badge' + (live ? ' lti-badge--live' : (t.registration_open ? ' lti-badge--open' : '')), stateLabel));
     c.appendChild(top);
 
+    if (t.status === 'live') c.classList.add('lti-test--live');
     c.appendChild(el('h3', '', t.title));
     if (free) c.appendChild(el('p', 'lti-test__freenote', 'Free practice with a real leaderboard.'));
 
     var meta = el('div', 'lti-test__meta');
-    var r1 = el('span'); r1.appendChild(icon('fa-calendar-days')); r1.appendChild(document.createTextNode(' ' + fmtDate(t.start_iso)));
+    var r1 = el('span'); r1.appendChild(icon('fa-calendar-days')); r1.appendChild(document.createTextNode(' ' + (live ? 'Started ' : 'Exam: ') + fmtDate(t.start_iso)));
     var r2 = el('span'); r2.appendChild(icon('fa-stopwatch')); r2.appendChild(document.createTextNode(' ' + t.duration_minutes + ' min \u00B7 +' + t.marks_per_correct + ' / \u2212' + t.negative_marks));
     meta.appendChild(r1); meta.appendChild(r2);
     if (t.registration_open) {
@@ -59,7 +62,7 @@
     }
     c.appendChild(meta);
 
-    if (t.seats_total > 0) {
+    if (t.seats_total > 0 && !live) {
       var pct = Math.min(100, Math.round((t.seats_filled / t.seats_total) * 100));
       var low = t.seats_left !== null && t.seats_left <= Math.max(5, Math.ceil(t.seats_total * 0.2));
       var bar = el('div', 'lti-seatbar' + (low ? ' is-low' : ''));
@@ -72,10 +75,10 @@
     }
 
     var btn;
-    if (t.registration_open) {
+    if (live) {
+      btn = link('lti-btn lti-btn--live lti-btn--sm', 'Start Live Test', BASE + (t.instructions_path || ''));
+    } else if (t.registration_open) {
       btn = link('lti-btn lti-btn--sm ' + (free ? 'lti-btn--green' : 'lti-btn--gold'), free ? 'Register Free' : 'Register Now', BASE + t.register_path);
-    } else if (t.status === 'live') {
-      btn = link('lti-btn lti-btn--blue lti-btn--sm', 'Open Portal', BASE);
     } else {
       var label = { not_started: 'Registration opens ' + fmtDate(t.registration_start_iso), full: 'All seats filled', ended: 'Registration closed' }[t.registration_reason] || 'Not open yet';
       btn = el('span', 'lti-btn lti-btn--off lti-btn--sm', label);
@@ -110,6 +113,48 @@
     return g;
   }
 
+  function fmtDay(iso) {
+    try {
+      return new Date(iso).toLocaleDateString('en-IN', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    } catch (e) { return ''; }
+  }
+
+  function resultCard(t) {
+    var done = !!t.result_published;
+    var c = el('article', 'lti-test lti-test--result');
+    var top = el('div', 'lti-test__top');
+    top.appendChild(el('span', 'lti-badge ' + (done ? 'lti-badge--result' : 'lti-badge--wait'), done ? 'Result Published' : 'Result Awaited'));
+    if (t.is_free) top.appendChild(el('span', 'lti-badge lti-badge--free', 'FREE'));
+    c.appendChild(top);
+    c.appendChild(el('h3', '', t.title));
+    var meta = el('div', 'lti-test__meta');
+    var r1 = el('span'); r1.appendChild(icon('fa-calendar-check')); r1.appendChild(document.createTextNode(' Exam held on ' + fmtDay(t.start_iso)));
+    meta.appendChild(r1);
+    c.appendChild(meta);
+    if (done) {
+      var row = el('div', 'lti-test__actions');
+      row.appendChild(link('lti-btn lti-btn--blue lti-btn--sm', 'Check Result', BASE + t.result_path));
+      row.appendChild(link('lti-btn lti-btn--ghost-blue lti-btn--sm', 'Leaderboard', BASE + t.leaderboard_path));
+      c.appendChild(row);
+    } else {
+      c.appendChild(el('span', 'lti-btn lti-btn--off lti-btn--sm', 'Result will be published after verification'));
+    }
+    return c;
+  }
+
+  function recentGroup(tests) {
+    var g = el('div', 'lti-group lti-group--recent');
+    g.id = 'recent-results';
+    var head = el('div', 'lti-group__head');
+    head.appendChild(el('h3', '', 'Recent Live Test Results'));
+    head.appendChild(el('p', '', 'Tests that have already been held. Check your score and rank.'));
+    g.appendChild(head);
+    var grid = el('div', 'lti-up__grid');
+    tests.forEach(function (t) { grid.appendChild(resultCard(t)); });
+    g.appendChild(grid);
+    return g;
+  }
+
   var ctrl = ('AbortController' in window) ? new AbortController() : null;
   var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 7000);
   fetch(FEED, { headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
@@ -117,13 +162,33 @@
     .then(function (d) {
       clearTimeout(timer);
       if (!d || !d.ok || !Array.isArray(d.tests)) throw new Error('bad data');
-      if (!d.tests.length) { state('No upcoming test is announced right now. Check back soon, or follow our channels for the next Live Test.', true); return; }
-      var freeTests = d.tests.filter(function (t) { return t.is_free; });
-      var paidTests = d.tests.filter(function (t) { return !t.is_free; });
+      var recent = Array.isArray(d.recent) ? d.recent : [];
+      if (!d.tests.length) {
+        state('No upcoming test is announced right now. The next Live Test will appear here as soon as registration opens.', true);
+        if (recent.length) { root.classList.add('is-grouped'); root.appendChild(recentGroup(recent)); }
+        return;
+      }
+      var liveTests = d.tests.filter(function (t) { return t.status === 'live'; });
+      var rest = d.tests.filter(function (t) { return t.status !== 'live'; });
+      var freeTests = rest.filter(function (t) { return t.is_free; });
+      var paidTests = rest.filter(function (t) { return !t.is_free; });
       root.textContent = '';
       root.classList.add('is-grouped');
+      if (liveTests.length) {
+        var lg = el('div', 'lti-group lti-group--live');
+        lg.id = 'live-now';
+        var lh = el('div', 'lti-group__head');
+        lh.appendChild(el('h3', '', 'Live Now'));
+        lh.appendChild(el('p', '', 'This test is running right now. Registered candidates can start it with their registered mobile number.'));
+        lg.appendChild(lh);
+        var lgrid = el('div', 'lti-up__grid');
+        liveTests.forEach(function (t) { lgrid.appendChild(card(t)); });
+        lg.appendChild(lgrid);
+        root.appendChild(lg);
+      }
       if (freeTests.length) root.appendChild(group('free', freeTests, paidTests.length > 0));
       if (paidTests.length) root.appendChild(group('paid', paidTests, false));
+      if (recent.length) root.appendChild(recentGroup(recent));
     })
     .catch(function () {
       clearTimeout(timer);

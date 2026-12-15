@@ -240,3 +240,23 @@
 /* 14 Dec 2026: 7th journey card fills the empty slot on wide screens */
 @media (min-width: 961px) { .lti-journey li:last-child { grid-column: span 2; } }
 .lti-fact p a, .lti-hi a { color: var(--lti-blue); font-weight: 700; }
+
+/* 15 Dec 2026: live, registration-open and recent-result states */
+.lti-badge--open { background: #dbeafe; color: #1e40af; }
+.lti-badge--result { background: #e0e7ff; color: #3730a3; }
+.lti-badge--wait { background: #f1f5f9; color: #475569; }
+.lti-badge--live::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: #dc2626; vertical-align: .05rem; }
+@media (prefers-reduced-motion: no-preference) { .lti-badge--live::before { animation: lti-pulse 1.2s ease-in-out infinite; } }
+@keyframes lti-pulse { 50% { opacity: .25; } }
+.lti-test--live { border-top: 5px solid #dc2626; }
+.lti-test--result { border-top: 5px solid #6366f1; }
+.lti .lti-btn--live { background: linear-gradient(180deg, #ef4444, #b91c1c); color: #fff; box-shadow: 0 10px 26px rgba(185,28,28,.3); }
+.lti .lti-btn--live:hover { transform: translateY(-2px); }
+.lti .lti-btn--ghost-blue { background: #fff; color: var(--lti-blue); border: 2px solid var(--lti-blue); }
+.lti .lti-btn--ghost-blue:hover { background: var(--lti-soft); }
+.lti-test__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.lti-group--live { background: linear-gradient(160deg, #fef2f2, #fee2e2); border: 2px solid #f87171; }
+.lti-group--live .lti-group__head h3 { color: #991b1b; }
+.lti-group--recent { background: linear-gradient(160deg, #eef2ff, #e0e7ff); border: 2px solid #a5b4fc; }
+.lti-group--recent .lti-group__head h3 { color: #312e81; }
+#live-now, #recent-results { scroll-margin-top: 130px; }
