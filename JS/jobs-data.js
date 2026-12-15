@@ -813,36 +813,6 @@ window.GovJobUpdatesJobs = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "job-sheet-0361-20261205145314-fc39e952",
-        "title": "UKSSSC Constable Various Post 2026 Online Form for 1694 Post",
-        "organization": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
-        "department": "UKSSSC",
-        "category": "State Government",
-        "year": "2026",
-        "qualification": "Class 10/12 or equivalent eligibility with physical standards as per official notification.",
-        "totalPosts": "1694",
-        "startDate": "2026-12-08",
-        "lastDate": "2026-12-30",
-        "status": "active",
-        "tags": [
-            "UKSSSC Constable Various Post 2026",
-            "UKSSSC Constable Various Post 2026 Online Form",
-            "UKSSSC Recruitment",
-            "UKSSSC Notification",
-            "Government Jobs"
-        ],
-        "applyLink": "https://sssc.uk.gov.in/",
-        "officialNotification": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf",
-        "detailPage": "../jobs/uksssc-police-constable-2026.html",
-        "updatedAt": "2026-12-05",
-        "telegramStatus": "draft",
-        "telegramReady": "no",
-        "needsReview": "yes",
-        "qualificationSource": "fallback",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "job-sheet-0355-20261130221158-c90b8466",
         "title": "NPC Technical Assistant Online Form 2026",
         "organization": "National Productivity Council (NPC)",
