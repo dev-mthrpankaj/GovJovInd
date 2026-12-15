@@ -132,12 +132,12 @@
 
     {
   id: "upsssc-previous-year-question-papers",
-  title: "UPSSSC Previous Year Question Papers: All Exams & Years",
+  title: "UPSSSC Previous Year Question Papers PDF with Answer Key (2022–2026)",
   category: "UPSSSC",
   date: "2026-09-30",
   image: "../Assets/Home%20Page/GovJobUpdates_Resized_1790774683916.webp",
   url: "student-hub/upsssc-previous-year-question-papers.html",
-  excerpt: "Download UPSSSC Previous Year Question Papers for PET, VDO, Junior Assistant, Lekhpal, Stenographer and other UPSSSC exams. Papers will be added year-wise as they become available."
+  excerpt: "Free UPSSSC previous year question papers PDF with answer key: PET 2026, 2025, 2023 and 2022 (all shifts), plus Lekhpal, Forest Guard and other 2026 mains papers."
 },
 
     {
