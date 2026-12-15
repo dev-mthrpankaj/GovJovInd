@@ -2,6 +2,16 @@
   const thumbnail = "../Assets/Home%20Page/GovJobUpdates_Resized_1785125335748.webp";
 
   window.GOVJOB_BLOGS = [
+    {
+    id: "best-free-typing-websites-government-exams",
+    title: "10 Best Free Typing Websites for Government Exams (Hindi + English)",
+    category: "Career Guidance",
+    date: "2026-12-15",
+    image: "../Assets/Home%20Page/best-free-typing-websites-government-exams-cover.webp",
+    url: "student-hub/best-free-typing-websites-government-exams.html",
+    excerpt: "Humne 11 free typing websites khud test ki aur 10 chuni: Hindi (KrutiDev, Mangal, Inscript) aur English, seekhne se lekar exam-day simulation tak, har site ki achhi aur kamzor baaton ke saath."
+},
+
         {
     id: "up-police-previous-year-question-papers",
     title: "UP Police Previous Year Question Papers PDF: SI, Constable, ASI, Home Guard",
