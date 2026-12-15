@@ -586,12 +586,16 @@
   box-shadow: var(--shadow-soft);
 }
 
+/* Any image shape fits whole: the image keeps its own proportions (no cropping).
+   Very tall images are capped and shown in full with a soft background on the sides. */
 .blog-article-cover img {
   display: block;
   width: 100%;
-  aspect-ratio: 21 / 8;
-  max-height: 430px;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: auto;
+  max-height: 520px;
+  object-fit: contain;
+  background: var(--surface);
 }
 
 .blog-article-cover figcaption {
@@ -1663,7 +1667,7 @@
   }
 
   .blog-article-cover img {
-    aspect-ratio: 16 / 9;
+    max-height: 360px;
   }
 
   .article-key-takeaways {
