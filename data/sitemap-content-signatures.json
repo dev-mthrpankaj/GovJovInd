@@ -2,11 +2,11 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "a576a016140febc05aec573cad00939fc51a31768193485eaf3a6283ad4a1d9f",
+      "signature": "c1d5ad5f9b62d11f5c2e59d8faf2c8d957729f311f3f76b6a79be0d8898c3c58",
       "lastmod": "2026-12-15"
     },
     "HTML/about-us.html": {
-      "signature": "c8869671da4bbca602f4d18bca604dc5f0b4292793bdcccae967720a40916397",
+      "signature": "04848973ab456ec284872b96f85bd522da31824b8ef25a9f14b54b8bea555f5f",
       "lastmod": "2026-12-15"
     },
     "HTML/admitcard.html": {
@@ -1512,6 +1512,10 @@
     "jobs/up-anm-2026.html": {
       "signature": "cb5eb4ef7cc98fa8740689018ee18d94390d6946ae4ae9a5af705166b5e6137c",
       "lastmod": "2026-12-14"
+    },
+    "jobs/up-cm-kamal-yojana-2026.html": {
+      "signature": "ed2017b6485b8143c3e36b7a5af2c6eed9e3cb1ecc0c27905d69df9263557883",
+      "lastmod": "2026-12-15"
     },
     "jobs/up-police-constable-2027.html": {
       "signature": "4d055b4e8123b1dba9be14d300bbf50e393990ce12af4a4f026bad10554529c1",
