@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-16T06:08:59.829Z",
+ "generated_at": "2026-12-16T17:15:08.964Z",
  "property": "sc-domain:govjobupdates.com",
  "totals": {
-  "pages": 486,
+  "pages": 487,
   "indexed": 77,
   "not_indexed": 409,
-  "errors": 0
+  "errors": 10
  },
  "sections": {
   "Jobs": {
-   "total": 330,
+   "total": 331,
    "indexed": 28
   },
   "Student Hub": {
@@ -34,7 +34,7 @@
   "https://govjobupdates.com/typing-test/up-police-computer-operator-typing-test.html"
  ],
  "dropped_today": [],
- "quota_reached": false,
+ "quota_reached": true,
  "pages": [
   {
    "url": "https://govjobupdates.com/jobs/aai-manager-junior-executive-2026.html",
@@ -51,7 +51,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/afcat-01-2027.html",
@@ -68,7 +69,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/afcat-02-2026.html",
@@ -85,7 +87,8 @@
    "checked": "2026-12-16",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/afms-medical-officer-2026.html",
@@ -102,7 +105,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/aibe-xxii-2026.html",
@@ -119,7 +123,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/aiims-norcet-11th-2026.html",
@@ -136,7 +141,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/aiims-rajkot-senior-resident-2026.html",
@@ -153,7 +159,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/allahabad-high-court-aro-ro-2026.html",
@@ -170,7 +177,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/allahabad-high-court-private-secretary-2026.html",
@@ -187,7 +195,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/andaman-nicobar-mazdoor-2026.html",
@@ -204,7 +213,8 @@
    "checked": "2026-12-16",
    "indexed_since": "",
    "dropped_on": "",
-   "changed_on": ""
+   "changed_on": "",
+   "error": "Daily quota reached"
   },
   {
    "url": "https://govjobupdates.com/jobs/asrb-icar-technical-assistant-2026.html",
@@ -273,6 +283,11 @@
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
+  },
+  {
+   "url": "https://govjobupdates.com/jobs/bank-of-maharashtra-generalist-officer-2026.html",
+   "section": "Jobs",
+   "title": "Bank of Maharashtra Generalist Officer 2026 Online Form 500 Posts"
   },
   {
    "url": "https://govjobupdates.com/jobs/bbmb-hindi-translator-2026.html",
@@ -1620,7 +1635,7 @@
   {
    "url": "https://govjobupdates.com/jobs/hppsc-hpas-2026.html",
    "section": "Jobs",
-   "title": "HPPSC HPAS Admit Card 2026 Out: Exam Date 13 Dec & Link",
+   "title": "HPPSC HPAS 2026 Answer Key Out for 22 Posts",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
