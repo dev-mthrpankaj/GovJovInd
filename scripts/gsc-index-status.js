@@ -168,15 +168,14 @@ async function main() {
   }
   await Promise.all(Array.from({ length: PARALLEL }, worker));
 
-  const rows = results.map((r, i) => {
+  const rows = Array.from(results, (r, i) => {
     const page = pages[i];
-    if (!page) return null;
     const row = r || { ...(previous.get(page.url) || {}), ...page };
     return {
       ...row,
       section: row.section || page.section || "Other",
     };
-  }).filter(Boolean);
+  });
   const sections = {};
   for (const r of rows) {
     const s = (sections[r.section] = sections[r.section] || { total: 0, indexed: 0 });
