@@ -154,6 +154,36 @@ window.GovJobUpdatesJobs = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "job-sheet-0381-20261216212332-3b9482e0",
+        "title": "Bank of Maharashtra Generalist Officer 2026 Online Form for 500 Post",
+        "organization": "Bank of Maharashtra (BOM)",
+        "department": "BOM",
+        "category": "Banking",
+        "year": "2026",
+        "qualification": "Graduate degree or post-wise banking qualification as per official notification.",
+        "totalPosts": "500",
+        "startDate": "2026-12-16",
+        "lastDate": "2026-12-31",
+        "status": "active",
+        "tags": [
+            "Bank of Maharashtra Generalist Officer 2026",
+            "Bank of Maharashtra Generalist Officer 2026 Online Form",
+            "BOM Recruitment",
+            "BOM Notification",
+            "Government Jobs"
+        ],
+        "applyLink": "https://ibpsreg.ibps.in/bomgeooct26/",
+        "officialNotification": "",
+        "detailPage": "../jobs/bank-of-maharashtra-generalist-officer-2026.html",
+        "updatedAt": "2026-12-16",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "needsReview": "yes",
+        "qualificationSource": "fallback",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "job-sheet-0367-20261209234636-974195eb",
         "title": "MP Police ASI and Head Constable Computer Recruitment 2026 for 89 Post",
         "organization": "Madhya Pradesh Employees Selection Board (MPESB)",

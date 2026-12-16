@@ -534,26 +534,6 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "admit-sheet-0292-20261202211328-918d99c8",
-        "title": "HPPSC HPAS Admit Card 2026",
-        "organization": "Himachal Pradesh Public Service Commission",
-        "department": "HPPSC",
-        "category": "State Government",
-        "year": "2026",
-        "examDate": "2026-12-13",
-        "examEndDate": "",
-        "releaseDate": "2026-12-02",
-        "status": "exam-over",
-        "tags": [],
-        "downloadLink": "https://hppsconline.hp.gov.in/HPPSC/ApplicantRegistration/Home/Login",
-        "detailPage": "../jobs/hppsc-hpas-2026.html",
-        "updatedAt": "2026-12-02",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "admit-sheet-0287-20261201145945-2a3f5993",
         "title": "NTA RIMCEE 2027 Admit Card",
         "organization": "Rashtriya Indian Military College Entrance Examination",

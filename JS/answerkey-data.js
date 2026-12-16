@@ -60,6 +60,34 @@ window.GovJobUpdatesAnswerKeys = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "answerkey-sheet-0126-20261216212836-15213414",
+        "title": "HPPSC HPAS Combined Competitive Examination 2026 Answer Key",
+        "organization": "Himachal Pradesh Public Service Commission (HPPSC)",
+        "department": "HPPSC",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-12-13",
+        "examEndDate": "",
+        "releaseDate": "2026-12-16",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "HPPSC HPAS 2026",
+            "HPPSC Admit Card 2026",
+            "Himachal Pradesh PSC",
+            "HPAS Exam Date 2026",
+            "State Civil Services"
+        ],
+        "downloadLink": "https://hppsconline.hp.gov.in/HPPSC/ApplicantRegistration/Home/Login",
+        "objectionLink": "",
+        "detailPage": "../jobs/hppsc-hpas-2026.html",
+        "updatedAt": "2026-12-16",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0122-20261214212001-ba8be808",
         "title": "Allahabad High Court RO, ARO & Computer Assistant Recruitment 2026 Answer Key",
         "organization": "Allahabad High Court",
