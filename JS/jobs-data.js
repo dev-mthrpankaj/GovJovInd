@@ -154,36 +154,6 @@ window.GovJobUpdatesJobs = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "job-sheet-0381-20261216092214-ed69ad11",
-        "title": "UP CM Kamal Yojana 2026 Online Form for 3 Post",
-        "organization": "Not mentioned in the available notification",
-        "department": "N",
-        "category": "Central Government",
-        "year": "2026",
-        "qualification": "Post-wise educational qualification as specified in the official notification.",
-        "totalPosts": "3",
-        "startDate": "2026-12-15",
-        "lastDate": "",
-        "status": "active",
-        "tags": [
-            "UP CM Kamal Yojana 2026",
-            "UP CM Kamal Yojana 2026 Online Form",
-            "N Recruitment",
-            "N Notification",
-            "Government Jobs"
-        ],
-        "applyLink": "https://cmkamal.up.gov.in/",
-        "officialNotification": "",
-        "detailPage": "../jobs/up-cm-kamal-yojana-2026.html",
-        "updatedAt": "2026-12-16",
-        "telegramStatus": "draft",
-        "telegramReady": "no",
-        "needsReview": "yes",
-        "qualificationSource": "fallback",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "job-sheet-0367-20261209234636-974195eb",
         "title": "MP Police ASI and Head Constable Computer Recruitment 2026 for 89 Post",
         "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
