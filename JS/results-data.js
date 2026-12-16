@@ -4,6 +4,30 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0191-20261101091605-83a379ea",
+        "title": "UPCISB UP Cooperative Bank Various Post Recruitment 2026 Final Result",
+        "organization": "U.P. Co-Operative Institutional Service Board (UPCISB), Lucknow",
+        "department": "UPCISB",
+        "category": "Central Government",
+        "year": "2026",
+        "resultDate": "2026-12-15",
+        "status": "released",
+        "tags": [
+            "UPCISB Result 2026",
+            "UP Cooperative Bank",
+            "Cooperative Bank Recruitment 2026",
+            "Result Declared",
+            "116 Posts"
+        ],
+        "resultLink": "https://upcisb.upsdc.gov.in/",
+        "detailPage": "../jobs/upcisb-2026.html",
+        "updatedAt": "2026-12-16",
+        "telegramStatus": "ready",
+        "telegramReady": "yes",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0198-20261105195727-41aae281",
         "title": "SSC Combined Hindi Translator Examination 2025 Final Result",
         "organization": "Staff Selection Commission (SSC)",
@@ -712,24 +736,6 @@ window.GovJobUpdatesResults = [
         "resultLink": "https://rssb.rajasthan.gov.in/storage/result_item/1793801154.pdf",
         "detailPage": "../jobs/rssb-women-supervisor-2026.html",
         "updatedAt": "2026-11-05",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "result-sheet-0191-20261101091605-83a379ea",
-        "title": "UPCISB UP Cooperative Bank Result 2026",
-        "organization": "UP Co-Operative Institutional Service Board",
-        "department": "UPCISB",
-        "category": "State Government",
-        "year": "2026",
-        "resultDate": "2026-10-30",
-        "status": "released",
-        "tags": [],
-        "resultLink": "https://drive.google.com/file/d/1MjO3a2iZmsCdf7B1Et3bD-dB17Seq8Ih/view",
-        "detailPage": "../jobs/upcisb-2026.html",
-        "updatedAt": "2026-11-01",
         "telegramStatus": "ready",
         "telegramReady": "yes",
         "detailPageSource": "sheet",

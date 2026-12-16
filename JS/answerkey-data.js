@@ -4,6 +4,62 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0124-20261216091204-a81fd4a3",
+        "title": "BHEL Artisan Recruitment 2026 Answer Key",
+        "organization": "Bharat Heavy Electricals Limited (BHEL)",
+        "department": "BHEL",
+        "category": "Public Sector",
+        "year": "2026",
+        "examDate": "2026-12-11",
+        "examEndDate": "",
+        "releaseDate": "2026-12-15",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "BHEL Artisan",
+            "Artisan Grade IV",
+            "BHEL Recruitment 2026",
+            "ITI Jobs",
+            "PSU Jobs"
+        ],
+        "downloadLink": "https://cdn.digialm.com/EForms/configuredHtml/33192/102813/o0zKIYO3CqWa8uMPmN/login.html",
+        "objectionLink": "",
+        "detailPage": "../jobs/bhel-artisan-2026.html",
+        "updatedAt": "2026-12-16",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "answerkey-sheet-0125-20261216091920-fc1fba9b",
+        "title": "SSC CPO SI Recruitment 2026 (Delhi Police & CAPFs) Answer Key",
+        "organization": "Staff Selection Commission (SSC)",
+        "department": "SSC",
+        "category": "Central Government",
+        "year": "2026",
+        "examDate": "2026-12-02",
+        "examEndDate": "",
+        "releaseDate": "2026-12-15",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "SSC CPO SI 2026",
+            "Re-Exam Admit Card 2026",
+            "Delhi Police SI",
+            "CAPF Sub Inspector",
+            "SSC Recruitment 2026"
+        ],
+        "downloadLink": "https://ssc.gov.in/",
+        "objectionLink": "",
+        "detailPage": "../jobs/ssc-cpo-si-2026.html",
+        "updatedAt": "2026-12-16",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0122-20261214212001-ba8be808",
         "title": "Allahabad High Court RO, ARO & Computer Assistant Recruitment 2026 Answer Key",
         "organization": "Allahabad High Court",
