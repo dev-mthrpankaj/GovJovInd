@@ -84,7 +84,9 @@ function readPrevious() {
   try {
     const data = JSON.parse(fs.readFileSync(OUT, "utf8"));
     const map = new Map();
-    for (const p of data.pages || []) map.set(p.url, p);
+    for (const p of data.pages || []) {
+      if (p && p.url) map.set(p.url, p);
+    }
     return map;
   } catch {
     return new Map();
@@ -166,7 +168,15 @@ async function main() {
   }
   await Promise.all(Array.from({ length: PARALLEL }, worker));
 
-  const rows = results.map((r, i) => r || { ...(previous.get(pages[i].url) || {}), ...pages[i] });
+  const rows = results.map((r, i) => {
+    const page = pages[i];
+    if (!page) return null;
+    const row = r || { ...(previous.get(page.url) || {}), ...page };
+    return {
+      ...row,
+      section: row.section || page.section || "Other",
+    };
+  }).filter(Boolean);
   const sections = {};
   for (const r of rows) {
     const s = (sections[r.section] = sections[r.section] || { total: 0, indexed: 0 });
