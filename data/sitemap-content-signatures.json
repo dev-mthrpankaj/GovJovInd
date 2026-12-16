@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "e125a0057228d20b92ae6d03f78b7b83362c857493687194bce89dae5397b53a",
-      "lastmod": "2026-12-15"
+      "signature": "fbfefeaf5bfb1a9c8e2e3d208284e486a4db7eb793837f530ebc3310ffc98be7",
+      "lastmod": "2026-12-16"
     },
     "HTML/about-us.html": {
-      "signature": "d80026b0e9b0d7665abe0206ab4bbaa44e226c6356efdf87255a764657922565",
-      "lastmod": "2026-12-15"
+      "signature": "465736f9b669f4e95575190c628d66778b188727a97ec20553a2135e4d0ce7a5",
+      "lastmod": "2026-12-16"
     },
     "HTML/admitcard.html": {
-      "signature": "ecffe5d55af2dbb9d0e22c428fa16289b58ddbeea9ceda6898f5d3f628dcf0ad",
-      "lastmod": "2026-12-15"
+      "signature": "2ca44dafe47f7919385ece1ce5da082fee18d89c1fcc86e0fc44bd821b24bd8b",
+      "lastmod": "2026-12-16"
     },
     "HTML/answer-key.html": {
-      "signature": "6c609cee10a99f70d455cb82f470a1ebd0a5043eb63798f83fdc84deae6b3d90",
-      "lastmod": "2026-12-14"
+      "signature": "ecb658538eb47da0af78f268635b2fada0c675eda81a6f87791d07ce3821622a",
+      "lastmod": "2026-12-16"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "8f39e1efc76fa6c9121abc163ce6a66cf04ed4d9b191cc8de3474546d7c89e22",
-      "lastmod": "2026-12-15"
+      "signature": "edf6314c8426989b332b916e257e370768c9d58550240295037d2c32ca73b384",
+      "lastmod": "2026-12-16"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -158,8 +158,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "6918cec5f990d23c910e65876475e51fd2fd8e355fa68b11fef29cafd3e525fd",
-      "lastmod": "2026-12-15"
+      "signature": "b0fd5ec8eec267eabef7954763e5fc171fe8c7d1e1a5f13954ced29e3db5c9a3",
+      "lastmod": "2026-12-16"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -194,8 +194,8 @@
       "lastmod": "2026-12-15"
     },
     "HTML/student-hub/best-running-shoes-physical-test-delhi-police-cpo.html": {
-      "signature": "b679ad7e1b1f084b6e94199e28baf311b2d4854e2930fa7c5f0771b2c8a7fec7",
-      "lastmod": "2026-12-15"
+      "signature": "707f419c6e2d6f06894d704ea96076466d8292fb33376ffb9b3575a5d27eb251",
+      "lastmod": "2026-12-16"
     },
     "HTML/student-hub/best-ssc-cgl-books-2026.html": {
       "signature": "e7112303964fefe50482f61f2f5eee8e7cae288d70b3a7a1fbc7a0c09f7dd50f",
@@ -378,12 +378,12 @@
       "lastmod": "2026-12-14"
     },
     "HTML/student-hub/ssc-cpo-2026-exam-pattern.html": {
-      "signature": "8dd9fea1137605d4c59d9368a0b7807bb73d26aa882543ddd9bdd88e4149d7af",
-      "lastmod": "2026-12-14"
+      "signature": "c7073b71c4bde21468cf97f1356de62e77d927fc1570b0c4b5a42f422d828371",
+      "lastmod": "2026-12-16"
     },
     "HTML/student-hub/ssc-cpo-previous-year-pyqs.html": {
-      "signature": "5ded670d0cd757bbdf2f46ba2ff7efbc7e58be83873046c6265e0dc61c0fa22b",
-      "lastmod": "2026-12-14"
+      "signature": "298264041a2c5b9878a5a107be38c690bdab8008df33c66f0c622accd5b050e2",
+      "lastmod": "2026-12-16"
     },
     "HTML/student-hub/telegram-ban-in-india-paper-leak-social-media-truth.html": {
       "signature": "3d288d338d02299bb67ad407dd6d5e3e282150b5fce2139c6b4e139b4ef3c5e4",
@@ -540,6 +540,10 @@
     "jobs/bank-of-india-so-2026.html": {
       "signature": "2749139e2a15bacf1ab9de5d6ad0efeaa68ebce3e3d523141f2be15ac1c0286c",
       "lastmod": "2026-12-14"
+    },
+    "jobs/bank-of-maharashtra-generalist-officer-2026.html": {
+      "signature": "19915817495e0037609b26a62b63dc874d40277471214276cad63859f919e920",
+      "lastmod": "2026-12-16"
     },
     "jobs/bbmb-hindi-translator-2026.html": {
       "signature": "7e48a241c248a84bd432f45c64acf752d3dc8bd8f3b4e234ac6d118a8d5ce20a",
