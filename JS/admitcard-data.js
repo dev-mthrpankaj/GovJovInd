@@ -39,7 +39,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-16",
         "examEndDate": "2026-12-16",
         "releaseDate": "2026-12-12",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "UPESSC UP PGT 2026",
             "UP PGT Exam City",

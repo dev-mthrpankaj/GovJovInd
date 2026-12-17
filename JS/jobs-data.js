@@ -1435,7 +1435,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "22",
         "startDate": "2026-11-18",
         "lastDate": "2026-12-16",
-        "status": "active",
+        "status": "closed",
         "tags": [],
         "applyLink": "https://cetonline.karnataka.gov.in/kea/",
         "officialNotification": "https://cetonline.karnataka.gov.in/keawebentry456/teharpc2026/TEXTILES_HANDLOOM_DEPARTMENT_NOTIFICATION_RPCkannada.pdf",
