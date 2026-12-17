@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "fbfefeaf5bfb1a9c8e2e3d208284e486a4db7eb793837f530ebc3310ffc98be7",
-      "lastmod": "2026-12-16"
+      "signature": "fd3a25e4f134d0f6b9d2cf580a2f563738cccad2bc839f94964f0479b859ad8b",
+      "lastmod": "2026-12-17"
     },
     "HTML/about-us.html": {
-      "signature": "465736f9b669f4e95575190c628d66778b188727a97ec20553a2135e4d0ce7a5",
-      "lastmod": "2026-12-16"
+      "signature": "41679448edf1ff3ca60293b559494055f05e4cd5a858f0caa1e5cc92e29a19ea",
+      "lastmod": "2026-12-17"
     },
     "HTML/admitcard.html": {
-      "signature": "2ca44dafe47f7919385ece1ce5da082fee18d89c1fcc86e0fc44bd821b24bd8b",
-      "lastmod": "2026-12-16"
+      "signature": "1e3e5b0dfd25887eae3aad04d8fb3d4cc1f91a2d59915a0bc16483eb1d537fa6",
+      "lastmod": "2026-12-17"
     },
     "HTML/answer-key.html": {
-      "signature": "ecb658538eb47da0af78f268635b2fada0c675eda81a6f87791d07ce3821622a",
-      "lastmod": "2026-12-16"
+      "signature": "bab260bb7545f3e4f8abdb453ede36e032ad977cf171669c6e3cd1a1ac5c43e0",
+      "lastmod": "2026-12-17"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -50,32 +50,32 @@
       "lastmod": "2026-12-07"
     },
     "HTML/general-awareness-quizzes.html": {
-      "signature": "9254cfdc9656b30877f72298858aecd165df92d1d6b346648949c7bac4dfc210",
-      "lastmod": "2026-12-11"
+      "signature": "dfdaf8b2833061c7bdb3a4c61ecefd295c7f5e53c526def0b062babdfa6b7375",
+      "lastmod": "2026-12-16"
     },
     "HTML/general-science-quizzes.html": {
       "signature": "89e469d43de81b48e8cf6afa41e61351f1c6930d92fc6d149ec7a1608799839e",
       "lastmod": "2026-12-14"
     },
     "HTML/hindi-quizzes.html": {
-      "signature": "a1e59b2963ee51d23688bcdbf7b0a5f748ccaca6745b54a1db236de1f7f2dd18",
-      "lastmod": "2026-12-10"
+      "signature": "e8ee10035996f2b087123faeed8b5c2d6e4c4fd501166bbb4c2248f3f7f65679",
+      "lastmod": "2026-12-16"
     },
     "HTML/image-to-pdf.html": {
       "signature": "898e8ce9e5ef8ffdd18f4a115ba06f2c64a509b950c611217bb9e0c63cacef72",
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "edf6314c8426989b332b916e257e370768c9d58550240295037d2c32ca73b384",
-      "lastmod": "2026-12-16"
+      "signature": "e30874201f7c4bf784780d9dd926b818ea82f64790f5e543709ce40840ad274c",
+      "lastmod": "2026-12-17"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
       "lastmod": "2026-12-15"
     },
     "HTML/maths-quizzes.html": {
-      "signature": "3f350ced3ee6f509f2e3e94e1cf433efe2ce9a91529823315272313824f7d08c",
-      "lastmod": "2026-12-09"
+      "signature": "75c261a6ca24867ceddf70ff9df2ae61bc2158d143f34950b6db1c3315c7f6d3",
+      "lastmod": "2026-12-16"
     },
     "HTML/passport-photo-print.html": {
       "signature": "c8a1ed4cc846321417e87741c38675b6936c5cff015151213ce96b8c0f85aa21",
@@ -118,8 +118,8 @@
       "lastmod": "2026-11-04"
     },
     "HTML/quiz.html": {
-      "signature": "7763896598cb2cf006fa3fe92c37aa2abee1e9221a69e53ce65aa5067c2e5265",
-      "lastmod": "2026-12-11"
+      "signature": "50f843296b09fc1d52027693ee9f8b84ad9fbb76d650a5a249a5ef8508099dbe",
+      "lastmod": "2026-12-16"
     },
     "HTML/rank-predictor.html": {
       "signature": "a9c41e06852ec8f8da74244b8e6f3d163a201f579e99033efb86ab9188282703",
@@ -158,8 +158,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "b0fd5ec8eec267eabef7954763e5fc171fe8c7d1e1a5f13954ced29e3db5c9a3",
-      "lastmod": "2026-12-16"
+      "signature": "f738201fc4af0b621bcd286d44b8f66a1ce248a8af7784819c4eead795f28b67",
+      "lastmod": "2026-12-17"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
