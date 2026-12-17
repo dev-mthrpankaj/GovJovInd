@@ -25,7 +25,7 @@ window.GovJobUpdatesJobs = [
         "applyLink": "https://jobs.jmi.ac.in/",
         "officialNotification": "https://jmi.ac.in/upload/advertisement/Advt_nt-No-012026-27_2026nov10.pdf",
         "detailPage": "../jobs/jmi-non-teaching-2026.html",
-        "updatedAt": "2026-12-16",
+        "updatedAt": "2026-12-17",
         "telegramStatus": "ready",
         "telegramReady": "yes",
         "needsReview": "no",
