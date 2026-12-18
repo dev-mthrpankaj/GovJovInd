@@ -2,19 +2,19 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "fd3a25e4f134d0f6b9d2cf580a2f563738cccad2bc839f94964f0479b859ad8b",
+      "signature": "6747b0799e467a278df4055e860ca7ee2d83243dc8942e55fa6e77a7b5aa68b2",
       "lastmod": "2026-12-17"
     },
     "HTML/about-us.html": {
-      "signature": "41679448edf1ff3ca60293b559494055f05e4cd5a858f0caa1e5cc92e29a19ea",
+      "signature": "021c5f1ebfb735cfa0eae54523d9a3268f9994cf54acf802f2ca7b19929636c4",
       "lastmod": "2026-12-17"
     },
     "HTML/admitcard.html": {
-      "signature": "1e3e5b0dfd25887eae3aad04d8fb3d4cc1f91a2d59915a0bc16483eb1d537fa6",
+      "signature": "5ea991436ca1c9ee0cc6cd6100296d14a1f16499a26b185cc2050d7aca5be773",
       "lastmod": "2026-12-17"
     },
     "HTML/answer-key.html": {
-      "signature": "bab260bb7545f3e4f8abdb453ede36e032ad977cf171669c6e3cd1a1ac5c43e0",
+      "signature": "11995ac54e778c7af2423a52072832e8f1592e25abd9f657bce8c0a981f1c138",
       "lastmod": "2026-12-17"
     },
     "HTML/banking-quizzes.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "e30874201f7c4bf784780d9dd926b818ea82f64790f5e543709ce40840ad274c",
+      "signature": "4413d608df7b08c673726ad62b55200c35d259b9acb99ebb8899707f00d321ca",
       "lastmod": "2026-12-17"
     },
     "HTML/live-test-info.html": {
@@ -158,7 +158,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "f738201fc4af0b621bcd286d44b8f66a1ce248a8af7784819c4eead795f28b67",
+      "signature": "60cd4a8efbd5991180fce562a94ee917ae68470bfe12f737e591c87ab4dbe5a9",
       "lastmod": "2026-12-17"
     },
     "HTML/rrb-quizzes.html": {
@@ -930,8 +930,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/indian-navy-102-b-tech-july-2027.html": {
-      "signature": "e0a7630283f401b879f748642c0fcdeb42b783c06b0ea8cc7f17b815dfaf883e",
-      "lastmod": "2026-12-14"
+      "signature": "d35ca1e680f95944e921e7fb6967b45ee5a940f1460a1d14f2e53ebfa0cdab81",
+      "lastmod": "2026-12-18"
     },
     "jobs/indian-navy-ssr-mr-inet-2026.html": {
       "signature": "d29a923a54c331c51761b5adb5f071a7400b4f99dfc323a10caf800511edb04a",
@@ -1746,8 +1746,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/upsssc-junior-engineer-agriculture-2026.html": {
-      "signature": "da96e26d50282f0202bb90b114d03938d0d0a0bda26019096b43980f525d6919",
-      "lastmod": "2026-12-14"
+      "signature": "f44e75c4c521209c2d4c7135d93f7fd01b2b3c32dbc21978c6ca319aa692ec55",
+      "lastmod": "2026-12-17"
     },
     "jobs/upsssc-junior-engineer-electrical-oct26.html": {
       "signature": "f2ce0080fa1a5678895d988d924670abd92b3de8e67d24da079205174b032653",
