@@ -2,8 +2,8 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "6747b0799e467a278df4055e860ca7ee2d83243dc8942e55fa6e77a7b5aa68b2",
-      "lastmod": "2026-12-17"
+      "signature": "529b2e4b82aefa3ad9ce308efec9cced995de1ed4c5b0b3c6b1335bb33a34a81",
+      "lastmod": "2026-12-18"
     },
     "HTML/about-us.html": {
       "signature": "021c5f1ebfb735cfa0eae54523d9a3268f9994cf54acf802f2ca7b19929636c4",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "4413d608df7b08c673726ad62b55200c35d259b9acb99ebb8899707f00d321ca",
-      "lastmod": "2026-12-17"
+      "signature": "e2e0e1582a510cf7b96042ec14c199df74c01a320c2861bdeb59d372336b195b",
+      "lastmod": "2026-12-18"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -158,8 +158,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "60cd4a8efbd5991180fce562a94ee917ae68470bfe12f737e591c87ab4dbe5a9",
-      "lastmod": "2026-12-17"
+      "signature": "21309fb356c2c0da21ab39a318d73504c0ce3286f8404b7e86f7df84eb0ff99b",
+      "lastmod": "2026-12-18"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -678,8 +678,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/cbse-kvs-nvs-various-post-2025.html": {
-      "signature": "fb1555ef002f0179975e6864a290264614e74bea5664c17d76a60f01571ff60f",
-      "lastmod": "2026-12-16"
+      "signature": "10f9e19a7465d1cb168cdbbdaa8db41a0ca4a81d0b450ffaadf27298c1961470",
+      "lastmod": "2026-12-18"
     },
     "jobs/cci-various-post-2026.html": {
       "signature": "b5f80775bb42c3dcedbdeb5f0863df921105b9e11bc47e20472f12fe80f9d967",
@@ -990,8 +990,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/kea-textile-inspector-2026.html": {
-      "signature": "44499ee17e55ea21c5bfcc83bb0d3152c24b00e780a312d1594d585d76becb29",
-      "lastmod": "2026-12-17"
+      "signature": "76e47064b17ff51baf79f1ec2635d3a7db09b6ab22b8a359336ec51265105eb4",
+      "lastmod": "2026-12-18"
     },
     "jobs/lic-hfl-apprentice-2026.html": {
       "signature": "98e7e378ba478dc2664686ab98af4957aad11792aed60446634fb34fab6ea5c8",
