@@ -4,6 +4,30 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0236-20261218091807-ca85750f",
+        "title": "UPSSSC Lekhpal Recruitment 2025-2026 Final Result",
+        "organization": "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)",
+        "department": "UPSSSC",
+        "category": "State Government",
+        "year": "2025",
+        "resultDate": "2026-12-17",
+        "status": "released",
+        "tags": [
+            "UPSSSC",
+            "Lekhpal",
+            "UP Govt Jobs",
+            "Group C",
+            "2026"
+        ],
+        "resultLink": "https://upsssc.gov.in/ViewPdf.aspx?VhtpomIDgByWC47UUrRc+1WdaXeFT0UZngdaHVxaiW8=",
+        "detailPage": "../jobs/upsssc-lekhpal-advt-02-exam-2025.html",
+        "updatedAt": "2026-12-18",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0147-20260911225444-4c8653f4",
         "title": "CBSE KVS NVS Teaching and Non Teaching Recruitment 2025-2026 Final Result",
         "organization": "Central Board of Secondary Education (CBSE)",
