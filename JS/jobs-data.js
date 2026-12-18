@@ -2404,37 +2404,6 @@ window.GovJobUpdatesJobs = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "job-sheet-0295-20261024153321-de1e6258",
-        "title": "ISRO URSC Technician B, Driver Online Form 2026 Applications Closed",
-        "organization": "Indian Space Research Organisation (ISRO) – U R Rao Satellite Centre (URSC)",
-        "department": "ISRO",
-        "category": "Central Government",
-        "year": "2026",
-        "qualification": "10th Pass + ITI / Driving Licence",
-        "totalPosts": "61",
-        "startDate": "2026-10-24",
-        "lastDate": "2026-11-13",
-        "status": "closed",
-        "tags": [
-            "ISRO URSC Technician B",
-            "Heavy Vehicle Driver",
-            "Light Vehicle Driver",
-            "Staff Car Driver",
-            "ISRO Recruitment 2026",
-            "URSC 04/2026"
-        ],
-        "applyLink": "https://www.isro.gov.in/URSCRecruitment13.html",
-        "officialNotification": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/URSClAdvt2410_24102026.pdf",
-        "detailPage": "../jobs/isro-ursc-technician-b-driver-2026.html",
-        "updatedAt": "2026-10-24",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "needsReview": "no",
-        "qualificationSource": "qualification",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "job-sheet-0296-20261024154136-4202cc51",
         "title": "Lucknow DRRMLIMS Various Post Recruitment 2026 Applications Closed",
         "organization": "Dr. Ram Manohar Lohia Institute of Medical Sciences (DRRMLIMS), Lucknow",
