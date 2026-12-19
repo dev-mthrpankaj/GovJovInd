@@ -2,16 +2,16 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "6da6763d32751145feffe39853232775c918b2bbe7186a94fddd07424abf8899",
-      "lastmod": "2026-12-18"
+      "signature": "4f298aa8ce7e7e50d2904e9321dcdc7d8d2309b4a6d4d45aa94666361104e4e9",
+      "lastmod": "2026-12-19"
     },
     "HTML/about-us.html": {
       "signature": "8052a5e367afa217f81d1f2a834d211873f3f0d7eb01253a58f569d875e171d9",
       "lastmod": "2026-12-18"
     },
     "HTML/admitcard.html": {
-      "signature": "6e9e00c061b6b16316f82a5caecf3ce98a68eaf4f60b2b603d4f4318658ce612",
-      "lastmod": "2026-12-18"
+      "signature": "a6cf7fbe51758fdf504d15f9301347f6eb0208021fe75f04f2d67ac5a9b96698",
+      "lastmod": "2026-12-19"
     },
     "HTML/answer-key.html": {
       "signature": "66938638f60e7cc340d8e685069d5e7ea457854c070d54380764ca9784035d1b",
@@ -434,8 +434,8 @@
       "lastmod": "2026-12-14"
     },
     "HTML/student-hub/up-police-si-previous-year-question-papers.html": {
-      "signature": "bcc5ec782abfba9c33b275a8946f69beff10bc5c05ce32c6c4d610cbd9e4c8b8",
-      "lastmod": "2026-12-14"
+      "signature": "e19f778afff3fe9424b841c8940262494d733124802a22b495d515393347a264",
+      "lastmod": "2026-12-19"
     },
     "HTML/student-hub/up-super-tet-syllabus-2026-exam-pattern.html": {
       "signature": "ee9d5badda4f7a24553d0eb89f9176cf1fe3ca02cda4628207b06a3d5b432b54",
@@ -958,8 +958,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/isro-ursc-technician-b-driver-2026.html": {
-      "signature": "57468a628923600c3a4e2eac2c2d14ef743cdc1e3ba0a4fb383475fbbedd88cf",
-      "lastmod": "2026-12-18"
+      "signature": "2aabc7582f47bd67f1baf9f70615525578d495e4d5a653fb49d229dd8db6b0ee",
+      "lastmod": "2026-12-19"
     },
     "jobs/itbp-head-constable-sep26.html": {
       "signature": "4e94a3ebd3cae18ddf82d63e37ad6b4f3b69000bd747121f73acaedee3a64641",
@@ -1844,6 +1844,10 @@
     "rank-predictor/rrb-ntpc-gl-cbt-2-2026/index.html": {
       "signature": "4511d69e9a156ab4261032e484627a105227d033c80a4a6f8d57f393fc2dd9ec",
       "lastmod": "2026-12-07"
+    },
+    "rank-predictor/rrb-ntpc-graduate-cbt-1-2026/index.html": {
+      "signature": "820bea3d90bc6e6a7348e346153fb19c1a819cfc5ba5b1281c7d351e83d50e09",
+      "lastmod": "2026-12-19"
     },
     "rank-predictor/rssb-computer-instructor-bci-2026/index.html": {
       "signature": "57ee95d284354a22c161ddfad6d313a9ee373a2e7356e56a815d739facd38c93",
