@@ -249,14 +249,15 @@ ${blocks}
 }
 
 /* ---------- page shell ---------- */
-function renderPage({ file, id, title, h1, schemaHeadline, description, keywords, ogTitle, twitterDesc, tags, dek, stats, takeaways, sections, tocItems, breadcrumbTrail, faqs, extraSchemas, noindex, articleSection, examKey, chrome }) {
+function renderPage({ file, id, title, h1, schemaHeadline, description, keywords, ogTitle, twitterDesc, tags, dek, stats, takeaways, sections, tocItems, breadcrumbTrail, faqs, extraSchemas, noindex, articleSection, examKey, chrome, pageModified }) {
+  const dateModified = pageModified || modified;
   const url = `${S.baseUrl}/${S.folder}/${file}`;
   const image = `${S.baseUrl}/${S.image}`;
   const robots = noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   const keywordText = keywords.join(", ");
   const crumbs = [{ name: "Home", item: S.baseUrl + "/" }, { name: "Student Hub", item: S.baseUrl + "/HTML/student-hub.html" }].concat(breadcrumbTrail.map(c => ({ name: c.name, item: `${S.baseUrl}/${S.folder}/${c.file}` })));
   const schemas = [
-    { "@context": "https://schema.org", "@type": "BlogPosting", headline: schemaHeadline || h1, description, datePublished: S.published, dateModified: modified, author: { "@type": "Organization", name: "GovJobUpdates" }, publisher: { "@type": "Organization", name: "GovJobUpdates", logo: { "@type": "ImageObject", url: S.baseUrl + "/Assets/Home%20Page/favicon-96x96.png" } }, mainEntityOfPage: url, image, inLanguage: "en-IN", articleSection, keywords: keywords.slice(0, 3).join(", ") },
+    { "@context": "https://schema.org", "@type": "BlogPosting", headline: schemaHeadline || h1, description, datePublished: S.published, dateModified, author: { "@type": "Organization", name: "GovJobUpdates" }, publisher: { "@type": "Organization", name: "GovJobUpdates", logo: { "@type": "ImageObject", url: S.baseUrl + "/Assets/Home%20Page/favicon-96x96.png" } }, mainEntityOfPage: url, image, inLanguage: "en-IN", articleSection, keywords: keywords.slice(0, 3).join(", ") },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.item })) },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
   ].concat(extraSchemas || []);
@@ -287,7 +288,7 @@ function renderPage({ file, id, title, h1, schemaHeadline, description, keywords
   <meta property="og:image" content="${image}">
   <meta property="og:image:alt" content="${esc(h1)}">
   <meta property="article:published_time" content="${S.published}">
-  <meta property="article:modified_time" content="${modified}">
+  <meta property="article:modified_time" content="${dateModified}">
   <meta property="article:section" content="UP Police">
 ${tags.slice(0, 3).map(t => `  <meta property="article:tag" content="${esc(t)}">`).join("\n")}
   <meta name="twitter:card" content="summary_large_image">
@@ -324,7 +325,7 @@ ${chrome.progress}
     </div>
     <h1>${esc(h1)}</h1>
     <p class="blog-article-dek">${esc(dek)}</p>
-    <div class="article-trust-strip"><div class="article-trust-avatar" aria-hidden="true">GJ</div><div class="article-trust-text"><strong>GovJobUpdates Editorial Team</strong><span>Student Resources &middot; Updated: <time datetime="${modified}">${longDate(modified)}</time></span></div><span class="article-verified"><i class="fas fa-shield-halved" aria-hidden="true"></i> Free to Download</span></div>
+    <div class="article-trust-strip"><div class="article-trust-avatar" aria-hidden="true">GJ</div><div class="article-trust-text"><strong>GovJobUpdates Editorial Team</strong><span>Student Resources &middot; Updated: <time datetime="${dateModified}">${longDate(dateModified)}</time></span></div><span class="article-verified"><i class="fas fa-shield-halved" aria-hidden="true"></i> Free to Download</span></div>
     <div class="article-hero-stats" aria-label="Article highlights">${statsHtml}</div>
   </div>
 
@@ -371,6 +372,9 @@ ${chrome.scripts}${examKey ? `\n<script src="../../JS/live-test-card.js" defer><
 /* ---------- page builders ---------- */
 function buildExamPage(exam) {
   const list = papersOf(exam.slug);
+  const existingModified = existingMeta(exam.file, /<meta property="article:modified_time" content="([^"]*)">/);
+  const examLatestAdded = list.map(p => p.added).filter(Boolean).sort().pop();
+  const pageModified = [S.published, existingModified, examLatestAdded].filter(Boolean).sort().pop();
   const years = yearsOf(list);
   const siblings = exams.filter(e => e.slug !== exam.slug);
   const id = exam.file.replace(/\.html$/, "");
@@ -435,7 +439,7 @@ ${relatedLinks}
       ["Practise like the exam:", "Full papers, a running timer and honest checking matter more than the number of PDFs you download."],
       ["Same page, more papers:", "New papers are added to the same table, so you can bookmark this URL."]
     ],
-    sections, tocItems: toc, examKey: exam.examKey, chrome: chromeFor(exam.file),
+    sections, tocItems: toc, examKey: exam.examKey, chrome: chromeFor(exam.file), pageModified,
     breadcrumbTrail: [{ name: "UP Police Previous Year Question Papers", short: "UP Police", file: S.hubFile }, { name: `${exam.short} Previous Year Question Papers`, short: exam.short, file: exam.file }],
     faqs, noindex: S.noindexUntilPapers && list.length === 0, articleSection: "UP Police"
   });
