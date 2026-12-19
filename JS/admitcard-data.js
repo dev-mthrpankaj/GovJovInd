@@ -550,7 +550,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-19",
         "examEndDate": "",
         "releaseDate": "2026-12-02",
-        "status": "available",
+        "status": "exam-over",
         "tags": [],
         "downloadLink": "https://admitcard2.ukssscrecruitment.in/Home/AdmitCard/index/82",
         "detailPage": "../jobs/uksssc-scaler-2026.html",
