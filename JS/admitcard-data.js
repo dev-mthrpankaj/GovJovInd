@@ -10,7 +10,7 @@ window.GovJobUpdatesAdmitCards = [
         "department": "ISRO",
         "category": "Central Government",
         "year": "2026",
-        "examDate": "",
+        "examDate": "2026-12-31",
         "examEndDate": "",
         "releaseDate": "2026-12-18",
         "status": "available",
