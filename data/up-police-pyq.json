@@ -8,6 +8,7 @@
     "published": "2026-11-15",
     "collectionStartYear": 2018,
     "noindexUntilPapers": true,
+    "papersLanguageNote": "",
     "officialSite": "uppbpb.gov.in",
     "officialSiteUrl": "https://uppbpb.gov.in"
   },
@@ -110,6 +111,13 @@
       "short": "UP Police SI",
       "name": "UP Police Sub Inspector (SI)",
       "tableLabel": "UP Police SI",
+      "examKey": "si",
+      "pageTitle": "UPSI Previous Year Question Paper PDF (2017, 2026) | UP Police SI",
+      "pageH1": "UPSI Previous Year Question Papers PDF: Year-wise Download (UP Police SI)",
+      "schemaHeadline": "UPSI Previous Year Question Paper PDF (2017, 2026) | UP Police SI",
+      "twitterDescription": "UPSI (UP Police SI) previous year question paper PDF, year-wise. 2017 papers with answer key and 2026 papers. Practise real UPPRPB papers and attempt a free online test.",
+      "introSentence": "UPSI (UP Police Sub Inspector) previous year papers are listed here for focused, year-wise practice.",
+      "metaDescription": "UPSI (UP Police SI) previous year question paper PDF, year-wise. 2017 papers with answer key and 2026 papers. Practise real UPPRPB papers and attempt a free online test.",
       "keywords": [
         "UP Police SI Previous Year Question Paper",
         "UP SI Previous Year Paper PDF",
@@ -119,7 +127,6 @@
         "UP SI Paper with Answer Key",
         "यूपी पुलिस एसआई पिछले वर्ष के प्रश्न पत्र"
       ],
-      "metaDescription": "UP Police SI (Sub Inspector) previous year question papers PDF, year-wise with answer keys. Practise real UPPRPB SI papers and understand the SI exam pattern and stages.",
       "dek": "The Sub Inspector exam is the most competitive officer-level recruitment run by UPPRPB. Old SI papers show you how Hindi, law and general knowledge, numerical ability and reasoning are actually tested. This page lists UP Police SI previous year question papers year by year and explains how to use them.",
       "about": [
         "UP Police SI recruitment is conducted by the Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB). A single SI notification may cover more than one cadre, so always read the post list in the notification of the cycle you are applying for.",
@@ -163,6 +170,28 @@
         {
           "q": "Where can I download UP Police SI previous year question papers?",
           "a": "Use the download table at the top of this page. Papers are listed year-wise and the table is updated whenever a new clean copy is added."
+        },
+        {
+          "q": "Where can I download UPSI previous year question paper PDF?",
+          "a": "Download the available UPSI papers from the year-wise table on this page."
+        },
+        {
+          "q": "Are UPSI previous year papers available with answer key?",
+          "a": "Only the 2017 papers listed here include an answer key. The 2026 papers are question papers only."
+        },
+        {
+          "q": "Can I attempt UPSI papers online?",
+          "a": "Yes. Attempt the free live test from this page or explore free Police exam quizzes.",
+          "links": [
+            {
+              "text": "free live test",
+              "href": "#upsi-live-test-card"
+            },
+            {
+              "text": "free Police exam quizzes",
+              "href": "../police-quizzes.html"
+            }
+          ]
         },
         {
           "q": "What is the UP Police SI exam pattern?",

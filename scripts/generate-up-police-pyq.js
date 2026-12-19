@@ -8,9 +8,8 @@
  * To add a paper: add one object to "papers" in data/up-police-pyq.json and
  * run the command above. See docs/UP_POLICE_PYQ.md.
  *
- * Site chrome (header, footer, scripts, share bars, comments) is copied from
- * HTML/student-hub/upsssc-previous-year-question-papers.html so these pages
- * always match the rest of the Student Hub.
+ * Site chrome is retained from existing generated pages; new pages use
+ * HTML/student-hub/upsssc-previous-year-question-papers.html as their shell.
  */
 
 const fs = require("fs");
@@ -19,6 +18,7 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const dataPath = path.join(root, "data", "up-police-pyq.json");
 const shellSourcePath = path.join(root, "HTML", "student-hub", "upsssc-previous-year-question-papers.html");
+const outputDir = path.join(root, "HTML", "student-hub");
 
 const HINDI = {
   constable: "कांस्टेबल",
@@ -40,6 +40,11 @@ function longDate(iso) {
   return `${Number(d)} ${months[Number(m) - 1]} ${y}`;
 }
 function plural(n, word) { return `${n} ${word}${n === 1 ? "" : "s"}`; }
+function joinList(items) {
+  if (items.length < 2) return items[0] || "";
+  if (items.length === 2) return items.join(" and ");
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
 
 /* ---------- load and validate data ---------- */
 const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
@@ -67,29 +72,62 @@ const modified = latestAdded && latestAdded > S.published ? latestAdded : S.publ
 const papersOf = slug => papers.filter(p => p.exam === slug);
 const yearsOf = list => [...new Set(list.map(p => p.date.slice(0, 4)))].sort((a, b) => b - a);
 
-/* ---------- site chrome copied from the UPSSSC reference page ---------- */
+/* ---------- preserve existing page chrome, or use the UPSSSC reference ---------- */
 if (!fs.existsSync(shellSourcePath)) fail("reference page not found: " + shellSourcePath);
 const shellLines = fs.readFileSync(shellSourcePath, "utf8").split(/\r?\n/);
-const pickLine = (needle, startsWith) => {
-  const line = shellLines.find(l => startsWith ? l.trimStart().startsWith(needle) : l.includes(needle));
-  if (!line) fail("could not find site chrome piece in reference page: " + needle);
-  return line.trim();
-};
-const chrome = {
-  header: pickLine("<header>", true),
-  progress: pickLine("reading-progress-track"),
-  mobileShare: pickLine("class=\"article-mobile-share\""),
-  shareCard: pickLine("class=\"article-share-card\""),
-  related: pickLine("id=\"articleRelated\""),
-  interactions: pickLine("<section class=\"article-interactions\"", true),
-  backToTop: pickLine("id=\"articleBackToTop\""),
-  bottomNav: pickLine("<nav class=\"candidate-bottom-nav\"", true),
-  footer: pickLine("<footer>", true),
-  scripts: pickLine("<script src=\"../../JS/script.js\"", true)
-};
+function sourceLines(file) {
+  const filePath = path.join(outputDir, file);
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8").split(/\r?\n/) : shellLines;
+}
+function existingMeta(file, pattern) {
+  const filePath = path.join(outputDir, file);
+  if (!fs.existsSync(filePath)) return "";
+  const source = fs.readFileSync(filePath, "utf8");
+  const match = source.match(pattern);
+  return match ? match[1] : "";
+}
+function chromeFor(file) {
+  const filePath = path.join(outputDir, file);
+  const hasOutput = fs.existsSync(filePath);
+  const lines = sourceLines(file);
+  const pickLine = (needle, startsWith, optional) => {
+    const line = lines.find(l => startsWith ? l.trimStart().startsWith(needle) : l.includes(needle));
+    if (!line && !optional) fail("could not find site chrome piece in reference page: " + needle);
+    return line ? line.trim() : "";
+  };
+  const relatedStart = lines.findIndex(line => line.includes("<!--student-hub-links:start-->"));
+  const relatedEnd = lines.findIndex((line, index) => index > relatedStart && line.includes("<!--student-hub-links:end-->"));
+  const related = hasOutput && relatedStart !== -1 && relatedEnd !== -1
+    ? lines.slice(relatedStart, relatedEnd + 1).join("\n")
+    : pickLine("id=\"articleRelated\"");
+  const interactions = pickLine("<section class=\"article-interactions\"", true, hasOutput);
+  return {
+    header: pickLine("<header>", true),
+    progress: pickLine("reading-progress-track"),
+    mobileShare: pickLine("class=\"article-mobile-share\""),
+    shareCard: pickLine("class=\"article-share-card\""),
+    related,
+    interactions,
+    backToTop: pickLine("id=\"articleBackToTop\""),
+    bottomNav: pickLine("<nav class=\"candidate-bottom-nav\"", true),
+    footer: pickLine("<footer>", true),
+    scripts: pickLine("<script src=\"../../JS/script.js\"", true)
+  };
+}
 
 /* ---------- shared content blocks ---------- */
-function downloadTables(list, { showExam }) {
+function renderLiveTestCard(placement) {
+  const allTestsUrl = `https://test.govjobupdates.com/live-test/?utm_source=pyq_page&utm_medium=${placement}&utm_campaign=upsi_weekly`;
+  if (placement === "banner") {
+    return `        <div class="lt-banner" data-live-test-card data-placement="banner"><strong>Free UP SI Live Test</strong><div class="lt-banner__content" data-live-test-content><span>Check the schedule</span><a href="${allTestsUrl}" target="_blank" rel="noopener noreferrer">All tests</a></div></div>`;
+  }
+  return `      <section id="upsi-live-test-card" class="lt-card" data-live-test-card data-placement="card" aria-labelledby="upsi-live-test-title">
+        <h2 id="upsi-live-test-title">Free UP SI Live Test</h2>
+        <div class="lt-card__content" data-live-test-content><p>Check the upcoming test schedule or get updates on Telegram.</p><div class="lt-card__links"><a class="lt-link-button" href="${allTestsUrl}" target="_blank" rel="noopener noreferrer">All tests</a><a href="https://t.me/GovJobUpdates_official" target="_blank" rel="noopener noreferrer">Telegram updates</a></div></div>
+      </section>`;
+}
+
+function downloadTables(list, { showExam, exam }) {
   if (!list.length) {
     return `<div class="blog-article-note"><p><strong>Papers are being added.</strong> We add a paper only when we have a clean, readable copy with its answer key. Join our <a href="https://t.me/GovJobUpdates_official" target="_blank" rel="noopener noreferrer">Telegram channel</a> to know the moment new papers go live, and bookmark this page, because the URL will not change.</p></div>`;
   }
@@ -109,7 +147,7 @@ function downloadTables(list, { showExam }) {
 ${rows}
             </tbody>
           </table>
-        </div>`;
+        </div>${exam && exam.examKey && year === "2026" ? `\n${renderLiveTestCard("banner")}` : ""}`;
   }).join("\n");
 }
 
@@ -154,7 +192,22 @@ function mistakesSection() {
       </section>`;
 }
 function faqSection(faqs) {
-  const items = faqs.map(f => `          <details class="article-faq-item"><summary>${esc(f.q)}</summary><div class="article-faq-answer"><p>${esc(f.a)}</p></div></details>`).join("\n");
+  const answerHtml = f => {
+    let remaining = f.a;
+    let html = "";
+    const links = (f.links || []).slice();
+    while (links.length) {
+      const next = links.map((link, index) => ({ link, index, at: remaining.indexOf(link.text) }))
+        .filter(item => item.at !== -1)
+        .sort((a, b) => a.at - b.at)[0];
+      if (!next) break;
+      html += esc(remaining.slice(0, next.at)) + `<a href="${esc(next.link.href)}">${esc(next.link.text)}</a>`;
+      remaining = remaining.slice(next.at + next.link.text.length);
+      links.splice(next.index, 1);
+    }
+    return html + esc(remaining);
+  };
+  const items = faqs.map(f => `          <details class="article-faq-item"><summary>${esc(f.q)}</summary><div class="article-faq-answer"><p>${answerHtml(f)}</p></div></details>`).join("\n");
   return `      <section id="faq">
         <h2>Frequently Asked Questions (FAQs)</h2>
         <div class="article-faq-list">
@@ -196,14 +249,14 @@ ${blocks}
 }
 
 /* ---------- page shell ---------- */
-function renderPage({ file, id, title, h1, description, keywords, ogTitle, twitterDesc, tags, dek, stats, takeaways, sections, tocItems, breadcrumbTrail, faqs, extraSchemas, noindex, articleSection }) {
+function renderPage({ file, id, title, h1, schemaHeadline, description, keywords, ogTitle, twitterDesc, tags, dek, stats, takeaways, sections, tocItems, breadcrumbTrail, faqs, extraSchemas, noindex, articleSection, examKey, chrome }) {
   const url = `${S.baseUrl}/${S.folder}/${file}`;
   const image = `${S.baseUrl}/${S.image}`;
   const robots = noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   const keywordText = keywords.join(", ");
   const crumbs = [{ name: "Home", item: S.baseUrl + "/" }, { name: "Student Hub", item: S.baseUrl + "/HTML/student-hub.html" }].concat(breadcrumbTrail.map(c => ({ name: c.name, item: `${S.baseUrl}/${S.folder}/${c.file}` })));
   const schemas = [
-    { "@context": "https://schema.org", "@type": "BlogPosting", headline: h1, description, datePublished: S.published, dateModified: modified, author: { "@type": "Organization", name: "GovJobUpdates" }, publisher: { "@type": "Organization", name: "GovJobUpdates", logo: { "@type": "ImageObject", url: S.baseUrl + "/Assets/Home%20Page/favicon-96x96.png" } }, mainEntityOfPage: url, image, inLanguage: "en-IN", articleSection, keywords: keywords.slice(0, 3).join(", ") },
+    { "@context": "https://schema.org", "@type": "BlogPosting", headline: schemaHeadline || h1, description, datePublished: S.published, dateModified: modified, author: { "@type": "Organization", name: "GovJobUpdates" }, publisher: { "@type": "Organization", name: "GovJobUpdates", logo: { "@type": "ImageObject", url: S.baseUrl + "/Assets/Home%20Page/favicon-96x96.png" } }, mainEntityOfPage: url, image, inLanguage: "en-IN", articleSection, keywords: keywords.slice(0, 3).join(", ") },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.item })) },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
   ].concat(extraSchemas || []);
@@ -250,7 +303,7 @@ ${schemas.map(jsonLd).join("\n")}
   <link rel="apple-touch-icon" href="../../Assets/Home%20Page/apple-icon.png">
   <link rel="stylesheet" href="../../CSS/style.css">
   <link rel="stylesheet" href="../../CSS/blog.css">
-  <link rel="stylesheet" href="../../CSS/article-interactions.css">
+  <link rel="stylesheet" href="../../CSS/article-interactions.css">${examKey ? `\n  <link rel="stylesheet" href="../../CSS/live-test-card.css">` : ""}
   <link rel="stylesheet" href="../../Assets/vendor/fontawesome/css/all.min.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757376209468788" crossorigin="anonymous"></script>
 </head>
@@ -304,14 +357,12 @@ ${sections.join("\n\n")}
 </article>
 
 ${chrome.related}
-
-${chrome.interactions}
-</main>
+${chrome.interactions ? `${chrome.interactions}\n` : ""}</main>
 
 ${chrome.backToTop}
 ${chrome.bottomNav}
 ${chrome.footer}
-${chrome.scripts}
+${chrome.scripts}${examKey ? `\n<script src="../../JS/live-test-card.js" defer></script>` : ""}
 </body>
 </html>
 `;
@@ -327,13 +378,15 @@ function buildExamPage(exam) {
     { q: `Will new ${exam.short} papers be added to this page?`, a: `Yes. New papers are added to the same table whenever we get a clean, readable copy, so the page URL does not change.` },
     { q: "Are these papers official?", a: `No. GovJobUpdates is not the official UPPRPB website. The papers are shared for practice only, and official notices should be checked on ${S.officialSite}.` }
   ]);
+  const liveTestCard = exam.examKey ? renderLiveTestCard("card") : "";
   const relatedLinks = siblings.map(e => `          <li><a href="${e.file}"><strong>${esc(e.short)} Previous Year Papers</strong></a> &ndash; ${esc(e.name)}</li>`).join("\n");
 
   const sections = [
+    ...(liveTestCard ? [liveTestCard] : []),
     `      <section id="download-papers">
         <h2>${esc(exam.short)} Previous Year Question Papers PDF (Year-wise)</h2>
-        <p>${esc(exam.short)} papers are listed below year by year, newest first. ${list.length ? `This page currently has ${plural(list.length, "paper")}.` : "The first papers are being prepared."} Papers of every other UP Police exam are on the <a href="${S.hubFile}">UP Police previous year question papers</a> page.</p>
-${downloadTables(list, { showExam: false })}
+        <p>${exam.introSentence ? esc(exam.introSentence) + " " : ""}${esc(exam.short)} papers are listed below year by year, newest first. ${list.length ? `This page currently has ${plural(list.length, "paper")}.` : "The first papers are being prepared."} Papers of every other UP Police exam are on the <a href="${S.hubFile}">UP Police previous year question papers</a> page.</p>${S.papersLanguageNote ? `\n        <p class="blog-article-note">${esc(S.papersLanguageNote)}</p>` : ""}
+${downloadTables(list, { showExam: false, exam })}
         <p class="blog-article-note"><strong>Note:</strong> These papers are shared for practice only. If a year has more than one set or shift, try all of them. For official notices and answer keys, always check the UPPRPB website (${esc(S.officialSite)}).</p>
       </section>`,
     `      <section id="about-exam">
@@ -366,22 +419,23 @@ ${relatedLinks}
 
   return renderPage({
     file: exam.file, id,
-    title: `${exam.short} Previous Year Question Papers PDF | GovJobUpdates`,
-    h1: `${exam.short} Previous Year Question Papers PDF: Year-wise Download`,
+    title: exam.pageTitle || existingMeta(exam.file, /<title>(.*?)<\/title>/) || `${exam.short} Previous Year Question Papers PDF | GovJobUpdates`,
+    h1: exam.pageH1 || `${exam.short} Previous Year Question Papers PDF: Year-wise Download`,
+    schemaHeadline: exam.schemaHeadline,
     description: exam.metaDescription,
     keywords: exam.keywords,
-    ogTitle: `${exam.short} Previous Year Question Papers PDF: Year-wise Download`,
-    twitterDesc: `${exam.short} previous year question papers PDF, listed year-wise, with exam pattern and practice tips.`,
+    ogTitle: exam.pageTitle || existingMeta(exam.file, /<meta property="og:title" content="([^"]*)">/) || `${exam.short} Previous Year Question Papers PDF: Year-wise Download`,
+    twitterDesc: exam.twitterDescription || existingMeta(exam.file, /<meta name="twitter:description" content="([^"]*)">/) || `${exam.short} previous year question papers PDF, listed year-wise, with exam pattern and practice tips.`,
     tags: [`${exam.short.replace(/\s+/g, "")}PYQ`, "UPPoliceQuestionPapers", "PreviousYearPapers", "UPPRPB"],
     dek: exam.dek,
     stats: [["Conducted By", "UPPRPB"], ["Arrangement", "Year-wise"], [list.length ? "Papers Listed" : "Status", list.length ? String(list.length) : "Being Added"]],
     takeaways: [
-      ["Year-wise papers:", list.length ? `${plural(list.length, "paper")} listed${years.length ? ", covering " + years.slice().reverse().join(", ") : ""}.` : "Papers are added here as clean copies become available."],
+      ["Year-wise papers:", list.length ? `${plural(list.length, "paper")} listed${years.length ? ", covering " + joinList(years.slice().reverse()) : ""}.` : "Papers are added here as clean copies become available."],
       ["Know the pattern:", "UP Police patterns and marking schemes change between cycles, so details are given cycle by cycle."],
       ["Practise like the exam:", "Full papers, a running timer and honest checking matter more than the number of PDFs you download."],
       ["Same page, more papers:", "New papers are added to the same table, so you can bookmark this URL."]
     ],
-    sections, tocItems: toc,
+    sections, tocItems: toc, examKey: exam.examKey, chrome: chromeFor(exam.file),
     breadcrumbTrail: [{ name: "UP Police Previous Year Question Papers", short: "UP Police", file: S.hubFile }, { name: `${exam.short} Previous Year Question Papers`, short: exam.short, file: exam.file }],
     faqs, noindex: S.noindexUntilPapers && list.length === 0, articleSection: "UP Police"
   });
@@ -441,12 +495,12 @@ ${patternHighlights}
 
   return renderPage({
     file: S.hubFile, id,
-    title: "UP Police Previous Year Question Papers PDF (All Exams) | GovJobUpdates",
+    title: existingMeta(S.hubFile, /<title>(.*?)<\/title>/) || "UP Police Previous Year Question Papers PDF (All Exams) | GovJobUpdates",
     h1: "UP Police Previous Year Question Papers PDF: SI, Constable, ASI, Home Guard",
     description: "Year-wise UP Police previous year question papers PDF for SI, Constable, ASI and Home Guard, with answer keys, exam pattern and practice tips.",
     keywords: ["UP Police Previous Year Question Papers", "UP Police Previous Year Papers PDF", "UP Police PYQ", "UPPRPB Previous Year Question Papers", "UP Police Question Paper PDF", "UP Police SI Previous Year Paper", "UP Police Constable Previous Year Paper", "UP Police ASI Previous Year Paper", "UP Home Guard Previous Year Paper", "यूपी पुलिस पिछले वर्ष के प्रश्न पत्र"],
-    ogTitle: "UP Police Previous Year Question Papers PDF: Year-wise Download",
-    twitterDesc: "UP Police previous year papers for SI, Constable, ASI, Home Guard and more, year-wise, with exam pattern and practice tips.",
+    ogTitle: existingMeta(S.hubFile, /<meta property="og:title" content="([^"]*)">/) || "UP Police Previous Year Question Papers PDF: Year-wise Download",
+    twitterDesc: existingMeta(S.hubFile, /<meta name="twitter:description" content="([^"]*)">/) || "UP Police previous year papers for SI, Constable, ASI, Home Guard and more, year-wise, with exam pattern and practice tips.",
     tags: ["UPPolicePYQ", "UPPoliceQuestionPapers", "PreviousYearPapers", "UPPRPB", "GovernmentExams"],
     dek: "Preparing for UP Police? Solving old papers is one of the best uses of your study time. This page is the home of UP Police previous year question papers for SI, Constable, ASI and Home Guard, listed year by year, with the exam pattern explained cycle by cycle and a simple way to turn every paper into marks.",
     stats: [["Conducted By", "UPPRPB"], ["Exams Covered", String(exams.length)], [papers.length ? "Papers Listed" : "Status", papers.length ? String(papers.length) : "Being Added"]],
@@ -459,17 +513,16 @@ ${patternHighlights}
     ],
     sections, tocItems: toc,
     breadcrumbTrail: [{ name: "UP Police Previous Year Question Papers", short: "UP Police", file: S.hubFile }],
-    faqs, extraSchemas: [itemList], noindex: S.noindexUntilPapers && papers.length === 0, articleSection: "UP Police"
+    faqs, extraSchemas: [itemList], noindex: S.noindexUntilPapers && papers.length === 0, articleSection: "UP Police", chrome: chromeFor(S.hubFile)
   });
 }
 
 /* ---------- write ---------- */
-const outDir = path.join(root, S.folder);
 const written = [];
-fs.writeFileSync(path.join(outDir, S.hubFile), buildHub(), "utf8");
+fs.writeFileSync(path.join(outputDir, S.hubFile), buildHub(), "utf8");
 written.push([S.hubFile, papers.length]);
 for (const exam of exams) {
-  fs.writeFileSync(path.join(outDir, exam.file), buildExamPage(exam), "utf8");
+  fs.writeFileSync(path.join(outputDir, exam.file), buildExamPage(exam), "utf8");
   written.push([exam.file, papersOf(exam.slug).length]);
 }
 
