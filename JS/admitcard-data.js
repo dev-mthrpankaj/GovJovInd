@@ -4,6 +4,32 @@
 
 window.GovJobUpdatesAdmitCards = [
     {
+        "id": "admit-sheet-0315-20261219211803-7d6412df",
+        "title": "SIDBI Assistant Manager Grade A and B Recruitment 2026 Admit Card for 68 Post",
+        "organization": "Small Industries Development Bank of India (SIDBI)",
+        "department": "SIDBI",
+        "category": "Banking",
+        "year": "2026",
+        "examDate": "2026-12-27",
+        "examEndDate": "",
+        "releaseDate": "2026-12-19",
+        "status": "available",
+        "tags": [
+            "SIDBI Recruitment 2026",
+            "SIDBI Assistant Manager",
+            "SIDBI Grade A and B",
+            "Banking Jobs 2026",
+            "68 Vacancies"
+        ],
+        "downloadLink": "https://ibpsreg.ibps.in/sidbimay26/oecla_dec26/login.php?appid=8c519b9da0c60b7ed57dfad22972e80a",
+        "detailPage": "../jobs/sidbi-assistant-manager-2026.html",
+        "updatedAt": "2026-12-19",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "admit-sheet-0314-20261218211926-3559e21b",
         "title": "ISRO URSC Technician B, Driver Online Form 2026 Exam City for 61 Post",
         "organization": "Indian Space Research Organisation (ISRO) – U R Rao Satellite Centre (URSC)",
@@ -235,32 +261,6 @@ window.GovJobUpdatesAdmitCards = [
         "updatedAt": "2026-12-11",
         "telegramStatus": "draft",
         "telegramReady": "no",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "admit-sheet-0277-20261128091443-3aa82c3a",
-        "title": "CBSE Central Teacher Eligibility Test (CTET) December 2026 Admit Card",
-        "organization": "Central Board of Secondary Education (CBSE)",
-        "department": "CBSE",
-        "category": "Central Government",
-        "year": "2026",
-        "examDate": "2026-12-12",
-        "examEndDate": "2026-12-13",
-        "releaseDate": "2026-12-09",
-        "status": "exam-over",
-        "tags": [
-            "CTET December 2026",
-            "CBSE CTET 2026",
-            "CTET Exam City 2026",
-            "CTET Admit Card 2026",
-            "Teaching Eligibility Test"
-        ],
-        "downloadLink": "https://examinationservices.nic.in/examsysctet/downloadadmitcard/LoginCTET.aspx?enc=Ei4cajBkK1gZSfgr53ImFfEytN2I3LFrLvNrMJcZJNmO/XE3+xNuu3rFt9agQvt0",
-        "detailPage": "../jobs/ctet-september-2026.html",
-        "updatedAt": "2026-12-09",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
         "detailPageSource": "sheet",
         "detailPageNeedsReview": "no"
     },
