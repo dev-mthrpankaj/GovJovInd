@@ -375,7 +375,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "120",
         "startDate": "2026-11-27",
         "lastDate": "2026-12-20",
-        "status": "active",
+        "status": "closed",
         "tags": [
             "Exim Bank MT",
             "Exim Bank Manager",
@@ -853,7 +853,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "324",
         "startDate": "2026-12-04",
         "lastDate": "2026-12-20",
-        "status": "active",
+        "status": "closed",
         "tags": [
             "IOCL Panipath Refinary Apprentice 2026",
             "IOCL Panipath Refinary Apprentice 2026 Online Form",

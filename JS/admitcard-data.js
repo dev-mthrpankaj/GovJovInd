@@ -144,7 +144,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-20",
         "examEndDate": "",
         "releaseDate": "2026-12-11",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "MPESB",
             "MSPSTET",
@@ -432,7 +432,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-20",
         "examEndDate": "",
         "releaseDate": "2026-10-26",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "UKSSSC Recruitment",
             "Personal Assistant",
@@ -864,7 +864,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-11-20",
         "examEndDate": "2026-12-20",
         "releaseDate": "2026-11-12",
-        "status": "available",
+        "status": "exam-over",
         "tags": [],
         "downloadLink": "https://ssccr.gov.in/admit-card",
         "detailPage": "../jobs/ssc-gd-constable-2026.html",
