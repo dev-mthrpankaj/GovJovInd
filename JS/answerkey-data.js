@@ -4,6 +4,34 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0128-20261220092543-5abc72ae",
+        "title": "UPESSC UP PGT Teacher Recruitment 2026 (2,607 Posts) Answer Key",
+        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+        "department": "UPESSC",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-12-16",
+        "examEndDate": "",
+        "releaseDate": "2026-12-19",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "UPESSC UP PGT 2026",
+            "UP PGT Exam City",
+            "Teaching Jobs UP",
+            "Post Graduate Teacher",
+            "UPESSC Recruitment"
+        ],
+        "downloadLink": "https://www.upessc.net/upesscdec2026PGTQC/login.aspx",
+        "objectionLink": "",
+        "detailPage": "../jobs/upessc-up-pgt-teacher-2026.html",
+        "updatedAt": "2026-12-20",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0127-20261219211509-e347b1f6",
         "title": "CBSE Central Teacher Eligibility Test (CTET) December 2026 Answer Key",
         "organization": "Central Board of Secondary Education (CBSE)",

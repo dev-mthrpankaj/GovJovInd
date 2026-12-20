@@ -83,32 +83,6 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "admit-sheet-0295-20261204183917-fab2af53",
-        "title": "UPESSC UP PGT Teacher Recruitment 2026 (2,607 Posts) Admit Card for 2607 Post",
-        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
-        "department": "UPESSC",
-        "category": "State Government",
-        "year": "2026",
-        "examDate": "2026-12-16",
-        "examEndDate": "2026-12-16",
-        "releaseDate": "2026-12-12",
-        "status": "exam-over",
-        "tags": [
-            "UPESSC UP PGT 2026",
-            "UP PGT Exam City",
-            "Teaching Jobs UP",
-            "Post Graduate Teacher",
-            "UPESSC Recruitment"
-        ],
-        "downloadLink": "https://apply.upessc.org/login",
-        "detailPage": "../jobs/upessc-up-pgt-teacher-2026.html",
-        "updatedAt": "2026-12-13",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "admit-sheet-0312-20261213092910-6ecf63c6",
         "title": "UPESSC UP Principal Recruitment 2026 (Advt No. 08/2026) Admit Card for 1475 Post",
         "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
