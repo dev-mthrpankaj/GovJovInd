@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "4f298aa8ce7e7e50d2904e9321dcdc7d8d2309b4a6d4d45aa94666361104e4e9",
-      "lastmod": "2026-12-19"
+      "signature": "51ee2f6b74a6e277e997cbe455c416298744e01b0e3aac90438291f64a1c5e0a",
+      "lastmod": "2026-12-20"
     },
     "HTML/about-us.html": {
-      "signature": "8052a5e367afa217f81d1f2a834d211873f3f0d7eb01253a58f569d875e171d9",
-      "lastmod": "2026-12-18"
-    },
-    "HTML/admitcard.html": {
-      "signature": "a6cf7fbe51758fdf504d15f9301347f6eb0208021fe75f04f2d67ac5a9b96698",
+      "signature": "af9ff3fced5a0c5e4501c737ac576f6860b763ab0aa23b7df9ec940c26087785",
       "lastmod": "2026-12-19"
     },
+    "HTML/admitcard.html": {
+      "signature": "4d4dc7fe83340599f0e221fd0f6d26ad63422370cf8878658a95cf4396a8758c",
+      "lastmod": "2026-12-20"
+    },
     "HTML/answer-key.html": {
-      "signature": "66938638f60e7cc340d8e685069d5e7ea457854c070d54380764ca9784035d1b",
-      "lastmod": "2026-12-18"
+      "signature": "2b81ec8f3f530f57c52e8dea057ee5d86827b349dec5ee29c6c554091b541e56",
+      "lastmod": "2026-12-20"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "a63f11541a5385744fef28e3566e41f8002decf7facc5d880548ddae226332a6",
-      "lastmod": "2026-12-18"
+      "signature": "0d3bc95ed904e5cf810b695e65b44a3e6c6213fd78c3e5caaf6bf42c836a52e6",
+      "lastmod": "2026-12-20"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -122,8 +122,8 @@
       "lastmod": "2026-12-16"
     },
     "HTML/rank-predictor.html": {
-      "signature": "a9c41e06852ec8f8da74244b8e6f3d163a201f579e99033efb86ab9188282703",
-      "lastmod": "2026-12-07"
+      "signature": "6f16480b207a2757e410a4b7033417cdea1c8e1d4c3573ad03287f01fb531d6e",
+      "lastmod": "2026-12-20"
     },
     "HTML/reasoning-quizzes.html": {
       "signature": "53b04bb9bd65d75941ef0c97446d15f3b47995a9af4f3e526a0222f0072b6635",
@@ -158,8 +158,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "de39e522edf26d413abbbf1a2b2c405ac95894e8c47a62e53a322c4d6f952af5",
-      "lastmod": "2026-12-18"
+      "signature": "96b3178933e05d0fb2aa67af6ea7ea72b38d84d0a352edd979521793a6919971",
+      "lastmod": "2026-12-20"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -430,11 +430,11 @@
       "lastmod": "2026-12-14"
     },
     "HTML/student-hub/up-police-previous-year-question-papers.html": {
-      "signature": "3c6f720d30e70baa851b510d91ef703937f3401c223a805da897e4a0e70aee2a",
-      "lastmod": "2026-12-14"
+      "signature": "6ed2c2a10a889002a508bae67e3fa4cf5db68803a4c238e86e54418ac36a45ec",
+      "lastmod": "2026-12-19"
     },
     "HTML/student-hub/up-police-si-previous-year-question-papers.html": {
-      "signature": "e19f778afff3fe9424b841c8940262494d733124802a22b495d515393347a264",
+      "signature": "0fb1fad5d2dcb933f2f50e56197dab42e0aa988bdcc4cb6916194f9de82ffdab",
       "lastmod": "2026-12-19"
     },
     "HTML/student-hub/up-super-tet-syllabus-2026-exam-pattern.html": {
@@ -1154,8 +1154,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/nta-csir-ugc-net-december-2026.html": {
-      "signature": "8ad0a4478c91aa1f332d09fa66c09daed6575759700f6a3f0d2a24b514741ef6",
-      "lastmod": "2026-12-14"
+      "signature": "024bd5079c299a85f4e9cc101155259cc13c5d3c7012349abd665c62897d8ce5",
+      "lastmod": "2026-12-20"
     },
     "jobs/nta-csir-ugc-net-june-2026.html": {
       "signature": "bdafb6eb1f754105944ae89a52f52bab0bf2943fa0208cfc71d6c7791d726db9",
@@ -1286,8 +1286,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/rpsc-senior-teacher-2025.html": {
-      "signature": "8bb5f9cd5ea4b41dc0dc50322e8c4059988e946197a17c49d177945bcf83d0e3",
-      "lastmod": "2026-12-19"
+      "signature": "1a7028aeb3ad4c70fe78645f3c3964280c968f321ef6aa443ee5806a365625ce",
+      "lastmod": "2026-12-20"
     },
     "jobs/rpsc-sub-inspector-2021-re-exam-date.html": {
       "signature": "353b9464a2bab99ba30f120c1d6cea5c099e0b13d23a6cdbaa4b2f39a26bda88",
@@ -1602,8 +1602,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/upessc-up-pgt-teacher-2026.html": {
-      "signature": "6e1728d641183a9f2f641a14dc5e09591462692bceda2548dea9fa0d1375644d",
-      "lastmod": "2026-12-16"
+      "signature": "c3aa13f03bedc4ceec54ae609e317482982515b2e0aeff5a914f3e566717ebc1",
+      "lastmod": "2026-12-20"
     },
     "jobs/upessc-up-primary-teacher-2026.html": {
       "signature": "62523c972c7882ab9a30914c132cb71e11c53148467d7e4e3deff8d52cfc66aa",
