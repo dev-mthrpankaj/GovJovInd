@@ -201,6 +201,7 @@
   function buildSlot(host, slot, offset) {
     host.textContent = '';
     host.classList.add('gju-house', 'gju-house--' + slot);
+    if (slot === 'lead') host.classList.add((host.parentNode && host.parentNode.clientWidth >= 760) ? 'is-wide' : 'is-narrow');
     host.setAttribute('role', 'complementary');
     host.setAttribute('aria-label', 'GovJobUpdates promotion');
     var label = el('span', 'gju-house__label', 'GovJobUpdates');
@@ -271,6 +272,19 @@
     return false;
   }
 
+  /* ---- Leaderboard (728x90 desktop, 320x100 mobile), near the top of the page ---- */
+  function placeLead() {
+    var a = el('aside');
+    var anchor = null;
+    if (CONTEXT === 'hub') anchor = contentBlocks()[0];
+    else if (CONTEXT === 'jobs') anchor = document.getElementById('faq');
+    else if (CONTEXT === 'quiz') anchor = content.querySelector('section.qz-top');
+    else if (CONTEXT === 'typing') anchor = content.querySelector('section');
+    else if (CONTEXT === 'rank') anchor = content.querySelector('section.predictor-hero');
+    if (anchor && content.contains(anchor) && after(anchor, a)) return a;
+    return null;
+  }
+
   function placeHub() {
     var blocks = contentBlocks();
     var faq = document.getElementById('faq');
@@ -292,16 +306,13 @@
   }
 
   function placeJobs() {
-    var placed = [];
+    /* Rectangle after Important Links; the leaderboard goes after the FAQ. */
     var links = document.getElementById('important-links');
-    var faq = document.getElementById('faq');
     var related = document.getElementById('related-jobs');
     var a1 = el('aside');
-    if (links && content.contains(links) && after(links, a1)) placed.push(a1);
-    var a2 = el('aside');
-    if (faq && content.contains(faq) && after(faq, a2)) placed.push(a2);
-    else if (!placed.length && related && content.contains(related)) { content.insertBefore(a2, related); placed.push(a2); }
-    return placed;
+    if (links && content.contains(links) && after(links, a1)) return [a1];
+    if (related && content.contains(related)) { content.insertBefore(a1, related); return [a1]; }
+    return [];
   }
 
   function placeQuiz() {
@@ -347,9 +358,12 @@
   var skyOn = !!sky;
   var inline = { hub: placeHub, jobs: placeJobs, quiz: placeQuiz, typing: placeTyping, rank: placeRank }[CONTEXT]();
   var built = [];
+  var lead = placeLead();
   /* Different starting creative per slot, so two slots on screen never match. */
-  inline.forEach(function (p, i) { var st = buildSlot(p, 'rect', (skyOn ? 1 : 0) + i * 2); st.order = (skyOn ? 1 : 0) + i; built.push(st); });
-  if (skyOn) { var sk = buildSlot(sky, 'sky', 0); sk.order = 0; built.push(sk); }
+  var n = 0;
+  if (lead) { var ld = buildSlot(lead, 'lead', 0); ld.order = n++; built.push(ld); }
+  if (skyOn) { var sk = buildSlot(sky, 'sky', n); sk.order = n++; built.push(sk); }
+  inline.forEach(function (p) { var st = buildSlot(p, 'rect', n * 2); st.order = n++; built.push(st); });
   if (!built.length) return;
 
   if ('IntersectionObserver' in window) {
