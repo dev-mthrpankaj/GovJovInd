@@ -690,3 +690,16 @@ body.home-v2 {
   .ticker-track.hv-ticker-track { animation: none; }
   .ticker-viewport { overflow-x: auto; scrollbar-width: none; }
 }
+
+/* ---------- Print + Store entry ---------- */
+.hv-shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hv-shop-card { display: grid; grid-template-columns: 3rem minmax(0, 1fr); grid-template-rows: auto auto; gap: .35rem 1rem; align-items: start; padding: 1.25rem 1.35rem; border-radius: 14px; background: #15171c; color: #fff !important; text-decoration: none; transition: background-color .15s; }
+.hv-shop-card:hover { background: #000; }
+.hv-shop-card:focus-visible { outline: 3px solid #0095d9; outline-offset: 3px; }
+.hv-shop-card i { grid-row: span 2; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; color: #15171c; font-size: 1.2rem; }
+.hv-shop-copy strong { display: block; font-family: var(--hv-head); font-weight: 800; font-size: 1.25rem; line-height: 1.2; color: #fff; }
+.hv-shop-copy span { display: block; margin-top: .25rem; color: #c9ced8; font-size: .93rem; line-height: 1.5; }
+.hv-shop-cta { grid-column: 2; justify-self: start; margin-top: .55rem; padding: .5rem .9rem; border-radius: 10px; background: #fff; color: #15171c; font-weight: 700; font-size: .92rem; }
+.hv-shop-card--print { background: #15171c linear-gradient(90deg, #0095d9 0 25%, #e5007d 25% 50%, #ffd400 50% 75%, #6b7280 75%) top / 100% 4px no-repeat; }
+.hv-shop-card--print:hover { background-color: #000; }
+@media (max-width: 720px) { .hv-shop-grid { grid-template-columns: 1fr; } }
