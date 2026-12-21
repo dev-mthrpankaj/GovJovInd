@@ -509,7 +509,7 @@
       ? current.src.replace(/[^/]+$/, 'adcash-jobs.js')
       : '../JS/adcash-jobs.js';
     const el = document.createElement('script');
-    el.src = src.replace(/[?&]v=[^&]*/gi, '').replace(/\?$/, '') + '?v=ha-20261221h';
+    el.src = src.replace(/[?&]v=[^&]*/gi, '').replace(/\?$/, '') + '?v=ha-20261221i';
     el.defer = true;
     el.dataset.adcashJobs = '1';
     document.body.appendChild(el);

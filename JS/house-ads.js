@@ -30,7 +30,7 @@
     jobs: '.gjd-main',
     quiz: 'main.qz',
     typing: 'main#typingContent',
-    rank: 'main.rank-predictor-page',
+    rank: 'main.rank-predictor-page, main.rank-cards-page',
     listing: 'main.listing-page, main.latest-jobs-page',
     score: 'main.scorecard-page, main.rank-result-page',
     tool: 'main.dt-tool-page',
@@ -44,7 +44,7 @@
   if (!document.querySelector('link[href*="house-ads.css"]')) {
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/CSS/house-ads.css?v=ha-20261221h';
+    css.href = '/CSS/house-ads.css?v=ha-20261221i';
     document.head.appendChild(css);
   }
 
@@ -304,7 +304,7 @@
     else if (CONTEXT === 'jobs') anchor = document.getElementById('faq');
     else if (CONTEXT === 'quiz') anchor = content.querySelector('section.qz-top');
     else if (CONTEXT === 'typing') anchor = content.querySelector('section');
-    else if (CONTEXT === 'rank') anchor = content.querySelector('section.predictor-hero');
+    else if (CONTEXT === 'rank') anchor = content.querySelector('section.predictor-hero') || content.querySelector('section.rank-cards-heading');
     if (anchor && content.contains(anchor) && after(anchor, a)) return a;
     return null;
   }
@@ -430,20 +430,24 @@
     return [a1];
   }
 
-  /* 160x600 skyscraper: sits in the empty page margin beside the article on wide
-     screens, so adding it never moves or narrows the article text. */
+  /* Skyscraper: sits in the empty page margin right of the content on wide screens,
+     so adding it never moves or narrows the page. 160x600 when there is room,
+     120x600 on common 1440-1536px screens, nothing on smaller screens. */
   var sky = null;
-  var layout = CONTEXT === 'hub' ? document.querySelector('main.blog-article-page .article-layout') :
-               CONTEXT === 'jobs' ? document.querySelector('.gjd-main .gjd-layout') : null;
-  if (layout) {
-    var room = (document.documentElement.clientWidth - layout.getBoundingClientRect().width) / 2;
-    /* 160x600 when there is room, 120x600 on common 1440-1536px screens */
-    if (room >= 134) {
-      var rail = el('div', 'gju-house-rail' + (room < 190 ? ' is-slim' : ''));
+  var railHost = CONTEXT === 'hub' ? document.querySelector('main.blog-article-page .article-layout') :
+                 CONTEXT === 'jobs' ? document.querySelector('.gjd-main .gjd-layout') : content;
+  if (railHost && window.matchMedia('(min-width: 1100px)').matches) {
+    var hr = railHost.getBoundingClientRect();
+    var edge = hr.right - (parseFloat(window.getComputedStyle(railHost).paddingRight) || 0);
+    var room = document.documentElement.clientWidth - edge;
+    var size = room >= 182 ? 'full' : (room >= 136 ? 'slim' : '');
+    if (size) {
+      var rail = el('div', 'gju-house-rail' + (size === 'slim' ? ' is-slim' : ''));
+      rail.style.left = Math.round(edge - hr.left + (size === 'slim' ? 10 : 16)) + 'px';
       sky = el('div');
       rail.appendChild(sky);
-      layout.classList.add('has-house-rail');
-      layout.appendChild(rail);
+      railHost.classList.add('has-house-rail');
+      railHost.appendChild(rail);
     }
   }
   var skyOn = !!sky;

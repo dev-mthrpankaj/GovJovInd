@@ -35,7 +35,6 @@ aside.gju-house--rect { min-height: 286px; }
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(100% + 18px);
   width: 160px;
 }
 .gju-house-rail > .gju-house--sky {
@@ -173,7 +172,7 @@ aside.gju-house--rect { min-height: 286px; }
 .gju-house--rect .gju-house__sub { font-size: .78rem; }
 
 /* Slim skyscraper 120x600 for 1440-1536px screens */
-.gju-house-rail.is-slim { width: 120px; left: calc(100% + 10px); }
+.gju-house-rail.is-slim { width: 120px; }
 .gju-house-rail.is-slim .gju-house--sky .gju-house__stage { width: 120px; }
 .gju-house-rail.is-slim .gju-house--sky .gju-house__ad { padding: 1rem .55rem; gap: .55rem; }
 .gju-house-rail.is-slim .gju-house--sky .gju-house__tag { font-size: .55rem; padding: .15rem .35rem; text-align: center; }
