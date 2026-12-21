@@ -2,11 +2,11 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "80152a56700acef98edf94e7b806d73606b2c1bc6f9d4d1d5a6fa6508aa862ab",
+      "signature": "123b51c003d87897b688437006469d010558e0f14ca34373a17eab98f1a7a7dd",
       "lastmod": "2026-12-21"
     },
     "HTML/about-us.html": {
-      "signature": "7928e6104f65ae8b1dd1d5d0baaa5c7b73f37c9a2eb67d7b73725051536775d6",
+      "signature": "af74323a188bd74172f47550da8f4a3280572a6f4d9bc930db07dcb845521b18",
       "lastmod": "2026-12-21"
     },
     "HTML/admitcard.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "5fb74d6a2357df60df0d6231e540800ae5551bc3c7f75a4d05b5462e3e32bd1e",
+      "signature": "f727c9adb9b3a34bbd0535a485a924d677b665aa5eab6940385ae94e77426c3b",
       "lastmod": "2026-12-21"
     },
     "HTML/live-test-info.html": {
@@ -1382,8 +1382,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/sbi-sco-2026.html": {
-      "signature": "4883b59ec4c1f7b40260db8a60a0f7b9685c1874927116f75a9221b1e6654f7e",
-      "lastmod": "2026-12-14"
+      "signature": "f398d837ebcabaffadffa2b338f5b42f79d9c2f32d52a8689aa6c955c99a7f03",
+      "lastmod": "2026-12-21"
     },
     "jobs/sbi-tfo-2026.html": {
       "signature": "4a30f2c0357ba23b66fa79564e29e99011e9993ec4eea2baa27f074aa08a1a25",
