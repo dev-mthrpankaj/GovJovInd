@@ -113,27 +113,34 @@
       state.settings = j.settings;
     } catch (e) {
       $("#gpRateFoot").textContent = "Rates load nahi hue. Page refresh karein.";
+      $("#gpPickupCard").hidden = true;
       showNotice("Print service se connect nahi ho paya. Internet check karke page refresh karein.", true);
       setUploadEnabled(false);
       return;
     }
     const s = state.settings;
-    $('[data-rate="bw"]').innerHTML = `${rs(Math.min(s.rates.bw_single, s.rates.bw_double))}<small>/side</small>`;
-    $('[data-rate="color"]').innerHTML = `${rs(Math.min(s.rates.color_single, s.rates.color_double))}<small>/side</small>`;
-    // Show the bulk row only when it actually lowers a price.
+    const per = (p) => (p > 0 ? rs(p) : "—");
+    $('[data-rate="bw_single"]').textContent = per(s.rates.bw_single);
+    $('[data-rate="bw_double"]').textContent = per(s.rates.bw_double);
+    $('[data-rate="color_single"]').textContent = per(s.rates.color_single);
+    $('[data-rate="color_double"]').textContent = per(s.rates.color_double);
+    // Bulk row only when it actually lowers a price; the other cell shows the normal rate.
     const bd = s.rates.bw_bulk_double ?? s.rates.bw_bulk;
-    const bulkBest = [s.rates.bw_bulk > 0 && s.rates.bw_bulk < s.rates.bw_single ? s.rates.bw_bulk : null, bd > 0 && bd < s.rates.bw_double ? bd : null].filter((v) => v !== null);
-    if (s.rates.bw_bulk_min_sides > 0 && bulkBest.length) {
+    const bulkS = s.rates.bw_bulk > 0 && s.rates.bw_bulk < s.rates.bw_single;
+    const bulkD = bd > 0 && bd < s.rates.bw_double;
+    if (s.rates.bw_bulk_min_sides > 0 && (bulkS || bulkD)) {
       $('[data-rate-row="bulk"]').hidden = false;
-      $('[data-rate-row="bulk"] dt').textContent = `B/W, ${s.rates.bw_bulk_min_sides}+ side par`;
-      $('[data-rate="bulk"]').innerHTML = `${rs(Math.min(...bulkBest))}<small>/side se</small>`;
+      $("[data-bulk-label]").textContent = `B/W, ${s.rates.bw_bulk_min_sides}+ side ka order`;
+      $('[data-rate="bulk_single"]').textContent = per(bulkS ? s.rates.bw_bulk : s.rates.bw_single);
+      $('[data-rate="bulk_double"]').textContent = per(bulkD ? bd : s.rates.bw_double);
     }
     if (s.rates.spiral > 0) {
       $('[data-rate-row="spiral"]').hidden = false;
-      $('[data-rate="spiral"]').innerHTML = `${rs(s.rates.spiral)}<small>/copy</small>`;
+      $('[data-rate="spiral"]').textContent = `${rs(s.rates.spiral)} har copy`;
     }
+    renderPickupCard(s);
     const foot = [];
-    if (s.pickup.enabled) foot.push(`Pickup: ${s.pickup.name}`);
+    foot.push("Dono side = kaagaz ke aage-peeche dono taraf print");
     if (s.delivery.enabled) foot.push(s.delivery.free_above_paise > 0 ? `${rs(s.delivery.free_above_paise)}+ par delivery free` : `Delivery ${rs(s.delivery.fee_paise)}`);
     $("#gpRateFoot").textContent = foot.join(". ") + (foot.length ? "." : "");
 
@@ -161,6 +168,25 @@
       showNotice(s.notice, false);
     }
     render();
+  }
+
+  function renderPickupCard(s) {
+    const card = $("#gpPickupCard");
+    if (s.pickup.enabled) {
+      $("#gpPickupName").textContent = s.pickup.name || "Pickup point";
+      $("#gpPickupAddr").textContent = s.pickup.address || "";
+      $("#gpPickupHours").textContent = [s.pickup.hours, s.pickup.eta].filter(Boolean).join(". ");
+      const q = [s.pickup.name, s.pickup.address].filter(Boolean).join(", ");
+      const map = $("#gpPickupMap");
+      if (q) { map.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); map.hidden = false; }
+    } else if (s.delivery.enabled) {
+      card.querySelector(".gp-pickup-label").textContent = "Home delivery";
+      $("#gpPickupName").textContent = [...new Set((s.delivery.areas || []).map((a) => a.city))].join(", ") || "Chuninda PIN codes";
+      $("#gpPickupAddr").textContent = s.delivery.eta || "";
+      $("#gpPickupHours").textContent = "";
+    } else {
+      card.hidden = true;
+    }
   }
 
   function showNotice(text, off) {
