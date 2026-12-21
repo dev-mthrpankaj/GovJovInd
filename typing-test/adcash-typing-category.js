@@ -5,7 +5,7 @@
   'use strict';
   if (window.__GJU_HOUSE_ADS__ || document.querySelector('script[src*="house-ads.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/JS/house-ads.js?v=ha-20261221g';
+  s.src = '/JS/house-ads.js?v=ha-20261221h';
   s.defer = true;
   document.body.appendChild(s);
 }());

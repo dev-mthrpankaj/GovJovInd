@@ -44,7 +44,7 @@
   if (!document.querySelector('link[href*="house-ads.css"]')) {
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/CSS/house-ads.css?v=ha-20261221g';
+    css.href = '/CSS/house-ads.css?v=ha-20261221h';
     document.head.appendChild(css);
   }
 
@@ -433,7 +433,8 @@
   /* 160x600 skyscraper: sits in the empty page margin beside the article on wide
      screens, so adding it never moves or narrows the article text. */
   var sky = null;
-  var layout = CONTEXT === 'hub' ? document.querySelector('main.blog-article-page .article-layout') : null;
+  var layout = CONTEXT === 'hub' ? document.querySelector('main.blog-article-page .article-layout') :
+               CONTEXT === 'jobs' ? document.querySelector('.gjd-main .gjd-layout') : null;
   if (layout) {
     var room = (document.documentElement.clientWidth - layout.getBoundingClientRect().width) / 2;
     /* 160x600 when there is room, 120x600 on common 1440-1536px screens */

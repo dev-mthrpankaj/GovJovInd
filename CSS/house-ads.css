@@ -30,7 +30,7 @@
 aside.gju-house--rect { min-height: 286px; }
 
 /* Skyscraper rail in the page margin, right of the article (wide screens only) */
-.article-layout.has-house-rail { position: relative; }
+.has-house-rail { position: relative; }
 .gju-house-rail {
   position: absolute;
   top: 0;
