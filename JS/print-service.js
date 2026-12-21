@@ -80,14 +80,18 @@
       if (o.color === "bw") bwSides += sides;
       lines.push({ f, selected: range.count, sides, sheets });
     }
-    const bulk = R.bw_bulk_min_sides > 0 && R.bw_bulk > 0 && bwSides >= R.bw_bulk_min_sides;
+    const bulkDouble = R.bw_bulk_double ?? R.bw_bulk;
+    const bulk = R.bw_bulk_min_sides > 0 && (R.bw_bulk > 0 || bulkDouble > 0) && bwSides >= R.bw_bulk_min_sides;
     let print = 0, binding = 0, totalSides = 0, totalSheets = 0, bulkSaving = 0;
     for (const l of lines) {
       if (l.error) continue;
       const o = l.f.opts;
       let rate = o.color === "color" ? (o.sides === "double" ? R.color_double : R.color_single) : (o.sides === "double" ? R.bw_double : R.bw_single);
       const base = rate;
-      if (o.color === "bw" && bulk) rate = Math.min(rate, R.bw_bulk);
+      if (o.color === "bw" && bulk) {
+        const b = o.sides === "double" ? bulkDouble : R.bw_bulk;
+        if (b > 0) rate = Math.min(rate, b);
+      }
       bulkSaving += (base - rate) * l.sides;
       l.rate = rate;
       l.print = rate * l.sides;
@@ -116,10 +120,13 @@
     const s = state.settings;
     $('[data-rate="bw"]').innerHTML = `${rs(Math.min(s.rates.bw_single, s.rates.bw_double))}<small>/side</small>`;
     $('[data-rate="color"]').innerHTML = `${rs(Math.min(s.rates.color_single, s.rates.color_double))}<small>/side</small>`;
-    if (s.rates.bw_bulk_min_sides > 0 && s.rates.bw_bulk > 0) {
+    // Show the bulk row only when it actually lowers a price.
+    const bd = s.rates.bw_bulk_double ?? s.rates.bw_bulk;
+    const bulkBest = [s.rates.bw_bulk > 0 && s.rates.bw_bulk < s.rates.bw_single ? s.rates.bw_bulk : null, bd > 0 && bd < s.rates.bw_double ? bd : null].filter((v) => v !== null);
+    if (s.rates.bw_bulk_min_sides > 0 && bulkBest.length) {
       $('[data-rate-row="bulk"]').hidden = false;
       $('[data-rate-row="bulk"] dt').textContent = `B/W, ${s.rates.bw_bulk_min_sides}+ side par`;
-      $('[data-rate="bulk"]').innerHTML = `${rs(s.rates.bw_bulk)}<small>/side</small>`;
+      $('[data-rate="bulk"]').innerHTML = `${rs(Math.min(...bulkBest))}<small>/side se</small>`;
     }
     if (s.rates.spiral > 0) {
       $('[data-rate-row="spiral"]').hidden = false;
@@ -408,10 +415,12 @@
       else if (state.fulfilment === "delivery" && q.delivery && s.delivery.free_above_paise > 0) {
         const need = s.delivery.free_above_paise - q.subtotal;
         hint = `${rs(need)} aur ka print jodein, delivery free ho jayegi.<span class="gp-meter"><i style="width:${Math.min(100, Math.round((q.subtotal / s.delivery.free_above_paise) * 100))}%"></i></span>`;
-      } else if (!q.bulk && s.rates.bw_bulk_min_sides > 0 && s.rates.bw_bulk > 0 && q.lines.some((l) => !l.error && l.f.opts.color === "bw")) {
+      } else if (!q.bulk && s.rates.bw_bulk_min_sides > 0 && q.lines.some((l) => !l.error && l.f.opts.color === "bw")) {
         const bw = q.lines.reduce((a, l) => a + (!l.error && l.f.opts.color === "bw" ? l.sides : 0), 0);
         const need = s.rates.bw_bulk_min_sides - bw;
-        if (need > 0 && need <= s.rates.bw_bulk_min_sides * 0.4) hint = `${need} B/W side aur, phir har B/W side ${rs(s.rates.bw_bulk)} ki.`;
+        const bd = s.rates.bw_bulk_double ?? s.rates.bw_bulk;
+        const cheaper = (s.rates.bw_bulk > 0 && s.rates.bw_bulk < s.rates.bw_single) || (bd > 0 && bd < s.rates.bw_double);
+        if (cheaper && need > 0 && need <= s.rates.bw_bulk_min_sides * 0.4) hint = `${need} B/W side aur jodne par bulk rate lagega, B/W sasta ho jayega.`;
       }
     }
     if (busy && ready.length) { hint = hint || "Baaki files upload hone dein."; block = true; }
