@@ -1,144 +1,311 @@
-import { getStoreUser, storeAuthHeaders } from "./store-account-auth.js";
+/* Aspirant Store checkout (Dec 2026). Online (Razorpay, store V2) or Cash on Delivery.
+   Needs JS/store-core.js. Login is optional: if Firebase cannot load (blocked network), checkout still works. */
+(() => {
+"use strict";
+let authMod = null;
+const authReady = import("./store-account-auth.js").then((m) => { authMod = m; return m; }).catch(() => null);
+async function storeAuthHeaders() { const m = await Promise.race([authReady, new Promise((r) => setTimeout(() => r(null), 4000))]); try { return m ? await m.storeAuthHeaders(false) : {}; } catch (e) { return {}; } }
+async function getStoreUser() { const m = await Promise.race([authReady, new Promise((r) => setTimeout(() => r(null), 4000))]); return m ? m.getStoreUser() : null; }
 
-(function(){
-  "use strict";
-  const API_BASE="https://test.govjobupdates.com/live-test/store-api";
-  const CART_KEY="gjuStoreCart";
-  const LEGACY_CART_KEY="gjuPhysicalStoreCart";
-  const PIN_KEY="gjuStoreDeliveryPin";
-  const CHECKOUT_KEY="gjuStoreCheckoutKey";
-  const LAST_ORDER_KEY="gjuStoreLastOrder";
-  const PENDING_V2_KEY="gjuStorePendingV2Payment";
-  const ONLINE_MODE=new URLSearchParams(location.search).get("v2")==="1";
-  const $=s=>document.querySelector(s);
-  const clean=v=>String(v??"").replace(/\s+/g," ").trim();
-  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
-  const money=p=>`₹${(Number(p||0)/100).toLocaleString("en-IN",{minimumFractionDigits:Number(p||0)%100?2:0,maximumFractionDigits:2})}`;
-  const etaLabel=v=>{v=clean(v);if(!v)return"To be confirmed";return /^\d+$/.test(v)?`${v} day${v==="1"?"":"s"}`:v};
-  const state={cart:[],validated:null,delivery:null,pin:"",submitting:false,checkout:null};
+const S = window.GJUStore;
+const $ = (s) => document.querySelector(s);
+const esc = S.esc, money = S.money;
+const PROFILE_KEY = "gjuStoreCheckoutProfile";
+const CHECKOUT_KEY = "gjuStoreCheckoutKey";
+const LAST_ORDER_KEY = "gjuStoreLastOrder";
+const PENDING_V2_KEY = "gjuStorePendingV2Payment";
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const state = { v: null, method: null, placing: false, pinTimer: null };
 
-  function readCart(){try{let raw=localStorage.getItem(CART_KEY);if(!raw){raw=localStorage.getItem(LEGACY_CART_KEY);if(raw)localStorage.setItem(CART_KEY,raw)}const c=JSON.parse(raw||"[]");return Array.isArray(c)?c.filter(i=>Number(i.variant_id)>0&&Number(i.quantity)>0):[]}catch{return[]}}
-  function checkoutKey(){let key=sessionStorage.getItem(CHECKOUT_KEY)||"";const prefix=ONLINE_MODE?"gju_v2_":"gju_";if(new RegExp(`^${prefix}[A-Za-z0-9_-]{20,120}$`).test(key))return key;try{key=prefix+crypto.randomUUID().replace(/-/g,"")}catch{key=prefix+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}sessionStorage.setItem(CHECKOUT_KEY,key);return key}
-  function resetCheckoutKey(){sessionStorage.removeItem(CHECKOUT_KEY)}
-  function setAlert(msg){const el=$("#checkoutAlert");if(!el)return;el.textContent=msg||"";el.hidden=!msg;if(msg)el.scrollIntoView({behavior:"smooth",block:"center"})}
-  function setLoading(show){$("#checkoutLoading").hidden=!show}
-  function showEmpty(){setLoading(false);$("#checkoutLayout").hidden=true;$("#checkoutSuccess").hidden=true;$("#checkoutEmpty").hidden=false}
-  function showLayout(){setLoading(false);$("#checkoutEmpty").hidden=true;$("#checkoutSuccess").hidden=true;$("#checkoutLayout").hidden=false}
-  function cartPayload(){return state.cart.map(i=>({variant_id:Number(i.variant_id),quantity:Number(i.quantity)}))}
+/* ---------------- idempotency key: same cart + method => same key (no double orders) ---------------- */
+function cartHash() { return JSON.stringify([S.cart.payload(), state.method]); }
+function checkoutKey() {
+  const want = cartHash();
+  try {
+    const saved = JSON.parse(ls.get(CHECKOUT_KEY) || "null");
+    if (saved && saved.h === want && typeof saved.k === "string") return saved.k;
+  } catch (e) {}
+  const rand = (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : Date.now().toString(36) + Math.random().toString(36).slice(2, 14));
+  const k = (state.method === "online" ? "gju_v2_" : "gju_cod_") + rand.slice(0, 32);
+  ls.set(CHECKOUT_KEY, JSON.stringify({ h: want, k }));
+  return k;
+}
 
-  function applyModeCopy(){
-    if(!ONLINE_MODE)return;
-    document.title="Online Checkout | GovJobUpdates Store";
-    const desc=document.querySelector('meta[name="description"]');if(desc)desc.content="Complete your GovJobUpdates Store order with live stock verification, PIN-code delivery and secure Razorpay online payment.";
-    const heading=$(".checkout-heading p");if(heading)heading.textContent="Final price, exact-unit stock and PIN-code eligibility are verified before secure online payment.";
-    const paymentCard=$(".payment-card");
-    if(paymentCard){
-      const copy=paymentCard.querySelector(".checkout-card-head p");if(copy)copy.textContent="Pay securely online through Razorpay after your order and exact physical units are reserved.";
-      const option=paymentCard.querySelector(".payment-option");
-      if(option)option.innerHTML='<span class="payment-radio"><span></span></span><span class="payment-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><span class="payment-copy"><strong>Secure Online Payment</strong><small>UPI, cards and other methods available through Razorpay.</small></span><span class="payment-badge">Selected</span>';
-      const note=paymentCard.querySelector(".cod-note");if(note)note.innerHTML='<i class="fas fa-circle-info" aria-hidden="true"></i><span>Your payment is accepted only after server-side signature, amount, currency and captured-status verification.</span>';
+/* ---------------- form helpers ---------------- */
+const F = { name: "#coName", mobile: "#coMobile", email: "#coEmail", pin: "#coPin", locality: "#coLocality", address: "#coAddress", address2: "#coAddress2", landmark: "#coLandmark", note: "#coNote" };
+const val = (k) => $(F[k]).value.trim();
+function prefill() {
+  let p = {};
+  try { p = JSON.parse(ls.get(PROFILE_KEY) || "{}") || {}; } catch (e) {}
+  Object.keys(F).forEach((k) => { if (k !== "note" && p[k] && !$(F[k]).value) $(F[k]).value = p[k]; });
+  if (!val("pin") && S.pin.get()) $(F.pin).value = S.pin.get();
+}
+function saveProfile() {
+  const p = {};
+  Object.keys(F).forEach((k) => { if (k !== "note") p[k] = val(k); });
+  ls.set(PROFILE_KEY, JSON.stringify(p));
+}
+function invalid(k, msg) {
+  const el = $(F[k]);
+  el.setAttribute("aria-invalid", "true");
+  el.addEventListener("input", () => el.removeAttribute("aria-invalid"), { once: true });
+  showError(msg);
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(() => el.focus({ preventScroll: true }), 300);
+  return false;
+}
+function checkForm() {
+  if (val("name").length < 2) return invalid("name", "Apna poora naam likhein.");
+  if (!/^[6-9]\d{9}$/.test(val("mobile"))) return invalid("mobile", "Sahi 10 digit mobile number likhein.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) return invalid("email", "Sahi email likhein. Order confirmation isi par aayega.");
+  if (!/^\d{6}$/.test(val("pin"))) return invalid("pin", "Sahi 6 digit PIN code likhein.");
+  if (!state.v?.delivery?.serviceable) return invalid("pin", "Is PIN code par abhi delivery nahi hai.");
+  if (val("locality").length < 2) return invalid("locality", "Mohalla / area likhein.");
+  if (val("address").length < 4) return invalid("address", "Makaan no. aur gali likhein.");
+  if (!state.method) { showError("Payment ka tareeka chunein."); $("#coPay").scrollIntoView({ behavior: "smooth", block: "center" }); return false; }
+  return true;
+}
+function showError(msg) { const e = $("#coError"); e.textContent = msg || ""; e.hidden = !msg; }
+
+/* ---------------- validate cart + delivery ---------------- */
+async function refresh() {
+  const items = S.cart.items();
+  if (!items.length) { emptyCart(); return; }
+  const body = { items: S.cart.payload() };
+  if (/^\d{6}$/.test(val("pin"))) body.pin_code = val("pin");
+  try {
+    state.v = await S.api("cart-validate.php", body);
+    showError("");
+  } catch (e) {
+    state.v = null;
+    showError(e.status === 409 ? "Cart mein kuch badla hai (stock ya daam). Cart dekh kar theek karein." : e.message);
+    renderSummary(true);
+    return;
+  }
+  const d = state.v.delivery, msg = $("#coPinMsg");
+  if (d) {
+    msg.textContent = d.serviceable ? `${d.city}${d.eta ? ", " + (/^\d+$/.test(String(d.eta)) ? d.eta + " din mein delivery" : d.eta) : ""}` : "Is PIN par abhi delivery nahi hai.";
+    msg.style.color = d.serviceable ? "var(--ok)" : "var(--bad)";
+    if (d.serviceable) S.pin.set(d.pin_code);
+  } else { msg.textContent = ""; }
+  renderPay();
+  renderSummary(false);
+}
+function renderPay() {
+  // Older backend (before the Dec 2026 update) has no payment_options: COD only, as before.
+  const po = state.v?.payment_options || { online: false, cod: !state.v?.delivery || !!state.v.delivery.cod_available };
+  const d = state.v?.delivery;
+  const codOk = po.cod && (!d || d.cod_available);
+  if (state.method === "online" && !po.online) state.method = null;
+  if (state.method === "cod" && !codOk) state.method = null;
+  if (!state.method) state.method = po.online ? "online" : codOk ? "cod" : null;
+  const opts = [];
+  opts.push(`<label class="gs-pay-opt${po.online ? "" : " is-off"}"><input type="radio" name="pay" value="online" ${state.method === "online" ? "checked" : ""} ${po.online ? "" : "disabled"}>
+    <i class="fas fa-mobile-screen" aria-hidden="true"></i><span><strong>Online payment</strong><small>${po.online ? "UPI, card, net banking (Razorpay). Order turant confirm." : "Cart ki kuch cheezein abhi online payment ke liye taiyaar nahi."}</small></span>${po.online ? "<em>Fast</em>" : ""}</label>`);
+  opts.push(`<label class="gs-pay-opt${codOk ? "" : " is-off"}"><input type="radio" name="pay" value="cod" ${state.method === "cod" ? "checked" : ""} ${codOk ? "" : "disabled"}>
+    <i class="fas fa-money-bill-wave" aria-hidden="true"></i><span><strong>Cash on Delivery</strong><small>${codOk ? "Delivery par nakad ya UPI se dein." : "Is order / PIN par COD uplabdh nahi."}</small></span></label>`);
+  $("#coPay").innerHTML = opts.join("");
+  $("#coPayHelp").textContent = !po.online && !codOk ? "Abhi koi payment tareeka uplabdh nahi. Support se baat karein." : "Jo aapke liye aasaan ho.";
+}
+function renderSummary(broken) {
+  const v = state.v, items = S.cart.items();
+  const byV = {}; (v?.items || []).forEach((it) => { byV[it.variant_id] = it; });
+  $("#coItems").innerHTML = items.map((i) => {
+    const it = byV[i.variant_id];
+    return `<div class="gs-mini"><img src="${esc(i.image || "")}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><strong>${esc(it?.product_title || i.title)}</strong><small>${esc([i.size, i.color].filter(Boolean).join(", "))}${i.size || i.color ? " · " : ""}Qty ${Number(i.quantity)}</small></div><span>${it ? money(it.line_total_paise) : "…"}</span></div>`;
+  }).join("");
+  const rows = []; let total = null, hint = "", ready = false;
+  if (v && !broken) {
+    rows.push(["Saamaan", money(v.subtotal_paise)]);
+    const d = v.delivery;
+    if (d?.serviceable) {
+      rows.push(["Delivery", d.delivery_fee_paise ? money(d.delivery_fee_paise) : "Free", d.delivery_fee_paise ? "" : "is-save"]);
+      total = d.grand_total_paise;
+      ready = !!d.minimum_order_met;
+      if (!d.minimum_order_met) hint = `Minimum order ${money(d.minimum_order_paise)} ka hai. Cart mein aur saamaan jodein.`;
+    } else {
+      rows.push(["Delivery", d ? "Is PIN par nahi" : "PIN code daalein"]);
+      total = v.subtotal_paise;
+      if (!d) hint = "PIN code daalte hi delivery charge dikhega.";
     }
-    const totalLabel=$(".summary-total span");if(totalLabel)totalLabel.textContent="Total Payable";
-    const btn=$("#placeOrderBtn");if(btn)btn.innerHTML='<span><i class="fas fa-lock"></i> Pay Securely</span><i class="fas fa-arrow-right"></i>';
-    const successTitle=$("#checkoutSuccess h2");if(successTitle)successTitle.textContent="Payment successful — your order is confirmed";
-    const successCopy=$(".success-copy");if(successCopy)successCopy.textContent="Your payment has been verified by the server and the reserved items are confirmed for this order.";
-    const paymentValue=document.querySelector("#checkoutSuccess .success-grid div:nth-child(2) strong");if(paymentValue)paymentValue.textContent="Paid Online";
   }
+  if (broken) hint = "Cart theek karne ke liye cart page par jaayein.";
+  $("#coRows").innerHTML = rows.map(([k, x, c]) => `<div class="${c || ""}"><dt>${k}</dt><dd>${x}</dd></div>`).join("");
+  $("#coTotal").textContent = total === null ? "—" : money(total);
+  const h = $("#coHint");
+  h.hidden = !hint;
+  h.innerHTML = broken ? `${esc(hint)} <a href="store-cart.html">Cart kholen</a>` : esc(hint);
+  // Keep the button usable so a tap shows which field is missing; block only a broken cart or an unmet minimum.
+  const d = v?.delivery;
+  const minBlocked = !!(d && d.serviceable && !d.minimum_order_met);
+  const can = !!v && !broken && !!state.method && !state.placing && !minBlocked;
+  $("#coPlace").disabled = !can;
+  const bar = $("#coBar");
+  bar.hidden = !v || broken;
+  $("#coBarTotal").textContent = total === null ? "—" : money(total);
+  $("#coBarMeta").textContent = state.method === "online" ? "Online payment" : state.method === "cod" ? "Cash on Delivery" : "";
+  $("#coBarPlace").disabled = !can;
+  $("#coBarPlace").textContent = state.placing ? "Ho raha hai…" : state.method === "online" ? "Pay karein" : "Order karein";
+  $("#coPlaceLabel").textContent = state.placing ? "Ho raha hai…" : state.method === "online" ? (ready && total ? `${money(total)} pay karein` : "Pay karein") : "Order confirm karein (COD)";
+}
+function emptyCart() {
+  $("#coWrap").innerHTML = `<div class="gs-empty" style="grid-column:1/-1"><div class="gs-empty-art" aria-hidden="true"><span></span></div><h2>Cart khaali hai</h2><p>Checkout ke liye pehle kuch cart mein daalein.</p><a class="gs-btn gs-btn-ink" href="store.html">Store dekhein</a></div>`;
+}
 
-  async function validateCheckout(pin){
-    if(!state.cart.length){showEmpty();return false}
-    const payload={items:cartPayload()};if(/^\d{6}$/.test(pin))payload.pin_code=pin;
-    const r=await fetch(`${API_BASE}/cart-validate.php`,{method:"POST",mode:"cors",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json","X-Requested-With":"XMLHttpRequest"},body:JSON.stringify(payload)});
-    const j=await r.json().catch(()=>null);if(!r.ok||!j?.success)throw new Error(j?.message||"Your cart could not be verified.");
-    state.validated=j;state.delivery=j.delivery||null;renderSummary();if(state.delivery)renderPinResult(state.delivery);updatePlaceButton();return true;
+/* ---------------- place order ---------------- */
+function payload() {
+  return {
+    idempotency_key: checkoutKey(), customer_name: val("name"), mobile: val("mobile"), email: val("email"),
+    address: val("address"), address_line2: val("address2"), landmark: val("landmark"), locality: val("locality"),
+    pin_code: val("pin"), delivery_notes: val("note"), payment_method: state.method === "online" ? "online" : "cod",
+    items: S.cart.payload(),
+  };
+}
+async function authHeaders() { try { return await storeAuthHeaders(); } catch (e) { return {}; } }
+
+async function place() {
+  showError("");
+  if (state.placing || !checkForm()) return;
+  saveProfile();
+  state.placing = true; renderSummary(false);
+  const data = payload();
+  try {
+    const headers = { ...(await authHeaders()), "X-Checkout-Idempotency-Key": data.idempotency_key };
+    if (state.method === "cod") {
+      const j = await S.api("create-order.php", data, headers);
+      done(j.order || {}, data.mobile, "cod");
+    } else {
+      const [j] = await Promise.all([S.api("v2-create-order.php", data, headers), loadRazorpay()]);
+      const c = j.checkout || {};
+      if (c.payment_status === "paid") { done({ order_number: c.order_number, grand_total_paise: c.grand_total_paise, eta: c.eta, payment_status: "paid" }, data.mobile, "online"); return; }
+      if (!c.razorpay_order_id || !c.razorpay_key_id) throw new Error("Payment shuru nahi ho paya. Thodi der baad try karein.");
+      await openRazorpay(c, data);
+    }
+  } catch (e) {
+    const map = { too_many_open_cod: e.message, rate_limited: e.message, duplicate_checkout: "Ye order pehle hi ban chuka hai. Neeche 'Order track' se dekhein.", insufficient_exact_units: "Ye piece abhi kisi aur ke checkout mein hai ya bik gaya. Thodi der baad try karein.", v2_unit_tracking_required: "Ek cheez online payment ke liye taiyaar nahi. Cash on Delivery chunein." };
+    showError(map[e.code] || e.message);
+    if (e.status === 409) refresh();
+  } finally {
+    state.placing = false;
+    if ($("#coDone").hidden) renderSummary(false);
   }
+}
 
-  function localItem(id){return state.cart.find(i=>Number(i.variant_id)===Number(id))||{}}
-  function renderSummary(){
-    const v=state.validated;if(!v)return;const box=$("#checkoutItems");
-    box.innerHTML=v.items.map(item=>{const local=localItem(item.variant_id);const img=clean(local.image);const variant=[item.size,item.color].filter(Boolean).join(" / ");return `<article class="checkout-item"><div class="checkout-item-image">${img?`<img src="${esc(img)}" alt="${esc(item.product_title)}">`:'<i class="fas fa-box-open" aria-hidden="true"></i>'}</div><div class="checkout-item-copy"><strong>${esc(item.product_title)}</strong><span>${variant?esc(variant)+" · ":""}Qty ${Number(item.quantity)}</span></div><div class="checkout-item-price"><strong>${money(item.line_total_paise)}</strong><span>${money(item.selling_price_paise)} each</span></div></article>`}).join("");
-    $("#checkoutSubtotal").textContent=money(v.subtotal_paise);
-    if(state.delivery?.serviceable){$("#checkoutDelivery").textContent=Number(state.delivery.delivery_fee_paise||0)===0?"Free":money(state.delivery.delivery_fee_paise);$("#checkoutGrandTotal").textContent=money(state.delivery.grand_total_paise??(Number(v.subtotal_paise)+Number(state.delivery.delivery_fee_paise||0)))}else{$("#checkoutDelivery").textContent="Verify PIN";$("#checkoutGrandTotal").textContent=money(v.subtotal_paise)}
+function loadRazorpay() {
+  if (window.Razorpay) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("Payment page load nahi hua. Internet check karke dobara try karein."));
+    document.head.appendChild(s);
+  });
+}
+function openRazorpay(c, data) {
+  return new Promise((resolve) => {
+    let finished = false;
+    const holdSec = Math.max(300, (Number(c.reservation_hold_minutes) || 15) * 60 - 90);
+    const rzp = new window.Razorpay({
+      key: c.razorpay_key_id, amount: Number(c.amount_paise), currency: c.currency || "INR", order_id: c.razorpay_order_id,
+      name: "GovJobUpdates Store", description: `Order ${c.order_number}`,
+      prefill: { name: data.customer_name, email: data.email, contact: data.mobile },
+      notes: { order_number: c.order_number }, theme: { color: "#15171c" },
+      timeout: holdSec, // close the payment window before the stock hold is released
+      modal: { ondismiss: () => { if (!finished) { showError("Payment poora nahi hua. Saamaan thodi der ke liye aapke liye ruka hai, dobara pay kar sakte hain."); resolve(); } } },
+      handler: async (resp) => {
+        finished = true;
+        const v = { order_number: c.order_number, razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature, mobile: data.mobile, total: c.amount_paise, eta: c.eta };
+        ls.set(PENDING_V2_KEY, JSON.stringify(v));
+        ls.set(LAST_ORDER_KEY, JSON.stringify({ order_number: c.order_number, mobile: data.mobile }));
+        await verify(v);
+        resolve();
+      },
+    });
+    rzp.on("payment.failed", (r) => showError((r && r.error && r.error.description) || "Payment fail ho gaya. Dobara try karein."));
+    rzp.open();
+  });
+}
+async function verify(v) {
+  try {
+    await S.api("v2-verify-payment.php", { order_number: v.order_number, razorpay_order_id: v.razorpay_order_id, razorpay_payment_id: v.razorpay_payment_id, razorpay_signature: v.razorpay_signature });
+    ls.del(PENDING_V2_KEY);
+    done({ order_number: v.order_number, grand_total_paise: v.total, eta: v.eta, payment_status: "paid" }, v.mobile, "online");
+  } catch (e) {
+    if (e.code === "payment_not_captured") {
+      showError("Payment bank se confirm ho raha hai. Dobara pay na karein, 10-15 minute mein order apne aap confirm ho jayega.");
+    } else {
+      showError(`${e.message} Paisa kat gaya ho to dobara pay na karein. Order number ${v.order_number} se 'Order track' karein, kuch minute mein apne aap update hoga.`);
+    }
+    renderTrackLink(v.order_number, v.mobile);
   }
+}
+function renderTrackLink(no, mobile) {
+  const e = $("#coError");
+  e.insertAdjacentHTML("beforeend", ` <a href="store-track-order.html?order=${encodeURIComponent(no)}&mobile=${encodeURIComponent(mobile)}">Order track karein</a>`);
+}
 
-  function deliveryEligible(d){return Boolean(d?.serviceable&&d?.minimum_order_met!==false&&(ONLINE_MODE||d?.cod_available))}
-  function renderPinResult(d){
-    const box=$("#checkoutPinResult"),summary=$("#summaryDeliveryInfo");
-    if(!d?.serviceable){box.className="checkout-pin-result show error";box.textContent=`Delivery is not available for PIN ${state.pin}.`;summary.innerHTML='<i class="fas fa-location-dot"></i><span>This PIN code is not serviceable.</span>';return}
-    const ok=deliveryEligible(d);const bits=[`Delivery available${d.city?` in ${d.city}`:""}${d.locality?`, ${d.locality}`:""}.`,ONLINE_MODE?"Online payment available.":(d.cod_available?"COD available.":"COD unavailable."),Number(d.delivery_fee_paise||0)===0?"Free delivery.":`Delivery charge ${money(d.delivery_fee_paise)}.`,d.eta?`ETA: ${d.eta}.`:""];
-    box.className=`checkout-pin-result show ${ok?"success":"warning"}`;box.textContent=bits.filter(Boolean).join(" ");summary.innerHTML=`<i class="fas fa-truck-fast" aria-hidden="true"></i><span>${esc(d.eta?`Delivery: ${d.eta}`:"Delivery verified")}${Number(d.delivery_fee_paise||0)===0?" · Free delivery":""}</span>`;
-  }
+function done(order, mobile, method) {
+  ls.set(LAST_ORDER_KEY, JSON.stringify({ order_number: order.order_number || "", mobile }));
+  ls.del(CHECKOUT_KEY);
+  S.cart.clear();
+  $("#coWrap").hidden = true;
+  $("#coHead").hidden = true;
+  $("#coBar").hidden = true;
+  const d = $("#coDone");
+  const eta = order.eta ? (/^\d+$/.test(String(order.eta)) ? `${order.eta} din mein` : order.eta) : "";
+  d.innerHTML = `<div class="gs-done-mark"><i class="fas fa-check" aria-hidden="true"></i></div>
+    <h1>Order ho gaya</h1>
+    <p>${method === "online" ? "Payment mil gaya aur order confirm hai." : "Order mil gaya. Delivery par payment karein."}${eta ? ` Delivery ${esc(eta)}.` : ""}</p>
+    <p>Jaankari ${esc(val("email") || "aapke email")} par bheji gayi hai.</p>
+    <p class="gs-done-no">Order number: ${esc(order.order_number || "")}${order.grand_total_paise ? `, ${money(order.grand_total_paise)}` : ""}</p>
+    <div class="gs-done-actions">
+      <a class="gs-btn gs-btn-ink" href="store-track-order.html?order=${encodeURIComponent(order.order_number || "")}&mobile=${encodeURIComponent(mobile)}">Order track karein</a>
+      <a class="gs-btn gs-btn-line" href="store-my-orders.html">Mere orders</a>
+      <a class="gs-btn gs-btn-line" href="store.html">Aur khareedein</a>
+    </div>`;
+  d.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  d.focus({ preventScroll: true });
+}
 
-  async function verifyPin(){
-    setAlert("");const pin=clean($("#checkoutPin").value);const btn=$("#verifyPinBtn");
-    if(!/^\d{6}$/.test(pin)){state.delivery=null;$("#checkoutPinResult").className="checkout-pin-result show error";$("#checkoutPinResult").textContent="Enter a valid 6 digit PIN code.";updatePlaceButton();return false}
-    state.pin=pin;localStorage.setItem(PIN_KEY,pin);btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Checking…';
-    try{await validateCheckout(pin);return deliveryEligible(state.delivery)}catch(e){state.delivery=null;$("#checkoutPinResult").className="checkout-pin-result show error";$("#checkoutPinResult").textContent=e.message||"Could not verify delivery.";updatePlaceButton();return false}finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-location-dot"></i> Verify PIN'}
-  }
+/* ---------------- account note ---------------- */
+async function showAccount() {
+  const box = $("#coAccount");
+  try {
+    const u = await getStoreUser();
+    box.hidden = false;
+    box.innerHTML = u
+      ? `<span><i class="fas fa-circle-check" aria-hidden="true"></i> Ye order aapke account (${esc(u.email || u.phoneNumber || "login")}) mein judega.</span><a class="gs-link" href="store-my-orders.html">Mere orders</a>`
+      : `<span>Login karke order karein to saare orders "Mere orders" mein dikhenge. Bina login bhi order kar sakte hain.</span><a class="gs-link" href="login.html?redirect=${encodeURIComponent("store-checkout.html")}">Login</a>`;
+    if (u?.email && !val("email")) $(F.email).value = u.email;
+    if (u?.displayName && !val("name")) $(F.name).value = u.displayName;
+  } catch (e) { box.hidden = true; }
+}
 
-  function validateForm(mark=true){
-    const fields={name:$("#customerName"),mobile:$("#customerMobile"),email:$("#customerEmail"),address:$("#addressLine1"),locality:$("#locality"),pin:$("#checkoutPin")};
-    const checks={name:clean(fields.name.value).length>=2,mobile:/^[6-9]\d{9}$/.test(clean(fields.mobile.value)),email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(fields.email.value)),address:clean(fields.address.value).length>=3,locality:clean(fields.locality.value).length>=2,pin:/^\d{6}$/.test(clean(fields.pin.value))};
-    if(mark)Object.keys(fields).forEach(k=>fields[k].classList.toggle("is-invalid",!checks[k]));return Object.values(checks).every(Boolean)
-  }
+/* ---------------- events & boot ---------------- */
+$("#coPay").addEventListener("change", (e) => { if (e.target.name === "pay") { state.method = e.target.value; renderSummary(false); } });
+$(F.mobile).addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
+$(F.pin).addEventListener("input", (e) => {
+  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
+  clearTimeout(state.pinTimer);
+  if (e.target.value.length === 6) state.pinTimer = setTimeout(refresh, 250);
+  else { $("#coPinMsg").textContent = ""; if (state.v) { state.v.delivery = undefined; renderSummary(false); } }
+});
+$("#coPlace").addEventListener("click", place);
+$("#coBarPlace").addEventListener("click", place);
+$("#coForm").addEventListener("submit", (e) => { e.preventDefault(); place(); });
 
-  function updatePlaceButton(){
-    const btn=$("#placeOrderBtn"),help=$("#placeOrderHelp");const cartOk=Boolean(state.validated?.items?.length);const deliveryOk=deliveryEligible(state.delivery);const formOk=validateForm(false);const enabled=cartOk&&deliveryOk&&formOk&&!state.submitting;btn.disabled=!enabled;
-    if(state.submitting)help.textContent=ONLINE_MODE?"Starting secure payment…":"Creating your order securely…";else if(!cartOk)help.textContent="Your cart needs live verification.";else if(!deliveryOk)help.textContent=ONLINE_MODE?"Verify a serviceable delivery PIN.":"Verify a serviceable PIN with COD availability.";else if(!formOk)help.textContent="Complete all required customer and delivery details.";else help.textContent=ONLINE_MODE?"Everything is verified. Continue to secure online payment.":"Everything is verified. You can place your COD order.";
-  }
-
-  function collectOrder(){const out={idempotency_key:checkoutKey(),customer_name:clean($("#customerName").value),mobile:clean($("#customerMobile").value),email:clean($("#customerEmail").value),address:clean($("#addressLine1").value),address_line2:clean($("#addressLine2").value),landmark:clean($("#landmark").value),locality:clean($("#locality").value),pin_code:clean($("#checkoutPin").value),delivery_notes:clean($("#deliveryNotes").value),items:cartPayload()};if(!ONLINE_MODE)out.payment_method="cod";return out}
-
-  function loadRazorpay(){return new Promise((resolve,reject)=>{if(window.Razorpay)return resolve();const existing=document.querySelector('script[data-gju-razorpay]');if(existing){existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',()=>reject(new Error("Secure payment could not be loaded.")),{once:true});return}const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.async=true;s.setAttribute('data-gju-razorpay','');s.onload=resolve;s.onerror=()=>reject(new Error("Secure payment could not be loaded. Check your connection and try again."));document.head.appendChild(s)})}
-  function savePendingPayment(v){try{localStorage.setItem(PENDING_V2_KEY,JSON.stringify(v))}catch{}}
-  function readPendingPayment(){try{return JSON.parse(localStorage.getItem(PENDING_V2_KEY)||"null")}catch{return null}}
-  function clearPendingPayment(){localStorage.removeItem(PENDING_V2_KEY)}
-
-  async function verifyOnlinePayment(payload,{silent=false}={}){
-    const r=await fetch(`${API_BASE}/v2-verify-payment.php`,{method:"POST",mode:"cors",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json","X-Requested-With":"XMLHttpRequest"},body:JSON.stringify(payload)});const j=await r.json().catch(()=>null);
-    if(!r.ok||!j?.success)throw new Error(j?.message||"Payment verification could not be completed.");
-    clearPendingPayment();showSuccess({order_number:j.payment?.order_number||payload.order_number,grand_total_paise:j.payment?.amount_paise||state.checkout?.amount_paise||state.delivery?.grand_total_paise||0,order_status:j.payment?.order_status||"confirmed",eta:state.delivery?.eta||""},true);return j;
-  }
-
-  async function openRazorpay(checkout){
-    await loadRazorpay();state.checkout=checkout;
-    return new Promise((resolve,reject)=>{
-      let completed=false;
-      const rzp=new window.Razorpay({key:checkout.razorpay_key_id,amount:Number(checkout.amount_paise),currency:checkout.currency||"INR",name:"GovJobUpdates Store",description:`Order ${checkout.order_number}`,order_id:checkout.razorpay_order_id,prefill:{name:clean($("#customerName").value),email:clean($("#customerEmail").value),contact:clean($("#customerMobile").value)},notes:{order_number:checkout.order_number},modal:{ondismiss:function(){if(!completed)reject(new Error("Payment window was closed. Your reserved stock may remain held for a short time; you can retry this checkout."))}},handler:async function(resp){completed=true;const verifyPayload={order_number:checkout.order_number,razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:resp.razorpay_payment_id,razorpay_signature:resp.razorpay_signature};savePendingPayment(verifyPayload);try{await verifyOnlinePayment(verifyPayload);resolve()}catch(e){reject(new Error(`${e.message} If money was deducted, do not pay again; reload this page to retry server verification.`))}}});
-      rzp.on('payment.failed',function(resp){const msg=resp?.error?.description||resp?.error?.reason||"Payment failed or was not completed.";reject(new Error(msg))});rzp.open();
-    })
-  }
-
-  async function submitOnlineOrder(data,accountHeaders){
-    const r=await fetch(`${API_BASE}/v2-create-order.php`,{method:"POST",mode:"cors",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json","X-Requested-With":"XMLHttpRequest","X-Checkout-Idempotency-Key":data.idempotency_key,...accountHeaders},body:JSON.stringify(data)});const j=await r.json().catch(()=>null);
-    if(!r.ok||!j?.success)throw new Error(j?.message||"Secure checkout could not be started.");if(!j.checkout?.razorpay_order_id||!j.checkout?.razorpay_key_id)throw new Error("Payment gateway response is incomplete.");await openRazorpay(j.checkout)
-  }
-
-  async function submitOrder(e){
-    e.preventDefault();if(state.submitting)return;setAlert("");if(!validateForm(true)){setAlert("Please complete all required checkout details correctly.");updatePlaceButton();return}
-    const pinOk=await verifyPin();if(!pinOk){setAlert(ONLINE_MODE?"Please verify a serviceable delivery PIN code.":"Please verify a serviceable PIN code with Cash on Delivery available.");return}
-    state.submitting=true;updatePlaceButton();const btn=$("#placeOrderBtn");btn.innerHTML=ONLINE_MODE?'<span><i class="fas fa-spinner fa-spin"></i> Starting Payment…</span>':'<span><i class="fas fa-spinner fa-spin"></i> Placing Order…</span>';
-    const data=collectOrder();
-    try{const accountHeaders=await storeAuthHeaders(false);if(ONLINE_MODE){await submitOnlineOrder(data,accountHeaders)}else{const r=await fetch(`${API_BASE}/create-order.php`,{method:"POST",mode:"cors",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json","X-Requested-With":"XMLHttpRequest","X-Checkout-Idempotency-Key":data.idempotency_key,...accountHeaders},body:JSON.stringify(data)});const j=await r.json().catch(()=>null);if(!r.ok||!j?.success)throw new Error(j?.message||"Your order could not be created.");showSuccess(j.order||{},false)}}catch(err){setAlert(err.message||"Checkout could not be completed. Your cart has not been cleared.")}finally{if(!$("#checkoutSuccess").hidden)return;state.submitting=false;btn.innerHTML=ONLINE_MODE?'<span><i class="fas fa-lock"></i> Pay Securely</span><i class="fas fa-arrow-right"></i>':'<span><i class="fas fa-lock"></i> Place COD Order</span><i class="fas fa-arrow-right"></i>';updatePlaceButton()}
-  }
-
-  function showSuccess(order,paidOnline=false){
-    localStorage.removeItem(CART_KEY);localStorage.removeItem(LEGACY_CART_KEY);localStorage.removeItem(PIN_KEY);resetCheckoutKey();clearPendingPayment();
-    try{localStorage.setItem(LAST_ORDER_KEY,JSON.stringify({order_number:order.order_number||"",mobile:clean($("#customerMobile").value),email:clean($("#customerEmail").value),created_at:new Date().toISOString()}))}catch{}
-    $("#checkoutLayout").hidden=true;$("#checkoutEmpty").hidden=true;$("#checkoutLoading").hidden=true;$("#checkoutSuccess").hidden=false;$("#successOrderNumber").textContent=order.order_number||"—";$("#successAmount").textContent=money(order.grand_total_paise||state.checkout?.amount_paise||0);$("#successStatus").textContent=String(order.order_status||"placed").replace(/_/g," ").replace(/^./,c=>c.toUpperCase());$("#successEta").textContent=etaLabel(order.eta||state.delivery?.eta);
-    if(paidOnline){const title=$("#checkoutSuccess h2");if(title)title.textContent="Payment successful — your order is confirmed";const copy=$(".success-copy");if(copy)copy.textContent="Your payment has been verified securely and your order is confirmed.";const pay=document.querySelector("#checkoutSuccess .success-grid div:nth-child(2) strong");if(pay)pay.textContent="Paid Online"}
-    const trackLink=$("#successTrackOrder");if(trackLink&&order.order_number)trackLink.href=`store-track-order.html?order=${encodeURIComponent(order.order_number)}`;window.scrollTo({top:0,behavior:"smooth"})
-  }
-
-  function bindInputs(){["#customerName","#customerMobile","#customerEmail","#addressLine1","#locality"].forEach(sel=>$(sel)?.addEventListener("input",e=>{e.target.classList.remove("is-invalid");updatePlaceButton()}));$("#checkoutPin")?.addEventListener("input",()=>{state.delivery=null;$("#checkoutPinResult").className="checkout-pin-result";$("#checkoutPinResult").textContent="";updatePlaceButton()});$("#verifyPinBtn")?.addEventListener("click",verifyPin);$("#checkoutForm")?.addEventListener("submit",submitOrder)}
-
-  async function retryPendingVerification(){if(!ONLINE_MODE)return false;const pending=readPendingPayment();if(!pending?.order_number||!pending?.razorpay_payment_id||!pending?.razorpay_signature)return false;setAlert("A completed payment is awaiting server verification. Verifying it now…");try{await verifyOnlinePayment(pending,{silent:true});return true}catch(e){setAlert(`${e.message} If payment was deducted, do not start another payment.`);return false}}
-
-  async function init(){
-    applyModeCopy();state.cart=readCart();state.pin=clean(localStorage.getItem(PIN_KEY)||"");bindInputs();
-    try{const user=await getStoreUser();if(user){if($("#customerName")&&!clean($("#customerName").value)&&user.displayName)$("#customerName").value=user.displayName;if($("#customerEmail")&&!clean($("#customerEmail").value)&&user.email)$("#customerEmail").value=user.email}}catch{}
-    if(!state.cart.length){showEmpty();return}if(state.pin)$("#checkoutPin").value=state.pin;
-    try{await validateCheckout(state.pin);showLayout();if(state.pin&&state.delivery)renderPinResult(state.delivery);await retryPendingVerification()}catch(e){showLayout();setAlert(e.message||"Your cart could not be verified. Please return to cart and review it.");$("#placeOrderBtn").disabled=true;$("#placeOrderHelp").textContent="Return to cart and resolve availability before checkout."}
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-}());
+prefill();
+showAccount();
+(async () => {
+  const pending = (() => { try { return JSON.parse(ls.get(PENDING_V2_KEY) || "null"); } catch (e) { return null; } })();
+  if (pending && pending.order_number) { await verify(pending); if (!$("#coDone").hidden) return; }
+  if (!S.cart.items().length) { emptyCart(); return; }
+  renderSummary(false);
+  refresh();
+})();
+})();

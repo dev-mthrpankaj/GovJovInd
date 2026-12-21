@@ -1,49 +1,80 @@
-(function(){
+/* Aspirant Store order tracking (Dec 2026). Needs JS/store-core.js. */
+(() => {
   "use strict";
-  const API="https://test.govjobupdates.com/live-test/store-api/track-order.php";
-  const LAST_ORDER_KEY="gjuStoreLastOrder";
-  const $=s=>document.querySelector(s);
-  const clean=v=>String(v??"").replace(/\s+/g," ").trim();
-  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
-  const money=p=>`₹${(Number(p||0)/100).toLocaleString("en-IN",{minimumFractionDigits:Number(p||0)%100?2:0,maximumFractionDigits:2})}`;
-  const label=s=>String(s||"").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
-  function eta(v){v=clean(v);if(!v)return"To be confirmed";return /^\d+$/.test(v)?`${v} day${v==="1"?"":"s"}`:v}
-  function when(v){v=clean(v);if(!v)return"";const d=new Date(v.replace(" ","T"));return Number.isNaN(d.getTime())?v:d.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}
-  const STATUS={
-    placed:{note:"Your order has been received and the items are reserved.",cls:""},
-    confirmed:{note:"Your order has been confirmed and is being prepared.",cls:""},
-    packed:{note:"Your order is packed and ready for dispatch.",cls:""},
-    shipped:{note:"Your parcel has been handed over to the courier or delivery partner.",cls:""},
-    out_for_delivery:{note:"Your parcel is out for delivery.",cls:"warning"},
-    delivery_failed:{note:"The delivery attempt could not be completed. Another attempt or return-to-origin update may follow.",cls:"warning"},
-    rto_in_transit:{note:"The parcel is being returned to GovJobUpdates Store.",cls:"warning"},
-    rto_received:{note:"The returned parcel has reached GovJobUpdates Store.",cls:"danger"},
-    lost_in_transit:{note:"The shipment has been marked lost in transit. Please contact support if you need assistance.",cls:"danger"},
-    delivered:{note:"Your order has been delivered successfully.",cls:"success"},
-    cancelled:{note:"This order has been cancelled.",cls:"danger"},
-    return_requested:{note:"A return has been requested for this order.",cls:"warning"},
-    returned:{note:"The return has been completed.",cls:"danger"}
+  const S = window.GJUStore;
+  if (!S || !document.getElementById("trApp")) return;
+  const $ = (s) => document.querySelector(s);
+  const esc = S.esc, money = S.money;
+  const LAST_ORDER_KEY = "gjuStoreLastOrder";
+
+  const LABEL = {
+    placed: "Order mila", confirmed: "Confirm", packed: "Pack ho gaya", shipped: "Raste mein", out_for_delivery: "Delivery ke liye nikla",
+    delivered: "Deliver ho gaya", cancelled: "Cancel", delivery_failed: "Delivery nahi ho payi", rto_in_transit: "Wapas aa raha hai",
+    rto_received: "Wapas aa gaya", lost_in_transit: "Raste mein kho gaya", returned: "Return ho gaya", refunded: "Refund ho gaya",
   };
-  function msg(t){const b=$("#trackMessage");b.textContent=t||"";b.classList.toggle("show",Boolean(t))}
-  function loading(on){const b=$("#trackSubmitBtn");b.disabled=on;b.innerHTML=on?'<i class="fas fa-spinner fa-spin"></i> Checking…':'<i class="fas fa-magnifying-glass"></i> Track Order'}
-  async function load(number,mobile){
-    const r=await fetch(API,{method:"POST",mode:"cors",cache:"no-store",credentials:"omit",headers:{"Content-Type":"application/json","X-Requested-With":"XMLHttpRequest"},body:JSON.stringify({order_number:number,mobile})});
-    const j=await r.json().catch(()=>null);if(!r.ok||!j?.success)throw new Error(j?.message||"Could not load this order.");return j;
+  const STEPS = [["placed", "placed_at"], ["confirmed", "confirmed_at"], ["packed", "packed_at"], ["shipped", "shipped_at"], ["delivered", "delivered_at"]];
+  const fmt = (d) => { if (!d) return ""; const t = new Date(String(d).replace(" ", "T") + "+05:30"); return isNaN(t) ? "" : t.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); };
+
+  function render(j) {
+    const o = j.order, items = j.items || [], hist = j.history || [];
+    const st = o.order_status;
+    const bad = ["cancelled", "delivery_failed", "rto_in_transit", "rto_received", "lost_in_transit"].includes(st);
+    const order = ["placed", "confirmed", "packed", "shipped", "out_for_delivery", "delivered"];
+    let idx = order.indexOf(st);
+    if (st === "out_for_delivery") idx = 3;
+    const tl = STEPS.map(([k, at], i) => {
+      const doneStep = idx > i || (idx === i && st === "delivered") || (o[at] && idx >= i);
+      const now = !bad && idx === i && st !== "delivered";
+      const label = k === "shipped" && st === "out_for_delivery" ? LABEL.out_for_delivery : LABEL[k];
+      return `<li class="${doneStep && !now ? "is-done" : ""}${now ? " is-now" : ""}">${label}<small>${esc(fmt(o[at]))}</small></li>`;
+    }).join("");
+    const pay = o.payment_status === "paid" ? "Paid" : o.payment_method === "cod" ? "Cash on Delivery" : o.payment_status === "pending" ? "Payment pending" : esc(o.payment_status);
+    const eta = o.delivery_eta_label ? (/^\d+$/.test(String(o.delivery_eta_label)) ? `${o.delivery_eta_label} din` : o.delivery_eta_label) : "";
+    const ship = o.courier_partner || o.tracking_number || o.tracking_url;
+    $("#trRes").innerHTML = `
+      <div class="gs-track-head"><strong>${esc(o.order_number)}</strong><span class="gs-status ${bad ? "is-bad" : st === "delivered" ? "is-good" : ""}">${esc(LABEL[st] || st)}</span></div>
+      ${bad ? `<p class="gs-note gs-note-bad">${st === "cancelled" ? "Ye order cancel ho chuka hai." : "Delivery mein dikkat aayi hai."} Madad ke liye support se baat karein.</p>` : `<ol class="gs-tl">${tl}</ol>`}
+      ${o.payment_method !== "cod" && o.payment_status === "pending" && st === "placed" ? `<p class="gs-note gs-note-warn">Payment abhi confirm nahi hua. Paisa kat gaya ho to dobara pay na karein, kuch minute mein ye apne aap update hoga.</p>` : ""}
+      ${ship ? `<p class="gs-note">${o.courier_partner ? `Courier: <strong>${esc(o.courier_partner)}</strong>. ` : ""}${o.tracking_number ? `Tracking no.: <strong>${esc(o.tracking_number)}</strong>. ` : ""}${o.tracking_url && /^https?:\/\//i.test(o.tracking_url) ? `<a href="${esc(o.tracking_url)}" target="_blank" rel="noopener">Courier par dekhein</a>` : ""}${o.shipment_note ? `<br>${esc(o.shipment_note)}` : ""}</p>` : ""}
+      <div class="gs-track-grid" style="margin-top:16px">
+        <div><h3>Saamaan</h3><ul>${items.map((i) => `<li><span>${esc(i.product_title_snapshot)}${i.quantity > 1 ? ` × ${Number(i.quantity)}` : ""}</span><b>${money(i.line_total_paise)}</b></li>`).join("")}<li style="border-top:1px dashed var(--rule);padding-top:8px"><span>Kul (delivery samet)</span><b>${money(o.grand_total_paise)}</b></li></ul></div>
+        <div><h3>Delivery</h3><ul><li><span>Jagah</span><b>${esc([o.city, o.pin_code].filter(Boolean).join(" "))}</b></li>${eta ? `<li><span>Andazan samay</span><b>${esc(eta)}</b></li>` : ""}<li><span>Payment</span><b>${pay}</b></li></ul></div>
+      </div>
+      ${hist.length ? `<h3 style="margin:18px 0 8px;font-size:1rem">Order ki kahani</h3><ol class="gs-history">${hist.map((h) => `<li>${esc(LABEL[h.new_status] || h.new_status)}${h.note ? `: ${esc(h.note)}` : ""} <small style="color:var(--muted)">${esc(fmt(h.created_at))}</small></li>`).join("")}</ol>` : ""}`;
+    $("#trRes").hidden = false;
   }
-  function render(j){
-    const o=j.order||{},items=Array.isArray(j.items)?j.items:[],history=Array.isArray(j.history)?j.history:[];
-    $("#trackEmpty").hidden=true;$("#trackResult").hidden=false;
-    const st=String(o.order_status||"placed").toLowerCase(),meta=STATUS[st]||{note:"Order status updated.",cls:""};
-    $("#trackCurrentStatus").textContent=label(st);const pill=$("#trackStatusPill");pill.textContent=label(st);pill.className=`track-status-pill ${meta.cls}`.trim();
-    $("#trackOrderId").textContent=o.order_number||"—";$("#trackAmount").textContent=money(o.grand_total_paise);$("#trackPayment").textContent=`${label(o.payment_method)} · ${label(o.payment_status)}`;$("#trackArea").textContent=[o.city,o.pin_code].filter(Boolean).join(" - ")||"—";$("#trackEta").textContent=eta(o.delivery_eta_label);$("#trackItemCount").textContent=String(items.reduce((n,i)=>n+Number(i.quantity||0),0));
-    const courier=clean(o.courier_partner),awb=clean(o.tracking_number),url=clean(o.tracking_url),note=clean(o.shipment_note),card=$("#shipmentCard");
-    if(courier||awb||url||note){card.hidden=false;$("#trackCourier").textContent=courier||"Delivery partner assigned";$("#trackAwb").textContent=awb?`Tracking ID: ${awb}`:"Tracking ID will be updated when available.";$("#trackShipmentNote").textContent=note;const a=$("#trackShipmentLink");if(url&&/^https?:\/\//i.test(url)){a.href=url;a.hidden=false}else{a.hidden=true}}else card.hidden=true;
-    $("#trackItems").innerHTML=items.map(i=>`<div class="track-item"><div class="track-item-copy"><strong>${esc(i.product_title_snapshot||"Item")}</strong><span>${esc(i.variant_label_snapshot||"")} · Qty ${Number(i.quantity||0)}</span></div><div class="track-item-price"><strong>${money(i.line_total_paise)}</strong></div></div>`).join("")||'<p>No item details available.</p>';
-    $("#trackTimeline").innerHTML=history.map(h=>`<div class="track-step"><div class="track-step-icon"><i class="fas fa-check" aria-hidden="true"></i></div><div class="track-step-content"><strong>${esc(label(h.new_status))}</strong><span>${esc(when(h.created_at))}${clean(h.note)?` · ${esc(h.note)}`:""}</span></div></div>`).join("");
-    const n=$("#trackStatusNote");n.textContent=meta.note;n.className=`track-status-note ${meta.cls}`.trim();
+
+  async function track(no, mobile) {
+    const err = $("#trError");
+    err.hidden = true;
+    $("#trBtn").disabled = true;
+    try {
+      const j = await S.api("track-order.php", { order_number: no, mobile });
+      try { localStorage.setItem(LAST_ORDER_KEY, JSON.stringify({ order_number: no, mobile })); } catch (e) {}
+      render(j);
+    } catch (e) {
+      $("#trRes").hidden = true;
+      err.textContent = e.status === 404 ? "Is order number aur mobile ka koi order nahi mila. Dono dobara check karein." : e.message;
+      err.hidden = false;
+    } finally {
+      $("#trBtn").disabled = false;
+    }
   }
-  async function submit(e){e.preventDefault();msg("");const number=clean($("#trackOrderNumber").value).toUpperCase(),mobile=clean($("#trackMobile").value);if(!/^GJU-PS-\d{6}-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/.test(number)){msg("Enter a valid GovJobUpdates Store order number.");return}if(!/^[6-9]\d{9}$/.test(mobile)){msg("Enter the 10 digit mobile number used at checkout.");return}loading(true);try{render(await load(number,mobile))}catch(err){$("#trackResult").hidden=true;$("#trackEmpty").hidden=false;msg(err.message||"Could not load this order.")}finally{loading(false)}}
-  function prefill(){const q=new URLSearchParams(location.search),number=clean(q.get("order")).toUpperCase();if(number)$("#trackOrderNumber").value=number;try{const last=JSON.parse(localStorage.getItem(LAST_ORDER_KEY)||"null");if(last&&(!number||number===clean(last.order_number).toUpperCase())){if(!number&&last.order_number)$("#trackOrderNumber").value=last.order_number;if(last.mobile)$("#trackMobile").value=last.mobile}}catch{}}
-  function init(){prefill();$("#storeTrackForm").addEventListener("submit",submit)}
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-}());
+
+  $("#trMobile").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
+  $("#trForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const no = $("#trNo").value.trim().toUpperCase(), m = $("#trMobile").value.trim();
+    const err = $("#trError");
+    if (!/^GJU-PS-\d{6}-[A-Z0-9]{6}$/.test(no)) { err.textContent = "Order number poora likhein, jaise GJU-PS-261221-AB3CD7."; err.hidden = false; return; }
+    if (!/^[6-9]\d{9}$/.test(m)) { err.textContent = "Wahi 10 digit mobile likhein jo order mein diya tha."; err.hidden = false; return; }
+    track(no, m);
+  });
+
+  const q = new URLSearchParams(location.search);
+  let no = (q.get("order") || "").toUpperCase(), m = (q.get("mobile") || "").replace(/\D/g, "");
+  if (!no) { try { const last = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) || "null"); if (last) { no = last.order_number || ""; m = m || last.mobile || ""; } } catch (e) {} }
+  if (no) $("#trNo").value = no;
+  if (m) $("#trMobile").value = m;
+  if (no && /^[6-9]\d{9}$/.test(m)) track(no, m);
+})();
