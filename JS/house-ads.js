@@ -44,7 +44,7 @@
   if (!document.querySelector('link[href*="house-ads.css"]')) {
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/CSS/house-ads.css?v=ha-20261221i';
+    css.href = '/CSS/house-ads.css?v=ha-20261221j';
     document.head.appendChild(css);
   }
 
