@@ -1180,3 +1180,93 @@ if ('IntersectionObserver' in window) {
   if (article) s.dataset.adcashStudentHub = '1';
   document.body.appendChild(s);
 }());
+
+/* Share links carry a source tag (utm_source=whatsapp etc.), so visits from shared links are
+   counted under the right app instead of "Direct" (WhatsApp, Telegram and Instagram apps
+   send no referrer). Works for static share links in pages, window.open() and navigator.share(). */
+(function () {
+  var SITE_ALL = /https?:\/\/(?:[a-z0-9-]+\.)*govjobupdates\.com[^\s"'<>]*/ig;
+  var SITE_ONE = /^https?:\/\/(?:[a-z0-9-]+\.)*govjobupdates\.com(?:[\/?#]|$)/i;
+  var NETWORKS = [
+    [/^https?:\/\/(?:wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i, "whatsapp"],
+    [/^whatsapp:\/\//i, "whatsapp"],
+    [/^https?:\/\/(?:t\.me|telegram\.me)\/share/i, "telegram"],
+    [/^https?:\/\/(?:twitter\.com|x\.com)\/intent/i, "x"],
+    [/^https?:\/\/(?:www\.)?facebook\.com\/sharer/i, "facebook"],
+    [/^https?:\/\/(?:www\.)?linkedin\.com\/sharing/i, "linkedin"]
+  ];
+
+  function tag(url, source) {
+    if (!SITE_ONE.test(url)) return url;
+    try {
+      var u = new URL(url);
+      if (u.searchParams.has("utm_source")) return url;
+      u.searchParams.set("utm_source", source);
+      u.searchParams.set("utm_medium", "social_share");
+      return u.href;
+    } catch (e) {
+      return url;
+    }
+  }
+
+  function tagText(text, source) {
+    return String(text).replace(SITE_ALL, function (m) { return tag(m, source); });
+  }
+
+  function rewrite(href) {
+    for (var i = 0; i < NETWORKS.length; i++) {
+      if (!NETWORKS[i][0].test(href)) continue;
+      var source = NETWORKS[i][1];
+      var q = href.indexOf("?");
+      if (q < 0) return href;
+      var hashAt = href.indexOf("#", q);
+      var query = hashAt < 0 ? href.slice(q + 1) : href.slice(q + 1, hashAt);
+      var changed = false;
+      // Rebuild with encodeURIComponent (%20 for spaces): some share endpoints show "+" literally.
+      var parts = query.split("&").map(function (pair) {
+        var eq = pair.indexOf("=");
+        if (eq < 0) return pair;
+        var key = pair.slice(0, eq);
+        var value;
+        try { value = decodeURIComponent(pair.slice(eq + 1).replace(/\+/g, " ")); } catch (e) { return pair; }
+        var next = tagText(value, source);
+        if (next === value) return pair;
+        changed = true;
+        return key + "=" + encodeURIComponent(next);
+      });
+      if (!changed) return href;
+      return href.slice(0, q + 1) + parts.join("&") + (hashAt < 0 ? "" : href.slice(hashAt));
+    }
+    return href;
+  }
+
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!a) return;
+    var next = rewrite(a.href);
+    if (next !== a.href) a.href = next;
+  }, true);
+
+  try {
+    var nativeOpen = window.open;
+    window.open = function (url) {
+      var args = Array.prototype.slice.call(arguments);
+      if (typeof url === "string") args[0] = rewrite(url);
+      return nativeOpen.apply(window, args);
+    };
+  } catch (e) { /* ignore */ }
+
+  try {
+    if (navigator.share) {
+      var nativeShare = navigator.share.bind(navigator);
+      navigator.share = function (data) {
+        if (data && typeof data === "object") {
+          data = Object.assign({}, data);
+          if (data.url) data.url = tag(String(data.url), "share");
+          if (data.text) data.text = tagText(data.text, "share");
+        }
+        return nativeShare(data);
+      };
+    }
+  } catch (e) { /* ignore */ }
+}());
