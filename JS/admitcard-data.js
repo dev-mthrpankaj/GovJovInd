@@ -4,6 +4,32 @@
 
 window.GovJobUpdatesAdmitCards = [
     {
+        "id": "admit-sheet-0310-20261212093449-fb7cc2fc",
+        "title": "UPESSC UP TGT (Trained Graduate Assistant Teacher) Recruitment 2026 Admit Card for 17735 Post",
+        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+        "department": "UPESSC",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-12-24",
+        "examEndDate": "",
+        "releaseDate": "2026-12-20",
+        "status": "available",
+        "tags": [
+            "UPESSC UP TGT",
+            "UP TGT Teacher 2026",
+            "Trained Graduate Assistant Teacher",
+            "UP Teacher Recruitment",
+            "UPESSC Recruitment 2026"
+        ],
+        "downloadLink": "https://apply.upessc.org/login",
+        "detailPage": "../jobs/upessc-up-tgt-2026.html",
+        "updatedAt": "2026-12-21",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "admit-sheet-0315-20261219211803-7d6412df",
         "title": "SIDBI Assistant Manager Grade A and B Recruitment 2026 Admit Card for 68 Post",
         "organization": "Small Industries Development Bank of India (SIDBI)",
@@ -154,32 +180,6 @@ window.GovJobUpdatesAdmitCards = [
         ],
         "downloadLink": "https://chayan.mponline.gov.in/PORTAL/Services/PMSTET/AdmitCard/AdmitCard.aspx",
         "detailPage": "../jobs/mpesb-mspstet-2026.html",
-        "updatedAt": "2026-12-12",
-        "telegramStatus": "draft",
-        "telegramReady": "no",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "admit-sheet-0310-20261212093449-fb7cc2fc",
-        "title": "UPESSC UP TGT (Trained Graduate Assistant Teacher) Recruitment 2026 Exam City for 17735 Post",
-        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
-        "department": "UPESSC",
-        "category": "State Government",
-        "year": "2026",
-        "examDate": "2026-12-24",
-        "examEndDate": "",
-        "releaseDate": "2026-12-12",
-        "status": "available",
-        "tags": [
-            "UPESSC UP TGT",
-            "UP TGT Teacher 2026",
-            "Trained Graduate Assistant Teacher",
-            "UP Teacher Recruitment",
-            "UPESSC Recruitment 2026"
-        ],
-        "downloadLink": "https://apply.upessc.org/",
-        "detailPage": "../jobs/upessc-up-tgt-2026.html",
         "updatedAt": "2026-12-12",
         "telegramStatus": "draft",
         "telegramReady": "no",
