@@ -44,7 +44,7 @@
   if (!document.querySelector('link[href*="house-ads.css"]')) {
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/CSS/house-ads.css?v=ha-20261221i';
+    css.href = '/CSS/house-ads.css?v=ha-20261221j';
     document.head.appendChild(css);
   }
 
@@ -394,7 +394,16 @@
     return placed;
   }
 
+  var sideSlots = [];
   function placeJobs() {
+    /* 250x250 at the top of the sidebar on desktop (space is reserved in job-detail-lifecycle.css,
+       so nothing moves), above the sticky Quick Navigation card. */
+    var side = document.querySelector('.gjd-sidebar');
+    if (side && window.matchMedia('(min-width: 1051px)').matches) {
+      var sq = el('aside', 'gju-house--side');
+      side.insertBefore(sq, side.firstChild);
+      sideSlots.push(sq);
+    }
     /* Rectangle after Important Links; the leaderboard goes after the FAQ. */
     var links = document.getElementById('important-links');
     var related = document.getElementById('related-jobs');
@@ -466,6 +475,7 @@
   var n = 0;
   leads.forEach(function (h) { var ld = buildSlot(h, 'lead', n * 2); ld.order = n++; built.push(ld); });
   if (skyOn) { var sk = buildSlot(sky, 'sky', n); sk.order = n++; built.push(sk); }
+  sideSlots.forEach(function (p) { var sq = buildSlot(p, 'square', n * 2 + 1); sq.order = n++; built.push(sq); });
   inline.forEach(function (p) { var st = buildSlot(p, 'rect', n * 2); st.order = n++; built.push(st); });
   if (!built.length) return;
 

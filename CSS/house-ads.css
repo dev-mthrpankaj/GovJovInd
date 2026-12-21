@@ -171,6 +171,15 @@ aside.gju-house--rect { min-height: 286px; }
 .gju-house--rect .gju-house__title { font-size: 1.1rem; }
 .gju-house--rect .gju-house__sub { font-size: .78rem; }
 
+/* 250x250 square (job page sidebar) */
+.gju-house--square .gju-house__stage { width: 250px; height: 250px; }
+.gju-house--square .gju-house__icon { display: none; }
+.gju-house--square .gju-house__ad { gap: .35rem; padding: .85rem .9rem; }
+.gju-house--square .gju-house__title { font-size: 1.02rem; }
+.gju-house--square .gju-house__sub { font-size: .74rem; }
+.gju-house .gju-house--square .gju-house__moto, .gju-house--square .gju-house__moto { font-size: .72rem; }
+.gju-house--square .gju-house__cta { font-size: .78rem; padding: .5rem .8rem; }
+
 /* Slim skyscraper 120x600 for 1440-1536px screens */
 .gju-house-rail.is-slim { width: 120px; }
 .gju-house-rail.is-slim .gju-house--sky .gju-house__stage { width: 120px; }

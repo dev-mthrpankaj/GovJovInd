@@ -224,3 +224,13 @@
     margin: 20px 0;
   }
 }
+
+
+/* House ad at the top of the job sidebar: space reserved here so the page never jumps
+   when JS/house-ads.js fills it. Quick Navigation made compact so it fits without scrolling. */
+@media (min-width: 1051px) {
+  .gjd-sidebar { padding-top: 288px; }
+  .gjd-sidebar > .gju-house--side { position: absolute; top: 0; left: 0; right: 0; margin: 0; }
+  .gjd-sticky-card .gjd-toc { gap: 1px; }
+  .gjd-sticky-card .gjd-toc a { min-height: 0; padding: 6px 9px; line-height: 1.25; }
+}
