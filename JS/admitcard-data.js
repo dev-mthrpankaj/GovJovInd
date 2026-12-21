@@ -1315,26 +1315,6 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "admit-sheet-0148-20260910140725-0bc9bdd6",
-        "title": "SSC Delhi Police Constable Executive PE&MT Admit Card",
-        "organization": "Staff Selection Commission",
-        "department": "SSC",
-        "category": "Central Government",
-        "year": "2026",
-        "examDate": "2025-12-18",
-        "examEndDate": "2026-09-26",
-        "releaseDate": "2026-09-10",
-        "status": "exam-over",
-        "tags": [],
-        "downloadLink": "https://sscnr.nic.in/newlook/DPCE_Admit_Card/DPCE_Admit_Card.HTML",
-        "detailPage": "../jobs/ssc-delhi-police-constable-executive-2025.html",
-        "updatedAt": "2026-09-22",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "admit-sheet-0172-20260922155314-b6d4b607",
         "title": "UPPSC PCS 2025 Interview Admit Card 2026",
         "organization": "Uttar Pradesh Public Service Commission",

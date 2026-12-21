@@ -4,6 +4,79 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0243-20261221211657-fdfde9ef",
+        "title": "Rajasthan RPSC RAS State & Subordinate Services Exam 2026 Result",
+        "organization": "Rajasthan Public Service Commission (RPSC)",
+        "department": "RPSC",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-21",
+        "status": "released",
+        "tags": [
+            "Rajasthan RPSC RAS 2026",
+            "RPSC RAS Pre Admit Card 2026",
+            "RPSC State Service Exam",
+            "Rajasthan Government Jobs",
+            "RPSC 607 Posts"
+        ],
+        "resultLink": "https://rpsc.rajasthan.gov.in/news",
+        "detailPage": "../jobs/rajasthan-rpsc-ras-2026.html",
+        "updatedAt": "2026-12-21",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "result-sheet-0244-20261221211824-a8b3fb6a",
+        "title": "RRB Junior Engineer (JE) Recruitment 2026 for 3993 Posts Result",
+        "organization": "Railway Recruitment Board (RRB)",
+        "department": "RRB",
+        "category": "Railway",
+        "year": "2026",
+        "resultDate": "2026-12-21",
+        "status": "released",
+        "tags": [
+            "RRB JE",
+            "Junior Engineer",
+            "Railway Recruitment 2026",
+            "CEN 04/2026",
+            "RRB Answer Key 2026"
+        ],
+        "resultLink": "https://rrb.indianrailways.gov.in/-/image/1797861259430Result_of_1st_Stage_for_Web.pdf/examsDocuments",
+        "detailPage": "../jobs/rrb-junior-engineer-2026.html",
+        "updatedAt": "2026-12-21",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "result-sheet-0245-20261221211952-7178b38d",
+        "title": "SSC Delhi Police Constable Executive 2025 Final Result",
+        "organization": "Staff Selection Commission (SSC)",
+        "department": "SSC",
+        "category": "Central Government",
+        "year": "2025",
+        "resultDate": "2026-12-21",
+        "status": "released",
+        "tags": [
+            "SSC",
+            "Delhi Police",
+            "Constable",
+            "Police Jobs",
+            "Government Job",
+            "2025"
+        ],
+        "resultLink": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/list1_selected_21122026.pdf",
+        "detailPage": "../jobs/ssc-delhi-police-constable-executive-2025.html",
+        "updatedAt": "2026-12-21",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0192-20261101091925-7c9c5e04",
         "title": "BPSC Assistant Environmental Scientist (AES) Recruitment 2025 Interview Update",
         "organization": "Bihar Public Service Commission (BPSC)",

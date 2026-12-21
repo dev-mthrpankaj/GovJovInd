@@ -64,6 +64,36 @@ window.GovJobUpdatesJobs = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "job-sheet-0384-20261221211529-39a8b35c",
+        "title": "NABARD Assistant Manager Grade-A 2026 Online Form for 158 Post",
+        "organization": "National Bank For Agriculture and Rural Development (NABARD)",
+        "department": "NABARD",
+        "category": "Banking",
+        "year": "2026",
+        "qualification": "Graduate degree or post-wise banking qualification as per official notification.",
+        "totalPosts": "158",
+        "startDate": "2026-12-23",
+        "lastDate": "2027-01-11",
+        "status": "upcoming",
+        "tags": [
+            "NABARD Assistant Manager Grade-A 2026",
+            "NABARD Assistant Manager Grade-A 2026 Online Form",
+            "NABARD Recruitment",
+            "NABARD Notification",
+            "Government Jobs"
+        ],
+        "applyLink": "https://nabard.org/",
+        "officialNotification": "",
+        "detailPage": "../jobs/nabard-assistant-manager-2027.html",
+        "updatedAt": "2026-12-21",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "needsReview": "yes",
+        "qualificationSource": "fallback",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "job-sheet-0377-20261214212258-a590646b",
         "title": "Indian Navy 10+2 B.Tech Cadet Entry July 2027 Online Form for 60 Post",
         "organization": "Join Indian Navy (Nausena Bharti)",
