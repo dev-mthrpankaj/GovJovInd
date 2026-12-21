@@ -185,6 +185,10 @@ aside.gju-house--rect { min-height: 286px; }
 .gju-house-rail.is-slim .gju-house--sky .gju-house__cta { font-size: .72rem; padding: .55rem .25rem; }
 .gju-house-rail.is-slim .gju-house__label { font-size: .58rem; }
 
+/* Leaderboard inside job / admit card / result lists */
+li.gju-house-li { list-style: none; display: block; margin: .5rem 0; padding: 0; border: 0; background: none; box-shadow: none; }
+li.gju-house-li::before, li.gju-house-li::after { content: none; }
+
 /* Leaderboard: 728x90 (wide) / 320x100 (mobile), one row */
 aside.gju-house--lead { min-height: 126px; }
 .gju-house--lead.is-wide .gju-house__stage { width: 728px; height: 90px; }

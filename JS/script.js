@@ -1163,16 +1163,20 @@ if ('IntersectionObserver' in window) {
   document.head.appendChild(style);
 }());
 
-/* House ads (own promos) on Student Hub articles. Loads JS/adcash-student-hub.js,
-   which now only loads JS/house-ads.js. Lives here so every article gets it with no HTML change.
-   Job, quiz, typing and rank-predictor pages load their own adcash-*.js loaders. */
+/* House ads (own promos). Student Hub articles load JS/adcash-student-hub.js; listing pages,
+   scorecards, document tools, hub pages and the homepage load JS/house-ads.js directly.
+   Job, quiz, typing and rank-predictor pages load their own adcash-*.js loaders.
+   No HTML changes needed: every page already loads this file. */
 (function () {
-  if (!/\/student-hub\//i.test(String(location.pathname || ''))) return;
-  if (!document.querySelector('main.blog-article-page .blog-article-content')) return;
+  var path = String(location.pathname || '');
+  var article = /\/student-hub\//i.test(path) && document.querySelector('main.blog-article-page .blog-article-content');
+  var other = /\/HTML\/(latest-jobs|admitcard|results|answer-key|scorecard|rank-result|photo-resizer|signature-resizer|passport-photo-print|photo-name-date|photo-background-changer|image-to-pdf|pdf-compressor|pdf-merge-split|documents|student-hub|rank-predictor|quiz)\.html$/i.test(path) ||
+    /^\/(index\.html)?$/i.test(path);
+  if (!article && !other) return;
   if (document.querySelector('script[data-adcash-student-hub], script[src*="house-ads.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/JS/adcash-student-hub.js?v=ha-20261221f';
+  s.src = article ? '/JS/adcash-student-hub.js?v=ha-20261221g' : '/JS/house-ads.js?v=ha-20261221g';
   s.defer = true;
-  s.dataset.adcashStudentHub = '1';
+  if (article) s.dataset.adcashStudentHub = '1';
   document.body.appendChild(s);
 }());

@@ -17,7 +17,12 @@
     /\/jobs\//i.test(PATH) ? 'jobs' :
     /\/HTML\/[a-z-]+-quizzes\.html$/i.test(PATH) ? 'quiz' :
     /\/typing-test\//i.test(PATH) && !/\/app\.html$/i.test(PATH) ? 'typing' :
-    /\/rank-predictor\//i.test(PATH) ? 'rank' : '';
+    /\/rank-predictor\//i.test(PATH) ? 'rank' :
+    /\/HTML\/(latest-jobs|admitcard|results|answer-key)\.html$/i.test(PATH) ? 'listing' :
+    /\/HTML\/(scorecard|rank-result)\.html$/i.test(PATH) ? 'score' :
+    /\/HTML\/(photo-resizer|signature-resizer|passport-photo-print|photo-name-date|photo-background-changer|image-to-pdf|pdf-compressor|pdf-merge-split)\.html$/i.test(PATH) ? 'tool' :
+    /\/HTML\/(documents|student-hub|rank-predictor|quiz)\.html$/i.test(PATH) ? 'hubpage' :
+    /^\/(index\.html)?$/i.test(PATH) ? 'home' : '';
   if (!CONTEXT) return;
 
   var ROOT = {
@@ -25,7 +30,12 @@
     jobs: '.gjd-main',
     quiz: 'main.qz',
     typing: 'main#typingContent',
-    rank: 'main.rank-predictor-page'
+    rank: 'main.rank-predictor-page',
+    listing: 'main.listing-page, main.latest-jobs-page',
+    score: 'main.scorecard-page, main.rank-result-page',
+    tool: 'main.dt-tool-page',
+    hubpage: 'main.dt-hub, main.sh, main.rank-cards-page, main.qz-hub',
+    home: 'main.hv'
   }[CONTEXT];
   var content = document.querySelector(ROOT);
   if (!content) return;
@@ -34,12 +44,14 @@
   if (!document.querySelector('link[href*="house-ads.css"]')) {
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/CSS/house-ads.css?v=ha-20261221f';
+    css.href = '/CSS/house-ads.css?v=ha-20261221g';
     document.head.appendChild(css);
   }
 
   /* Never promote the page the visitor is already on, or the tool they are using. */
-  var EXCLUDE = { typing: ['typing'], rank: ['rank'] }[CONTEXT] || [];
+  var EXCLUDE = { typing: ['typing'], rank: ['rank'], score: /rank-result/i.test(PATH) ? ['rank'] : [] }[CONTEXT] || [];
+  if (/\/HTML\/rank-predictor\.html$/i.test(PATH)) EXCLUDE = ['rank'];
+  if (/\/HTML\/quiz\.html$/i.test(PATH)) EXCLUDE = ['improve'];
   var lastKey = 0;
   document.addEventListener('keydown', function () { lastKey = Date.now(); }, true);
 
@@ -58,6 +70,7 @@
     up: /\bup\b|uttar pradesh|upsssc|uppsc|uppbpb|lucknow/i,
     cert: /certificate|praman|caste|income|\bews\b|domicile|niwas|jati|aay|e-?district/i,
     rank: /answer[- ]key|result|cut[- ]?off|\brank\b|score|normali[sz]ation|merit/i,
+    docs: /photo|signature|pdf|document|resiz|passport/i,
     pyq: /previous[- ]year|question[- ]paper|\bpyq\b|mock|practice/i,
     hindi: /hindi|\u0939\u093f\u0902\u0926\u0940|grammar|vyakaran/i,
     english: /english|vocab|grammar/i,
@@ -103,7 +116,7 @@
     { id: 'up-cert', moto: "फ़ॉर्म से पहले सारे कागज़ तैयार रखिए।", theme: 'teal', icon: 'fa-file-signature', tag: 'UP SERVICES',
       title: 'Income, caste, EWS & domicile certificate', sub: 'Get your UP certificate application done online with help.',
       points: ['Aay, Jati, Niwas', 'EWS certificate', 'Track your status'],
-      cta: 'Apply with help', href: '/HTML/up-certificate-services.html', topics: ['cert', 'up'], base: 0 },
+      cta: 'Apply with help', href: '/HTML/up-certificate-services.html', topics: ['cert', 'up', 'docs'], base: 0 },
     { id: 'maths-quiz', moto: 'अभ्यास से ही बढ़ती है स्पीड और सटीकता।', theme: 'purple', icon: 'fa-calculator', tag: '140+ FREE QUIZZES',
       title: 'Maths quiz, easy to hard', sub: 'Algebra, trigonometry, discount, simple and compound interest.',
       points: ['140+ sets', 'Hindi + English', 'Easy \u2192 hard levels'],
@@ -166,6 +179,7 @@
     if (c.href.indexOf(LIVE_BASE) !== 0) return c.href;
     var u = new URL(c.href);
     u.searchParams.set('utm_source', CONTEXT === 'hub' ? 'student_hub' : CONTEXT + '_page');
+    u.searchParams.set('utm_term', PATH.split('/').pop().replace(/\.html$/, '') || 'home');
     u.searchParams.set('utm_medium', 'house_ad_' + slot);
     u.searchParams.set('utm_campaign', c.id);
     u.searchParams.set('utm_content', location.pathname.split('/').pop().replace(/\.html$/, ''));
@@ -198,10 +212,20 @@
 
   var slots = [];
 
+  /* 728x90 when the column is wide enough, else 320x100. Re-checked when the slot
+     becomes visible, because some pages (rank result) start hidden. */
+  function sizeLead(host) {
+    var w = host.parentNode ? host.parentNode.clientWidth : 0;
+    if (!w) { if (!host.classList.contains('is-wide')) host.classList.add('is-narrow'); return; }
+    var wide = w >= 760;
+    host.classList.toggle('is-wide', wide);
+    host.classList.toggle('is-narrow', !wide);
+  }
+
   function buildSlot(host, slot, offset) {
     host.textContent = '';
     host.classList.add('gju-house', 'gju-house--' + slot);
-    if (slot === 'lead') host.classList.add((host.parentNode && host.parentNode.clientWidth >= 760) ? 'is-wide' : 'is-narrow');
+    if (slot === 'lead') sizeLead(host);
     host.setAttribute('role', 'complementary');
     host.setAttribute('aria-label', 'GovJobUpdates promotion');
     var label = el('span', 'gju-house__label', 'GovJobUpdates');
@@ -285,6 +309,71 @@
     return null;
   }
 
+  /* ---- Other pages: returns { leads: [...], rects: [...] } ---- */
+  function q(sel) { return content.querySelector(sel); }
+
+  function placeListing() {
+    var leads = [], rects = [];
+    /* Two leaderboards inside the list (after the 8th and 25th item), kept in place
+       when the page's filters re-render the list. */
+    var holder = q('#admitcardListings, #jobListings, .listing-cards, .job-listings');
+    var inList = [el('li', 'gju-house-li'), el('li', 'gju-house-li')];
+    inList.forEach(function (li) { li.appendChild(el('aside')); });
+    function seat() {
+      var list = holder && holder.querySelector('ul.lr-list, ul');
+      if (!list) return;
+      var items = Array.prototype.filter.call(list.children, function (n) { return !n.classList.contains('gju-house-li'); });
+      [8, 25].forEach(function (pos, i) {
+        var li = inList[i];
+        if (items.length > pos) { if (li.parentNode !== list || li.previousElementSibling !== items[pos - 1]) list.insertBefore(li, items[pos]); }
+        else if (li.parentNode) li.parentNode.removeChild(li);
+      });
+    }
+    seat();
+    if (holder && 'MutationObserver' in window) {
+      var busy = false;
+      new MutationObserver(function () { if (busy) return; busy = true; requestAnimationFrame(function () { seat(); busy = false; }); })
+        .observe(holder, { childList: true, subtree: true });
+    }
+    inList.forEach(function (li) { leads.push(li.firstChild); });
+    var faq = q('section.seo-faq');
+    if (faq) { var r = el('aside'); faq.parentNode.insertBefore(r, faq); rects.push(r); }
+    return { leads: leads, rects: rects };
+  }
+
+  function placeScore() {
+    var anchor = q('section.stat-trio') || q('section.dashboard-layout') || q('section.metrics-grid');
+    var a = el('aside');
+    return { leads: anchor && after(anchor, a) ? [a] : [], rects: [] };
+  }
+
+  function placeTool() {
+    /* Away from the tool's upload / download buttons: after the first help section. */
+    var howTitle = q('section.dt-sec [id="how-title"]');
+    var help = howTitle ? howTitle.closest('section') : null;
+    var more = q('section.dt-sec [id="more-title"]');
+    var rects = [], leads = [];
+    var r = el('aside');
+    if (help && after(help, r)) rects.push(r);
+    if (more) { var sec = more.closest('section'); var l = el('aside'); sec.parentNode.insertBefore(l, sec); leads.push(l); }
+    return { leads: leads, rects: rects };
+  }
+
+  function placeHubPage() {
+    var anchor =
+      q('section [id="pdf-tools"]') || q('section [id="hubLatestTitle"]') ||
+      q('section.rank-cards-note') || q('section [id="subjects-title"]');
+    if (anchor && anchor.tagName !== 'SECTION') anchor = anchor.closest('section');
+    var a = el('aside');
+    return { leads: anchor && after(anchor, a) ? [a] : [], rects: [] };
+  }
+
+  function placeHome() {
+    var a = el('aside');
+    var board = q('section.hv-board');
+    return { leads: board && after(board, a) ? [a] : [], rects: [] };
+  }
+
   function placeHub() {
     var blocks = contentBlocks();
     var faq = document.getElementById('faq');
@@ -357,12 +446,20 @@
     }
   }
   var skyOn = !!sky;
-  var inline = { hub: placeHub, jobs: placeJobs, quiz: placeQuiz, typing: placeTyping, rank: placeRank }[CONTEXT]();
   var built = [];
-  var lead = placeLead();
+  var leads = [], inline = [];
+  var OTHER = { listing: placeListing, score: placeScore, tool: placeTool, hubpage: placeHubPage, home: placeHome }[CONTEXT];
+  if (OTHER) {
+    var got = OTHER();
+    leads = got.leads; inline = got.rects;
+  } else {
+    inline = { hub: placeHub, jobs: placeJobs, quiz: placeQuiz, typing: placeTyping, rank: placeRank }[CONTEXT]();
+    var one = placeLead();
+    if (one) leads = [one];
+  }
   /* Different starting creative per slot, so two slots on screen never match. */
   var n = 0;
-  if (lead) { var ld = buildSlot(lead, 'lead', 0); ld.order = n++; built.push(ld); }
+  leads.forEach(function (h) { var ld = buildSlot(h, 'lead', n * 2); ld.order = n++; built.push(ld); });
   if (skyOn) { var sk = buildSlot(sky, 'sky', n); sk.order = n++; built.push(sk); }
   inline.forEach(function (p) { var st = buildSlot(p, 'rect', n * 2); st.order = n++; built.push(st); });
   if (!built.length) return;
@@ -373,6 +470,7 @@
         built.forEach(function (s) {
           if (s.host === en.target) {
             s.visible = en.isIntersecting;
+            if (s.visible && s.slot === 'lead') sizeLead(s.host);
             if (s.visible && s.list.length) {
               var c = s.list[s.index];
               if (!s.seen[c.id]) { s.seen[c.id] = true; track('house_ad_view', s.slot, c); }
