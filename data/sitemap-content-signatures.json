@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "355687e0e34a678a680a6a6797ccda9e4a4ee1b6e296d425fa2033da95ad870a",
+      "signature": "b3a2afe0dd50287a39d8ac39008869be37809bdc9e8c5040c8f84e37828490f5",
       "lastmod": "2026-12-21"
     },
     "HTML/about-us.html": {
-      "signature": "178328b531902d28e5dcc1f900657cb83d1ebc6c535604e5807515cd0e4a049d",
+      "signature": "15386964a93065e565f0637449ed0062c2c0cc5c3ed70841e0c5588ff96b4259",
       "lastmod": "2026-12-21"
     },
     "HTML/admitcard.html": {
-      "signature": "d0a8fc1ded926dbed717058c9515dce42e4ea1b8de2778689ac6f63e5c0d1583",
+      "signature": "de977961fab462032dbb8f2068df475586bf2223bc639c3bab9508a0a957711f",
       "lastmod": "2026-12-21"
     },
     "HTML/answer-key.html": {
-      "signature": "2b81ec8f3f530f57c52e8dea057ee5d86827b349dec5ee29c6c554091b541e56",
-      "lastmod": "2026-12-20"
+      "signature": "bcb158d0833cce4942e1189f18e6a73ed964e6a4d16e996e3fea657de9c2fe00",
+      "lastmod": "2026-12-21"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "7c41a1db608cbbb9897819cbd201739a92991f751e6d46fbc50c009119cae65d",
+      "signature": "d07a5f766b9ffa4319938c308d0acdb2773c428f09e0eaea518306cca7f262e4",
       "lastmod": "2026-12-21"
     },
     "HTML/live-test-info.html": {
@@ -162,7 +162,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "82bdabb5e17609c57422937bf97e66691f86d83efb95455a83d6e2f425f0f58d",
+      "signature": "bc9cad0412119b2f16f7d03c84c4e4bfb9b7774834ed71608a91f638f08d6e60",
       "lastmod": "2026-12-21"
     },
     "HTML/rrb-quizzes.html": {
@@ -1102,8 +1102,8 @@
       "lastmod": "2026-12-15"
     },
     "jobs/nbems-various-post-2026.html": {
-      "signature": "26d8808b3f34c5c71a57543ed0a485efa4b4244f05d1be6f8fea0a3e79c7c66d",
-      "lastmod": "2026-12-14"
+      "signature": "6404fc36d0405ddfc702f06409da567a0186cd41bf2d1b2bedeebd02935369cb",
+      "lastmod": "2026-12-21"
     },
     "jobs/ncert-non-academic-2025.html": {
       "signature": "bf91f611aba0b7cea5722697d3000bb1c76da4ce77f9176443cd8534609d2fc0",
