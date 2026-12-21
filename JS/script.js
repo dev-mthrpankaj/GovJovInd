@@ -1171,7 +1171,7 @@ if ('IntersectionObserver' in window) {
   if (!document.querySelector('main.blog-article-page .blog-article-content')) return;
   if (document.querySelector('script[data-adcash-student-hub], script[src*="house-ads.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/JS/adcash-student-hub.js?v=ha-20261221e';
+  s.src = '/JS/adcash-student-hub.js?v=ha-20261221f';
   s.defer = true;
   s.dataset.adcashStudentHub = '1';
   document.body.appendChild(s);

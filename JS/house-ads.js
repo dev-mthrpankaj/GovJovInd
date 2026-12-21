@@ -34,7 +34,7 @@
   if (!document.querySelector('link[href*="house-ads.css"]')) {
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/CSS/house-ads.css?v=ha-20261221d';
+    css.href = '/CSS/house-ads.css?v=ha-20261221f';
     document.head.appendChild(css);
   }
 
@@ -347,8 +347,9 @@
   var layout = CONTEXT === 'hub' ? document.querySelector('main.blog-article-page .article-layout') : null;
   if (layout) {
     var room = (document.documentElement.clientWidth - layout.getBoundingClientRect().width) / 2;
-    if (room >= 190) {
-      var rail = el('div', 'gju-house-rail');
+    /* 160x600 when there is room, 120x600 on common 1440-1536px screens */
+    if (room >= 134) {
+      var rail = el('div', 'gju-house-rail' + (room < 190 ? ' is-slim' : ''));
       sky = el('div');
       rail.appendChild(sky);
       layout.classList.add('has-house-rail');
