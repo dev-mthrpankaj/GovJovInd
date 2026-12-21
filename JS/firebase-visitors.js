@@ -13,15 +13,26 @@
   "use strict";
 
   const API_BASE = "https://test.govjobupdates.com/live-test/visitor-api";
-  // Keep the legacy key so existing browsers retain the same anonymous visitor ID.
+  // Visitor ID is shared by govjobupdates.com and test.govjobupdates.com through a
+  // .govjobupdates.com cookie, so one person is one visitor on both. The old
+  // localStorage key is kept so existing browsers keep their ID.
   const VISITOR_ID_KEY = "gju:firebase-visitor-id";
-  const HEARTBEAT_MS = 60000;
-  const STATS_REFRESH_MS = 60000;
+  const VISITOR_COOKIE = "gju_vid";
+  const SESSION_KEY = "gju:tab-session";
+  const HUMAN_KEY = "gju:tab-human";
+  const HEARTBEAT_MS = 20000;      // presence ping while the tab is visible
+  const STATS_REFRESH_MS = 30000;
+  const HUMAN_VISIBLE_MS = 12000;  // 12 s on a visible page also proves a human
 
   let visitorId = "";
+  let sessionId = "";
+  let isHuman = false;
+  let humanSent = false;
   let heartbeatTimer = null;
   let statsTimer = null;
+  let visibleTimer = null;
   let started = false;
+  let trackDone = Promise.resolve();
   // Declared before start() runs: start() can run synchronously below, and watchFooter() uses it.
   let footerObserver = null;
 
@@ -34,43 +45,89 @@
     state: "loading"
   };
 
-  // This script is loaded on pages whose footer already exists, but some shared
-  // page scripts can rebuild/replace the footer after load. Start promptly and
-  // keep the widget mounted if the footer changes.
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start, { once: true });
   } else {
     start();
   }
 
+  function isAutomated() {
+    try {
+      return navigator.webdriver === true || /HeadlessChrome|PhantomJS|Puppeteer|Playwright/i.test(navigator.userAgent || "");
+    } catch {
+      return false;
+    }
+  }
+
   function start() {
     if (started) return;
     started = true;
-    visitorId = getOrCreateVisitorId();
     ensureVisitorWidget();
-    trackPageView();
     refreshStats();
-    startHeartbeat();
     startStatsRefresh();
     watchFooter();
+    if (isAutomated()) return; // automation tools are never counted
+
+    visitorId = getOrCreateVisitorId();
+    sessionId = getOrCreateSessionId();
+    try { isHuman = sessionStorage.getItem(HUMAN_KEY) === "1"; } catch { isHuman = false; }
+    humanSent = isHuman;
+
+    trackDone = trackPageView();
+    startHeartbeat();
+    watchForHuman();
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
-        sendHeartbeat();
+        sendHeartbeat("ping");
         refreshStats();
+        armVisibleTimer();
+      } else {
+        sendLeave();
+        if (visibleTimer) window.clearTimeout(visibleTimer);
       }
+    });
+    window.addEventListener("pagehide", sendLeave);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) sendHeartbeat("ping"); // back/forward cache restore
     });
   }
 
+  /* ---------- IDs ---------- */
+
+  function readCookie(name) {
+    const match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function writeVisitorCookie(id) {
+    const base = `${VISITOR_COOKIE}=${encodeURIComponent(id)}; Max-Age=${60 * 60 * 24 * 400}; Path=/; SameSite=Lax; Secure`;
+    const shared = /(^|\.)govjobupdates\.com$/i.test(location.hostname) ? "; Domain=.govjobupdates.com" : "";
+    try { document.cookie = base + shared; } catch { /* ignore */ }
+  }
+
   function getOrCreateVisitorId() {
+    const valid = (v) => typeof v === "string" && /^[A-Za-z0-9_-]{16,80}$/.test(v);
+    let fromCookie = "";
+    let fromStore = "";
+    try { fromCookie = readCookie(VISITOR_COOKIE); } catch { /* ignore */ }
+    try { fromStore = localStorage.getItem(VISITOR_ID_KEY) || ""; } catch { /* ignore */ }
+
+    const id = valid(fromCookie) ? fromCookie : (valid(fromStore) ? fromStore : createSafeId("v"));
+    writeVisitorCookie(id);
+    try { localStorage.setItem(VISITOR_ID_KEY, id); } catch { /* ignore */ }
+    return id;
+  }
+
+  function getOrCreateSessionId() {
     try {
-      const saved = localStorage.getItem(VISITOR_ID_KEY);
-      if (saved && /^[A-Za-z0-9_-]{16,80}$/.test(saved)) return saved;
-      const next = createSafeId("v");
-      localStorage.setItem(VISITOR_ID_KEY, next);
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved && /^[A-Za-z0-9_-]{8,64}$/.test(saved)) return saved;
+      const next = createSafeId("s");
+      sessionStorage.setItem(SESSION_KEY, next);
       return next;
     } catch {
-      return createSafeId("v");
+      return createSafeId("s");
     }
   }
 
@@ -91,6 +148,24 @@
     return `${window.location.pathname || "/"}${window.location.search || ""}`.slice(0, 500);
   }
 
+  function signals() {
+    let tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* ignore */ }
+    return { tz, webdriver: navigator.webdriver === true };
+  }
+
+  function basePayload(extra) {
+    return Object.assign({
+      v: 2,
+      visitorId,
+      sessionId,
+      page: currentPage(),
+      host: location.hostname,
+      human: isHuman,
+      signals: signals()
+    }, extra || {});
+  }
+
   async function api(path, options = {}) {
     const response = await fetch(`${API_BASE}/${path}`, {
       mode: "cors",
@@ -107,41 +182,103 @@
     return response.json();
   }
 
+  /* ---------- Page view ---------- */
+
   async function trackPageView() {
     try {
-      await api("track.php", {
+      const result = await api("track.php", {
         method: "POST",
-        body: JSON.stringify({
-          visitorId,
-          page: currentPage(),
+        body: JSON.stringify(basePayload({
           title: String(document.title || "").slice(0, 255),
           referrer: String(document.referrer || "").slice(0, 500)
-        })
+        }))
       });
+      // The server already knows this visitor is human (returning visitor).
+      if (result && result.human === true && !isHuman) markHuman(false);
       refreshStats();
     } catch (error) {
       console.warn("[GovJobUpdates] Visitor tracking unavailable:", error.message);
     }
   }
 
+  /* ---------- Human proof ---------- */
+
+  function watchForHuman() {
+    if (isHuman) return;
+    const opts = { passive: true, capture: true };
+    const onAct = () => markHuman(true);
+    const onScroll = () => { if ((window.scrollY || 0) > 40) markHuman(true); };
+    ["pointerdown", "touchstart", "keydown", "wheel"].forEach((t) => window.addEventListener(t, onAct, opts));
+    window.addEventListener("scroll", onScroll, opts);
+    armVisibleTimer();
+
+    function cleanup() {
+      ["pointerdown", "touchstart", "keydown", "wheel"].forEach((t) => window.removeEventListener(t, onAct, opts));
+      window.removeEventListener("scroll", onScroll, opts);
+    }
+    watchForHuman.cleanup = cleanup;
+  }
+
+  function armVisibleTimer() {
+    if (isHuman || document.visibilityState !== "visible") return;
+    if (visibleTimer) window.clearTimeout(visibleTimer);
+    visibleTimer = window.setTimeout(() => {
+      if (document.visibilityState === "visible") markHuman(true);
+    }, HUMAN_VISIBLE_MS);
+  }
+
+  function markHuman(notifyServer) {
+    if (isHuman && humanSent) return;
+    isHuman = true;
+    try { sessionStorage.setItem(HUMAN_KEY, "1"); } catch { /* ignore */ }
+    if (watchForHuman.cleanup) watchForHuman.cleanup();
+    if (visibleTimer) window.clearTimeout(visibleTimer);
+    if (notifyServer && !humanSent) {
+      humanSent = true;
+      // Wait for the page view to be stored first, so the server can upgrade it.
+      trackDone.then(() => sendHeartbeat("human")).then(refreshStats);
+    } else {
+      humanSent = true;
+    }
+  }
+
+  /* ---------- Presence ---------- */
+
   function startHeartbeat() {
-    sendHeartbeat();
     heartbeatTimer = window.setInterval(() => {
-      if (document.visibilityState === "visible") sendHeartbeat();
+      if (document.visibilityState === "visible") sendHeartbeat("ping");
     }, HEARTBEAT_MS);
   }
 
-  async function sendHeartbeat() {
-    if (!visitorId || document.visibilityState !== "visible") return;
+  async function sendHeartbeat(event) {
+    if (!visitorId || (event === "ping" && document.visibilityState !== "visible")) return;
     try {
       await api("heartbeat.php", {
         method: "POST",
-        body: JSON.stringify({ visitorId, page: currentPage() })
+        body: JSON.stringify(basePayload({ event }))
       });
     } catch {
       // Presence is best-effort and must never interfere with page use.
     }
   }
+
+  function sendLeave() {
+    if (!visitorId) return;
+    const body = JSON.stringify(basePayload({ event: "leave" }));
+    try {
+      if (navigator.sendBeacon) {
+        // text/plain keeps it a simple request (no CORS preflight).
+        navigator.sendBeacon(`${API_BASE}/heartbeat.php`, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+        return;
+      }
+    } catch { /* fall through */ }
+    try {
+      fetch(`${API_BASE}/heartbeat.php`, { method: "POST", mode: "cors", credentials: "omit", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" }, body });
+    } catch { /* ignore */ }
+  }
+
+  /* ---------- Footer stats ---------- */
 
   function startStatsRefresh() {
     statsTimer = window.setInterval(() => {
@@ -273,9 +410,8 @@
   }
   // ===========================================================================
 
-  window.addEventListener("pagehide", () => {
-    if (heartbeatTimer) window.clearInterval(heartbeatTimer);
-    if (statsTimer) window.clearInterval(statsTimer);
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) return; // kept in back/forward cache: timers resume on return
     if (footerObserver) footerObserver.disconnect();
   });
 }());
