@@ -1171,11 +1171,11 @@ if ('IntersectionObserver' in window) {
   var path = String(location.pathname || '');
   var article = /\/student-hub\//i.test(path) && document.querySelector('main.blog-article-page .blog-article-content');
   var other = /\/HTML\/(latest-jobs|admitcard|results|answer-key|scorecard|rank-result|photo-resizer|signature-resizer|passport-photo-print|photo-name-date|photo-background-changer|image-to-pdf|pdf-compressor|pdf-merge-split|documents|student-hub|rank-predictor|quiz)\.html$/i.test(path) ||
-    /^\/(index\.html)?$/i.test(path);
+    /^\/(index\.html)?$/i.test(path) || /\/rank-predictor\//i.test(path);
   if (!article && !other) return;
   if (document.querySelector('script[data-adcash-student-hub], script[src*="house-ads.js"]')) return;
   var s = document.createElement('script');
-  s.src = article ? '/JS/adcash-student-hub.js?v=ha-20261221g' : '/JS/house-ads.js?v=ha-20261221g';
+  s.src = article ? '/JS/adcash-student-hub.js?v=ha-20261221i' : '/JS/house-ads.js?v=ha-20261221i';
   s.defer = true;
   if (article) s.dataset.adcashStudentHub = '1';
   document.body.appendChild(s);
