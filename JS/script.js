@@ -1162,3 +1162,17 @@ if ('IntersectionObserver' in window) {
   }, { once: true });
   document.head.appendChild(style);
 }());
+
+/* House ads (own promos) on Student Hub articles. Loads JS/adcash-student-hub.js,
+   which now only loads JS/house-ads.js. Lives here so every article gets it with no HTML change.
+   Job, quiz, typing and rank-predictor pages load their own adcash-*.js loaders. */
+(function () {
+  if (!/\/student-hub\//i.test(String(location.pathname || ''))) return;
+  if (!document.querySelector('main.blog-article-page .blog-article-content')) return;
+  if (document.querySelector('script[data-adcash-student-hub], script[src*="house-ads.js"]')) return;
+  var s = document.createElement('script');
+  s.src = '/JS/adcash-student-hub.js?v=ha-20261221e';
+  s.defer = true;
+  s.dataset.adcashStudentHub = '1';
+  document.body.appendChild(s);
+}());
