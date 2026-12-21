@@ -35,6 +35,16 @@
 .gp-crumb a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .gp-hero h1 { margin: 0; max-width: 17ch; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; font-weight: 800; }
 .gp-lede { max-width: 52ch; margin: 18px 0 22px; font-size: 1.08rem; color: var(--ink-2); }
+.gp-pickup { display: flex; gap: 14px; align-items: flex-start; max-width: 520px; margin: 22px 0 22px; padding: 16px 18px; background: var(--paper); border-radius: var(--r-ctl); box-shadow: 0 1px 0 var(--rule); border-left: 4px solid var(--ink); }
+.gp-pickup[hidden] { display: none; }
+.gp-pickup-pin { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #fff; }
+.gp-pickup-body { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.gp-pickup-label { font-size: 13px; color: var(--muted); }
+.gp-pickup-body strong { font-family: var(--display); font-size: 1.2rem; line-height: 1.25; }
+.gp-pickup-body span { color: var(--ink-2); }
+.gp-pickup-meta { font-size: 14px; }
+.gp-pickup-map { flex: none; align-self: center; display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: var(--r-ctl); color: var(--ink); font-weight: 600; font-size: 14px; text-decoration: none; }
+.gp-pickup-map:hover { background: var(--tray); }
 .gp-promises { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .gp-promises li { display: flex; gap: 12px; align-items: baseline; color: var(--ink-2); font-size: 15px; }
 .gp-promises i { width: 18px; color: var(--ink); text-align: center; }
@@ -47,11 +57,17 @@
 .gp-ratecard-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
 .gp-ratecard-head strong { font-family: var(--display); font-size: 1.25rem; }
 .gp-ratecard-head span { font-size: 13px; color: var(--muted); }
-.gp-rates { margin: 0; }
-.gp-rates > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--rule); }
-.gp-rates dt { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.gp-rates dd { margin: 0; font-family: var(--display); font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.gp-rates dd small { font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+.gp-rates { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gp-rates thead th { padding: 10px 0 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: right; }
+.gp-rates thead th:first-child { text-align: left; }
+.gp-rates tbody th { padding: 12px 8px 12px 0; text-align: left; font-weight: 600; white-space: nowrap; }
+.gp-rates tbody th .gp-ink { vertical-align: middle; margin-right: 10px; position: relative; top: -2px; }
+.gp-rates td { padding: 12px 0 12px 12px; text-align: right; font-family: var(--display); font-size: 1.35rem; font-weight: 700; white-space: nowrap; }
+.gp-rates tbody tr { border-bottom: 1px dashed var(--rule); }
+.gp-rates tr[data-rate-row="bulk"] th { font-weight: 500; color: var(--ink-2); white-space: normal; }
+.gp-rates tr[data-rate-row="bulk"] td { color: var(--ok); }
+.gp-rates td[colspan] { font-size: 1.1rem; }
+.gp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .gp-ratecard-foot { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 
 /* Ink swatches: solid black vs four process dots. */
@@ -277,17 +293,16 @@
   .gp-file-main > :not(.gp-file-top) { grid-column: 1 / -1; }
   .gp-hero { gap: 18px; padding-bottom: 20px; }
   .gp-hero h1 { font-size: 2rem; }
-  .gp-lede { margin: 12px 0 14px; font-size: 1rem; }
   .gp-promises { gap: 6px; }
   .gp-promises li { font-size: 14px; }
   .gp-ratecard { padding: 14px 16px 12px; }
   .gp-ratecard::before, .gp-ratecard::after { display: none; }
   .gp-ratecard-head { padding-bottom: 8px; }
-  .gp-rates { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
-  .gp-rates > div { display: grid; gap: 2px; justify-content: start; padding: 10px 0; }
-  .gp-rates dt { font-size: 13px; font-weight: 500; color: var(--ink-2); gap: 6px; }
-  .gp-rates dt .gp-ink { width: 14px; height: 14px; }
-  .gp-rates dd { font-size: 1.3rem; }
+  .gp-rates tbody th { font-size: 14px; padding: 10px 6px 10px 0; }
+  .gp-rates tbody th .gp-ink { width: 16px; height: 16px; margin-right: 6px; }
+  .gp-rates td { font-size: 1.15rem; padding: 10px 0 10px 8px; }
+  .gp-pickup { margin: 14px 0; padding: 14px; }
+  .gp-pickup-map { padding: 6px 10px; }
   .gp-ratecard-foot { margin-top: 8px; font-size: 12.5px; }
   .gp-drop { padding: 20px 14px; }
   .gp-drop-art { display: none; }
