@@ -226,11 +226,10 @@
 }
 
 
-/* House skyscraper (160x600) at the top of the job sidebar: space reserved here so the page
-   never jumps when JS/house-ads.js fills it. Quick Navigation made compact so it fits without scrolling. */
+/* Job page a little narrower (1240 -> 1160px) so the house skyscraper fits in the page
+   margin on common 1440-1536px screens. Quick Navigation made compact so it fits without scrolling. */
 @media (min-width: 1051px) {
-  .gjd-sidebar { padding-top: 648px; }
-  .gjd-sidebar > .gju-house--side { position: absolute; top: 0; left: 0; right: 0; margin: 0; }
+  .gjd-main { width: min(1160px, calc(100% - 32px)); }
   .gjd-sticky-card .gjd-toc { gap: 1px; }
   .gjd-sticky-card .gjd-toc a { min-height: 0; padding: 6px 9px; line-height: 1.25; }
 }
