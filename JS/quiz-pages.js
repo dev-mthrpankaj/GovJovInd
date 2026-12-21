@@ -313,7 +313,7 @@
   // Display ads on the category pages only (not on the hub).
   if (type !== "hub" && !document.querySelector("script[data-adcash-quiz-category]")) {
     const el = document.createElement("script");
-    el.src = "../JS/adcash-quiz-category.js?v=20260930-hilltop";
+    el.src = "../JS/adcash-quiz-category.js?v=ha-20261221f";
     el.defer = true;
     el.dataset.adcashQuizCategory = "1";
     document.body.appendChild(el);

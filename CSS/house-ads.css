@@ -172,6 +172,19 @@ aside.gju-house--rect { min-height: 286px; }
 .gju-house--rect .gju-house__title { font-size: 1.1rem; }
 .gju-house--rect .gju-house__sub { font-size: .78rem; }
 
+/* Slim skyscraper 120x600 for 1440-1536px screens */
+.gju-house-rail.is-slim { width: 120px; left: calc(100% + 10px); }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__stage { width: 120px; }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__ad { padding: 1rem .55rem; gap: .55rem; }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__tag { font-size: .55rem; padding: .15rem .35rem; text-align: center; }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__icon { width: 44px; height: 44px; font-size: 1.2rem; }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__title { font-size: .95rem; }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__sub { font-size: .74rem; }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__moto { font-size: .72rem; }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__points li { font-size: .7rem; padding-left: .9rem; }
+.gju-house-rail.is-slim .gju-house--sky .gju-house__cta { font-size: .72rem; padding: .55rem .25rem; }
+.gju-house-rail.is-slim .gju-house__label { font-size: .58rem; }
+
 /* Leaderboard: 728x90 (wide) / 320x100 (mobile), one row */
 aside.gju-house--lead { min-height: 126px; }
 .gju-house--lead.is-wide .gju-house__stage { width: 728px; height: 90px; }
