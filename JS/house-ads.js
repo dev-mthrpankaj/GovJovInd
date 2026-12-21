@@ -396,8 +396,8 @@
 
   var sideSlots = [];
   function placeJobs() {
-    /* 250x250 at the top of the sidebar on desktop (space is reserved in job-detail-lifecycle.css,
-       so nothing moves), above the sticky Quick Navigation card. */
+    /* 160x600 skyscraper at the top of the sidebar on desktop (space is reserved in
+       job-detail-lifecycle.css, so nothing moves), above the sticky Quick Navigation card. */
     var side = document.querySelector('.gjd-sidebar');
     if (side && window.matchMedia('(min-width: 1051px)').matches) {
       var sq = el('aside', 'gju-house--side');
@@ -444,7 +444,7 @@
      120x600 on common 1440-1536px screens, nothing on smaller screens. */
   var sky = null;
   var railHost = CONTEXT === 'hub' ? document.querySelector('main.blog-article-page .article-layout') :
-                 CONTEXT === 'jobs' ? document.querySelector('.gjd-main .gjd-layout') : content;
+                 CONTEXT === 'jobs' ? null : content; /* job pages get their skyscraper in the sidebar */
   if (railHost && window.matchMedia('(min-width: 1100px)').matches) {
     var hr = railHost.getBoundingClientRect();
     var edge = hr.right - (parseFloat(window.getComputedStyle(railHost).paddingRight) || 0);
@@ -475,7 +475,7 @@
   var n = 0;
   leads.forEach(function (h) { var ld = buildSlot(h, 'lead', n * 2); ld.order = n++; built.push(ld); });
   if (skyOn) { var sk = buildSlot(sky, 'sky', n); sk.order = n++; built.push(sk); }
-  sideSlots.forEach(function (p) { var sq = buildSlot(p, 'square', n * 2 + 1); sq.order = n++; built.push(sq); });
+  sideSlots.forEach(function (p) { var sq = buildSlot(p, 'sky', n * 2 + 1); sq.order = n++; built.push(sq); });
   inline.forEach(function (p) { var st = buildSlot(p, 'rect', n * 2); st.order = n++; built.push(st); });
   if (!built.length) return;
 
