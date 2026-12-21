@@ -164,3 +164,37 @@
     white-space: normal;
   }
 }
+
+/* State badges (live / open / closed / result / awaited / practice) */
+.lt-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.lt-state {
+  width: fit-content;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.lt-state--live { color: #fff; background: #dc2626; animation: lt-pulse 1.6s ease-in-out infinite; }
+.lt-state--open { color: #166534; background: #dcfce7; }
+.lt-state--closed { color: #92400e; background: #fef3c7; }
+.lt-state--result { color: #1d4ed8; background: #dbeafe; }
+.lt-state--awaited { color: #475569; background: #e2e8f0; }
+.lt-state--none { color: #6d28d9; background: #ede9fe; }
+
+.lt-card .lt-link-button--live,
+.lt-banner .lt-link-button--live { background: #dc2626; }
+
+.lt-card[data-state="live"] { border-left-color: #dc2626; }
+.lt-card[data-state="open"] { border-left-color: #16a34a; }
+.lt-card[data-state="result"] { border-left-color: #2563eb; }
+
+@keyframes lt-pulse { 50% { opacity: .65; } }
+@media (prefers-reduced-motion: reduce) { .lt-state--live { animation: none; } }
