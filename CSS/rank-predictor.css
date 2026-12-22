@@ -2588,3 +2588,127 @@ body:has(main.rank-predictor-page) {
 }
 .rank-card-actions .primary-btn:hover { background: #1e40af; }
 .rank-card-actions .primary-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* ===== 2026-12 form order: marks -> category -> exam slot -> save. Clear step hierarchy, no mobile number. ===== */
+.rp-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.rp-optional {
+    display: inline;
+    font-weight: 500;
+    color: var(--rp-muted);
+}
+.rank-predictor-page #rankSubmitForm .manual-fallback {
+    display: none;
+}
+
+/* Fixed marking scheme: one quiet line of chips instead of five boxes */
+.rank-predictor-page #rankSubmitForm .fixed-exam-settings {
+    display: flex !important;
+    grid-template-columns: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.rank-predictor-page #rankSubmitForm .fixed-setting {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    align-items: baseline;
+    gap: 6px;
+    min-height: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--rp-border);
+    border-radius: 999px;
+    background: var(--rp-card-soft);
+    box-shadow: none;
+}
+.rank-predictor-page #rankSubmitForm .fixed-setting span {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--rp-muted);
+}
+.rank-predictor-page #rankSubmitForm .fixed-setting strong {
+    font-size: 0.85rem;
+    color: var(--rp-ink);
+}
+.rank-predictor-page #rankSubmitForm .fixed-exam-note {
+    display: none;
+}
+
+/* Step headers: number badge + strong title, so each step reads as one block */
+.rank-predictor-page #rankSubmitForm .form-accordion > .section-summary {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 16px 6px;
+    border-bottom: 0;
+}
+.rank-predictor-page #rankSubmitForm .form-accordion > .section-summary > span {
+    grid-column: 1;
+    grid-row: 1;
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--rp-blue);
+    color: #fff;
+    font-size: 0;
+    line-height: 1;
+}
+.rank-predictor-page #rankSubmitForm .form-accordion > .section-summary > span::after {
+    content: attr(data-step);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+.rank-predictor-page #rankSubmitForm .form-accordion > .section-summary > strong {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--rp-ink);
+    letter-spacing: -0.01em;
+}
+.rank-predictor-page #rankSubmitForm .form-accordion.is-section-done > .section-summary > span {
+    background: var(--rp-green);
+}
+.rank-predictor-page #rankSubmitForm .form-accordion.is-section-done > .section-summary > span::after {
+    content: "\2713";
+}
+
+/* Quick fill is the fastest path: give it the most weight in step 1 */
+.rank-predictor-page #rankSubmitForm .response-sheet-autofill {
+    border: 2px solid var(--rp-blue);
+    background: var(--rp-blue-soft);
+}
+.rank-predictor-page #rankSubmitForm .response-sheet-autofill > strong {
+    font-size: 1.12rem !important;
+    color: var(--rp-ink);
+}
+
+.rp-no-phone {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 4px 16px 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--rp-green-soft);
+    color: var(--rp-green);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.rp-no-phone i {
+    margin-top: 3px;
+}

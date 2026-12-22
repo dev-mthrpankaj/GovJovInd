@@ -1095,7 +1095,7 @@
     }
 
     function updateStepIndicators(activeTarget) {
-        const target = normalizeStepTarget(activeTarget || "candidateDetailsSection");
+        const target = normalizeStepTarget(activeTarget);
         document.querySelectorAll(".form-stepper [data-step-for]").forEach((item) => {
             const stepFor = normalizeStepTarget(item.getAttribute("data-step-for"));
             item.classList.toggle("is-active", stepFor === target);
@@ -1108,8 +1108,14 @@
         });
     }
 
+    // The form starts with marks (step 1); older pages without that section fall back to candidate details.
+    function firstStepTarget() {
+        const first = document.querySelector(".form-stepper [data-step-for]");
+        return first ? first.getAttribute("data-step-for") : "candidateDetailsSection";
+    }
+
     function normalizeStepTarget(stepFor) {
-        return stepFor || "candidateDetailsSection";
+        return stepFor || firstStepTarget();
     }
 
     function getActiveStepTarget() {
@@ -1118,15 +1124,19 @@
         if (document.activeElement?.closest?.(".consent-section")) return "dataConsent";
         const openSection = dom.formAccordions.find((section) => section.open);
         if (openSection) return openSection.id;
-        return "candidateDetailsSection";
+        return firstStepTarget();
     }
 
     function isStepComplete(stepFor) {
         if (stepFor === "candidateDetailsSection") {
-            return ["candidateName", "rollNumber", "mobileNumber", "dob", "gender", "category", "state"].every((id) => String(getById(id)?.value || "").trim());
+            return ["gender", "category", "state"].every((id) => String(getById(id)?.value || "").trim());
         }
         if (stepFor === "examDetailsSection") {
-            return ["submitExamName", "examDate"].every((id) => String(getById(id)?.value || "").trim());
+            const ids = getSelectedExam()?.hasShifts ? ["examDate", "shift"] : ["examDate"];
+            return ids.every((id) => String(getById(id)?.value || "").trim());
+        }
+        if (stepFor === "identitySection") {
+            return ["rollNumber", "dob"].every((id) => String(getById(id)?.value || "").trim()) && Boolean(getById("dataConsent")?.checked);
         }
         if (stepFor === "attemptDetailsSection" || stepFor === "subjectScorecardDetails") {
             return readNumber("totalAttempted") > 0 || readNumber("rightAnswers") > 0 || readNumber("wrongAnswers") > 0;
@@ -1148,7 +1158,7 @@
             }
             if (mobile && section.dataset.userToggled === "true") return;
             section.dataset.applyingDefault = "true";
-            section.open = !mobile || section.id === "candidateDetailsSection";
+            section.open = !mobile || section.id === firstStepTarget();
             window.setTimeout(() => {
                 delete section.dataset.applyingDefault;
             }, 0);
@@ -1166,7 +1176,7 @@
                 delete card.dataset.applyingDefault;
             }, 0);
         });
-        updateStepIndicators("candidateDetailsSection");
+        updateStepIndicators(firstStepTarget());
     }
 
     function bindKeyboardFocusHandling(app) {
@@ -1469,7 +1479,7 @@
             .then((data) => {
                 if (data.found === false || /no data found/i.test(String(data.message || ""))) {
                     clearResultCard();
-                    showMessage("checkMessage", "No data found for this mobile number, roll number, and DOB.", "warning");
+                    showMessage("checkMessage", "No result found for this roll number and date of birth. Check both and try again.", "warning");
                     return;
                 }
                 if (!data.success) {
@@ -1691,12 +1701,20 @@
                 message: getExamAvailabilityMessage(selectedExam, "submit") || "Data entry is closed for this exam."
             };
         }
-        const required = ["candidateName", "rollNumber", "mobileNumber", "dob", "examDate", "gender", "category", "horizontalCategory", "state", "totalAttempted", "rightAnswers", "wrongAnswers"];
-        if (selectedExam.hasShifts) required.push("shift");
+        // Same order as the form: marks, category, exam slot, then roll number and DOB. No mobile number, name optional.
+        const required = ["totalAttempted", "rightAnswers", "wrongAnswers", "category", "horizontalCategory", "gender", "state", "examDate", "rollNumber", "dob"];
+        if (selectedExam.hasShifts) required.splice(required.indexOf("examDate") + 1, 0, "shift");
+
+        // Step 1 first: section-wise marks must be entered before anything else is asked for.
+        const subjectRows = collectSubjectData(selectedExam);
+        if (subjectRows.length && sumBy(subjectRows, "attempted") <= 0) {
+            return invalidSubject(0, "correct", "Enter your right and wrong answers first (step 1).");
+        }
 
         for (const id of required) {
             const field = getById(id);
             if (field && String(field.value).trim()) continue;
+            if (!field) continue;
             markInvalid(field, "This field is required.");
             return { ok: false, field, message: "Please fill all required fields." };
         }
@@ -1713,7 +1731,6 @@
         if (right + wrong > attempted) return invalidNumber("rightAnswers", "Right and wrong answers cannot exceed total attempted.");
         if (right + wrong !== attempted) return invalidNumber("rightAnswers", "Right and wrong answers must equal total attempted.");
         if (total - attempted < 0) return invalidNumber("totalAttempted", "Unattempted cannot be negative.");
-        if (!isValidMobileInput("mobileNumber")) return invalidNumber("mobileNumber", "Please enter a valid 10-digit mobile number.");
         if (!isValidDateInput("dob")) return invalidNumber("dob", "Please enter a valid Date of Birth.");
         if (!isValidDateInput("examDate")) return invalidNumber("examDate", "Please enter a valid Exam Date.");
         if (selectedExam.hasShifts && !isPositiveIntegerInput("shift")) return invalidNumber("shift", "Shift Number must be a positive number.");
@@ -1741,13 +1758,12 @@
                 message: getExamAvailabilityMessage(selectedExam, "check") || "Rank check is not available for this exam yet."
             };
         }
-        for (const id of ["checkRollNumber", "checkMobileNumber", "checkDob"]) {
+        for (const id of ["checkRollNumber", "checkDob"]) {
             const field = getById(id);
             if (field && String(field.value).trim()) continue;
             markInvalid(field, "This field is required.");
             return { ok: false, field, message: "Please fill all required fields." };
         }
-        if (!isValidMobileInput("checkMobileNumber")) return invalidNumber("checkMobileNumber", "Please enter a valid 10-digit mobile number.");
         if (!isValidDateInput("checkDob")) return invalidNumber("checkDob", "Please enter a valid Date of Birth.");
         const checkExamDate = getById("checkExamDate");
         if (checkExamDate?.value && !isValidDateInput("checkExamDate")) return invalidNumber("checkExamDate", "Please enter a valid Exam Date.");
@@ -1930,7 +1946,7 @@
         if (step) {
             step.setAttribute("data-step-for", hasSubjects ? "subjectScorecardDetails" : "attemptDetailsSection");
             const label = step.querySelector("strong");
-            if (label) label.textContent = hasSubjects ? "Subjects" : "Attempts";
+            if (label) label.textContent = "Marks";
         }
     }
 
@@ -2220,8 +2236,8 @@
 
     function validateBackendPayload(payload) {
         const required = payload.action === "submitData"
-            ? ["action", "sheetName", "examId", "examName", "candidateName", "rollNumber", "mobileNumber", "dob", "examDate", "gender", "category", "horizontalCategory", "state", "totalQuestions", "totalAttempted", "rightAnswers", "wrongAnswers", "unattempted", "marksPerCorrect", "negativeMarking", "rawMarks"]
-            : ["action", "sheetName", "examId", "examName", "rollNumber", "mobileNumber", "dob"];
+            ? ["action", "sheetName", "examId", "examName", "rollNumber", "dob", "examDate", "gender", "category", "horizontalCategory", "state", "totalQuestions", "totalAttempted", "rightAnswers", "wrongAnswers", "unattempted", "marksPerCorrect", "negativeMarking", "rawMarks"]
+            : ["action", "sheetName", "examId", "examName", "rollNumber", "dob"];
         if (payload.action === "submitData" && getSelectedExam()?.hasShifts) required.push("shift");
         const missing = required.filter((key) => isBlank(payload[key]));
         if (missing.length) {

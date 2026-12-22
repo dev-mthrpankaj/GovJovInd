@@ -61,7 +61,6 @@
                 <div class="rs-actions"><button class="btn btn-outline" id="copyShortSheetCode" type="button">Copy short code</button></div>
                 <span class="field-helper">Easiest on Android Chrome: bookmark any page, then Menu &rarr; Bookmarks &rarr; Edit it, set the name to <strong>sheet</strong> and paste the URL as <strong>javascript:</strong> followed by the copied code. On your response sheet page, type <strong>sheet</strong> in the address bar and tap the bookmark in the suggestions (not Go).</span>
             </details>
-            <span class="rs-note">To track your rank without login, use the dashboard.</span>
             <label class="rp-field" for="responseSheetFiles" style="margin-top:16px"><strong>Or upload your saved response sheet</strong>
                 <input id="responseSheetFiles" type="file" accept=".html,.htm,.mhtml,.mht,.txt,text/html,text/plain,multipart/related,message/rfc822" multiple>
                 <span class="field-helper"><strong>Phone (Chrome):</strong> open your response sheet, tap &#8942; menu &rarr; the download &#11015; icon. The page is saved in Downloads as an .mhtml file. Select it here.<br><strong>Laptop:</strong> press Ctrl+S on the sheet and select the saved .html file. For SSC, save each PART (A, B, C, D) and select all of them.</span>
@@ -69,7 +68,8 @@
             <div class="form-message hidden" id="responseSheetMessage" role="status" aria-live="polite"></div>`;
         // The link box stays in the page (hidden): the bookmark fills it so the answer key link is saved with the submission.
         label.style.setProperty("display", "none", "important");
-        const anchor = document.getElementById("candidateDetailsSection");
+        // Quick fill sits at the top of step 1 (marks), before the first marks section.
+        const anchor = document.getElementById("attemptDetailsSection") || document.getElementById("subjectScorecardDetails") || document.getElementById("candidateDetailsSection");
         if (anchor) anchor.insertAdjacentElement("beforebegin", wrap);
         else label.insertAdjacentElement("afterend", wrap);
         // Phones cannot use the bookmark easily: keep it folded so the upload box is the first thing they see.
