@@ -62,9 +62,9 @@
                 <span class="field-helper">Easiest on Android Chrome: bookmark any page, then Menu &rarr; Bookmarks &rarr; Edit it, set the name to <strong>sheet</strong> and paste the URL as <strong>javascript:</strong> followed by the copied code. On your response sheet page, type <strong>sheet</strong> in the address bar and tap the bookmark in the suggestions (not Go).</span>
             </details>
             <span class="rs-note">To track your rank without login, use the dashboard.</span>
-            <label class="rp-field" for="responseSheetFiles" style="margin-top:16px"><strong>Or upload your saved response sheet pages</strong>
-                <input id="responseSheetFiles" type="file" accept=".html,.htm,.txt,text/html,text/plain" multiple>
-                <span class="field-helper">Open each PART (A, B, C, D) of the response sheet, save it (Ctrl+S) and select all saved files here.</span>
+            <label class="rp-field" for="responseSheetFiles" style="margin-top:16px"><strong>Or upload your saved response sheet</strong>
+                <input id="responseSheetFiles" type="file" accept=".html,.htm,.mhtml,.mht,.txt,text/html,text/plain,multipart/related,message/rfc822" multiple>
+                <span class="field-helper"><strong>Phone (Chrome):</strong> open your response sheet, tap &#8942; menu &rarr; the download &#11015; icon. The page is saved in Downloads as an .mhtml file. Select it here.<br><strong>Laptop:</strong> press Ctrl+S on the sheet and select the saved .html file. For SSC, save each PART (A, B, C, D) and select all of them.</span>
             </label>
             <div class="form-message hidden" id="responseSheetMessage" role="status" aria-live="polite"></div>`;
         // The link box stays in the page (hidden): the bookmark fills it so the answer key link is saved with the submission.
@@ -72,6 +72,10 @@
         const anchor = document.getElementById("candidateDetailsSection");
         if (anchor) anchor.insertAdjacentElement("beforebegin", wrap);
         else label.insertAdjacentElement("afterend", wrap);
+        // Phones cannot use the bookmark easily: keep it folded so the upload box is the first thing they see.
+        try {
+            if (window.matchMedia("(max-width: 767px)").matches) wrap.querySelector(".sheet-bookmarklet")?.removeAttribute("open");
+        } catch (error) { /* keep it open */ }
         getById("responseSheetFiles")?.addEventListener("change", handleResponseSheetFiles);
         bindSheetBookmarklet();
         listenForBookmarkletSheet();
@@ -194,18 +198,85 @@
             input.value = "";
             return showMessage("responseSheetMessage", "Please select an exam first.", "error");
         }
-        if (files.some((file) => file.size > 3 * 1024 * 1024)) {
+        // An .mhtml page saved on a phone carries every image too, so allow a bigger file and keep only its HTML.
+        if (files.some((file) => file.size > (isMhtmlFile(file) ? 40 : 3) * 1024 * 1024)) {
             input.value = "";
-            return showMessage("responseSheetMessage", "Each saved page must be smaller than 3 MB.", "error");
+            return showMessage("responseSheetMessage", "This file is too large. Save only the response sheet page and try again.", "error");
         }
         try {
-            const parts = await Promise.all(files.map((file) => file.text()));
+            const parts = await Promise.all(files.map(readSavedSheetFile));
+            if (parts.some((html) => !html || html.length > 3 * 1024 * 1024)) {
+                throw new Error("too large");
+            }
             await runResponseSheetParse({ responseSheetHtmlParts: parts }, `Reading ${files.length} saved page${files.length > 1 ? "s" : ""}.`);
         } catch (error) {
             showMessage("responseSheetMessage", "Could not read the selected files. Please save the pages again or enter marks manually.", "error");
         } finally {
             input.value = "";
         }
+    }
+
+    function isMhtmlFile(file) {
+        return /\.(mhtml|mht)$/i.test(file.name || "") || /multipart\/related|message\/rfc822/i.test(file.type || "");
+    }
+
+    async function readSavedSheetFile(file) {
+        const text = await file.text();
+        return looksLikeMhtml(text) ? extractHtmlFromMhtml(text) : text;
+    }
+
+    function looksLikeMhtml(text) {
+        const head = text.slice(0, 4000);
+        return /^\s*(From:|MIME-Version:|Snapshot-Content-Location:|Subject:)/im.test(head) && /multipart\/related/i.test(head);
+    }
+
+    // Chrome "Download page" (.mhtml): a MIME archive. Return the text/html part that holds the sheet.
+    function extractHtmlFromMhtml(text) {
+        const boundaryMatch = text.slice(0, 8000).match(/boundary="?([^";\r\n]+)"?/i);
+        if (!boundaryMatch) return "";
+        const chunks = text.split("--" + boundaryMatch[1]);
+        const pages = [];
+        chunks.forEach((chunk) => {
+            const split = chunk.search(/\r?\n\r?\n/);
+            if (split < 0) return;
+            const headers = chunk.slice(0, split);
+            if (!/Content-Type:\s*text\/html/i.test(headers)) return;
+            let body = chunk.slice(split).replace(/^\r?\n\r?\n/, "");
+            const charset = (headers.match(/charset="?([\w-]+)/i) || [])[1] || "utf-8";
+            if (/Content-Transfer-Encoding:\s*quoted-printable/i.test(headers)) body = decodeQuotedPrintable(body, charset);
+            else if (/Content-Transfer-Encoding:\s*base64/i.test(headers)) body = decodeBase64Text(body, charset);
+            pages.push(body.trim());
+        });
+        const sheet = pages.find((html) => /question-pnl|rightAns|Q\.No:|ViewCandResponse/i.test(html));
+        return sheet || pages[0] || "";
+    }
+
+    function decodeQuotedPrintable(body, charset) {
+        const clean = body.replace(/=\r?\n/g, "");
+        const bytes = [];
+        for (let i = 0; i < clean.length; i++) {
+            const ch = clean.charCodeAt(i);
+            if (ch === 61 && /^[0-9A-Fa-f]{2}$/.test(clean.substr(i + 1, 2))) {
+                bytes.push(parseInt(clean.substr(i + 1, 2), 16));
+                i += 2;
+            } else if (ch < 128) {
+                bytes.push(ch);
+            } else {
+                new TextEncoder().encode(clean[i]).forEach((b) => bytes.push(b));
+            }
+        }
+        return decodeBytes(new Uint8Array(bytes), charset);
+    }
+
+    function decodeBase64Text(body, charset) {
+        const binary = atob(body.replace(/[^A-Za-z0-9+/=]/g, ""));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return decodeBytes(bytes, charset);
+    }
+
+    function decodeBytes(bytes, charset) {
+        try { return new TextDecoder(charset).decode(bytes); } catch (error) { return new TextDecoder("utf-8").decode(bytes); }
     }
 
     async function runResponseSheetParse(payload, progressText) {
@@ -245,7 +316,8 @@
 
     function sheetSubjectText(name) {
         return String(name || "").toLowerCase()
-            .replace(/^\s*(part|section)[\s\-_]*[a-z0-9]+\b/, "")
+            .replace(/^\s*(part|section)[\s\-_:]*([a-d]|[0-9]+|i{1,3}|iv)\b/, "")
+            .replace(/^\s*section\s*:/, "")
             .replace(/[^a-z0-9]+/g, " ")
             .trim();
     }
@@ -255,10 +327,14 @@
         const text = sheetSubjectText(name);
         const tokens = text.split(/\s+/).filter(Boolean);
         const groups = [
-            ["reasoning", "intelligence", "logical"],
-            ["awareness", "gk", "knowledge"],
-            ["quantitative", "quant", "math", "aptitude", "numerical"],
-            ["english", "comprehension", "language"]
+            ["reasoning", "intelligence", "logical", "mental"],
+            ["awareness", "gk", "knowledge", "current", "affairs"],
+            ["quantitative", "quant", "math", "aptitude", "numerical", "arithmetic"],
+            ["english", "comprehension"],
+            ["science", "physics", "chemistry", "biology"],
+            ["computer", "ict"],
+            ["hindi"],
+            ["technical", "trade"]
         ];
         const group = groups.findIndex((words) => words.some((word) => tokens.some((token) => token.startsWith(word))));
         return group >= 0 ? `g:${group}` : `t:${text}`;
@@ -281,10 +357,25 @@
         };
         pass(sheetSubjectText); // 1. the exam subject is named exactly like the section in the sheet
         pass(sheetSubjectKey);  // 2. otherwise match by common subject words (reasoning, awareness, ...)
-        // Nothing matched by name: fall back to sheet order only when the counts line up exactly.
+        // 3. Still unmatched: pair by question count when that count belongs to exactly one free subject.
+        sections.forEach((section, index) => {
+            if (mapping[index] >= 0) return;
+            const count = Number(section.totalQuestions) || 0;
+            const free = examSubjects.map((subject, subjectIndex) => subjectIndex).filter((subjectIndex) => !used.has(subjectIndex) && Number(examSubjects[subjectIndex].questions) === count);
+            const sameCountSections = sections.filter((other, otherIndex) => mapping[otherIndex] < 0 && (Number(other.totalQuestions) || 0) === count);
+            if (count > 0 && free.length === 1 && sameCountSections.length === 1) {
+                mapping[index] = free[0];
+                used.add(free[0]);
+            }
+        });
+        // 4. Nothing matched at all: fall back to sheet order only when the counts line up exactly.
         if (mapping.every((value) => value < 0) && sections.length === examSubjects.length) {
             sections.forEach((_, index) => { mapping[index] = index; });
         }
+        // 5. One section and one subject left over: they belong together.
+        const leftSections = mapping.map((value, index) => (value < 0 ? index : -1)).filter((index) => index >= 0);
+        const leftSubjects = examSubjects.map((_, subjectIndex) => subjectIndex).filter((subjectIndex) => !used.has(subjectIndex) && !mapping.includes(subjectIndex));
+        if (leftSections.length === 1 && leftSubjects.length === 1) mapping[leftSections[0]] = leftSubjects[0];
         return mapping;
     }
 
