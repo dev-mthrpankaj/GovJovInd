@@ -4,6 +4,101 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0246-20261222212642-a4336cfa",
+        "title": "Allahabad High Court Private Secretary Grade-I Recruitment 2026 Result",
+        "organization": "High Court of Judicature at Allahabad",
+        "department": "HCJA",
+        "category": "Central Government",
+        "year": "2026",
+        "resultDate": "2026-12-22",
+        "status": "released",
+        "tags": [
+            "Allahabad High Court",
+            "Private Secretary Grade-I",
+            "AHC Answer Key 2026",
+            "UP Court Jobs",
+            "High Court Recruitment 2026"
+        ],
+        "resultLink": "https://www.allahabadhighcourt.in/",
+        "detailPage": "../jobs/allahabad-high-court-private-secretary-2026.html",
+        "updatedAt": "2026-12-22",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "result-sheet-0247-20261222212822-fe1f4616",
+        "title": "Canara Bank Apprentice Recruitment 2026 Result",
+        "organization": "Canara Bank",
+        "department": "CB",
+        "category": "Banking",
+        "year": "2026",
+        "resultDate": "2026-12-22",
+        "status": "released",
+        "tags": [
+            "Canara Bank",
+            "Apprentice",
+            "Graduate",
+            "Banking",
+            "All India"
+        ],
+        "resultLink": "https://www.canarabank.bank.in/",
+        "detailPage": "../jobs/canara-bank-apprentice-2026.html",
+        "updatedAt": "2026-12-22",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "result-sheet-0248-20261222213139-1d6911ae",
+        "title": "Delhi High Court JJA Restorer Recruitment 2026 Result",
+        "organization": "High Court of Delhi (DHC)",
+        "department": "DHC",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-22",
+        "status": "released",
+        "tags": [
+            "Delhi High Court",
+            "JJA Restorer",
+            "Court Jobs",
+            "2026"
+        ],
+        "resultLink": "https://cdn.digialm.com/EForms/configuredHtml/33131/97738/login.html",
+        "detailPage": "../jobs/delhi-h-c-jr-judicial-assistant-restorer-2026.html",
+        "updatedAt": "2026-12-22",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "result-sheet-0249-20261222213512-3e9a6603",
+        "title": "MPPSC Assistant District Prosecution Officer (ADPO) Examination 2026 Result",
+        "organization": "Madhya Pradesh Public Service Commission (MPPSC)",
+        "department": "MPPSC",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-22",
+        "status": "released",
+        "tags": [
+            "MPPSC ADPO",
+            "Assistant District Prosecution Officer",
+            "MPPSC Recruitment 2026",
+            "Admit Card 2026",
+            "Law Jobs"
+        ],
+        "resultLink": "https://mppsc.mp.gov.in/uploads/files/Written_Exam_Result_ADPPO_Exam_2026_Dated_22_12_2026.pdf",
+        "detailPage": "../jobs/mppsc-mp-adpo-2026.html",
+        "updatedAt": "2026-12-22",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0243-20261221211657-fdfde9ef",
         "title": "Rajasthan RPSC RAS State & Subordinate Services Exam 2026 Result",
         "organization": "Rajasthan Public Service Commission (RPSC)",
