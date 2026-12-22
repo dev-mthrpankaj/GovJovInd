@@ -2594,7 +2594,8 @@
             .then(() => window.GovJobSheetAutofill.mount({
                 getById, getSelectedExam, showMessage, postPhpRankApi, getRankApiEndpoint, readValue,
                 getSubjectControls: () => dom.subjectControls,
-                invalidUrlMessage: API_INVALID_URL_MESSAGE
+                invalidUrlMessage: API_INVALID_URL_MESSAGE,
+                invalidResponseMessage: API_INVALID_RESPONSE_MESSAGE
             }))
             .catch(() => { input.dataset.autofillBound = "false"; });
     }

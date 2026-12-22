@@ -234,14 +234,18 @@
         const input = getById("sheetLinkInput");
         const button = getById("fillFromSheetBtn");
         if (!input || !button) return;
+        let lastRun = { link: "", at: 0 };
         const run = () => {
             const link = String(input.value || "").trim();
+            // One request at a time: paste starts it, a quick tap on Fill must not send it again.
+            if (button.disabled || (link === lastRun.link && Date.now() - lastRun.at < 3000)) return;
             let url = null;
             try { url = new URL(link); } catch (error) { url = null; }
             if (!url || !/^https?:$/.test(url.protocol)) {
                 input.focus();
                 return showMessage("responseSheetMessage", "Paste the full link from your response sheet page (it starts with https://).", "error");
             }
+            lastRun = { link, at: Date.now() };
             rememberSheetLink(url.toString());
             runResponseSheetParse({ answerSheetLink: url.toString() }, "Opening your response sheet. This can take up to a minute when the exam website is busy.");
         };
@@ -362,7 +366,9 @@
             showMessage("responseSheetMessage", text, warnings.length ? "warning" : "success");
         } catch (error) {
             let message = error?.message || "Could not read this response sheet. Please enter marks manually.";
-            if (/Upstream status: (401|403|429)/.test(message)) {
+            if (message === api.invalidResponseMessage || /Unexpected token|JSON|Failed to fetch|NetworkError|Load failed/i.test(message)) {
+                message = "The exam website took too long or did not answer. Please try once more, or upload your saved response sheet below.";
+            } else if (/Upstream status: (401|403|429)/.test(message)) {
                 message = "The exam website did not allow us to open this link automatically. Please upload your saved response sheet pages below, or enter marks manually.";
             }
             showMessage("responseSheetMessage", message, "error");
