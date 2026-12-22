@@ -48,6 +48,15 @@
             </style>
             <strong style="display:block;font-size:1.05em">Quick fill from your response sheet</strong>
             <span class="field-helper" style="display:block;margin:4px 0 10px">Fills your name, roll number, exam date, shift and right / wrong answers. Check the numbers before submitting. You can still enter everything by hand.</span>
+            <div class="rs-link">
+                <label for="sheetLinkInput"><strong>Paste your response sheet link</strong></label>
+                <div class="rs-link-row">
+                    <input id="sheetLinkInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link from your response sheet page">
+                    <button class="btn btn-primary" id="fillFromSheetBtn" type="button">Fill</button>
+                </div>
+                <span class="field-helper">Open your response sheet, copy the full link from the address bar and paste it here. Works best for SSC. If a Railway (RRB) link does not open, upload the saved page below.</span>
+            </div>
+            <p class="rs-or"><span>or</span></p>
             <label class="rs-drop" for="responseSheetFiles" id="responseSheetDrop">
                 <input id="responseSheetFiles" type="file" accept=".html,.htm,.mhtml,.mht,.txt,text/html,text/plain,multipart/related,message/rfc822" multiple>
                 <span class="rs-drop-icon" aria-hidden="true"><i class="fas fa-file-lines"></i></span>
@@ -80,6 +89,7 @@
         else label.insertAdjacentElement("afterend", wrap);
         getById("responseSheetFiles")?.addEventListener("change", handleResponseSheetFiles);
         bindDropZone(getById("responseSheetDrop"));
+        bindLinkPaste();
         bindSheetBookmarklet();
         listenForBookmarkletSheet();
     }
@@ -217,6 +227,35 @@
         } finally {
             input.value = "";
         }
+    }
+
+    // Paste the response sheet link: the server opens it (SSC; RRB through cdn / proxies when available).
+    function bindLinkPaste() {
+        const input = getById("sheetLinkInput");
+        const button = getById("fillFromSheetBtn");
+        if (!input || !button) return;
+        const run = () => {
+            const link = String(input.value || "").trim();
+            let url = null;
+            try { url = new URL(link); } catch (error) { url = null; }
+            if (!url || !/^https?:$/.test(url.protocol)) {
+                input.focus();
+                return showMessage("responseSheetMessage", "Paste the full link from your response sheet page (it starts with https://).", "error");
+            }
+            rememberSheetLink(url.toString());
+            runResponseSheetParse({ answerSheetLink: url.toString() }, "Opening your response sheet. This can take up to a minute when the exam website is busy.");
+        };
+        button.addEventListener("click", run);
+        input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                run();
+            }
+        });
+        // A pasted full link starts at once, so phone users do not have to find the button.
+        input.addEventListener("paste", () => window.setTimeout(() => {
+            if (/^https?:\/\/\S+$/i.test(String(input.value || "").trim())) run();
+        }, 60));
     }
 
     // Desktop: the saved sheet can be dropped straight onto the upload box.
