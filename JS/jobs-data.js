@@ -44,7 +44,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "127",
         "startDate": "2026-11-23",
         "lastDate": "2026-12-22",
-        "status": "active",
+        "status": "closed",
         "tags": [
             "JKSSB JE",
             "Junior Engineer Mechanical",
@@ -104,7 +104,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "158",
         "startDate": "2026-12-23",
         "lastDate": "2027-01-11",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "NABARD Assistant Manager Grade-A 2026",
             "NABARD Assistant Manager Grade-A 2026 Online Form",
@@ -613,7 +613,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "2",
         "startDate": "2026-12-23",
         "lastDate": "2027-01-22",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "BPSC Exploration & Excavation Officer/Assistant Director 2026",
             "BPSC Exploration & Excavation Officer/Assistant Director 2026 Online Form",
@@ -883,7 +883,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "4",
         "startDate": "2026-12-23",
         "lastDate": "2027-01-22",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "BPSC District Arts & Culture Officer 2026",
             "BPSC District Arts & Culture Officer 2026 Online Form",
@@ -1381,7 +1381,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "NA",
         "startDate": "2026-12-02",
         "lastDate": "2026-12-22",
-        "status": "active",
+        "status": "closed",
         "tags": [],
         "applyLink": "https://upsconline.nic.in/candidate/realms/candidate-portal/protocol/openid-connect/auth?client_id=account&redirect_uri=https%3A%2F%2Fupsconline.nic.in%2Fcandidate%2Frealms%2Fcandidate-portal%2Faccount%2Flogin-redirect&state=0%2F407a95c8-d44a-bf76-642f-84822ebea45b&response_type=code&scope=openid",
         "officialNotification": "https://www.upsc.gov.in/sites/default/files/Notif-CDS-II-2026-Engl-200526.pdf",
@@ -1405,7 +1405,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "NA",
         "startDate": "2026-12-02",
         "lastDate": "2026-12-22",
-        "status": "active",
+        "status": "closed",
         "tags": [],
         "applyLink": "https://upsconline.nic.in/candidate/realms/candidate-portal/protocol/openid-connect/auth?client_id=account&redirect_uri=https%3A%2F%2Fupsconline.nic.in%2Fcandidate%2Frealms%2Fcandidate-portal%2Faccount%2Flogin-redirect&state=0%2F407a95c8-d44a-bf76-642f-84822ebea45b&response_type=code&scope=openid",
         "officialNotification": "https://www.upsc.gov.in/sites/default/files/Notif-CDS-II-2026-Engl-200526.pdf",

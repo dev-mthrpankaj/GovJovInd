@@ -405,7 +405,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-22",
         "examEndDate": "",
         "releaseDate": "2026-12-08",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "BEL Probationary Engineer",
             "BEL Recruitment 2026",
