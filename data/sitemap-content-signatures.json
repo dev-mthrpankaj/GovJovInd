@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "adca26b024ddf12067190e86fee1dff921cef2f5d670472d27e005e7141d24cf",
+      "signature": "05633ce69c1c145ca6ac102bab5773cf4839e9a5131a891dedf3b4dac3e1031b",
       "lastmod": "2026-12-22"
     },
     "HTML/about-us.html": {
-      "signature": "bd0bdcced9a72b92d0025f12cd0760759ab909a3045a36aa206aa6c382b97c45",
+      "signature": "18dac58330e5889d47d2c199136bdb29ef099fdac8e117b57b3238065ede19fb",
       "lastmod": "2026-12-22"
     },
     "HTML/admitcard.html": {
-      "signature": "857e63815fe3f2e74a76b1123e1503a568cbb9fb3c59fdb7635fea1f9931ab26",
+      "signature": "f7b5d91bbb99012121b554c8e2818bec0732352a84d4860f435008da957a3779",
       "lastmod": "2026-12-22"
     },
     "HTML/answer-key.html": {
-      "signature": "bcb158d0833cce4942e1189f18e6a73ed964e6a4d16e996e3fea657de9c2fe00",
-      "lastmod": "2026-12-21"
+      "signature": "105742e01560e526a1c29fd3bbb09c14c964ec5e41e66824dca06dddd7379204",
+      "lastmod": "2026-12-22"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "4d62e5ca03af1d4d038f5cf044c3012327864f496074a534305b04c2331a99ff",
+      "signature": "4e0a463d3c734e9f41c2959c49f06cca930ab684041d386eb3826e378821c8bb",
       "lastmod": "2026-12-22"
     },
     "HTML/live-test-info.html": {
@@ -166,7 +166,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "241b25fd88eb1dff72f8df58947bcd64197687872323ff8bea1a5963047f0813",
+      "signature": "ebba3da224e36bdbcb526e066232ebab3e5828e455273779777006918062a181",
       "lastmod": "2026-12-22"
     },
     "HTML/rrb-quizzes.html": {
@@ -762,7 +762,7 @@
       "lastmod": "2026-12-14"
     },
     "jobs/crpf-paramedical-staff-2027.html": {
-      "signature": "c657223d4eedb1ae94c1eff7344eaf19fc6673e9c72e16ed2eab1129b321edab",
+      "signature": "5e3cafa3c80ed86e8a8467a0fb1123bc335188413b2dcccd2a0d42d3e8ed3ca3",
       "lastmod": "2026-12-22"
     },
     "jobs/csbc-bihar-police-constable-gd-2026.html": {
@@ -806,8 +806,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/delhi-h-c-jr-judicial-assistant-restorer-2026.html": {
-      "signature": "eca4bef909dbf6924bb8f1cbacdfa1ebf35c0a5ebc8fdd3703f6debecc0819c6",
-      "lastmod": "2026-12-15"
+      "signature": "6644a4cce0eeb1489a4f5d336c3745dd843fce80cf2220fd97dfb936e88a61c9",
+      "lastmod": "2026-12-22"
     },
     "jobs/delhi-high-court-hjs-2026.html": {
       "signature": "a07d3a77ab570ea1237a967206aa839af4eee149806d9f185d5a6627bc790d96",
