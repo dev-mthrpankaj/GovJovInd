@@ -48,23 +48,29 @@
             </style>
             <strong style="display:block;font-size:1.05em">Quick fill from your response sheet</strong>
             <span class="field-helper" style="display:block;margin:4px 0 10px">Fills your name, roll number, exam date, shift and right / wrong answers. Check the numbers before submitting. You can still enter everything by hand.</span>
-            <details class="sheet-bookmarklet" open>
-                <summary><strong>One click with a bookmark</strong></summary>
+            <label class="rs-drop" for="responseSheetFiles" id="responseSheetDrop">
+                <input id="responseSheetFiles" type="file" accept=".html,.htm,.mhtml,.mht,.txt,text/html,text/plain,multipart/related,message/rfc822" multiple>
+                <span class="rs-drop-icon" aria-hidden="true"><i class="fas fa-file-lines"></i></span>
+                <strong>Upload your saved response sheet</strong>
+                <span class="rs-drop-hint">Tap to choose the file, or drop it here</span>
+            </label>
+            <ul class="rs-how">
+                <li><strong>Phone (Chrome):</strong> open your response sheet, tap &#8942; menu, then the download &#11015; icon. Choose the .mhtml file from Downloads.</li>
+                <li><strong>Laptop:</strong> press Ctrl+S on the sheet and choose the saved .html file. For SSC, save each PART (A, B, C, D) and choose all of them.</li>
+            </ul>
+            <details class="sheet-bookmarklet">
+                <summary>Use a one-click bookmark instead (laptop)</summary>
                 <ol>
                     <li>Drag this button to your bookmarks bar (only once):
-                        <div class="rs-actions"><a id="sheetBookmarklet" class="btn btn-primary" href="#" draggable="true">Read sheet</a></div>
+                        <div class="rs-actions"><a id="sheetBookmarklet" class="btn btn-outline" href="#" draggable="true">Read sheet</a></div>
                     </li>
                     <li>Open your response sheet (SSC, RRB or any TCS iON exam) in the browser as usual.</li>
                     <li>Click that bookmark. This page opens and everything is filled in automatically.</li>
                 </ol>
                 <span class="rs-option">On a phone (advanced)</span>
                 <div class="rs-actions"><button class="btn btn-outline" id="copyShortSheetCode" type="button">Copy short code</button></div>
-                <span class="field-helper">Easiest on Android Chrome: bookmark any page, then Menu &rarr; Bookmarks &rarr; Edit it, set the name to <strong>sheet</strong> and paste the URL as <strong>javascript:</strong> followed by the copied code. On your response sheet page, type <strong>sheet</strong> in the address bar and tap the bookmark in the suggestions (not Go).</span>
+                <span class="field-helper">Bookmark any page in Android Chrome, edit it, set the name to <strong>sheet</strong> and paste <strong>javascript:</strong> followed by the copied code as the URL. On your response sheet, type <strong>sheet</strong> in the address bar and tap the bookmark.</span>
             </details>
-            <label class="rp-field" for="responseSheetFiles" style="margin-top:16px"><strong>Or upload your saved response sheet</strong>
-                <input id="responseSheetFiles" type="file" accept=".html,.htm,.mhtml,.mht,.txt,text/html,text/plain,multipart/related,message/rfc822" multiple>
-                <span class="field-helper"><strong>Phone (Chrome):</strong> open your response sheet, tap &#8942; menu &rarr; the download &#11015; icon. The page is saved in Downloads as an .mhtml file. Select it here.<br><strong>Laptop:</strong> press Ctrl+S on the sheet and select the saved .html file. For SSC, save each PART (A, B, C, D) and select all of them.</span>
-            </label>
             <div class="form-message hidden" id="responseSheetMessage" role="status" aria-live="polite"></div>`;
         // The link box stays in the page (hidden): the bookmark fills it so the answer key link is saved with the submission.
         label.style.setProperty("display", "none", "important");
@@ -72,11 +78,8 @@
         const anchor = document.getElementById("attemptDetailsSection") || document.getElementById("subjectScorecardDetails") || document.getElementById("candidateDetailsSection");
         if (anchor) anchor.insertAdjacentElement("beforebegin", wrap);
         else label.insertAdjacentElement("afterend", wrap);
-        // Phones cannot use the bookmark easily: keep it folded so the upload box is the first thing they see.
-        try {
-            if (window.matchMedia("(max-width: 767px)").matches) wrap.querySelector(".sheet-bookmarklet")?.removeAttribute("open");
-        } catch (error) { /* keep it open */ }
         getById("responseSheetFiles")?.addEventListener("change", handleResponseSheetFiles);
+        bindDropZone(getById("responseSheetDrop"));
         bindSheetBookmarklet();
         listenForBookmarkletSheet();
     }
@@ -214,6 +217,21 @@
         } finally {
             input.value = "";
         }
+    }
+
+    // Desktop: the saved sheet can be dropped straight onto the upload box.
+    function bindDropZone(zone) {
+        if (!zone) return;
+        ["dragenter", "dragover"].forEach((name) => zone.addEventListener(name, (event) => {
+            event.preventDefault();
+            zone.classList.add("is-over");
+        }));
+        ["dragleave", "drop"].forEach((name) => zone.addEventListener(name, () => zone.classList.remove("is-over")));
+        zone.addEventListener("drop", (event) => {
+            event.preventDefault();
+            const files = event.dataTransfer && event.dataTransfer.files;
+            if (files && files.length) handleResponseSheetFiles({ target: { files, set value(v) {} } });
+        });
     }
 
     function isMhtmlFile(file) {
