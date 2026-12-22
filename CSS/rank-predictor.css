@@ -2789,3 +2789,88 @@ body:has(main.rank-predictor-page) {
 .rp-entry-mode button.is-active { border-color: var(--rp-blue); background: var(--rp-blue-soft); box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.12); }
 .rp-entry-mode button:focus-visible { outline: 3px solid var(--rp-blue); outline-offset: 2px; }
 @media (max-width: 420px) { .rp-entry-mode-row { grid-template-columns: 1fr; } }
+
+/* ===== Exam pages: get to the form fast (Dec 2026) ===== */
+/* One exam per page: no exam picker, no Online / Offline switch (unless the exam really has both). */
+.rank-predictor-page .exam-selector-card { display: none; }
+.rank-predictor-page[data-multi-mode="true"] .exam-selector-card { display: block; padding: 12px; }
+.rank-predictor-page[data-multi-mode="true"] .exam-selector-card > :not(.mode-section) { display: none; }
+/* Compact hero: title + one line; the generic benefit list and setup box repeat what the form shows. */
+.rank-predictor-page .hero-benefits,
+.rank-predictor-page .predictor-summary { display: none; }
+.rank-predictor-page .predictor-hero { padding-block: 20px; min-height: 0; grid-template-columns: minmax(0, 1fr); }
+.rank-predictor-page .predictor-hero h1 { margin-bottom: 6px; }
+.rank-predictor-page .predictor-hero p { margin: 0; max-width: 70ch; }
+
+/* Fewer layers before the first input: the stepper already shows progress, marks live in the sticky bar. */
+.rank-predictor-page #rankSubmitForm .rpp-progress,
+.rank-predictor-page #rankSubmitForm .live-summary-card,
+.rank-predictor-page #rankSubmitForm .review-submit-grid { display: none; }
+.rank-predictor-page #rankSubmitForm .form-heading h2 { font-size: clamp(1.3rem, 3.2vw, 1.6rem); }
+
+/* Section cards: the two inputs matter, the derived numbers are already in the card header. */
+.rank-predictor-page .subject-derived-row { display: none; }
+.rank-predictor-page .subject-entry-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .rank-predictor-page .subject-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Default "None" choice should not outshout the real question (category). */
+.rank-predictor-page #horizontalCategoryOptions .is-selected,
+.rank-predictor-page #horizontalCategoryOptions [aria-checked="true"] {
+    background: var(--rp-blue-soft) !important;
+    color: var(--rp-blue-dark) !important;
+    border-color: var(--rp-border-strong) !important;
+    box-shadow: none !important;
+}
+
+/* Sticky submit bar with live expected marks */
+.rank-predictor-page #rankSubmitForm .sticky-actions {
+    position: sticky;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--rp-border);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.12);
+}
+.rank-predictor-page.is-keyboard-open #rankSubmitForm .sticky-actions { position: static; box-shadow: none; }
+.rp-sticky-total { display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: baseline; margin-right: auto; line-height: 1.15; }
+.rp-sticky-total span { grid-column: 1 / -1; font-size: 0.72rem; font-weight: 700; color: var(--rp-muted); }
+.rp-sticky-total strong { font-size: 1.45rem; font-weight: 800; color: var(--rp-ink); font-variant-numeric: tabular-nums; }
+.rp-sticky-total small { font-size: 0.78rem; color: var(--rp-muted); font-weight: 600; }
+.rank-predictor-page #rankSubmitForm .sticky-actions .btn { width: auto; min-width: 0; flex: 0 0 auto; }
+.rank-predictor-page #rankSubmitForm .sticky-actions #submitDataBtn { padding-inline: 22px; }
+@media (max-width: 420px) {
+    .rank-predictor-page #rankSubmitForm #resetPredictorBtn { display: none; }
+}
+
+/* Response sheet upload: the big target is the file upload, the bookmark is a folded extra. */
+.response-sheet-autofill .rs-drop {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    margin: 12px 0 8px;
+    padding: 22px 16px;
+    border: 2px dashed var(--rp-blue);
+    border-radius: 14px;
+    background: #fff;
+    text-align: center;
+    cursor: pointer;
+}
+.response-sheet-autofill .rs-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.response-sheet-autofill .rs-drop:focus-within { outline: 3px solid var(--rp-blue); outline-offset: 3px; }
+.response-sheet-autofill .rs-drop.is-over { background: var(--rp-blue-soft); }
+.response-sheet-autofill .rs-drop-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--rp-blue); color: #fff; font-size: 1.25rem; }
+.response-sheet-autofill .rs-drop strong { font-size: 1.05rem; color: var(--rp-ink); }
+.response-sheet-autofill .rs-drop-hint { font-size: 0.85rem; color: var(--rp-muted); }
+.response-sheet-autofill .rs-how { margin: 0 0 10px; padding-left: 18px; font-size: 0.84rem; line-height: 1.5; color: var(--rp-muted); }
+.response-sheet-autofill .sheet-bookmarklet summary { cursor: pointer; font-weight: 700; color: var(--rp-blue); font-size: 0.92rem; }
+/* The mode is fixed per exam page, so its chip adds nothing. */
+.rank-predictor-page #rankSubmitForm .fixed-setting:has(#fixedExamMode) { display: none; }
+/* Submit / Check tabs side by side on phones too (one short row instead of two big buttons). */
+.rank-predictor-page .tab-card { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; }
+.rank-predictor-page .tab-card .tab-btn { min-height: 46px; padding: 8px 10px; font-size: 0.98rem; }

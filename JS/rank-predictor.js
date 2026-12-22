@@ -639,6 +639,9 @@
         setValue("globalExamSelect", exam.examId);
         updateExamQuickPickState();
         setValue("submitExamName", exam.examName);
+        // Exam pages are for one exam: the Online / Offline switch is shown only when the exam really has both.
+        const app = getById("rankPredictorApp");
+        if (app) app.dataset.multiMode = String((exam.supportedModes || []).length > 1);
         setValue("checkExamName", exam.examName);
         setText("activeExamLabel", exam.examName);
         setText("activeModeLabel", getModeLabel(exam.supportedModes || []));
@@ -956,6 +959,15 @@
             updateStepIndicators(getActiveStepTarget());
         });
         form.addEventListener("submit", handleSubmit);
+        // Expected marks stay in view in the sticky submit bar, so the summary boxes above the form are not needed.
+        const actions = form.querySelector(".form-actions");
+        if (actions && !getById("stickyExpectedMarks")) {
+            const total = document.createElement("div");
+            total.className = "rp-sticky-total";
+            total.setAttribute("aria-live", "polite");
+            total.innerHTML = '<span>Expected marks</span><strong id="stickyExpectedMarks">0.00</strong><small id="stickyAttempted">0 attempted</small>';
+            actions.insertBefore(total, actions.firstChild);
+        }
         getById("resetPredictorBtn")?.addEventListener("click", () => {
             form.reset();
             applyExamDefaults();
@@ -1367,6 +1379,8 @@
         setText("reviewCorrect", String(right));
         setText("reviewWrong", String(wrong));
         setText("reviewExpectedMarks", formatMarks(expectedMarks));
+        setText("stickyExpectedMarks", formatMarks(expectedMarks));
+        setText("stickyAttempted", `${attempted} attempted`);
     }
 
     function syncAttemptRuleState(exam, subjectData, attempted, right, wrong, total) {
