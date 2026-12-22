@@ -391,6 +391,10 @@
         const sections = Array.isArray(parsed.subjects) ? parsed.subjects : [];
         const examSubjects = Array.isArray(exam.subjects) ? exam.subjects : [];
 
+        // Dropped (bonus) questions: SSC and most boards give full marks to everyone.
+        const awardBonus = exam.bonusPolicy !== "ignore";
+        window.GovJobSheetToken = typeof parsed.sheetToken === "string" ? parsed.sheetToken : "";
+
         if (examSubjects.length && api.getSubjectControls().length) {
             const mapping = mapSheetSections(sections, examSubjects);
             const covered = new Set();
@@ -406,15 +410,16 @@
                 if (expected && Number(section.totalQuestions) !== expected) {
                     notes.push(`${section.name} has ${section.totalQuestions} questions but ${subject.name} expects ${expected}.`);
                 }
-                setSheetInputValue(control.correct, Number(section.correct) || 0);
+                const correct = (Number(section.correct) || 0) + (awardBonus ? Number(section.bonus) || 0 : 0);
+                setSheetInputValue(control.correct, correct);
                 setSheetInputValue(control.wrong, Number(section.wrong) || 0);
                 covered.add(subjectIndex);
-                filled.push(`${subject.name} ${section.correct} right, ${section.wrong} wrong`);
+                filled.push(`${subject.name} ${correct} right, ${section.wrong} wrong`);
             });
             const missing = examSubjects.filter((_, index) => !covered.has(index)).map((subject) => subject.name);
             if (filled.length && missing.length) notes.push(`Not filled: ${missing.join(", ")}.`);
         } else if (parsed.totals && Number(parsed.totals.totalQuestions) > 0) {
-            const right = Number(parsed.totals.correct) || 0;
+            const right = (Number(parsed.totals.correct) || 0) + (awardBonus ? Number(parsed.totals.bonus) || 0 : 0);
             const wrong = Number(parsed.totals.wrong) || 0;
             setSheetInputValue(getById("totalAttempted"), right + wrong);
             setSheetInputValue(getById("rightAnswers"), right);
@@ -423,7 +428,9 @@
         }
 
         if (Number(parsed.totals?.bonus) > 0) {
-            notes.push(`${parsed.totals.bonus} bonus or dropped question(s) were not counted as right or wrong.`);
+            notes.push(awardBonus
+                ? `${parsed.totals.bonus} dropped question(s) were added to right answers (full marks to all).`
+                : `${parsed.totals.bonus} dropped question(s) were not counted, as per this exam's rule.`);
         }
 
         // Candidate details: only fill empty fields, never overwrite what the user typed.
