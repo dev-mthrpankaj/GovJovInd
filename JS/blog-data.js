@@ -3,6 +3,15 @@
 
   window.GOVJOB_BLOGS = [
     {
+  id: "photo-signature-size-for-government-exam-forms",
+  title: "Photo and Signature Size for Government Exam Forms: Complete List for SSC, RRB, IBPS, UPSC and UP Exams",
+  category: "Career Guidance",
+  date: "2026-12-22",
+  image: "../Assets/Home%20Page/photo-signature-size-government-exam-forms-cover.webp",
+  url: "student-hub/photo-signature-size-for-government-exam-forms.html",
+  excerpt: "Exact photo and signature size in KB, pixels and cm for SSC, RRB, IBPS, SBI, UPSC, UPSSSC and UP Police forms, the new live photo rule, and how to fix the \"file too small\" error."
+},
+    {
   id: "how-to-read-and-fill-government-job-application-form-online",
   title: "How to Read and Fill a Government Job Application Form Online (Field-by-Field Guide)",
   category: "Career Guidance",

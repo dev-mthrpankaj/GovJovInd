@@ -564,9 +564,12 @@ function initImageResizer() {
         photo50: { label: 'Photo 50 KB', width: 3.5, height: 4.5, unit: 'cm', dpi: 250, format: 'jpg', quality: 82, target: 50, mode: 'exact', lockRatio: false },
         signature20: { label: 'Signature 20 KB', width: 4, height: 2, unit: 'cm', dpi: 200, format: 'jpg', quality: 72, target: 20, mode: 'exact', lockRatio: false },
         signature50: { label: 'Signature 50 KB', width: 4, height: 2, unit: 'cm', dpi: 250, format: 'jpg', quality: 82, target: 50, mode: 'exact', lockRatio: false },
-        sscPhoto: { label: 'SSC Photo', width: 3.5, height: 4.5, unit: 'cm', dpi: 300, format: 'jpg', quality: 88, target: 50, mode: 'exact', lockRatio: false },
-        railwayPhoto: { label: 'Railway Photo', width: 35, height: 45, unit: 'mm', dpi: 300, format: 'jpg', quality: 86, target: 50, mode: 'exact', lockRatio: false },
-        upssscPhoto: { label: 'UPSSSC Photo', width: 600, height: 800, unit: 'px', dpi: 300, format: 'jpg', quality: 84, target: 100, mode: 'cover', lockRatio: false },
+        // SSC and RRB now capture the photo live in the form, so they only need a signature file.
+        sscSignature: { label: 'SSC Signature', width: 6, height: 2, unit: 'cm', dpi: 300, format: 'jpg', quality: 92, target: 19, min: 10, mode: 'contain', lockRatio: false },
+        rrbSignature: { label: 'RRB / Railway Signature', width: 700, height: 400, unit: 'px', dpi: 300, format: 'jpg', quality: 95, target: 48, min: 30, mode: 'contain', lockRatio: false },
+        upssscSignature: { label: 'UPSSSC OTR Signature', width: 700, height: 300, unit: 'px', dpi: 300, format: 'jpg', quality: 95, target: 49, min: 30, mode: 'contain', lockRatio: false },
+        upscSignature: { label: 'UPSC Triple Signature', width: 450, height: 500, unit: 'px', dpi: 300, format: 'jpg', quality: 95, target: 99, min: 20, mode: 'contain', lockRatio: false },
+        upssscPhoto: { label: 'UPSSSC OTR Photo', width: 600, height: 800, unit: 'px', dpi: 300, format: 'jpg', quality: 92, target: 99, min: 50, mode: 'cover', lockRatio: false },
         policePhoto: { label: 'Police Form Photo', width: 600, height: 800, unit: 'px', dpi: 300, format: 'jpg', quality: 84, target: 100, mode: 'cover', lockRatio: false },
         aadhaarPan: { label: 'Aadhaar/PAN Upload', width: 1000, height: 700, unit: 'px', dpi: 200, format: 'jpg', quality: 82, target: 200, mode: 'contain', lockRatio: true },
         // IBPS / SBI style uploads: each file has a minimum and a maximum size.
@@ -1054,7 +1057,13 @@ function initImageResizer() {
     }
 
     // A tool page can preselect the preset that matches its purpose.
-    const defaultPreset = $('#image-resizer') && $('#image-resizer').dataset.defaultPreset;
+    // A guide can link to one: signature-resizer.html?preset=rrbSignature (only presets shown on that page).
+    let linkedPreset = '';
+    try {
+        const requested = new URLSearchParams(window.location.search).get('preset') || '';
+        if (presets[requested] && $$('#image-resizer [data-preset]').some((button) => button.dataset.preset === requested)) linkedPreset = requested;
+    } catch (error) { linkedPreset = ''; }
+    const defaultPreset = linkedPreset || ($('#image-resizer') && $('#image-resizer').dataset.defaultPreset);
     if (defaultPreset) applyPreset(defaultPreset, true);
 }
 

@@ -2,16 +2,16 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "b3a2afe0dd50287a39d8ac39008869be37809bdc9e8c5040c8f84e37828490f5",
-      "lastmod": "2026-12-21"
+      "signature": "2533a76b47cf2354716d569f2abb66d9e2d8134a04ea1206f5ab246a196b8fad",
+      "lastmod": "2026-12-22"
     },
     "HTML/about-us.html": {
-      "signature": "15386964a93065e565f0637449ed0062c2c0cc5c3ed70841e0c5588ff96b4259",
-      "lastmod": "2026-12-21"
+      "signature": "62baa2d67a6fc0946254140080dd8195c38a22972f4eed545a472d54c70e3207",
+      "lastmod": "2026-12-22"
     },
     "HTML/admitcard.html": {
-      "signature": "de977961fab462032dbb8f2068df475586bf2223bc639c3bab9508a0a957711f",
-      "lastmod": "2026-12-21"
+      "signature": "e8f7a0ab5afe4447b934fd4d9c4b777b943bb6d6938586dbf10e4fa31737a343",
+      "lastmod": "2026-12-22"
     },
     "HTML/answer-key.html": {
       "signature": "bcb158d0833cce4942e1189f18e6a73ed964e6a4d16e996e3fea657de9c2fe00",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "d07a5f766b9ffa4319938c308d0acdb2773c428f09e0eaea518306cca7f262e4",
-      "lastmod": "2026-12-21"
+      "signature": "08c427159a02c2228b335832c3dbd9f6a19939e45cb74e99ea6020089f9418a8",
+      "lastmod": "2026-12-22"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -98,8 +98,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/photo-resizer.html": {
-      "signature": "b5c87d24aad6985eed8705aa79f0b68cb5661c54534b715a4612de7a4fd6836c",
-      "lastmod": "2026-12-07"
+      "signature": "23ca0b1b2c2175a07f7812bd83ce1ce49210ec7e9b206cb111bcc50a8bbfc6c3",
+      "lastmod": "2026-12-22"
     },
     "HTML/physical-academy-enroll.html": {
       "signature": "7deb5ee4b1c97c49d7f4ac961812dd28c705907877304783aa437adb97c1253e",
@@ -162,16 +162,16 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "bc9cad0412119b2f16f7d03c84c4e4bfb9b7774834ed71608a91f638f08d6e60",
-      "lastmod": "2026-12-21"
+      "signature": "241b25fd88eb1dff72f8df58947bcd64197687872323ff8bea1a5963047f0813",
+      "lastmod": "2026-12-22"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
       "lastmod": "2026-12-14"
     },
     "HTML/signature-resizer.html": {
-      "signature": "6debeda6277cf5c542113d9e21c8a05881e880ffe9def1b6439072d3fad760ad",
-      "lastmod": "2026-12-07"
+      "signature": "ff51dd94ecca344f6217d6ecf91ba979047affb8234db6a1eba6b0954f9d0326",
+      "lastmod": "2026-12-22"
     },
     "HTML/ssc-quizzes.html": {
       "signature": "b39869dd11590ffb48251fd17c7655f9ce71352d45271a031ed3af0654d39f94",
@@ -186,8 +186,8 @@
       "lastmod": "2026-12-21"
     },
     "HTML/student-hub.html": {
-      "signature": "6f52ea5f867cfacc20971b20752b7daf3f9f74f87fc684a109370c38ee8329ad",
-      "lastmod": "2026-12-15"
+      "signature": "56724f64b49e3629de5d98291c0de95b687562a3c01edc8013237bfed9bcab14",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/ai-vs-human-usefulness-drawbacks-future-life-students.html": {
       "signature": "e7c146204bdb67a7e56df8a74491a6aa2bf2d08aa223422aa922840ce85790c0",
@@ -198,8 +198,8 @@
       "lastmod": "2026-12-15"
     },
     "HTML/student-hub/best-running-shoes-physical-test-delhi-police-cpo.html": {
-      "signature": "707f419c6e2d6f06894d704ea96076466d8292fb33376ffb9b3575a5d27eb251",
-      "lastmod": "2026-12-16"
+      "signature": "9195ac55566b527c66e808d218b5be32d217e8fd37e03f7ae432e35275a78c0a",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/best-ssc-cgl-books-2026.html": {
       "signature": "e7112303964fefe50482f61f2f5eee8e7cae288d70b3a7a1fbc7a0c09f7dd50f",
@@ -250,32 +250,32 @@
       "lastmod": "2026-12-15"
     },
     "HTML/student-hub/government-exams-2026-complete-calendar-vacancy-eligibility-guide.html": {
-      "signature": "4d93676d3be625cca1e37e9a71cb97fb26576d500dc6faff426ddc2804de655c",
-      "lastmod": "2026-12-15"
+      "signature": "54400f422d31503b5c6103b72c49169ccc6901578b1ec55c37fbd2d76dc6580f",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/government-job-categories-group-a-b-c-d-explained.html": {
       "signature": "7b1191b25db4bbbfcc345ffc7da46959353fd41b5e14a18b85dae09d9367c496",
       "lastmod": "2026-12-14"
     },
     "HTML/student-hub/government-job-vs-private-job-in-india-2026-comparison.html": {
-      "signature": "adb633c6506788315267b80976c8cdf8e52b25a5aebdd7809dbbd02d008261b0",
-      "lastmod": "2026-12-15"
+      "signature": "96e03e45514267372aeeb123d5f9e5f2c31c19afe572c1dcc7d3ff0dff8d54c4",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/how-cutoffs-merit-lists-decided-in-government-exams.html": {
-      "signature": "d6ce73a229e2daa779e6f0eebdc8b595ff5ec6b3d9fec848b83021c97fa63873",
-      "lastmod": "2026-12-15"
+      "signature": "b8496bfde0edfb4c0b68478c98d625bb734d7cca186bf6db14a215a508e4eef2",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/how-to-prepare-government-exams-while-working-full-time-job.html": {
       "signature": "4963769c04284bf63aadc18ab427c669fe2e9fc9dee4d0cacab98aa66ca568c7",
       "lastmod": "2026-12-15"
     },
     "HTML/student-hub/how-to-read-and-fill-government-job-application-form-online.html": {
-      "signature": "a55889e09a56386207bbf1a1647f7e0372135d5d1174a5b47a65172b597c3626",
-      "lastmod": "2026-12-15"
+      "signature": "f1ef14c48d8ee88ed548d1dd7100bedab5837b88a55cac45c47c5a9c7325eddb",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/how-to-read-government-job-notification-pdf-correctly.html": {
-      "signature": "cbf58b80f6105f7d9af380538fdf3ef493877a97b030ea5f88663770deed4c5c",
-      "lastmod": "2026-12-15"
+      "signature": "9c78a5524717a2c8c480e89e85e4990673b21531649447608ec50e299cb4597f",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/hssc-cet-group-d-2026-form-safe-preparation-plan.html": {
       "signature": "4ab7cabb27017e47e64a3684600d73a22ca0db185158dccf411329e65008aabf",
@@ -290,12 +290,12 @@
       "lastmod": "2026-12-14"
     },
     "HTML/student-hub/india-gdp-growth-7-8-controversy-q1-fy27-explained.html": {
-      "signature": "9e19ffe3a6464dd02987f11749eadc5f749ec609a469a23a7f81c86e5a2ac85e",
-      "lastmod": "2026-12-15"
+      "signature": "c55c52e910c3147497054ab44edfabc41f05a26faa9ad2c2b3097b2dfe33feb3",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/india-iran-us-conflict-stance-current-affairs.html": {
-      "signature": "9c61702778e40dbce410bb4f48e4ad522628170ebaeee487b1ea366ebe9b2268",
-      "lastmod": "2026-12-15"
+      "signature": "894c74fdacce3f2a34da0f9b895a7d9fee266697ec9db44fad69f07b2b4bf4b5",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/indus-water-treaty-history-india-pakistan-terrorism-operation-sindoor.html": {
       "signature": "d1cfcb71cb8ae3ccb41e11fa2b61a61c067acee7f28251a1ed401167b48d8c6d",
@@ -333,17 +333,21 @@
       "signature": "bc0748628be85a30cb84a7edc977e9e35ffb7aae9af23ecf94be19b50dbce5f5",
       "lastmod": "2026-12-14"
     },
+    "HTML/student-hub/photo-signature-size-for-government-exam-forms.html": {
+      "signature": "6795a3fe011595289410ae8a43b688cdae96ab5600e70a9e3c32a28bf65ec81f",
+      "lastmod": "2026-12-22"
+    },
     "HTML/student-hub/public-examinations-amendment-bill-2026.html": {
-      "signature": "0341a3d1400e25dd3dd2bdf025596224f9a9c9272572abfbde8565c2e7af12ea",
-      "lastmod": "2026-12-15"
+      "signature": "15e4cf99a20ba45d7579ad83cd384088e3373c86acbfa43ce27c5707b14734fd",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/rakhi-2026-date-muhurat-timings-guide.html": {
       "signature": "c0a3b7b18d5342e0a9f94d027c555530069b59d1a8539a2fdcbbe460d8a052eb",
       "lastmod": "2026-12-14"
     },
     "HTML/student-hub/rrb-je-cbt2-2026-rank-predictor.html": {
-      "signature": "cce7aeb1cb2bc3daeba39e6d6cc28f6aa86269ec9efd4466ebe41f497a528af4",
-      "lastmod": "2026-12-14"
+      "signature": "d2b73f3c9e75c003f4caf26ee10d0e2640f8d4558b9710d61638998b7753ba66",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/sir-electoral-rolls-revision-current-affairs.html": {
       "signature": "03b5ba456e7bcd4b0888ed34f9d12233a402343403c22b59154c9cb3806b168b",
@@ -370,8 +374,8 @@
       "lastmod": "2026-12-15"
     },
     "HTML/student-hub/ssc-cgl-vs-ibps-po-2026-comparison.html": {
-      "signature": "7967557b66a1dee0f2d24b746acda681c2d2f16eb47e4fa698166a1af79be1f2",
-      "lastmod": "2026-12-14"
+      "signature": "f3d6763bf858c5cc04411a5de21bd2cf09429755dc7d8f33e4c54ce653874d43",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/ssc-chsl-2025-option-cum-preference-choice-filling-guide.html": {
       "signature": "143f8d80b9627158b357ebbc5453b4b30d8ad11804dff12d76d36a4ad46e0a99",
@@ -394,8 +398,8 @@
       "lastmod": "2026-12-15"
     },
     "HTML/student-hub/top-5-side-hustles-college-students-india-2026.html": {
-      "signature": "e742c9bf4cae119f34fbcf7922c8316ed171fb7a2e376fa97ad9a6f4619140fe",
-      "lastmod": "2026-12-15"
+      "signature": "fcd447a828e70d3b8ea0fd975e2129169ffb315427378a21f7abf0fb09a907c2",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/top-laptops-tablets-for-students-2026.html": {
       "signature": "3410f3d67dc36336753ce0dbceda0caf0e677f756a45e2b6980495c8852d6160",
@@ -414,8 +418,8 @@
       "lastmod": "2026-12-15"
     },
     "HTML/student-hub/up-home-guard-2026-marks-rank-physical-document-guide.html": {
-      "signature": "551b9dd0e49f159035f7eb3c8d1a673cddc6b3e177d6c08ed4403916e20ebf1e",
-      "lastmod": "2026-12-15"
+      "signature": "e431ecd33f6fb7ef1d5a34905afd6b5dc34db4a20910a26c0906f9b7d872394b",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/up-income-certificate-aay-praman-patra-online-apply.html": {
       "signature": "dbb8fc7ed63a6cb9793e274d44ecacadb117f8c15411c0129907ff2228b93b81",
@@ -466,8 +470,8 @@
       "lastmod": "2026-12-15"
     },
     "HTML/student-hub/what-is-govjobupdates-complete-guide.html": {
-      "signature": "9e3ff327a747e96a83acf413342da86998a2faa1ba535ecced8e5aba02ac906b",
-      "lastmod": "2026-12-15"
+      "signature": "c27319f9f56c8f85293ab776cda5e99349c5627064c786b328b7105aaa202b97",
+      "lastmod": "2026-12-22"
     },
     "HTML/student-hub/what-is-share-market-guide-top-world-indices-india-system.html": {
       "signature": "15afc4cffa64a1644bdac55ed1f9e918e149b121ddb97a1586410ff2112f8bfa",
@@ -1262,8 +1266,8 @@
       "lastmod": "2026-12-21"
     },
     "jobs/rbi-assistant-2026.html": {
-      "signature": "493637304124b5622ba3c6cb669ae77bf7bd1367b5e974e46bd048137c15d02e",
-      "lastmod": "2026-12-14"
+      "signature": "f1c564cb492b6a5945b7facedbd2ff2fb69e2ab6679d65f13b9663aaa36703c3",
+      "lastmod": "2026-12-21"
     },
     "jobs/rbi-officer-grade-a-2026.html": {
       "signature": "b6fb7f99b6b6cdec28d4af2e122699ab1b6a37524028b32446efaceb1e1b7aa0",
