@@ -2874,3 +2874,17 @@ body:has(main.rank-predictor-page) {
 /* Submit / Check tabs side by side on phones too (one short row instead of two big buttons). */
 .rank-predictor-page .tab-card { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; }
 .rank-predictor-page .tab-card .tab-btn { min-height: 46px; padding: 8px 10px; font-size: 0.98rem; }
+
+/* Response sheet link (first option in quick fill) */
+.response-sheet-autofill .rs-link { display: grid; gap: 6px; margin-top: 12px; }
+.response-sheet-autofill .rs-link label strong { font-size: 1.02rem; color: var(--rp-ink); }
+.response-sheet-autofill .rs-link-row { display: flex; gap: 8px; }
+.response-sheet-autofill .rs-link-row input {
+    flex: 1 1 auto; min-width: 0; min-height: 50px; padding: 10px 14px;
+    border: 2px solid var(--rp-border-strong); border-radius: 12px; background: #fff; font: inherit; font-size: 1rem;
+}
+.response-sheet-autofill .rs-link-row input:focus { outline: none; border-color: var(--rp-blue); box-shadow: 0 0 0 4px rgba(11, 94, 215, 0.15); }
+.rank-predictor-page .response-sheet-autofill .rs-link-row .btn { width: auto; min-height: 50px; padding-inline: 22px; flex: 0 0 auto; }
+.response-sheet-autofill .rs-or { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; color: var(--rp-muted); font-size: 0.85rem; font-weight: 700; }
+.response-sheet-autofill .rs-or::before, .response-sheet-autofill .rs-or::after { content: ""; flex: 1; height: 1px; background: var(--rp-border); }
+@media (max-width: 767px) { .rank-predictor-page .response-sheet-autofill .rs-link-row .btn { width: auto; } }
