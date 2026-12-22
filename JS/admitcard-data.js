@@ -300,7 +300,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-14",
         "examEndDate": "2026-12-21",
         "releaseDate": "2026-12-08",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "NTA UGC NET December 2026",
             "UGC NET Exam City 2026",
@@ -724,7 +724,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-06",
         "examEndDate": "2026-12-21",
         "releaseDate": "2026-11-21",
-        "status": "available",
+        "status": "exam-over",
         "tags": [],
         "downloadLink": "https://davrecruit.davcmc.in/CBT/",
         "detailPage": "../jobs/dav-public-school-2026.html",
