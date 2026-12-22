@@ -136,7 +136,7 @@ window.GovJobUpdatesAdmitCards = [
     },
     {
         "id": "admit-sheet-0255-20261121163728-25b7af1e",
-        "title": "NTA CSIR UGC NET December 2026 Examination (JRF & Lectureship) Admit Card for Not Applicable (Eligibility Test) Post",
+        "title": "NTA CSIR UGC NET December 2026 Examination (JRF & Lectureship) Admit Card",
         "organization": "National Testing Agency (NTA) – CSIR",
         "department": "NTA",
         "category": "Central Government",
@@ -996,7 +996,7 @@ window.GovJobUpdatesAdmitCards = [
     },
     {
         "id": "admit-sheet-0167-20260917213123-8cca2363",
-        "title": "MPESB Van Rakshak, Jail Prahari Physical Admit Card  Out 2026 for 1679 Post",
+        "title": "MPESB Van Rakshak, Jail Prahari Physical Admit Card Out 2026 for 1679 Post",
         "organization": "Madhya Pradesh Employee Selection Board (MPESB)",
         "department": "MPESB",
         "category": "State Government",
