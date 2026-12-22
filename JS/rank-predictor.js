@@ -22,7 +22,8 @@
         expectedMarks: 0,
         marksFrame: 0,
         marksDirty: false,
-        mobileMarksMode: false
+        mobileMarksMode: false,
+        entryMode: "sections"
     };
     const dom = {
         byId: Object.create(null),
@@ -228,7 +229,14 @@
             disabled: Boolean(exam.disabled),
             status: normalizeRankExamStatus(exam.status),
             activeDate: normalizeRankExamDate(exam.activeDate),
-            archiveAfterDays: RANK_PREDICTOR_ARCHIVE_AFTER_DAYS
+            archiveAfterDays: RANK_PREDICTOR_ARCHIVE_AFTER_DAYS,
+            bonusPolicy: getString(exam.bonusPolicy, "award") === "ignore" ? "ignore" : "award",
+            answerKeyUrl: /^https:\/\//i.test(getString(exam.answerKeyUrl)) ? getString(exam.answerKeyUrl) : "",
+            answerKeyOpens: getString(exam.answerKeyOpens),
+            answerKeyCloses: getString(exam.answerKeyCloses),
+            answerKeyWindow: getString(exam.answerKeyWindow),
+            allowTotalOnly: Boolean(exam.allowTotalOnly),
+            submittedCandidates: getFiniteNumber(exam.submittedCandidates ?? exam.totalSubmissions, 0)
         };
         normalized.effectiveStatus = getRankExamEffectiveStatus(normalized);
         normalized.canSubmit = normalized.effectiveStatus === "active";
@@ -636,6 +644,9 @@
         setText("activeModeLabel", getModeLabel(exam.supportedModes || []));
         setText("normalizationLabel", exam.normalization ? "Yes" : "No");
         setFixedExamInfo(exam);
+        state.entryMode = "sections";
+        window.GovJobSheetToken = "";
+        renderExamExtras(exam);
         renderSubjectInputs(exam);
         syncAttemptEntrySections(exam);
         setAggregateAttemptFieldsReadonly(exam);
@@ -920,6 +931,7 @@
         });
         const answerSheetLink = getById("answerSheetLink");
         if (answerSheetLink) answerSheetLink.required = false;
+        if (getSelectedExam()) renderEntryModeToggle(getSelectedExam());
     }
 
     function bindSubmitForm() {
@@ -1095,7 +1107,7 @@
     }
 
     function updateStepIndicators(activeTarget) {
-        const target = normalizeStepTarget(activeTarget || "candidateDetailsSection");
+        const target = normalizeStepTarget(activeTarget);
         document.querySelectorAll(".form-stepper [data-step-for]").forEach((item) => {
             const stepFor = normalizeStepTarget(item.getAttribute("data-step-for"));
             item.classList.toggle("is-active", stepFor === target);
@@ -1108,8 +1120,14 @@
         });
     }
 
+    // The form starts with marks (step 1); older pages without that section fall back to candidate details.
+    function firstStepTarget() {
+        const first = document.querySelector(".form-stepper [data-step-for]");
+        return first ? first.getAttribute("data-step-for") : "candidateDetailsSection";
+    }
+
     function normalizeStepTarget(stepFor) {
-        return stepFor || "candidateDetailsSection";
+        return stepFor || firstStepTarget();
     }
 
     function getActiveStepTarget() {
@@ -1118,15 +1136,19 @@
         if (document.activeElement?.closest?.(".consent-section")) return "dataConsent";
         const openSection = dom.formAccordions.find((section) => section.open);
         if (openSection) return openSection.id;
-        return "candidateDetailsSection";
+        return firstStepTarget();
     }
 
     function isStepComplete(stepFor) {
         if (stepFor === "candidateDetailsSection") {
-            return ["candidateName", "rollNumber", "mobileNumber", "dob", "gender", "category", "state"].every((id) => String(getById(id)?.value || "").trim());
+            return ["gender", "category", "state"].every((id) => String(getById(id)?.value || "").trim());
         }
         if (stepFor === "examDetailsSection") {
-            return ["submitExamName", "examDate"].every((id) => String(getById(id)?.value || "").trim());
+            const ids = getSelectedExam()?.hasShifts ? ["examDate", "shift"] : ["examDate"];
+            return ids.every((id) => String(getById(id)?.value || "").trim());
+        }
+        if (stepFor === "identitySection") {
+            return ["rollNumber", "dob"].every((id) => String(getById(id)?.value || "").trim()) && Boolean(getById("dataConsent")?.checked);
         }
         if (stepFor === "attemptDetailsSection" || stepFor === "subjectScorecardDetails") {
             return readNumber("totalAttempted") > 0 || readNumber("rightAnswers") > 0 || readNumber("wrongAnswers") > 0;
@@ -1148,7 +1170,7 @@
             }
             if (mobile && section.dataset.userToggled === "true") return;
             section.dataset.applyingDefault = "true";
-            section.open = !mobile || section.id === "candidateDetailsSection";
+            section.open = !mobile || section.id === firstStepTarget();
             window.setTimeout(() => {
                 delete section.dataset.applyingDefault;
             }, 0);
@@ -1166,7 +1188,7 @@
                 delete card.dataset.applyingDefault;
             }, 0);
         });
-        updateStepIndicators("candidateDetailsSection");
+        updateStepIndicators(firstStepTarget());
     }
 
     function bindKeyboardFocusHandling(app) {
@@ -1255,6 +1277,7 @@
     }
 
     function handleTotalMarksInput() {
+        if (state.entryMode === "total") setValue("totalAttempted", readNumber("rightAnswers") + readNumber("wrongAnswers"));
         state.marksDirty = true;
         if (state.mobileMarksMode) {
             debouncedMobileCalculation();
@@ -1469,7 +1492,7 @@
             .then((data) => {
                 if (data.found === false || /no data found/i.test(String(data.message || ""))) {
                     clearResultCard();
-                    showMessage("checkMessage", "No data found for this mobile number, roll number, and DOB.", "warning");
+                    showMessage("checkMessage", "No result found for this roll number and date of birth. Check both and try again.", "warning");
                     return;
                 }
                 if (!data.success) {
@@ -1691,12 +1714,20 @@
                 message: getExamAvailabilityMessage(selectedExam, "submit") || "Data entry is closed for this exam."
             };
         }
-        const required = ["candidateName", "rollNumber", "mobileNumber", "dob", "examDate", "gender", "category", "horizontalCategory", "state", "totalAttempted", "rightAnswers", "wrongAnswers"];
-        if (selectedExam.hasShifts) required.push("shift");
+        // Same order as the form: marks, category, exam slot, then roll number and DOB. No mobile number, name optional.
+        const required = ["totalAttempted", "rightAnswers", "wrongAnswers", "category", "horizontalCategory", "gender", "state", "examDate", "rollNumber", "dob"];
+        if (selectedExam.hasShifts) required.splice(required.indexOf("examDate") + 1, 0, "shift");
+
+        // Step 1 first: section-wise marks must be entered before anything else is asked for.
+        const subjectRows = collectSubjectData(selectedExam);
+        if (subjectRows.length && sumBy(subjectRows, "attempted") <= 0) {
+            return invalidSubject(0, "correct", "Enter your right and wrong answers first (step 1).");
+        }
 
         for (const id of required) {
             const field = getById(id);
             if (field && String(field.value).trim()) continue;
+            if (!field) continue;
             markInvalid(field, "This field is required.");
             return { ok: false, field, message: "Please fill all required fields." };
         }
@@ -1713,7 +1744,6 @@
         if (right + wrong > attempted) return invalidNumber("rightAnswers", "Right and wrong answers cannot exceed total attempted.");
         if (right + wrong !== attempted) return invalidNumber("rightAnswers", "Right and wrong answers must equal total attempted.");
         if (total - attempted < 0) return invalidNumber("totalAttempted", "Unattempted cannot be negative.");
-        if (!isValidMobileInput("mobileNumber")) return invalidNumber("mobileNumber", "Please enter a valid 10-digit mobile number.");
         if (!isValidDateInput("dob")) return invalidNumber("dob", "Please enter a valid Date of Birth.");
         if (!isValidDateInput("examDate")) return invalidNumber("examDate", "Please enter a valid Exam Date.");
         if (selectedExam.hasShifts && !isPositiveIntegerInput("shift")) return invalidNumber("shift", "Shift Number must be a positive number.");
@@ -1741,13 +1771,12 @@
                 message: getExamAvailabilityMessage(selectedExam, "check") || "Rank check is not available for this exam yet."
             };
         }
-        for (const id of ["checkRollNumber", "checkMobileNumber", "checkDob"]) {
+        for (const id of ["checkRollNumber", "checkDob"]) {
             const field = getById(id);
             if (field && String(field.value).trim()) continue;
             markInvalid(field, "This field is required.");
             return { ok: false, field, message: "Please fill all required fields." };
         }
-        if (!isValidMobileInput("checkMobileNumber")) return invalidNumber("checkMobileNumber", "Please enter a valid 10-digit mobile number.");
         if (!isValidDateInput("checkDob")) return invalidNumber("checkDob", "Please enter a valid Date of Birth.");
         const checkExamDate = getById("checkExamDate");
         if (checkExamDate?.value && !isValidDateInput("checkExamDate")) return invalidNumber("checkExamDate", "Please enter a valid Exam Date.");
@@ -1805,6 +1834,8 @@
             rawMarks,
             subjectData,
             answerKeyLink: state.mode === "online" ? readValue("answerSheetLink") : "",
+            entryMode: state.entryMode === "total" ? "total" : "sections",
+            sheetToken: state.mode === "online" ? String(window.GovJobSheetToken || "") : "",
             userAgent: navigator.userAgent
         };
     }
@@ -1916,27 +1947,74 @@
         return Boolean(card?.hasAttribute?.("data-static-subject"));
     }
 
+    // Offline exams with no section-wise qualifying rule can be entered as total right / wrong only.
+    function canUseTotalOnly(exam = getSelectedExam()) {
+        return Boolean(exam?.allowTotalOnly) && Array.isArray(exam?.subjects) && exam.subjects.length > 1 && state.mode === "offline";
+    }
+
+    function renderEntryModeToggle(exam = getSelectedExam()) {
+        let box = getById("entryModeToggle");
+        if (!canUseTotalOnly(exam)) {
+            box?.remove();
+            if (state.entryMode === "total") {
+                state.entryMode = "sections";
+                syncAttemptEntrySections(exam);
+            }
+            return;
+        }
+        if (!box) {
+            const anchor = getById("attemptDetailsSection") || getById("subjectScorecardDetails");
+            if (!anchor) return;
+            box = document.createElement("div");
+            box.id = "entryModeToggle";
+            box.className = "rp-entry-mode";
+            box.setAttribute("role", "radiogroup");
+            box.setAttribute("aria-label", "How do you want to enter marks");
+            box.innerHTML = '<p class="rp-entry-mode-title">How did you count your answers?</p>'
+                + '<div class="rp-entry-mode-row">'
+                + '<button type="button" data-entry-mode="sections"><strong>Section-wise</strong><span>Right and wrong for each section. Gives section analysis.</span></button>'
+                + '<button type="button" data-entry-mode="total"><strong>Only total</strong><span>Just total right and wrong. Fastest for OMR exams.</span></button>'
+                + '</div>';
+            anchor.insertAdjacentElement("beforebegin", box);
+            box.addEventListener("click", (event) => {
+                const button = event.target.closest("[data-entry-mode]");
+                if (!button) return;
+                state.entryMode = button.dataset.entryMode === "total" ? "total" : "sections";
+                syncAttemptEntrySections(getSelectedExam());
+                setAggregateAttemptFieldsReadonly(getSelectedExam());
+                calculateMarks();
+                updateStepIndicators(firstStepTarget());
+            });
+        }
+        box.querySelectorAll("[data-entry-mode]").forEach((button) => {
+            const on = button.dataset.entryMode === (state.entryMode === "total" ? "total" : "sections");
+            button.classList.toggle("is-active", on);
+            button.setAttribute("aria-pressed", String(on));
+        });
+    }
+
     function syncAttemptEntrySections(exam) {
-        const hasSubjects = Array.isArray(exam?.subjects) && exam.subjects.length > 0;
+        const hasSubjects = Array.isArray(exam?.subjects) && exam.subjects.length > 0 && state.entryMode !== "total";
         const manualSection = getById("attemptDetailsSection");
         const subjectSection = getById("subjectScorecardDetails");
         const step = document.querySelector("[data-attempt-step]");
 
         manualSection?.toggleAttribute("hidden", hasSubjects);
         subjectSection?.toggleAttribute("hidden", !hasSubjects);
-        if (manualSection?.hidden) setDetailsOpenSilently(manualSection, false);
-        if (subjectSection?.hidden) setDetailsOpenSilently(subjectSection, false);
+        if (manualSection) setDetailsOpenSilently(manualSection, !manualSection.hidden);
+        if (subjectSection) setDetailsOpenSilently(subjectSection, !subjectSection.hidden);
 
         if (step) {
             step.setAttribute("data-step-for", hasSubjects ? "subjectScorecardDetails" : "attemptDetailsSection");
             const label = step.querySelector("strong");
-            if (label) label.textContent = hasSubjects ? "Subjects" : "Attempts";
+            if (label) label.textContent = "Marks";
         }
+        renderEntryModeToggle(exam);
     }
 
     function collectSubjectData(exam) {
         const subjects = Array.isArray(exam?.subjects) ? exam.subjects : [];
-        if (!subjects.length) return [];
+        if (!subjects.length || state.entryMode === "total") return [];
 
         const marksPerCorrect = getExamNumber(exam, "marksPerCorrect");
         const negativeMarking = getExamNumber(exam, "negativeMarking");
@@ -2006,12 +2084,15 @@
     }
 
     function setAggregateAttemptFieldsReadonly(exam) {
-        const hasSubjects = Array.isArray(exam?.subjects) && exam.subjects.length > 0;
+        const hasSubjects = Array.isArray(exam?.subjects) && exam.subjects.length > 0 && state.entryMode !== "total";
+        const totalOnly = state.entryMode === "total";
         ["totalAttempted", "rightAnswers", "wrongAnswers"].forEach((id) => {
             const field = getById(id);
             if (!field) return;
-            field.readOnly = hasSubjects;
-            field.setAttribute("aria-readonly", String(hasSubjects));
+            // In "only total" mode attempted is worked out from right + wrong.
+            const readOnly = hasSubjects || (totalOnly && id === "totalAttempted");
+            field.readOnly = readOnly;
+            field.setAttribute("aria-readonly", String(readOnly));
         });
     }
 
@@ -2220,8 +2301,8 @@
 
     function validateBackendPayload(payload) {
         const required = payload.action === "submitData"
-            ? ["action", "sheetName", "examId", "examName", "candidateName", "rollNumber", "mobileNumber", "dob", "examDate", "gender", "category", "horizontalCategory", "state", "totalQuestions", "totalAttempted", "rightAnswers", "wrongAnswers", "unattempted", "marksPerCorrect", "negativeMarking", "rawMarks"]
-            : ["action", "sheetName", "examId", "examName", "rollNumber", "mobileNumber", "dob"];
+            ? ["action", "sheetName", "examId", "examName", "rollNumber", "dob", "examDate", "gender", "category", "horizontalCategory", "state", "totalQuestions", "totalAttempted", "rightAnswers", "wrongAnswers", "unattempted", "marksPerCorrect", "negativeMarking", "rawMarks"]
+            : ["action", "sheetName", "examId", "examName", "rollNumber", "dob"];
         if (payload.action === "submitData" && getSelectedExam()?.hasShifts) required.push("shift");
         const missing = required.filter((key) => isBlank(payload[key]));
         if (missing.length) {
@@ -2365,6 +2446,65 @@
 
     function isBlank(value) {
         return value === undefined || value === null || String(value).trim() === "";
+    }
+
+    // Answer key window, dropped-question rule and the public analytics link for the selected exam.
+    function renderExamExtras(exam) {
+        const tabs = document.querySelector(".tab-card");
+        if (!tabs || !exam) return;
+        let box = getById("examKeyBanner");
+        if (!box) {
+            box = document.createElement("section");
+            box.id = "examKeyBanner";
+            box.className = "rp-key-banner";
+            box.setAttribute("aria-label", "Answer key and analysis");
+            tabs.insertAdjacentElement("beforebegin", box);
+        }
+        const fmt = (value) => {
+            const date = value ? new Date(String(value).replace(" ", "T")) : null;
+            return date && !Number.isNaN(date.getTime())
+                ? date.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })
+                : "";
+        };
+        const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const windowState = exam.answerKeyWindow;
+        let keyHtml = "";
+        if (windowState || exam.answerKeyUrl) {
+            const text = windowState === "soon"
+                ? `Response sheet login opens ${esc(fmt(exam.answerKeyOpens))}`
+                : windowState === "closed"
+                    ? `Response sheet login closed on ${esc(fmt(exam.answerKeyCloses))}. You can still enter marks by hand.`
+                    : exam.answerKeyCloses
+                        ? `Response sheet login is open till ${esc(fmt(exam.answerKeyCloses))}`
+                        : "Official response sheet / answer key is out";
+            keyHtml = `<div class="rp-key-state rp-key-state--${esc(windowState || "open")}">
+                <span class="rp-key-dot" aria-hidden="true"></span>
+                <p>${text}</p>
+                ${exam.answerKeyUrl && windowState !== "closed" ? `<a class="rp-key-btn" href="${esc(exam.answerKeyUrl)}" target="_blank" rel="noopener nofollow">Open official login</a>` : ""}
+            </div>`;
+        }
+        const count = Number(exam.submittedCandidates) || 0;
+        const analyticsUrl = `/HTML/rank-analytics.html?exam=${encodeURIComponent(exam.examId)}`;
+        box.innerHTML = `${keyHtml}
+            <a class="rp-analytics-link" href="${analyticsUrl}">
+                <strong>${count >= 100 ? `${count.toLocaleString("en-IN")} candidates have submitted.` : "Marks analysis"}</strong>
+                <span>See how many scored above each mark, category-wise</span>
+            </a>`;
+        box.hidden = false;
+
+        const chips = document.querySelector("#rankSubmitForm .fixed-exam-settings");
+        if (chips) {
+            let chip = getById("fixedBonusPolicy");
+            if (!chip) {
+                chip = document.createElement("div");
+                chip.className = "fixed-setting";
+                chip.innerHTML = '<span>Dropped questions</span><strong id="fixedBonusPolicy"></strong>';
+                const note = chips.querySelector(".fixed-exam-note");
+                chips.insertBefore(chip, note || null);
+                chip = getById("fixedBonusPolicy");
+            }
+            chip.textContent = exam.bonusPolicy === "ignore" ? "Not counted" : "Full marks to all";
+        }
     }
 
     function setFixedExamInfo(exam) {

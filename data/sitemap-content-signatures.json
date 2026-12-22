@@ -125,6 +125,10 @@
       "signature": "50f843296b09fc1d52027693ee9f8b84ad9fbb76d650a5a249a5ef8508099dbe",
       "lastmod": "2026-12-16"
     },
+    "HTML/rank-analytics.html": {
+      "signature": "8619f39ce814bcbb0475e0706cb52f02df092e0c8815542c89635aaa83a154e2",
+      "lastmod": "2026-12-22"
+    },
     "HTML/rank-predictor.html": {
       "signature": "6f16480b207a2757e410a4b7033417cdea1c8e1d4c3573ad03287f01fb531d6e",
       "lastmod": "2026-12-20"
@@ -1830,76 +1834,76 @@
       "lastmod": "2026-12-14"
     },
     "rank-predictor/mpesb-group-2-subgroup-4/index.html": {
-      "signature": "3b3205c408a051b112523262ec97f3fd29661e377aeb9a03f85f066a45f51f78",
-      "lastmod": "2026-12-07"
+      "signature": "9b74343259bb45515760731a6e35d5ea098478101c9952e83c7c940db9d7cee0",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/mpesb-hospitalassistant-2026/index.html": {
-      "signature": "eb333b431e7aa11e871e78ec5c0d3f0d661991b095be256a0dd937dcc6f9ad8d",
-      "lastmod": "2026-10-09"
+      "signature": "848ebc1e329d0aee60380cd232d062528bf55184f43bfbe729f9529029e97478",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/railway/index.html": {
       "signature": "0c727776fd5246bb8dfe5b7e5afab20203c7f371264ee330a9489f62251d1683",
       "lastmod": "2026-12-07"
     },
     "rank-predictor/rrb-alp-cbt-2/index.html": {
-      "signature": "bc2be664f02f79847161d304889b5d8b881d135ba15e69aefaa61f8ed816f66e",
-      "lastmod": "2026-10-09"
+      "signature": "602a8e927b70fa5eef865191ca22c92b1f9321a0c054e15cc2d2733ea6b5adce",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/rrb-group-d-2026/index.html": {
-      "signature": "383c6b9b3a8e0f01dcfb10f58696b22dbf9a135ef8c912ceccf0956bdb7bf173",
-      "lastmod": "2026-10-09"
+      "signature": "5ba0677f11760d381c683b761ecb2a2107c41da9bfbd7eb8510d4581c27ca349",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/rrb-je/index.html": {
-      "signature": "39a6f41ab26b4bf00cae1786861658618749dca9fd922b4e3000379d6355a8b0",
-      "lastmod": "2026-12-07"
+      "signature": "32142d08210e497c583e7a8badee2ba8057d03818abcdc95fa5ba36747fd8b72",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/rrb-ntpc-gl-cbt-2-2026/index.html": {
-      "signature": "4511d69e9a156ab4261032e484627a105227d033c80a4a6f8d57f393fc2dd9ec",
-      "lastmod": "2026-12-07"
+      "signature": "3b51e7aa5f9ba0499079b27b5e8fd11e0c8aca8e67bc9571f8629d8bf974239d",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/rrb-ntpc-graduate-cbt-1-2026/index.html": {
-      "signature": "820bea3d90bc6e6a7348e346153fb19c1a819cfc5ba5b1281c7d351e83d50e09",
-      "lastmod": "2026-12-19"
+      "signature": "b4c3e2cebb2280cd1569d4cc95ecba131edb4347cf054118b323e6b4bb4439df",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/rssb-computer-instructor-bci-2026/index.html": {
-      "signature": "57ee95d284354a22c161ddfad6d313a9ee373a2e7356e56a815d739facd38c93",
-      "lastmod": "2026-12-07"
+      "signature": "0894d6e3edcaf114049245718adc49f68aa8b3b1dce9b65b6ec5193e44fc6de4",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/rssb-forester-2026/index.html": {
-      "signature": "a9dfe5483000c042504a34a180a66c434835bb10694d1e260ce5dae2a26d7dd3",
-      "lastmod": "2026-10-09"
+      "signature": "3175dd496e8464860351755eecd12f408271851507e84f2d83e8fc4c6f784d3b",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/rssb-ldc/index.html": {
-      "signature": "251304de72009dd2d388448e3f8f9a701bd4ad13b93cbd188931c193fd813e8d",
-      "lastmod": "2026-12-07"
+      "signature": "74e59bcc976a308c40e3839783d7dceebb574880bf5f1e1bb5062ec2123e64c6",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/ssb-hcm-2026/index.html": {
-      "signature": "3f7ff043e1a910743ad67264666483ce9ac32674c9efc968e289e08cb144fd1d",
-      "lastmod": "2026-12-07"
+      "signature": "34b0bd667bb0707eeaf19f7c857611eb13d591e075415b9872a5b8fa6f0ad05a",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/ssc-cgl-tier-1-2026/index.html": {
-      "signature": "66c1daf4f5aa11e1bdeea5eecffa8f2651c954cf216cce97a01078c63ef0cd42",
-      "lastmod": "2026-10-10"
+      "signature": "572b606bcdd5a80b6fcd46fda8ee178511a96f3376090a1fc4b9d20c420b434b",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/ssc-cgl/index.html": {
       "signature": "6ca0a8f590c34b7156b6ef27ef84ef3ce50348294a10326af3c468ca07a6e370",
       "lastmod": "2026-12-07"
     },
     "rank-predictor/ssc-chsl-pre-2026/index.html": {
-      "signature": "119051f71e72f9bc3155391e29c8e7190a991fd721f1650f55b858f215beec92",
-      "lastmod": "2026-11-25"
+      "signature": "f4fba979bea99c7cc9494f6b8142fb86c637d121032a8cc8d7ea0a455b8a6446",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/uppsc-atp-2026/index.html": {
-      "signature": "773d6b0795128bd5a7ad162a6e5788cd39c43457fe7765b13567b0e14917e64f",
-      "lastmod": "2026-12-07"
+      "signature": "ccf705c7cfd13684c5ee17de78001073b57e5aa9b658f78f0c089fe7815a3ffd",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/upsssc-lower-pcs-2026/index.html": {
-      "signature": "585dead5887490b086e52381eceb73d2d629ad38f71ce63cb810290147ea764d",
-      "lastmod": "2026-10-09"
+      "signature": "bc6ef0588885bda12d5469e13c37810113d8f7bffe58ca315601389cadeaeff8",
+      "lastmod": "2026-12-22"
     },
     "rank-predictor/upsssc-pet-2026/index.html": {
-      "signature": "d0a2455c606e191d6aa4d36c4adf5488cb2f4594f9d29f12f9027c0cd53532ca",
-      "lastmod": "2026-12-07"
+      "signature": "ca2b0c5eef3d94a7a4309371350e929474cb9caf145194f493394d8b2c7f643d",
+      "lastmod": "2026-12-22"
     },
     "typing-test/index.html": {
       "signature": "51bf41a4d0a55b3315e3070c9b6ba3ace05bd4a7f12c42f4086c43340742b355",

@@ -2588,3 +2588,204 @@ body:has(main.rank-predictor-page) {
 }
 .rank-card-actions .primary-btn:hover { background: #1e40af; }
 .rank-card-actions .primary-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* ===== 2026-12 form order: marks -> category -> exam slot -> save. Clear step hierarchy, no mobile number. ===== */
+.rp-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.rp-optional {
+    display: inline;
+    font-weight: 500;
+    color: var(--rp-muted);
+}
+.rank-predictor-page #rankSubmitForm .manual-fallback {
+    display: none;
+}
+
+/* Fixed marking scheme: one quiet line of chips instead of five boxes */
+.rank-predictor-page #rankSubmitForm .fixed-exam-settings {
+    display: flex !important;
+    grid-template-columns: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.rank-predictor-page #rankSubmitForm .fixed-setting {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    align-items: baseline;
+    gap: 6px;
+    min-height: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--rp-border);
+    border-radius: 999px;
+    background: var(--rp-card-soft);
+    box-shadow: none;
+}
+.rank-predictor-page #rankSubmitForm .fixed-setting span {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--rp-muted);
+}
+.rank-predictor-page #rankSubmitForm .fixed-setting strong {
+    font-size: 0.85rem;
+    color: var(--rp-ink);
+}
+.rank-predictor-page #rankSubmitForm .fixed-exam-note {
+    display: none;
+}
+
+/* Step headers: number badge + strong title, so each step reads as one block */
+.rank-predictor-page #rankSubmitForm .form-accordion > .section-summary {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 16px 6px;
+    border-bottom: 0;
+}
+.rank-predictor-page #rankSubmitForm .form-accordion > .section-summary > span {
+    grid-column: 1;
+    grid-row: 1;
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--rp-blue);
+    color: #fff;
+    font-size: 0;
+    line-height: 1;
+}
+.rank-predictor-page #rankSubmitForm .form-accordion > .section-summary > span::after {
+    content: attr(data-step);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+.rank-predictor-page #rankSubmitForm .form-accordion > .section-summary > strong {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--rp-ink);
+    letter-spacing: -0.01em;
+}
+.rank-predictor-page #rankSubmitForm .form-accordion.is-section-done > .section-summary > span {
+    background: var(--rp-green);
+}
+.rank-predictor-page #rankSubmitForm .form-accordion.is-section-done > .section-summary > span::after {
+    content: "\2713";
+}
+
+/* Quick fill is the fastest path: give it the most weight in step 1 */
+.rank-predictor-page #rankSubmitForm .response-sheet-autofill {
+    border: 2px solid var(--rp-blue);
+    background: var(--rp-blue-soft);
+}
+.rank-predictor-page #rankSubmitForm .response-sheet-autofill > strong {
+    font-size: 1.12rem !important;
+    color: var(--rp-ink);
+}
+
+.rp-no-phone {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 4px 16px 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--rp-green-soft);
+    color: var(--rp-green);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+.rp-no-phone i {
+    margin-top: 3px;
+}
+
+/* Answer key window + analytics link (above the Submit / Check tabs) */
+.rp-key-banner {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 14px;
+}
+.rp-key-banner[hidden] { display: none; }
+.rp-key-state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #a7f3d0;
+    background: #ecfdf5;
+    color: #065f46;
+}
+.rp-key-state p { margin: 0; flex: 1 1 240px; font-weight: 800; font-size: 1rem; line-height: 1.4; }
+.rp-key-dot { width: 12px; height: 12px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); flex: none; }
+.rp-key-state--soon { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+.rp-key-state--soon .rp-key-dot { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2); }
+.rp-key-state--closed { border-color: var(--rp-border); background: var(--rp-card-soft); color: var(--rp-muted); }
+.rp-key-state--closed .rp-key-dot { background: #94a3b8; box-shadow: none; }
+.rp-key-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #047857;
+    color: #fff !important;
+    font-weight: 800;
+    text-decoration: none;
+}
+.rp-analytics-link {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--rp-border-strong);
+    background: var(--rp-card);
+    color: var(--rp-ink) !important;
+    text-decoration: none;
+}
+.rp-analytics-link strong { font-size: 1rem; font-weight: 800; }
+.rp-analytics-link span { color: var(--rp-blue); font-weight: 700; font-size: 0.92rem; }
+.rp-analytics-link span::after { content: " \203A"; }
+.rp-analytics-link:hover, .rp-analytics-link:focus-visible { border-color: var(--rp-blue); }
+
+/* Section-wise / only total switch (offline exams) */
+.rp-entry-mode {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--rp-border);
+    background: var(--rp-card-soft);
+}
+.rp-entry-mode-title { margin: 0 0 10px; font-weight: 800; color: var(--rp-ink); }
+.rp-entry-mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rp-entry-mode button {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 2px solid var(--rp-border);
+    border-radius: 12px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: var(--rp-ink);
+}
+.rp-entry-mode button strong { font-size: 1rem; }
+.rp-entry-mode button span { font-size: 0.82rem; color: var(--rp-muted); line-height: 1.4; }
+.rp-entry-mode button.is-active { border-color: var(--rp-blue); background: var(--rp-blue-soft); box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.12); }
+.rp-entry-mode button:focus-visible { outline: 3px solid var(--rp-blue); outline-offset: 2px; }
+@media (max-width: 420px) { .rp-entry-mode-row { grid-template-columns: 1fr; } }

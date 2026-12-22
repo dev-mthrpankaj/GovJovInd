@@ -87,20 +87,17 @@
     }
 
     function submitItems() {
-        var items = [
-            { id: "candidateName", ok: isFieldOk(byId("candidateName")) },
-            { id: "rollNumber", ok: isFieldOk(byId("rollNumber")) },
-            { id: "mobileNumber", ok: isFieldOk(byId("mobileNumber")) },
-            { id: "dob", ok: isFieldOk(byId("dob")) },
-            { id: "gender", ok: !!val("gender") }
-        ];
+        // Same order as the form. Name is optional, so it does not count towards progress.
+        var items = [{ id: "attempts", ok: attemptsDone() }];
         if (hasOptions("categoryOptions")) items.push({ id: "category", ok: !!val("category") });
         if (hasOptions("horizontalCategoryOptions")) items.push({ id: "horizontalCategory", ok: !!val("horizontalCategory") });
+        items.push({ id: "gender", ok: !!val("gender") });
         if (selectHasChoices("state")) items.push({ id: "state", ok: !!val("state") });
         items.push({ id: "examDate", ok: !!val("examDate") });
         var shift = byId("shift");
         if (shift && visible(shift)) items.push({ id: "shift", ok: !!val("shift") });
-        items.push({ id: "attempts", ok: attemptsDone() });
+        items.push({ id: "rollNumber", ok: isFieldOk(byId("rollNumber")) });
+        items.push({ id: "dob", ok: isFieldOk(byId("dob")) });
         var consent = byId("dataConsent");
         items.push({ id: "dataConsent", ok: !!(consent && consent.checked) });
         return items;
@@ -109,15 +106,15 @@
     function checkItems() {
         return [
             { id: "checkRollNumber", ok: isFieldOk(byId("checkRollNumber")) },
-            { id: "checkMobileNumber", ok: isFieldOk(byId("checkMobileNumber")) },
             { id: "checkDob", ok: isFieldOk(byId("checkDob")) }
         ];
     }
 
     function sectionDone(sectionId) {
         var map = {
-            candidateDetailsSection: ["candidateName", "rollNumber", "mobileNumber", "dob", "gender", "category", "horizontalCategory", "state"],
-            examDetailsSection: ["examDate", "shift"]
+            candidateDetailsSection: ["gender", "category", "horizontalCategory", "state"],
+            examDetailsSection: ["examDate", "shift"],
+            identitySection: ["rollNumber", "dob", "dataConsent"]
         };
         var ids = map[sectionId];
         if (!ids) return false;
@@ -171,7 +168,7 @@
     }
 
     function paintSections() {
-        ["candidateDetailsSection", "examDetailsSection"].forEach(function (id) {
+        ["candidateDetailsSection", "examDetailsSection", "identitySection"].forEach(function (id) {
             var el = byId(id);
             if (el) setClass(el, "is-section-done", sectionDone(id));
         });

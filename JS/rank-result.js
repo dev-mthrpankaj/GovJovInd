@@ -725,6 +725,14 @@
         renderCandidateChips(payload, snapshot);
         const reviewBadge = getById("reviewBadge");
         if (reviewBadge) reviewBadge.hidden = String(data.reviewStatus || "").toLowerCase() !== "pending";
+        const verifiedBadge = getById("verifiedBadge");
+        if (verifiedBadge) verifiedBadge.hidden = String(data.entrySource || "") !== "sheet";
+        const analyticsLink = getById("resultAnalyticsLink");
+        const resultExamId = firstValue(payload.examId, snapshot.examId, snapshot.exam?.examId, "");
+        if (analyticsLink && resultExamId) {
+            analyticsLink.href = `rank-analytics.html?exam=${encodeURIComponent(resultExamId)}`;
+            analyticsLink.hidden = false;
+        }
 
         // headline
         setText("headlineRank", formatRank(active.overallRank));

@@ -1895,3 +1895,17 @@ body {
         transition: none;
     }
 }
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    color: #047857;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+.verified-badge[hidden] { display: none; }

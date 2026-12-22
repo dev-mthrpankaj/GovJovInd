@@ -14,6 +14,7 @@
 
 const fs = require('fs');
 const https = require('https');
+const http = require('http');
 const path = require('path');
 const vm = require('vm');
 
@@ -158,12 +159,12 @@ function getConfiguredApiBaseUrl() {
 }
 
 function isValidApiBaseUrl(value) {
-  return /^https:\/\/[^?#]+\/rank-api\/?$/i.test(String(value || '').trim());
+  return /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/)[^?#]*\/?rank-api\/?$/i.test(String(value || '').trim());
 }
 
 function fetchJson(url) {
   return new Promise((resolve, reject) => {
-    const request = https.get(url, {
+    const request = (String(url).startsWith('http://') ? http : https).get(url, {
       headers: {
         Accept: 'application/json',
         'User-Agent': 'GovJobUpdates rank page generator'
@@ -248,6 +249,8 @@ async function loadExams() {
     if (exams.length) return { source: 'backend', exams };
     throw new Error('Rank API returned no usable exams');
   } catch (error) {
+    // CI (GitHub Actions) must never rebuild pages from stale local data.
+    if (hasFlag('strict-backend')) throw new Error(`Backend exam load failed: ${error.message}`);
     console.warn(`Backend exam load failed: ${error.message}`);
     console.warn('Falling back to JS/rank-predictor-exams-data.js');
     return { source: 'local', exams: normalizeGeneratorExams(loadLocalExams()) };
@@ -328,7 +331,24 @@ function getPageUrl(exam) {
   return `${baseUrl}/rank-predictor/${getDir(exam)}/`;
 }
 
+/** Admin-written page content (rank_exams.page_content_json via exams.php) when "Publish custom page" is on. */
+function getCustomPage(exam) {
+  const page = exam && exam.page;
+  if (!page || !page.publish) return null;
+  const faqs = (Array.isArray(page.faqs) ? page.faqs : []).filter((f) => f && text(f.q) && text(f.a));
+  if (text(page.intro).length < 120 || faqs.length < 3) return null;
+  return {
+    title: text(page.title),
+    description: text(page.description),
+    intro: text(page.intro),
+    sections: Array.isArray(page.sections) ? page.sections : [],
+    faqs
+  };
+}
+
 function getDescription(exam) {
+  const custom = getCustomPage(exam);
+  if (custom && custom.description) return custom.description;
   const name = getShortName(exam).replace(/\.\.\.$/, '');
   return `Check expected ${name} rank, category rank and marks with the exam-specific GovJobUpdates rank predictor form.`;
 }
@@ -435,7 +455,7 @@ function buildJsonLd(exam) {
           description: `Steps to submit ${name} marks and attempts for expected rank estimation.`,
           step: [
             { '@type': 'HowToStep', position: 1, name: 'Open exam page', text: `Use the dedicated ${name} Rank Predictor page where the exam setup is already selected.` },
-            { '@type': 'HowToStep', position: 2, name: 'Enter candidate details', text: 'Add roll number, mobile number, date of birth, category, gender and state or district for private lookup.' },
+            { '@type': 'HowToStep', position: 2, name: 'Enter candidate details', text: 'Add category, gender, state or district, then your roll number and date of birth for private lookup. No mobile number is needed.' },
             { '@type': 'HowToStep', position: 3, name: 'Enter exam details', text: 'Fill exam date, shift if applicable, and mode details.' },
             { '@type': 'HowToStep', position: 4, name: 'Enter subject attempts', text: 'Use the official answer key or response sheet to enter subject-wise attempted, correct and wrong answers.' },
             { '@type': 'HowToStep', position: 5, name: 'Review and submit', text: 'Check expected marks, accept consent and submit data for rank prediction.' }
@@ -447,13 +467,17 @@ function buildJsonLd(exam) {
           description: `Steps to retrieve a previously submitted ${name} rank prediction record privately.`,
           step: [
             { '@type': 'HowToStep', position: 1, name: 'Open Check My Rank', text: 'Select the Check My Rank tab on the rank predictor page.' },
-            { '@type': 'HowToStep', position: 2, name: 'Use the same details', text: 'Enter the same roll number, mobile number and date of birth used during submission.' },
+            { '@type': 'HowToStep', position: 2, name: 'Use the same details', text: 'Enter the same roll number and date of birth used during submission.' },
             { '@type': 'HowToStep', position: 3, name: 'View rank result', text: 'Submit the lookup form to view the saved expected rank result.' }
           ]
         }
       ]
     },
-    faq: {
+    faq: getCustomPage(exam) ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: getCustomPage(exam).faqs.map((f) => ({ '@type': 'Question', name: text(f.q), acceptedAnswer: { '@type': 'Answer', text: text(f.a) } }))
+    } : {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: [
@@ -493,7 +517,7 @@ function buildGuide(exam) {
                 <article class="guide-card"><h3>${mode} setup</h3><p>The configured subjects, questions, marks per correct answer, and negative marking load automatically for this exam.</p></article>
                 <article class="guide-card"><h3>Rank comparison</h3><p>The result can show overall rank, category rank, state or district rank, gender rank, and ${escapeHtml(shift)} when enough submissions are available.</p></article>
                 <article class="guide-card"><h3>Accuracy depends on data</h3><p>The estimate depends on genuine candidate submissions for the same exam. Comparison improves as more real entries are added.</p></article>
-                <article class="guide-card"><h3>Private rank lookup</h3><p>Roll number, mobile number, and date of birth are not shown publicly. These details are used only to retrieve your saved rank result.</p></article>
+                <article class="guide-card"><h3>Private rank lookup</h3><p>Roll number and date of birth are not shown publicly. No mobile number is needed.</p></article>
                 <article class="guide-card"><h3>Official result may differ</h3><p>The official result can differ because of the final answer key, normalization, board rules, cutoff marks, and merit list decisions.</p></article>
             </div>
             <nav class="related-links" aria-label="Rank predictor internal links">
@@ -509,6 +533,55 @@ function buildGuide(exam) {
                 <a href="${baseUrl}/HTML/disclaimer.html">Disclaimer</a>
             </nav>
             <p class="official-note"><strong>Important:</strong> This is a rank estimate for ${name}, not an official result. For final marks, cutoff, normalization, merit lists, and selection notices, check the official board website or notice.</p>
+        </section>`;
+}
+
+function buildCustomBlocks(blocks) {
+  return (Array.isArray(blocks) ? blocks : []).map((block) => {
+    if (block && block.type === 'list' && Array.isArray(block.items)) {
+      return `<ul>${block.items.map((item) => `<li>${escapeHtml(text(item))}</li>`).join('')}</ul>`;
+    }
+    return block && text(block.text) ? `<p>${escapeHtml(text(block.text))}</p>` : '';
+  }).join('\n                ');
+}
+
+/** Unique, admin-written guide for one exam (replaces the generic guide). */
+function buildCustomGuide(exam, custom) {
+  const name = escapeHtml(getDisplayName(exam));
+  const shortName = escapeHtml(getShortName(exam));
+  const dir = escapeHtml(getDir(exam));
+  const sections = custom.sections.map((section, index) => {
+    const heading = text(section && section.heading);
+    const body = buildCustomBlocks(section && section.blocks);
+    if (!heading && !body) return '';
+    return heading
+      ? `<section class="guide-section"><h3>${escapeHtml(heading)}</h3>\n                ${body}</section>`
+      : `<div class="guide-section">${body}</div>`;
+  }).filter(Boolean).join('\n            ');
+  return `<section class="page-guide" id="rankPredictorSeoSupport" aria-labelledby="rankGuideTitle">
+            <p class="guide-kicker">${shortName} Rank Guide</p>
+            <h2 id="rankGuideTitle">${name}: pattern, marking and rank</h2>
+            ${sections}
+            <nav class="related-links" aria-label="Rank predictor internal links">
+                <h3>Useful pages for ${shortName} candidates</h3>
+                <a href="${baseUrl}/HTML/rank-analytics.html?exam=${encodeURIComponent(text(exam.examId))}">${shortName} marks analysis</a>
+                <a href="${baseUrl}/HTML/rank-predictor.html">All Rank Predictors</a>
+                <a href="${baseUrl}/HTML/answer-key.html">Check Answer Keys</a>
+                <a href="${baseUrl}/HTML/results.html">Check Official Results</a>
+                <a href="${baseUrl}/HTML/latest-jobs.html">Latest Government Jobs</a>
+                <a href="${baseUrl}/HTML/student-hub.html">Student Hub Guidance</a>
+            </nav>
+            <p class="official-note"><strong>Important:</strong> This is a rank estimate for ${name}, not an official result. For final marks, cutoff and merit list, check the official board notice.</p>
+        </section>`;
+}
+
+function buildCustomFaq(exam, custom) {
+  const shortName = escapeHtml(getShortName(exam));
+  return `<section class="seo-faq" aria-labelledby="rankFaqTitle">
+            <h2 id="rankFaqTitle">${shortName} Rank Predictor FAQs</h2>
+            <div class="seo-faq-list">
+                ${custom.faqs.map((f) => `<details><summary>${escapeHtml(text(f.q))}</summary><p>${escapeHtml(text(f.a))}</p></details>`).join('\n                ')}
+            </div>
         </section>`;
 }
 
@@ -591,7 +664,8 @@ function buildPage(exam, template) {
   const name = getDisplayName(exam);
   const shortName = getShortName(exam);
   const rankTitle = getRankTitle(shortName, exam);
-  const title = searchTitle(`${rankTitle} | GovJobUpdates`);
+  const custom = getCustomPage(exam);
+  const title = custom && custom.title ? custom.title : searchTitle(`${rankTitle} | GovJobUpdates`);
   const description = getDescription(exam);
   const url = getPageUrl(exam);
   const jsonLd = buildJsonLd(exam);
@@ -631,7 +705,7 @@ function buildPage(exam, template) {
   step = replaceFirst(
     html,
     /<h1\s+id="rankPredictorTitle">[\s\S]*?<\/h1>(?:\s*<p>[\s\S]*?<\/p>)?/,
-    `<h1 id="rankPredictorTitle">${escapeHtml(rankTitle)}</h1>\n                <p>Estimate marks, overall rank, category rank, and state or district rank for ${escapeHtml(name)} using live candidate data.</p>`
+    `<h1 id="rankPredictorTitle">${escapeHtml(rankTitle)}</h1>\n                <p>${custom ? escapeHtml(custom.intro) : `Estimate marks, overall rank, category rank, and state or district rank for ${escapeHtml(name)} using live candidate data.`}</p>`
   );
   html = step.html; warnMissing('h1+intro', step.ok, examId);
 
@@ -645,7 +719,7 @@ function buildPage(exam, template) {
   step = replaceFirst(
     html,
     /<section class="page-guide"[\s\S]*?<\/section>\s*(?:<div class="embed-magnet-container">[\s\S]*?<\/script>\s*)?<section class="seo-faq"[\s\S]*?<\/section>/i,
-    `${buildGuide(exam)}\n\n${buildEmbed(exam)}\n\n        ${buildFaq(exam)}`
+    `${custom ? buildCustomGuide(exam, custom) : buildGuide(exam)}\n\n${buildEmbed(exam)}\n\n        ${custom ? buildCustomFaq(exam, custom) : buildFaq(exam)}`
   );
   html = step.html; warnMissing('guide+embed+faq block', step.ok, examId);
 
