@@ -1639,7 +1639,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "NA",
         "startDate": "2026-11-24",
         "lastDate": "2026-12-23",
-        "status": "active",
+        "status": "closed",
         "tags": [],
         "applyLink": "https://uptet.upessc.org/otr/",
         "officialNotification": "https://upessc.up.gov.in/Notice/58a4-ee39-4750-9f09-cc44.pdf",
