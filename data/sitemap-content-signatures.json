@@ -2,19 +2,19 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "05633ce69c1c145ca6ac102bab5773cf4839e9a5131a891dedf3b4dac3e1031b",
+      "signature": "d45555dde1284a87a1938b747ba7b3daa5f96b1276e5bb1c9e22cba4df3fffc1",
       "lastmod": "2026-12-22"
     },
     "HTML/about-us.html": {
-      "signature": "18dac58330e5889d47d2c199136bdb29ef099fdac8e117b57b3238065ede19fb",
+      "signature": "177e1ccf92fe991bde35285c9e1c3d5df342bdce704182026786b12d5b21ff7d",
       "lastmod": "2026-12-22"
     },
     "HTML/admitcard.html": {
-      "signature": "f7b5d91bbb99012121b554c8e2818bec0732352a84d4860f435008da957a3779",
+      "signature": "fe05547b4965092504d2cbc2b1c2bb3d51bcd80c38dcefc4b38532916a02a445",
       "lastmod": "2026-12-22"
     },
     "HTML/answer-key.html": {
-      "signature": "105742e01560e526a1c29fd3bbb09c14c964ec5e41e66824dca06dddd7379204",
+      "signature": "c43add71ce1d14691dd0fed74ad7fb8101e1365c54dee14c73b6bfa98727006e",
       "lastmod": "2026-12-22"
     },
     "HTML/banking-quizzes.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "4e0a463d3c734e9f41c2959c49f06cca930ab684041d386eb3826e378821c8bb",
+      "signature": "cb17ba2220e7c1309f90039cf7b57ec3c082eec0c6db9d937a3b22fa0b6fb5b6",
       "lastmod": "2026-12-22"
     },
     "HTML/live-test-info.html": {
@@ -166,7 +166,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "ebba3da224e36bdbcb526e066232ebab3e5828e455273779777006918062a181",
+      "signature": "f6dbee30b12e2e0d343b4af16cb29ebbdf346c00d4d2997a49f667be21fab594",
       "lastmod": "2026-12-22"
     },
     "HTML/rrb-quizzes.html": {
