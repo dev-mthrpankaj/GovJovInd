@@ -44,6 +44,15 @@ const RANK_DIR = path.join(root, 'rank-predictor');
 const PAGE_SIZE = catalog.PAGE_SIZE; // shared with JS/student-hub.js
 const RELATED_COUNT = 3;         // cards in the existing 3-column grid
 const MIN_INLINKS = 3;           // every indexable article should get at least this many article links
+// Hand-picked "Recommended Reading" for pages where the automatic picks drift off-topic.
+// Each value is a list of article slugs (file names without .html); they replace the automatic picks.
+const RELATED_PINS = {
+  'upsssc-previous-year-question-papers': [
+    'up-police-previous-year-question-papers',
+    'up-domicile-certificate-niwas-praman-patra-online-apply',
+    'photo-signature-size-for-government-exam-forms'
+  ]
+};
 const MAX_INLINKS = 7;           // spread links instead of piling them on a few articles
 const MAX_JOB_LINKS = 2;
 const MAX_TOOL_LINKS = 1;
@@ -247,6 +256,14 @@ function assignRelated(articles) {
       inlinks.set(removed, inlinks.get(removed) - 1);
       inlinks.set(t.slug, inlinks.get(t.slug) + 1);
     }
+  }
+  for (const [slug, pins] of Object.entries(RELATED_PINS)) {
+    if (!chosen.has(slug)) continue;
+    const valid = pins.filter((p) => p !== slug && targets.some((t) => t.slug === p)).slice(0, RELATED_COUNT);
+    if (!valid.length) continue;
+    for (const old of chosen.get(slug)) if (inlinks.has(old)) inlinks.set(old, inlinks.get(old) - 1);
+    for (const p of valid) inlinks.set(p, inlinks.get(p) + 1);
+    chosen.set(slug, valid);
   }
   return { chosen, inlinks };
 }
