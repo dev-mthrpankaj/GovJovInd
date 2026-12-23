@@ -3,6 +3,15 @@
 
   window.GOVJOB_BLOGS = [
     {
+  id: "uptet-exam-guide-previous-year-papers",
+  title: "UPTET 2026-27: Exam Date, Eligibility, Pattern, Syllabus & Previous Year Papers",
+  category: "State Exams",
+  date: "2026-12-23",
+  image: "../Assets/Home%20Page/uptet-exam-guide-previous-year-papers-cover.webp",
+  url: "student-hub/uptet-exam-guide-previous-year-papers.html",
+  excerpt: "UPTET February 2027 (Advt. 10/2026) guide: exam date, fee, eligibility, Paper 1 and Paper 2 pattern, syllabus, qualifying marks, past pass percentages and year-wise previous year papers."
+},
+    {
   id: "photo-signature-size-for-government-exam-forms",
   title: "Photo and Signature Size for Government Exam Forms: Complete List for SSC, RRB, IBPS, UPSC and UP Exams",
   category: "Career Guidance",
