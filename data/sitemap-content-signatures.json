@@ -2,7 +2,7 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "2ce3752469799b7f224d42535bc7d14ea8e0890c65370b9069be955374b7c32c",
+      "signature": "b30dea329e9da2fd4e1ac9a10b58c91f182b38290f0ff270c5936acf69952013",
       "lastmod": "2026-12-24"
     },
     "HTML/about-us.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "c92573330bade9dbc4fe6b58c6142f42054af89dfe642d607a50434243b62cd2",
+      "signature": "e1f9da73bd58e7842f7f22d6666604941097be7437bafd9d34cf03dd53872011",
       "lastmod": "2026-12-24"
     },
     "HTML/live-test-info.html": {
@@ -874,8 +874,8 @@
       "lastmod": "2026-12-14"
     },
     "jobs/haryana-htet-2027.html": {
-      "signature": "924389de445ea918566ef2bed18fe6cb8f6763129e1feae8c444a27bce4f9c3b",
-      "lastmod": "2026-12-22"
+      "signature": "86ace6b2395cecd02717de61231346c477a441cbf8608a7dfbf6d512ae2c7cf4",
+      "lastmod": "2026-12-24"
     },
     "jobs/hcl-apprentice-2026.html": {
       "signature": "8c4fab20cbabd08576ca989ef2d1b534f192fddaa4e8bc8be5160616fac9c0db",
@@ -950,8 +950,8 @@
       "lastmod": "2026-12-24"
     },
     "jobs/indian-navy-102-b-tech-july-2027.html": {
-      "signature": "d35ca1e680f95944e921e7fb6967b45ee5a940f1460a1d14f2e53ebfa0cdab81",
-      "lastmod": "2026-12-18"
+      "signature": "4811e0a9efa669e5c3fb5cf78069587c2d38ce64a016afad24b8d7dac54f6bb6",
+      "lastmod": "2026-12-24"
     },
     "jobs/indian-navy-ssr-mr-inet-2026.html": {
       "signature": "d29a923a54c331c51761b5adb5f071a7400b4f99dfc323a10caf800511edb04a",
@@ -1714,7 +1714,7 @@
       "lastmod": "2026-12-24"
     },
     "jobs/upsc-nda-2027.html": {
-      "signature": "46e75cc94a66d7bf0e1cd84890471e1471293b3f1bce121e903df8963bd3e111",
+      "signature": "85f52faa158f44423ce74573481022b2c2d522745976cd405d66053d0c9a37a5",
       "lastmod": "2026-12-24"
     },
     "jobs/upsc-nda-ii-2026.html": {
