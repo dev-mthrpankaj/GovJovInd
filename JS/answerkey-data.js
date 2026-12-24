@@ -32,6 +32,34 @@ window.GovJobUpdatesAnswerKeys = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "answerkey-sheet-0130-20261224212350-b356517f",
+        "title": "Jharkhand Teacher Eligibility Test (JTET) 2026 Answer Key",
+        "organization": "Jharkhand Academic Council, Ranchi",
+        "department": "JACR",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-11-01",
+        "examEndDate": "",
+        "releaseDate": "2026-12-24",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "JTET",
+            "Jharkhand TET",
+            "Teacher Eligibility Test",
+            "JAC Ranchi",
+            "JTET Admit Card 2026"
+        ],
+        "downloadLink": "https://jacexamportal.in/",
+        "objectionLink": "",
+        "detailPage": "../jobs/jharkhand-teacher-eligibility-test-2026.html",
+        "updatedAt": "2026-12-24",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0128-20261220092543-5abc72ae",
         "title": "UPESSC UP PGT Teacher Recruitment 2026 (2,607 Posts) Answer Key",
         "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",

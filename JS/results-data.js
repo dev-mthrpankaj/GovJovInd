@@ -220,6 +220,30 @@ window.GovJobUpdatesResults = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "result-sheet-0253-20261224212221-0644c4ff",
+        "title": "Delhi High Court Personal Assistant & SPA Recruitment 2026 Result",
+        "organization": "High Court of Delhi",
+        "department": "HCD",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-24",
+        "status": "released",
+        "tags": [
+            "Delhi High Court Recruitment 2026",
+            "DHC Personal Assistant 2026",
+            "DHC SPA Admit Card 2026",
+            "Typing Test Admit Card",
+            "Court Jobs Delhi"
+        ],
+        "resultLink": "https://cdn.digialm.com/EForms/configuredHtml/33131/102306/login.html",
+        "detailPage": "../jobs/dhc-personal-assistant-2026.html",
+        "updatedAt": "2026-12-24",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0246-20261222212642-a4336cfa",
         "title": "Allahabad High Court Private Secretary Grade-I Recruitment 2026 Result",
         "organization": "High Court of Judicature at Allahabad",
