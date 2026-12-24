@@ -4,6 +4,32 @@
 
 window.GovJobUpdatesAdmitCards = [
     {
+        "id": "admit-sheet-0316-20261224093217-b2c2ef48",
+        "title": "SCI Junior Court Attendant Examination 2026 Admit Card for 130 Post",
+        "organization": "Supreme Court of India (SCI)",
+        "department": "SCI",
+        "category": "Central Government",
+        "year": "2026",
+        "examDate": "2026-12-26",
+        "examEndDate": "",
+        "releaseDate": "2026-12-22",
+        "status": "available",
+        "tags": [
+            "SCI Junior Court Attendant",
+            "Supreme Court Recruitment 2026",
+            "Junior Court Attendant 2026",
+            "Group C Non-Clerical",
+            "SCI JCA 2026"
+        ],
+        "downloadLink": "https://cdn3.digialm.com/EForms/configuredHtml/32912/102788/kPUDLqWekklIXZZ061/login.html",
+        "detailPage": "../jobs/sci-junior-court-attendant-2026.html",
+        "updatedAt": "2026-12-24",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "admit-sheet-0310-20261212093449-fb7cc2fc",
         "title": "UPESSC UP TGT (Trained Graduate Assistant Teacher) Recruitment 2026 Admit Card for 17735 Post",
         "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
