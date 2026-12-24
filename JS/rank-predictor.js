@@ -2621,7 +2621,7 @@
       ? current.src.replace(/[^/]+$/, 'adcash-rank-predictor.js')
       : '/JS/adcash-rank-predictor.js';
     const el = document.createElement('script');
-    el.src = src.replace(/[?&]v=[^&]*/gi, '').replace(/\?$/, '') + '?v=ha-20261221j';
+    el.src = src.replace(/[?&]v=[^&]*/gi, '').replace(/\?$/, '') + '?v=ha-20261224a';
     el.defer = true;
     el.dataset.adcashRank = '1';
     document.body.appendChild(el);

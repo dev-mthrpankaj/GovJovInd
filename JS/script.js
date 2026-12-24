@@ -1175,7 +1175,7 @@ if ('IntersectionObserver' in window) {
   if (!article && !other) return;
   if (document.querySelector('script[data-adcash-student-hub], script[src*="house-ads.js"]')) return;
   var s = document.createElement('script');
-  s.src = article ? '/JS/adcash-student-hub.js?v=ha-20261221j' : '/JS/house-ads.js?v=ha-20261221j';
+  s.src = article ? '/JS/adcash-student-hub.js?v=ha-20261224a' : '/JS/house-ads.js?v=ha-20261224a';
   s.defer = true;
   if (article) s.dataset.adcashStudentHub = '1';
   document.body.appendChild(s);
