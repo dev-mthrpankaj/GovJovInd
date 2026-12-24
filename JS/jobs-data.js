@@ -1063,7 +1063,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "40",
         "startDate": "2026-12-04",
         "lastDate": "2026-12-24",
-        "status": "active",
+        "status": "closed",
         "tags": [
             "RBI Bank Officer Grade-A 2026",
             "RBI Bank Officer Grade-A 2026 Online Form",

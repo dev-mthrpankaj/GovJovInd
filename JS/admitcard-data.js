@@ -39,7 +39,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-24",
         "examEndDate": "",
         "releaseDate": "2026-12-20",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "UPESSC UP TGT",
             "UP TGT Teacher 2026",
