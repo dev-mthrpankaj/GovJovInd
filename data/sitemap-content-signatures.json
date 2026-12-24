@@ -2,19 +2,19 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "dbc518281882ef7983543c8420ec0f256f177f73a087071aa63983c17963e5de",
+      "signature": "086aa832b3fca25de2ddbf4589fa012cd1cd08796dc7f09de77aea76ad708348",
       "lastmod": "2026-12-24"
     },
     "HTML/about-us.html": {
-      "signature": "8e00425f61c44f8634ec47be8aaff27eb9dd61e63b195caace0f7335773fa30f",
-      "lastmod": "2026-12-23"
+      "signature": "8de890b2f80f4c5b68fdb697f02385e498fe64dcfd4d3deb311144a932ef845e",
+      "lastmod": "2026-12-24"
     },
     "HTML/admitcard.html": {
-      "signature": "13354b8e51b626dc2664e56561c898d0a42ab87aa7a4d7cc88f29a2649c0ecc2",
+      "signature": "dccc2b67fa86cde0e0b17110f4f378592ca5e9b5e21335841e839aee8601cabc",
       "lastmod": "2026-12-24"
     },
     "HTML/answer-key.html": {
-      "signature": "a61aab41793261042d2c938577b80257a91010c72b003dc2939b47313f451246",
+      "signature": "958cdd5feb7786351dd5f870d65611ebf691a059d33d57cacb34357875ebd0a1",
       "lastmod": "2026-12-24"
     },
     "HTML/banking-quizzes.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "105252adb3b91b1a74dc295622ade09f55ae8cebf61fa1cc02a9b2a1a63a685e",
+      "signature": "1be935ee39658a4a94a1b13dd259543172b00bc933ae2ee33b16e77b5a462e46",
       "lastmod": "2026-12-24"
     },
     "HTML/live-test-info.html": {
@@ -166,7 +166,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "f614661a4c5cd8106cbb09ead19c779c4cb8d01fe729bc6a72d5ba9e8c62b2cf",
+      "signature": "75cb33bbfa200dc73d866612bbe537fb02987718d3f21c7b14d404f3a4369662",
       "lastmod": "2026-12-24"
     },
     "HTML/rrb-quizzes.html": {
@@ -466,8 +466,8 @@
       "lastmod": "2026-12-23"
     },
     "HTML/student-hub/uptet-exam-guide-previous-year-papers.html": {
-      "signature": "a8b7ef50b3be9d224eb78622a515ea5a4f49463f2c6c67d9266b90741e88b14c",
-      "lastmod": "2026-12-23"
+      "signature": "a747625830fba8c275bf0c2142ace777bc0bd9175f2814b040eddf2644cadd37",
+      "lastmod": "2026-12-24"
     },
     "HTML/student-hub/voter-id-download-online-e-epic-guide-2026.html": {
       "signature": "a96d2b814be3f84a141a521fa2410394dbd93ca7857d3c6aa84e747da4f39341",
