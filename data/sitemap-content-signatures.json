@@ -2,15 +2,15 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "086aa832b3fca25de2ddbf4589fa012cd1cd08796dc7f09de77aea76ad708348",
+      "signature": "8b6e49d33b26fb6e9e794a1317a60a707e939a18c0c15ea449db090cac8e5943",
       "lastmod": "2026-12-24"
     },
     "HTML/about-us.html": {
-      "signature": "8de890b2f80f4c5b68fdb697f02385e498fe64dcfd4d3deb311144a932ef845e",
+      "signature": "04864dd3e99e70438b1f7b2bac35f8c7fa952316e17a4a521028ccee9d7b26fe",
       "lastmod": "2026-12-24"
     },
     "HTML/admitcard.html": {
-      "signature": "dccc2b67fa86cde0e0b17110f4f378592ca5e9b5e21335841e839aee8601cabc",
+      "signature": "9a9e5d1048c5e0f3d0fb25d539ae33e77a17e1a2f22496871d3798c0439b8243",
       "lastmod": "2026-12-24"
     },
     "HTML/answer-key.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "1be935ee39658a4a94a1b13dd259543172b00bc933ae2ee33b16e77b5a462e46",
+      "signature": "0d2b1f0a209105e68b94c71b75f9fa8dcdc69a7400ebb7e46f1acfced0428b63",
       "lastmod": "2026-12-24"
     },
     "HTML/live-test-info.html": {
@@ -166,7 +166,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "75cb33bbfa200dc73d866612bbe537fb02987718d3f21c7b14d404f3a4369662",
+      "signature": "8bf03126a91d73bf22d8fa2beffb75e2fb1d6eaca9db4a31d24b6b004af914a0",
       "lastmod": "2026-12-24"
     },
     "HTML/rrb-quizzes.html": {
