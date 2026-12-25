@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "8b6e49d33b26fb6e9e794a1317a60a707e939a18c0c15ea449db090cac8e5943",
-      "lastmod": "2026-12-24"
+      "signature": "5613c1c07cf714b14d0343dbf9da28009b7467f7b05581abb29f4554e4371ad1",
+      "lastmod": "2026-12-25"
     },
     "HTML/about-us.html": {
-      "signature": "04864dd3e99e70438b1f7b2bac35f8c7fa952316e17a4a521028ccee9d7b26fe",
-      "lastmod": "2026-12-24"
+      "signature": "41c6458742b0c50e5d3bba77f48e3355b823d6e0998f5481989e97d79d12116c",
+      "lastmod": "2026-12-25"
     },
     "HTML/admitcard.html": {
-      "signature": "9a9e5d1048c5e0f3d0fb25d539ae33e77a17e1a2f22496871d3798c0439b8243",
-      "lastmod": "2026-12-24"
+      "signature": "eef185bd6e0ff33046c97bd3186bfba5c58965b9f04972c51002f5b2dd301ffe",
+      "lastmod": "2026-12-25"
     },
     "HTML/answer-key.html": {
-      "signature": "958cdd5feb7786351dd5f870d65611ebf691a059d33d57cacb34357875ebd0a1",
-      "lastmod": "2026-12-24"
+      "signature": "5c0cc990eb6e3b59897f50f030d88a9259c0fa01dcbcb4bf3f407ec986f3366a",
+      "lastmod": "2026-12-25"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -50,32 +50,32 @@
       "lastmod": "2026-12-07"
     },
     "HTML/general-awareness-quizzes.html": {
-      "signature": "dfdaf8b2833061c7bdb3a4c61ecefd295c7f5e53c526def0b062babdfa6b7375",
-      "lastmod": "2026-12-16"
+      "signature": "ee12f25fedd4f928a266ef9d60396c90aa7f90b4d380a5edff0ab6df08ac183b",
+      "lastmod": "2026-12-25"
     },
     "HTML/general-science-quizzes.html": {
       "signature": "89e469d43de81b48e8cf6afa41e61351f1c6930d92fc6d149ec7a1608799839e",
       "lastmod": "2026-12-14"
     },
     "HTML/hindi-quizzes.html": {
-      "signature": "e8ee10035996f2b087123faeed8b5c2d6e4c4fd501166bbb4c2248f3f7f65679",
-      "lastmod": "2026-12-16"
+      "signature": "a7bff4500fd9988edcdf14aa11fe482128385942639ee564fd35a696be9f1aae",
+      "lastmod": "2026-12-25"
     },
     "HTML/image-to-pdf.html": {
       "signature": "898e8ce9e5ef8ffdd18f4a115ba06f2c64a509b950c611217bb9e0c63cacef72",
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "0d2b1f0a209105e68b94c71b75f9fa8dcdc69a7400ebb7e46f1acfced0428b63",
-      "lastmod": "2026-12-24"
+      "signature": "15431d523af1cf934910ddb6cf486899a7e2cda8790d3356d13670e879cbcdae",
+      "lastmod": "2026-12-25"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
       "lastmod": "2026-12-15"
     },
     "HTML/maths-quizzes.html": {
-      "signature": "75c261a6ca24867ceddf70ff9df2ae61bc2158d143f34950b6db1c3315c7f6d3",
-      "lastmod": "2026-12-16"
+      "signature": "b85457eb913c4e6838f8c4a539c2c3013ecaed5cc027beeb0452e65b9e18e1a8",
+      "lastmod": "2026-12-25"
     },
     "HTML/passport-photo-print.html": {
       "signature": "c8a1ed4cc846321417e87741c38675b6936c5cff015151213ce96b8c0f85aa21",
@@ -110,8 +110,8 @@
       "lastmod": "2026-08-19"
     },
     "HTML/police-quizzes.html": {
-      "signature": "5fffaddb1bc354a528f2f31a2ac66878aed7a755e5fc22fe60320690a253eccd",
-      "lastmod": "2026-12-09"
+      "signature": "ea641b0b7a7361e76d550ee38390217f9fa8a34b895832bccd29c28f9808b78b",
+      "lastmod": "2026-12-25"
     },
     "HTML/print-service.html": {
       "signature": "29a1dd203598dded44ed265f70675a69b1de97a871db4c21f60776f205544ee9",
@@ -122,8 +122,8 @@
       "lastmod": "2026-11-04"
     },
     "HTML/quiz.html": {
-      "signature": "50f843296b09fc1d52027693ee9f8b84ad9fbb76d650a5a249a5ef8508099dbe",
-      "lastmod": "2026-12-16"
+      "signature": "cb88aab4c919cd955eac3cb2116567449aa0fece9f88f0ad2ec8d317065aec54",
+      "lastmod": "2026-12-25"
     },
     "HTML/rank-analytics.html": {
       "signature": "8619f39ce814bcbb0475e0706cb52f02df092e0c8815542c89635aaa83a154e2",
@@ -938,7 +938,11 @@
       "lastmod": "2026-12-24"
     },
     "jobs/indian-army-ssc-technical-69th-men-oct27.html": {
-      "signature": "559b023dd8f1261c5a7f4f0f393de789223f5247aadda1b6c2f7378903ed846c",
+      "signature": "aac5e69f564334f596be5cca75f06a9270cd8f0d6fd10dc000705f703c3096c3",
+      "lastmod": "2026-12-25"
+    },
+    "jobs/indian-army-ssc-technical-69th-women-oct2027.html": {
+      "signature": "760ff7110d8f77f6145669e5e6267cc568c8f2c81ab51a3c156fe3a3c505667e",
       "lastmod": "2026-12-25"
     },
     "jobs/indian-army-tes-57-2026.html": {
@@ -980,6 +984,10 @@
     "jobs/iocl-panipath-refinary-apprentice-2026.html": {
       "signature": "0d3438e7c9f16bac4d84325b7adf640fa5fd91d6a917fd34dcbdb0e47a2cbcac",
       "lastmod": "2026-12-24"
+    },
+    "jobs/ippb-ja-am-2027.html": {
+      "signature": "801fbed7ed0af8984d11cfec97db409b6318e018a59c21bf10e6828f4505e713",
+      "lastmod": "2026-12-25"
     },
     "jobs/isro-icrb-2026.html": {
       "signature": "4c0a69e5c9955672f68c6a7e88b04a7ae6e4b10072b639cb05f6c5d66a2159be",
@@ -1112,6 +1120,10 @@
     "jobs/mppsc-mp-adpo-2026.html": {
       "signature": "d8eb1ecb9998faf5b2a5dda2b809273a61d5c6a628a6d00dd343cf16495d59f5",
       "lastmod": "2026-12-24"
+    },
+    "jobs/mppsc-pre-2027.html": {
+      "signature": "3a326f4f4bf023446a1dd2665c1a3d4cea128e25f7f898ad211d8216f7768a10",
+      "lastmod": "2026-12-25"
     },
     "jobs/nabard-assistant-manager-2027.html": {
       "signature": "5c910709debcbb8b3ea42927b9dce316f3beb6b6c236a77766fa4e721ce47516",
@@ -1662,8 +1674,8 @@
       "lastmod": "2026-12-24"
     },
     "jobs/upessc-up-tgt-2026.html": {
-      "signature": "f11f4c6a3db280e6c39f3c0ba708b9670284d14e1ac7deeaa59c740c0a12e506",
-      "lastmod": "2026-12-24"
+      "signature": "792c1fde794911a9cff089178d51a3edf8e17fff40959db0abfb3c56dbcb1616",
+      "lastmod": "2026-12-25"
     },
     "jobs/uppsc-assistant-professor-1253-post.html": {
       "signature": "b2589f57e6e3460a4707520621cb718ba907cebd6b1782c79779208a1f57b66b",
