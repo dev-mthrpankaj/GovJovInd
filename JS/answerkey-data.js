@@ -603,7 +603,7 @@ window.GovJobUpdatesAnswerKeys = [
         "examEndDate": "",
         "releaseDate": "2026-12-04",
         "objectionLastDate": "",
-        "status": "available",
+        "status": "objection-closed",
         "tags": [],
         "downloadLink": "https://ssc.gov.in/login",
         "objectionLink": "https://ssc.gov.in/login",

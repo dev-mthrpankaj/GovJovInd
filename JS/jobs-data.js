@@ -164,7 +164,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "397",
         "startDate": "2026-12-26",
         "lastDate": "2027-01-08",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "MPPSC Pre 2027",
             "MPPSC Pre 2027 Online Form",
@@ -434,7 +434,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "400",
         "startDate": "2026-12-26",
         "lastDate": "2027-01-14",
-        "status": "upcoming",
+        "status": "active",
         "tags": [
             "United Insurance UIIC Assistant 2026",
             "United Insurance UIIC Assistant 2026 Online Form",
