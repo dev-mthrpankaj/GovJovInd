@@ -275,7 +275,7 @@
       ? current.src.replace(/[^/]+$/, 'adcash-student-hub.js')
       : '../../JS/adcash-student-hub.js';
     const el = document.createElement('script');
-    el.src = src.replace(/[?&]v=[^&]*/gi, '').replace(/\?$/, '') + '?v=ha-20261221j';
+    el.src = src.replace(/[?&]v=[^&]*/gi, '').replace(/\?$/, '') + '?v=ha-20261224a';
     el.defer = true;
     el.dataset.adcashStudentHub = '1';
     document.body.appendChild(el);

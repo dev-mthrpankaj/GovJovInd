@@ -258,3 +258,86 @@ aside.gju-house--lead { min-height: 126px; }
 @media print {
   .gju-house { display: none !important; }
 }
+
+/* ---- Ad Manager additions (Dec 2026): image banners, Google / network slots,
+        left arrow tab and bottom bar. All sizes stay fixed so nothing on the page jumps. ---- */
+.gju-house[hidden] { display: none !important; }
+
+/* Image banner (house or sponsor) */
+.gju-house__ad--img { padding: 0 !important; background: #f1f5f9; display: block; }
+.gju-house__ad--img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Google AdSense and other networks: exact unit size, no rounded crop */
+.gju-house.is-fixed .gju-house__stage { border-radius: 0; box-shadow: none; overflow: hidden; background: transparent; }
+.gju-house__frame { display: block; border: 0; background: transparent; }
+.gju-house__net { width: 100%; height: 100%; }
+
+/* Left arrow tab: the ad opens only when tapped */
+.gju-edge__tab {
+  position: fixed; left: 0; top: 50%; z-index: 60;
+  width: 28px; height: 64px; margin-top: -32px; padding: 0;
+  border: 0; border-radius: 0 12px 12px 0;
+  background: #1d4ed8; color: #fff; font-size: .9rem; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .22);
+  transition: left .25s ease, background .2s ease;
+}
+.gju-edge__tab:hover { background: #1e40af; }
+.gju-edge__tab:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+.gju-edge__tab i { transition: transform .25s ease; }
+.gju-edge__tab.is-open { left: 324px; }
+.gju-edge__tab.is-open i { transform: rotate(180deg); }
+.gju-edge__panel {
+  position: fixed; left: 0; top: 50%; z-index: 59;
+  width: 324px; padding: .5rem .6rem .7rem; box-sizing: border-box;
+  transform: translate(-100%, -50%); transition: transform .25s ease;
+  background: #fff; border-radius: 0 16px 16px 0;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, .25);
+}
+.gju-edge__panel.is-open { transform: translate(0, -50%); }
+.gju-edge__panel .gju-house { margin: 0; }
+.gju-edge__panel .gju-house--edge .gju-house__stage { width: 300px; height: 250px; }
+.gju-edge__close, .gju-bottom__close {
+  position: absolute; top: 4px; right: 6px; z-index: 2;
+  width: 26px; height: 26px; border: 0; border-radius: 50%;
+  background: #f1f5f9; color: #334155; font-size: .8rem; line-height: 26px; cursor: pointer;
+}
+.gju-edge__close:focus-visible, .gju-bottom__close:focus-visible { outline: 3px solid #1d4ed8; }
+@media (max-width: 360px) {
+  .gju-edge__panel { width: 100%; }
+  .gju-edge__tab.is-open { left: calc(100% - 28px); }
+}
+
+/* Bottom bar: small, closable, and the page gets matching bottom padding so nothing is covered */
+.gju-bottom {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 58;
+  display: flex; justify-content: center; align-items: center;
+  padding: 4px 36px calc(4px + env(safe-area-inset-bottom)) 8px;
+  background: rgba(255, 255, 255, .97); border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -6px 18px rgba(15, 23, 42, .10);
+  transform: translateY(100%); transition: transform .3s ease;
+}
+.gju-bottom.is-open { transform: translateY(0); }
+.gju-bottom .gju-house { margin: 0; gap: 0; grid-template-columns: auto; }
+.gju-bottom .gju-house__label { position: absolute; left: 8px; top: 2px; font-size: .56rem; }
+.gju-bottom .gju-house__stage { width: 728px; height: 90px; max-width: 100%; border-radius: 8px; box-shadow: none; }
+.gju-bottom .gju-house__dots { display: none; }
+.gju-bottom__close { top: 50%; margin-top: -13px; right: 6px; }
+@media (max-width: 767px) {
+  .gju-bottom .gju-house__stage { width: 320px; height: 50px; }
+  .gju-bottom .gju-house__label { display: none; }
+}
+/* One-line house text card for the bottom bar */
+.gju-house__ad--line {
+  display: flex !important; flex-direction: row !important; align-items: center; gap: .6rem;
+  padding: 0 .8rem !important; height: 100%;
+}
+.gju-house__ad--line > i { font-size: 1.2rem; opacity: .9; }
+.gju-house__ad--line .gju-house__title { flex: 1; min-width: 0; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gju-house__ad--line .gju-house__cta { margin: 0 !important; white-space: nowrap; font-size: .78rem; padding: .3rem .6rem; }
+@media print { .gju-edge__tab, .gju-edge__panel, .gju-bottom { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .gju-edge__panel, .gju-edge__tab, .gju-bottom { transition: none; } }
+@media (max-width: 767px) {
+  .gju-edge__tab { width: 20px; height: 54px; margin-top: -27px; top: 62%; font-size: .75rem; border-radius: 0 10px 10px 0; opacity: .92; }
+  .gju-edge__panel { top: 62%; }
+  .gju-edge__tab.is-open { left: 324px; }
+}
