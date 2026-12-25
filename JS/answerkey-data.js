@@ -4,6 +4,34 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0131-20261225212934-da1769a9",
+        "title": "UPESSC UP TGT (Trained Graduate Assistant Teacher) Recruitment 2026 Answer Key",
+        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+        "department": "UPESSC",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-12-24",
+        "examEndDate": "",
+        "releaseDate": "2026-12-25",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "UPESSC UP TGT",
+            "UP TGT Teacher 2026",
+            "Trained Graduate Assistant Teacher",
+            "UP Teacher Recruitment",
+            "UPESSC Recruitment 2026"
+        ],
+        "downloadLink": "https://www.upessc.net/upesscdec2026TGTQC/login.aspx",
+        "objectionLink": "",
+        "detailPage": "../jobs/upessc-up-tgt-2026.html",
+        "updatedAt": "2026-12-25",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0129-20261224093510-97e597bf",
         "title": "UPSC EPFO APFC Recruitment 2026 Answer Key",
         "organization": "Union Public Service Commission (UPSC)",
