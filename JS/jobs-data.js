@@ -1072,7 +1072,7 @@ window.GovJobUpdatesJobs = [
             "Group C"
         ],
         "applyLink": "https://www.assamrifles.gov.in/onlineapp/Default.aspx",
-        "officialNotification": "https://www.sarkariresult.com/wp-content/uploads/2026/09/df021abc-bee8-4cb5-b6d7-f727db99bd43.pdf",
+        "officialNotification": "https://files.govjobupdates.com/Notifications/assam-rifle-rally-2026-notification.pdf",
         "detailPage": "../jobs/assam-rifle-rally-2026.html",
         "updatedAt": "2026-12-08",
         "telegramStatus": "draft",
@@ -2699,7 +2699,7 @@ window.GovJobUpdatesJobs = [
             "Assistant Recruitment"
         ],
         "applyLink": "https://dunt.uod.ac.in/index.php/site/login",
-        "officialNotification": "https://rojgarresult.com/wp-content/uploads/2026/10/du-assistant-notice-2026.pdf",
+        "officialNotification": "https://files.govjobupdates.com/Notifications/delhi-university-assistant-2026-notification.pdf",
         "detailPage": "../jobs/delhi-university-assistant-2026.html",
         "updatedAt": "2026-10-21",
         "telegramStatus": "draft",
