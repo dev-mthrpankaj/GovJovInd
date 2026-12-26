@@ -2524,7 +2524,7 @@ window.GovJobUpdatesJobs = [
             "Amarkantak Thermal Power Station"
         ],
         "applyLink": "https://apprenticeshipindia.gov.in/",
-        "officialNotification": "https://jobjhalak.com/wp-content/uploads/2026/10/MPPGCL-ITI-Apprentice-2026.pdf",
+        "officialNotification": "https://files.govjobupdates.com/Notifications/mppgcil-iti-apprentice-2026-notification.pdf",
         "detailPage": "../jobs/mppgcil-iti-apprentice-2026.html",
         "updatedAt": "2026-11-01",
         "telegramStatus": "draft",
@@ -3216,7 +3216,7 @@ window.GovJobUpdatesJobs = [
             "2026"
         ],
         "applyLink": "https://curec.samarth.ac.in/index.php/search/site/index",
-        "officialNotification": "https://jobjhalak.com/wp-content/uploads/2026/09/jobs_advt1_2026september15.pdf",
+        "officialNotification": "https://files.govjobupdates.com/Notifications/jmi-teaching-recruitment-2026-notification.pdf",
         "detailPage": "../jobs/jmi-teaching-recruitment-2026.html",
         "updatedAt": "2026-09-19",
         "telegramStatus": "draft",
