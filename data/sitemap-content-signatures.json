@@ -2,19 +2,19 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "0fe481b0347a3215b591d588f83688b93d4f58c299bd2f6d5bb2fc67fe548590",
+      "signature": "ac380dac076fd1f5357ae7925954647590220048d812d898437e381d11afe6b5",
       "lastmod": "2026-12-26"
     },
     "HTML/about-us.html": {
-      "signature": "eaf1764144cbe3512ed72b46f1474621911a386d23860fd1e6323248ae053e34",
+      "signature": "11f9b8c8c2221933fbb1739237f9fae267367834f380cdd849174d8836297d7d",
       "lastmod": "2026-12-26"
     },
     "HTML/admitcard.html": {
-      "signature": "bf3c59beb3e9533efed98f690801db04d030363ed535ecf3e8efe5fa33580420",
+      "signature": "659fd2e7ac0d5ba9e5cb8d13dc6f862c356dffd07f75e25ef4cedf9e324ad3a8",
       "lastmod": "2026-12-26"
     },
     "HTML/answer-key.html": {
-      "signature": "edd3b940f175a2060574c3928aa23740c63dc6f5e169c90052b62d67e5044e77",
+      "signature": "7edfac0bb601c607ab9640259f990acfe931909ed2bda9ccebabbf314561da67",
       "lastmod": "2026-12-26"
     },
     "HTML/banking-quizzes.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "bfd54a59046dd4d7692abf9814acd5fc0dae749ecdb26a4f0779af9169b667be",
+      "signature": "32a6de9654f69ad3cca61b9a586b33be54e91dea521c1ae61b2a61f108773596",
       "lastmod": "2026-12-26"
     },
     "HTML/live-test-info.html": {
@@ -166,7 +166,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "4f55c4d2fea1d1ecfe471761636257ecfdbbc2116771cc52d3e8cb05380c1614",
+      "signature": "d93c407c4052ffa4af855792df5fc8c9b89ee6d51440bfc5f9bf46f2f696f661",
       "lastmod": "2026-12-26"
     },
     "HTML/rrb-quizzes.html": {
@@ -1246,8 +1246,8 @@
       "lastmod": "2026-12-24"
     },
     "jobs/pfrda-assistant-manager-2026.html": {
-      "signature": "6ad249bfe4fa305920bf53334fbfcb2504c3a1ac318bb587379136f65b0021bd",
-      "lastmod": "2026-12-24"
+      "signature": "f1325f8017892745f94342fc412412f543d10856bd174f029952b49cfc7d895f",
+      "lastmod": "2026-12-26"
     },
     "jobs/pgcil-engineer-trainee-2026.html": {
       "signature": "02986da218236c2495e3c86ff890a8401384befc4a8d1c3ac4693bddf4205c74",
