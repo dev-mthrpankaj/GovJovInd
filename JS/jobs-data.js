@@ -341,7 +341,7 @@ window.GovJobUpdatesJobs = [
         "category": "Central Government",
         "year": "2027",
         "qualification": "Post-wise educational qualification as specified in the official notification.",
-        "totalPosts": "",
+        "totalPosts": "Not applicable",
         "startDate": "2026-12-18",
         "lastDate": "2026-12-21",
         "status": "closed",
