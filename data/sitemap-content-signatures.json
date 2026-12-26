@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "6d5d2ddaa906e848b17530bac51502d3c1caeb0f5d8a7f30d49c044c9880c563",
-      "lastmod": "2026-12-25"
+      "signature": "aabeb3537e8e40f3fe6c61ee170c67d1802d6093e3529c29b81c585f8c28c17b",
+      "lastmod": "2026-12-26"
     },
     "HTML/about-us.html": {
-      "signature": "7fcc20bac96b2f77dd0fabdabb0294a9191f44a97a5cfd51a1f037f8c175c1c7",
-      "lastmod": "2026-12-25"
+      "signature": "eaf1764144cbe3512ed72b46f1474621911a386d23860fd1e6323248ae053e34",
+      "lastmod": "2026-12-26"
     },
     "HTML/admitcard.html": {
-      "signature": "1b1186fc7785bd2866c06c45a4e13871ce59ded149657d72b8da9591de60b7d2",
-      "lastmod": "2026-12-25"
+      "signature": "bf3c59beb3e9533efed98f690801db04d030363ed535ecf3e8efe5fa33580420",
+      "lastmod": "2026-12-26"
     },
     "HTML/answer-key.html": {
-      "signature": "5c0cc990eb6e3b59897f50f030d88a9259c0fa01dcbcb4bf3f407ec986f3366a",
-      "lastmod": "2026-12-25"
+      "signature": "edd3b940f175a2060574c3928aa23740c63dc6f5e169c90052b62d67e5044e77",
+      "lastmod": "2026-12-26"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "cf977fbf55550a9d5ff62095e5910beb029bd7ccf3b3e71cb9cda74a8e050d70",
-      "lastmod": "2026-12-25"
+      "signature": "bfd54a59046dd4d7692abf9814acd5fc0dae749ecdb26a4f0779af9169b667be",
+      "lastmod": "2026-12-26"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -166,8 +166,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "2daa997b965d978643e97daad6360de8099cbb9271e687b0df3b206dd1335e54",
-      "lastmod": "2026-12-25"
+      "signature": "4f55c4d2fea1d1ecfe471761636257ecfdbbc2116771cc52d3e8cb05380c1614",
+      "lastmod": "2026-12-26"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -614,8 +614,8 @@
       "lastmod": "2026-12-24"
     },
     "jobs/bob-so-various-post-2026.html": {
-      "signature": "d4f0f1cdab358a1aa5edd1fea07284d151d49f805aa93f4885703e7940ae21b4",
-      "lastmod": "2026-12-24"
+      "signature": "3e243a6c92ebe0939e567317b8a0f2af10701dc5c29d8d69d4165c03d212b310",
+      "lastmod": "2026-12-26"
     },
     "jobs/bpcl-non-management-post-2026.html": {
       "signature": "bb709528d5fde71cf75e66f953b7cd98d2748bc04b6a042d7b29f6df9e4752ab",
@@ -1554,7 +1554,7 @@
       "lastmod": "2026-12-24"
     },
     "jobs/uiic-assistant-2027.html": {
-      "signature": "d816f1efe2f6105ac335c6fdb53c284a8fc9aafa49175b55a2d92921cdb3ce55",
+      "signature": "ed924bc50bfc4cfca01bb71510a18f7871c7d99aae0d41f4ea32b7d88e928b4f",
       "lastmod": "2026-12-26"
     },
     "jobs/ukpsc-upper-pcs-2026.html": {
