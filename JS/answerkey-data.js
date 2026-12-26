@@ -4,6 +4,35 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0132-20261226212047-f6521722",
+        "title": "BEL Probationary Engineer Recruitment 2026 Answer Key",
+        "organization": "Bharat Electronics Limited (BEL)",
+        "department": "BEL",
+        "category": "Public Sector",
+        "year": "2026",
+        "examDate": "2026-12-22",
+        "examEndDate": "",
+        "releaseDate": "2026-12-26",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "BEL Probationary Engineer",
+            "BEL Recruitment 2026",
+            "PSU Jobs 2026",
+            "Electronics Engineer",
+            "Mechanical Engineer",
+            "BEL E-II Grade"
+        ],
+        "downloadLink": "https://cdn.digialm.com/EForms/configuredHtml/33192/103061/uPVtXzjwivanf3RWlN/login.html",
+        "objectionLink": "",
+        "detailPage": "../jobs/bel-probationary-engineer-2026.html",
+        "updatedAt": "2026-12-26",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0131-20261225212934-da1769a9",
         "title": "UPESSC UP TGT (Trained Graduate Assistant Teacher) Recruitment 2026 Answer Key",
         "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",

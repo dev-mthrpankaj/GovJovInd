@@ -4,6 +4,31 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0254-20261226212215-d6e82743",
+        "title": "MP Police ASI and Head Constable Computer Recruitment 2026 Final Result",
+        "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
+        "department": "MPESB",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-12-26",
+        "status": "released",
+        "tags": [
+            "MPESB",
+            "MP Police",
+            "ASI Computer",
+            "Head Constable Computer",
+            "89 Posts",
+            "2026"
+        ],
+        "resultLink": "https://esb.mp.gov.in/results/RESULT_26/ASI_HC_Computer_RES26/FINAL_RESULT/default_Results.htm",
+        "detailPage": "../jobs/mp-police-asi-and-head-constable-computer-2026.html",
+        "updatedAt": "2026-12-26",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0224-20261205134430-cfd1ea82",
         "title": "IBPS Clerk XVI Recruitment 2026 Scorecard",
         "organization": "Institute of Banking Personal Selection (IBPS)",

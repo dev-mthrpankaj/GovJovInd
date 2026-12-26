@@ -396,33 +396,6 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "admit-sheet-0306-20261208212427-447ebaed",
-        "title": "BEL Probationary Engineer Recruitment 2026 Admit Card for 350 Post",
-        "organization": "Bharat Electronics Limited (BEL)",
-        "department": "BEL",
-        "category": "Public Sector",
-        "year": "2026",
-        "examDate": "2026-12-22",
-        "examEndDate": "",
-        "releaseDate": "2026-12-08",
-        "status": "exam-over",
-        "tags": [
-            "BEL Probationary Engineer",
-            "BEL Recruitment 2026",
-            "PSU Jobs 2026",
-            "Electronics Engineer",
-            "Mechanical Engineer",
-            "BEL E-II Grade"
-        ],
-        "downloadLink": "https://cdn.digialm.com//EForms/configuredHtml/33192/103061/uPVtXzjwivanf3RWlN/login.html",
-        "detailPage": "../jobs/bel-probationary-engineer-2026.html",
-        "updatedAt": "2026-12-08",
-        "telegramStatus": "draft",
-        "telegramReady": "no",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "admit-sheet-0301-20261206191044-d352818a",
         "title": "UKSSSC Personal Assistant Recruitment 2026 Admit Card for 101 Post",
         "organization": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
