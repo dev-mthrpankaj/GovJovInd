@@ -13,7 +13,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-26",
         "examEndDate": "",
         "releaseDate": "2026-12-22",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "SCI Junior Court Attendant",
             "Supreme Court Recruitment 2026",
