@@ -3054,7 +3054,7 @@ window.GovJobUpdatesJobs = [
             "Central Government Job"
         ],
         "applyLink": "https://recruitment.itbpolice.nic.in/registrations/applicant-signup",
-        "officialNotification": "https://doc.sarkariresults.org.in/359.pdf",
+        "officialNotification": "https://files.govjobupdates.com/Notifications/itbp-head-constable-sep26-notification.pdf",
         "detailPage": "../jobs/itbp-head-constable-sep26.html",
         "updatedAt": "2026-09-29",
         "telegramStatus": "draft",
