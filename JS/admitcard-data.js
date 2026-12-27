@@ -39,7 +39,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-27",
         "examEndDate": "",
         "releaseDate": "2026-12-19",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "SIDBI Recruitment 2026",
             "SIDBI Assistant Manager",
@@ -144,7 +144,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-19",
         "examEndDate": "2026-12-27",
         "releaseDate": "2026-12-08",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "NTA CSIR UGC NET 2026",
             "CSIR NET December 2026",

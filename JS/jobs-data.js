@@ -1122,7 +1122,7 @@ window.GovJobUpdatesJobs = [
         "totalPosts": "170",
         "startDate": "2026-12-14",
         "lastDate": "2026-12-27",
-        "status": "active",
+        "status": "closed",
         "tags": [
             "Indian Coast Guard AC 01/2028 Batch",
             "Indian Coast Guard AC 01/2028 Batch Online Form",
