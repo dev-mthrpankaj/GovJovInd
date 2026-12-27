@@ -291,32 +291,6 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "admit-sheet-0265-20261124191202-a995a45a",
-        "title": "NTA UGC NET JRF December 2026 National Eligibility Test Admit Card for 87 Post",
-        "organization": "National Testing Agency (NTA) – University Grants Commission (UGC)",
-        "department": "NTA",
-        "category": "Central Government",
-        "year": "2026",
-        "examDate": "2026-12-14",
-        "examEndDate": "2026-12-21",
-        "releaseDate": "2026-12-08",
-        "status": "exam-over",
-        "tags": [
-            "NTA UGC NET December 2026",
-            "UGC NET Exam City 2026",
-            "UGC NET Admit Card 2026",
-            "JRF & Assistant Professor",
-            "NTA National Eligibility Test"
-        ],
-        "downloadLink": "https://examinationservices.nic.in/AdmitCardServicex27/Admitcardview/Login?enc=LH/Iqy2lIvm6yfwjd7BOsFwajUDamFOqMZTiUcfMqmg=",
-        "detailPage": "../jobs/nta-ugc-net-jrf-december-2026.html",
-        "updatedAt": "2026-12-08",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "admit-sheet-0286-20261201143946-f06eecdb",
         "title": "RPSC School Lecturer Special Education Recruitment 2026 Admit Card for 121 Post",
         "organization": "Rajasthan Public Service Commission (RPSC)",

@@ -4,6 +4,34 @@
 
 window.GovJobUpdatesAnswerKeys = [
     {
+        "id": "answerkey-sheet-0133-20261227214023-bcdc53cb",
+        "title": "NTA UGC NET JRF December 2026 National Eligibility Test Answer Key",
+        "organization": "National Testing Agency (NTA) – University Grants Commission (UGC)",
+        "department": "NTA",
+        "category": "Central Government",
+        "year": "2026",
+        "examDate": "2026-12-14",
+        "examEndDate": "",
+        "releaseDate": "2026-12-27",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "NTA UGC NET December 2026",
+            "UGC NET Exam City 2026",
+            "UGC NET Admit Card 2026",
+            "JRF & Assistant Professor",
+            "NTA National Eligibility Test"
+        ],
+        "downloadLink": "https://examinationservices.nic.in/examsys27/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFV/yIzhTZHBze3wooSg9DjjOvzupXmjixBOc0vZyJQ9v",
+        "objectionLink": "",
+        "detailPage": "../jobs/nta-ugc-net-jrf-december-2026.html",
+        "updatedAt": "2026-12-27",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0132-20261226212047-f6521722",
         "title": "BEL Probationary Engineer Recruitment 2026 Answer Key",
         "organization": "Bharat Electronics Limited (BEL)",
