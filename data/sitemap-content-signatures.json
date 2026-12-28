@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "7abe37b679f20c89a9224da2f3ba4790cbf2cf049d94e62a8fba4409e8ef215a",
+      "signature": "2b624598078f7f01c0d708803b413006182d82093634e80649e0b638ef377431",
       "lastmod": "2026-12-28"
     },
     "HTML/about-us.html": {
-      "signature": "36b978336290b540a49022fbdff76888dcf73fd2a49bf4da8861f3f6410d492f",
-      "lastmod": "2026-12-27"
+      "signature": "5dbfb5dd1e3685dc0a54d88dde9fee5c6a1c06d092f42455b563da20075acced",
+      "lastmod": "2026-12-28"
     },
     "HTML/admitcard.html": {
-      "signature": "1a522b269843b98e424b3a5ffd4a4b6be192c9b1d4e6360dff2c0399b967fb33",
-      "lastmod": "2026-12-27"
+      "signature": "c614ad0102092b6f29d5d3808149793a2ab1b1367d597d2df9b541853dddbf18",
+      "lastmod": "2026-12-28"
     },
     "HTML/answer-key.html": {
-      "signature": "97a9a568561017f44fd533bcd2e860e0b1895fcb375cca6f5995f041636a3655",
-      "lastmod": "2026-12-27"
+      "signature": "6571ce05d5eb427e0da0d73e9cf3e86f03736d0e9e7270a5b6f05e658520d9b3",
+      "lastmod": "2026-12-28"
     },
     "HTML/banking-quizzes.html": {
       "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "9bc7c72e0b5f29069453079d89bc4eba7f9192dad5dc74d9ecef93c22b13b25a",
+      "signature": "0da3796115074243b34b1968581708a3c24b92ca5c220236c34859075003d3a6",
       "lastmod": "2026-12-28"
     },
     "HTML/live-test-info.html": {
@@ -166,7 +166,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "70fd4794cdff380592aee03826abf67d6ce184fc9a6eb1c9301c9103c028aaf6",
+      "signature": "bd614d5ad780d343272d461aecb2a92f65f1bd89db26f9bd48cdfac2cee2e9bd",
       "lastmod": "2026-12-28"
     },
     "HTML/rrb-quizzes.html": {
@@ -834,8 +834,8 @@
       "lastmod": "2026-12-24"
     },
     "jobs/drrmlims-various-post-2026.html": {
-      "signature": "23d1b67298cda491332f59fc7099804b66abcd778379cbf6e9e69871a1af1c06",
-      "lastmod": "2026-12-24"
+      "signature": "a5352e8084e3569519ba06384beed2e2c1d20f4770daec580543215a9bde9360",
+      "lastmod": "2026-12-28"
     },
     "jobs/dsssb-admit-card.html": {
       "signature": "c6d467672ecaba410095befc73c819cbc2dad9d4f441684637c23d7ee7e2bd1f",
@@ -846,8 +846,8 @@
       "lastmod": "2026-12-24"
     },
     "jobs/dsssb-junior-engineer-mts-2026.html": {
-      "signature": "cba8611dc8ade9064af68eda24c51ed3ee8f97a5ff88071b3b848a93d314b415",
-      "lastmod": "2026-12-24"
+      "signature": "db86551ff7a91d02b06f684afca5d40e30d3a6492205ead4e1cce226046fb7b3",
+      "lastmod": "2026-12-28"
     },
     "jobs/dsssb-result.html": {
       "signature": "339280c6e0e3add14ff1f1f2077e4e5590d1197ca2b5eab7f0055bc269b46661",
