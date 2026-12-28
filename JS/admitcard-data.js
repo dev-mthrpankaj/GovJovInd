@@ -4,6 +4,32 @@
 
 window.GovJobUpdatesAdmitCards = [
     {
+        "id": "admit-sheet-0317-20261228215752-648f90da",
+        "title": "UPESSC UP Head Master Recruitment 2026 (1172 Posts) Exam City for 1172 Post",
+        "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+        "department": "UPESSC",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2027-01-07",
+        "examEndDate": "",
+        "releaseDate": "2026-12-28",
+        "status": "available",
+        "tags": [
+            "UPESSC UP Head Master",
+            "UP Head Master 2026",
+            "UPESSC Correction Form",
+            "UP Teaching Jobs",
+            "Advt No. 09/2026"
+        ],
+        "downloadLink": "https://apply.upessc.org/login",
+        "detailPage": "../jobs/upessc-up-head-master-2026.html",
+        "updatedAt": "2026-12-28",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "admit-sheet-0316-20261224093217-b2c2ef48",
         "title": "SCI Junior Court Attendant Examination 2026 Admit Card for 130 Post",
         "organization": "Supreme Court of India (SCI)",
