@@ -2,7 +2,7 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "6d2d9c30b50442f4fbf53f23eba6ce94a8d9409cc2fdee4e0d903f055279da27",
+      "signature": "7abe37b679f20c89a9224da2f3ba4790cbf2cf049d94e62a8fba4409e8ef215a",
       "lastmod": "2026-12-28"
     },
     "HTML/about-us.html": {
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "c402a681b589f24f29b907069a7480e0560a4921d29d8118fbace703c35f91e7",
-      "lastmod": "2026-12-27"
+      "signature": "9bc7c72e0b5f29069453079d89bc4eba7f9192dad5dc74d9ecef93c22b13b25a",
+      "lastmod": "2026-12-28"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -762,8 +762,8 @@
       "lastmod": "2026-12-24"
     },
     "jobs/cpcl-executive-2026.html": {
-      "signature": "451ba7b63fab8283fcc329a3f538df5e469f6850a4d58f5022319f876b254c4d",
-      "lastmod": "2026-12-24"
+      "signature": "5140a241298f6460745b597243e244e71b3136f65221010ba798af32647fe704",
+      "lastmod": "2026-12-28"
     },
     "jobs/crpf-constable-tradesman-2026.html": {
       "signature": "5140418d0ec8ab3820c0dbee97b50a2910c70084528e3a4e957a0c7472a48722",
