@@ -174,7 +174,7 @@ window.GovJobUpdatesResults = [
     },
     {
         "id": "result-sheet-0250-20261224092206-9589ba57",
-        "title": "IIM CAT 2026 Admit Card Released – Download Hall Ticket Scorecard",
+        "title": "IIM CAT 2026 Result",
         "organization": "Indian Institutes of Management (IIMs)",
         "department": "IIMS",
         "category": "Central Government",
