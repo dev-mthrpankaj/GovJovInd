@@ -228,6 +228,9 @@
         return `<button type="button" class="qz-challenge" data-challenge data-quiz-id="${esc(q.id)}" data-quiz-title="${esc(q.title)}" data-score="${score}" data-max-score="${max}" data-percent="${best}" data-href="${esc(attemptHref(q, page))}"><i class="fas fa-user-group" aria-hidden="true"></i><span>Challenge a friend</span></button>`;
       })()
       : "";
+    const resultLink = attempted && c.loggedIn
+      ? `<a class="qz-result" href="${esc(attemptHref(q, page))}&amp;view=result" aria-label="View your last result: ${esc(q.title)}"><i class="fas fa-chart-bar" aria-hidden="true"></i><span>View result</span></a>`
+      : "";
     const facetAttr = page.type ? ` data-facets="${esc(facetKeysOf(q, page).join(" "))}"` : "";
     const searchText = [q.title, subjectDisplay(q), familyLabel(q), ...topicNames].join(" ").toLowerCase();
     return `<article class="qz-row${attempted ? " is-done" : ""}" data-quiz="${esc(q.id)}"${facetAttr} data-search="${esc(searchText)}" data-published="${q.published || 0}">
@@ -235,7 +238,7 @@
   <h3 class="qz-title"><a href="${esc(attemptHref(q, page))}">${esc(q.title)}</a></h3>
   <p class="qz-meta"><span>${q.questions || "—"} questions</span><span>${q.duration} min</span><span>${esc(marking(q))}</span></p>
   ${topicLine}
-  <div class="qz-row-foot">${challenge}<a class="qz-start" href="${esc(attemptHref(q, page))}" aria-label="${attempted ? "Try again" : "Start"}: ${esc(q.title)}">${attempted ? "Try again" : "Start"}<i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+  <div class="qz-row-foot">${challenge}${resultLink}<a class="qz-start" href="${esc(attemptHref(q, page))}" aria-label="${attempted ? "Try again" : "Start"}: ${esc(q.title)}">${attempted ? "Try again" : "Start"}<i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
 </article>`;
   }
 

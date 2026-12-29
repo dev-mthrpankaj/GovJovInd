@@ -76,6 +76,11 @@ const retakeUrl = (row) => {
   return id ? `quiz-attempt.html?quiz=${encodeURIComponent(id)}` : "quiz.html";
 };
 
+const resultUrl = (row) => {
+  const id = String(row.quizKey || row.quizId || "").trim();
+  return id ? `quiz-attempt.html?quiz=${encodeURIComponent(id)}&view=result` : "";
+};
+
 const TYPING_PAGES = new Set([
   "banking-typing-language-practice", "delhi-police-head-constable-ministerial-typing-test", "english-typing-test",
   "hindi-typing-test", "ibps-clerk-csa-typing-language-practice", "railway-accounts-clerk-typing-test",
@@ -240,7 +245,7 @@ ${sorted
   .map((r) => {
     const l = level(num(r.percentage));
     const extra = [num(r.attemptCount) > 1 ? `${num(r.attemptCount)} attempts` : "", num(r.rank) > 0 ? `<span class="db-chip">Rank ${fmtRank(r.rank)} of ${num(r.rankedUsers).toLocaleString("en-IN")}</span>` : ""].filter(Boolean).join(" ");
-    return `<div class="db-tr" role="row"><span role="cell" class="db-td-main"><strong>${esc(r.quizTitle)}</strong><small>${esc(r.subject || "General")} · ${fmtDate(r.completedAt)}${extra ? ` · ${extra}` : ""}</small></span><span role="cell" class="db-td-meta">${num(r.correct)}/${num(r.totalQuestions)} correct<small>${fmtDuration(num(r.timeTakenSeconds))}</small></span><span role="cell"><b class="db-score lvl-${l.key}">${pct(r.percentage)}</b></span><span role="cell"><a class="db-retake" href="${retakeUrl(r)}" aria-label="Retake ${esc(r.quizTitle)}"><i class="fas fa-rotate-right" aria-hidden="true"></i>Retake</a></span></div>`;
+    return `<div class="db-tr" role="row"><span role="cell" class="db-td-main"><strong>${esc(r.quizTitle)}</strong><small>${esc(r.subject || "General")} · ${fmtDate(r.completedAt)}${extra ? ` · ${extra}` : ""}</small></span><span role="cell" class="db-td-meta">${num(r.correct)}/${num(r.totalQuestions)} correct<small>${fmtDuration(num(r.timeTakenSeconds))}</small></span><span role="cell"><b class="db-score lvl-${l.key}">${pct(r.percentage)}</b></span><span role="cell" class="db-actions">${resultUrl(r) ? `<a class="db-retake" href="${resultUrl(r)}" aria-label="View result of ${esc(r.quizTitle)}"><i class="fas fa-chart-bar" aria-hidden="true"></i>Result</a>` : ""}<a class="db-retake" href="${retakeUrl(r)}" aria-label="Retake ${esc(r.quizTitle)}"><i class="fas fa-rotate-right" aria-hidden="true"></i>Retake</a></span></div>`;
   })
   .join("")}</div>`;
 }

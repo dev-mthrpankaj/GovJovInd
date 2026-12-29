@@ -11,6 +11,7 @@
     let pausedSeconds = 0;
     let startAttempted = false;
     let awaitingStart = params.get("ready") === "1";
+    let viewResult = params.get("view") === "result";
     let pausedResumePending = false;
     let timeoutId = 0;
     let legacyHomeObserver = null;
@@ -282,6 +283,36 @@
         // can intercept the click while Firebase is still initializing.
         if (window.GJU_AUTH_STATE_KNOWN !== true && !awaitingStart) {
             setLoading("Checking your account…", "Verifying your login before starting the quiz.", false);
+            return;
+        }
+
+        if (viewResult) {
+            // "View result" link: show the last submitted attempt instead of starting.
+            if (window.GJU_AUTH_STATE_KNOWN !== true) {
+                setLoading("Checking your account…", "Verifying your login before loading your result.", false);
+                return;
+            }
+            viewResult = false;
+            startAttempted = true;
+            setLoading("Loading your result…", "Fetching your last submitted attempt.", false);
+            startLoadingTimeout();
+            if (typeof window.GJU_SHOW_SAVED_RESULT !== "function") { startAttempted = false; awaitingStart = true; resolveAndStart(); return; }
+            Promise.resolve(window.GJU_SHOW_SAVED_RESULT(quizId)).then(function (outcome) {
+                if (outcome === "shown" || outcome === "auth") return;
+                // No saved attempt (or it could not be loaded): offer to start the quiz.
+                startAttempted = false;
+                awaitingStart = true;
+                resolveAndStart();
+                const p = document.querySelector("#loadingView [data-loading-message]");
+                if (p) p.textContent = outcome === "none"
+                    ? "No submitted attempt was found for this quiz yet. Click Start Quiz to attempt it."
+                    : "Your result could not be loaded right now. You can start the quiz, or go back and try again later.";
+            }).catch(function (error) {
+                console.error("[GJU Quiz Attempt] Saved result failed:", error);
+                startAttempted = false;
+                awaitingStart = true;
+                resolveAndStart();
+            });
             return;
         }
 
