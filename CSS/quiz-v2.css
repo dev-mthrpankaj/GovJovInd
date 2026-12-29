@@ -179,6 +179,9 @@ body.qz-body {
 .qz-challenge { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .85rem; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .qz-challenge:hover { border-color: var(--ok); color: var(--ok); }
 .qz-row-foot { flex-wrap: wrap; }
+.qz-last { display: flex; align-items: center; gap: .4rem; margin: 0; color: var(--muted, #64748b); font-size: .85rem; }
+.qz-last i { font-size: .8rem; }
+.qz-last time { color: var(--ink); font-weight: 600; }
 .qz-result { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .85rem; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink) !important; font-size: .9rem; font-weight: 700; text-decoration: none; }
 .qz-result:hover { border-color: var(--blue); color: var(--blue) !important; }
 
