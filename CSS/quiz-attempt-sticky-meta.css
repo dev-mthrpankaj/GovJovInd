@@ -972,3 +972,17 @@ body.quiz-attempt-route[data-quiz-theme="dark"] .palette-btn.not-answered {
   border-color: rgba(251, 113, 133, 0.55) !important;
   color: #fda4af !important;
 }
+
+/* Palette squares overlapped on phones with 40+ questions: the button height came from
+   aspect-ratio (width-based) while grid rows were sized from min-height. Use one fixed height. */
+body.quiz-attempt-route .palette-grid { grid-auto-rows: 44px !important; align-content: start !important; }
+body.quiz-attempt-route .palette-grid .palette-btn {
+  aspect-ratio: auto !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+}
+@media (max-width: 374px) {
+  body.quiz-attempt-route .palette-grid { grid-auto-rows: 40px !important; }
+  body.quiz-attempt-route .palette-grid .palette-btn { height: 40px !important; min-height: 40px !important; max-height: 40px !important; }
+}
