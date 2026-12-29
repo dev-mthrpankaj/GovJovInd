@@ -226,7 +226,8 @@ window.GJU_FIREBASE_CONFIG = {
     "general-awareness": "general-awareness-quizzes.html",
     "general-science": "general-science-quizzes.html",
     computer: "computer-quizzes.html",
-    "current-affairs": "current-affairs-quizzes.html"
+    "current-affairs": "current-affairs-quizzes.html",
+    "mool-vidhi": "mool-vidhi-quizzes.html"
   };
 
   function getBackUrl() {

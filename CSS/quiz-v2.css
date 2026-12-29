@@ -103,6 +103,7 @@ body.qz-body {
 [data-subject="general-science"] .qz-subject-icon { background: #e2f1fa; color: #0369a1; }
 [data-subject="computer"] .qz-subject-icon { background: #e9edf3; color: #334155; }
 [data-subject="current-affairs"] .qz-subject-icon { background: #fde8e8; color: #b42318; }
+[data-subject="mool-vidhi"] .qz-subject-icon { background: #e8eaf7; color: #3730a3; }
 .qz-top-title { display: flex; align-items: center; gap: .9rem; }
 .qz-top-title .qz-subject-icon, .qz-top-title .qz-family-icon { width: 60px; height: 60px; border-radius: 16px; }
 .qz-top-title .qz-icon { width: 44px; height: 44px; }

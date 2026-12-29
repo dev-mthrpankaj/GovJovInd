@@ -6,7 +6,7 @@
     const family = String(params.get("family") || "").trim().toLowerCase();
     const subject = String(params.get("subject") || "").trim().toLowerCase();
     const familyPages = { banking: "banking-quizzes.html", ssc: "ssc-quizzes.html", police: "police-quizzes.html", rrb: "rrb-quizzes.html" };
-    const subjectPages = { maths: "maths-quizzes.html", reasoning: "reasoning-quizzes.html", english: "english-quizzes.html", hindi: "hindi-quizzes.html", "gk-gs": "general-awareness-quizzes.html", "general-awareness": "general-awareness-quizzes.html", "general-science": "general-science-quizzes.html", computer: "computer-quizzes.html", "current-affairs": "current-affairs-quizzes.html" };
+    const subjectPages = { maths: "maths-quizzes.html", reasoning: "reasoning-quizzes.html", english: "english-quizzes.html", hindi: "hindi-quizzes.html", "gk-gs": "general-awareness-quizzes.html", "general-awareness": "general-awareness-quizzes.html", "general-science": "general-science-quizzes.html", computer: "computer-quizzes.html", "current-affairs": "current-affairs-quizzes.html", "mool-vidhi": "mool-vidhi-quizzes.html" };
     const THEME_KEY = "gju:quiz-attempt-theme";
     let pausedSeconds = 0;
     let startAttempted = false;

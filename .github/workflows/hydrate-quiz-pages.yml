@@ -1,6 +1,6 @@
 name: Hydrate quiz pages
 
-# Writes the published quizzes into the quiz hub, the four exam pages and the eight subject pages,
+# Writes the published quizzes into the quiz hub, the four exam pages and the subject pages,
 # so Google and visitors without JavaScript see every quiz. Runs every three hours, when the
 # script or the shared catalogue changes, and on demand.
 on:

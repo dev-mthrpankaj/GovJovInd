@@ -64,6 +64,7 @@ const SUBJECT_PAGES = [
   [/reason/i, "reasoning-quizzes.html"],
   [/english/i, "english-quizzes.html"],
   [/hindi/i, "hindi-quizzes.html"],
+  [/mool|vidhi|law/i, "mool-vidhi-quizzes.html"],
   [/science/i, "general-science-quizzes.html"],
   [/current/i, "current-affairs-quizzes.html"],
   [/computer/i, "computer-quizzes.html"],
