@@ -914,28 +914,6 @@ window.GovJobUpdatesAnswerKeys = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "answerkey-sheet-0090-20261113182947-38610680",
-        "title": "RRB ALP CEN 01/2026 Answer Key 2026",
-        "organization": "Railway Recruitment Board (RRB)",
-        "department": "RRB",
-        "category": "Central Government",
-        "year": "2026",
-        "examDate": "2026-11-03",
-        "examEndDate": "2026-11-05",
-        "releaseDate": "2026-11-12",
-        "objectionLastDate": "2026-11-18",
-        "status": "objection-closed",
-        "tags": [],
-        "downloadLink": "https://digialm.com/EForms/loginAction.do?subAction=ViewLoginPage&formId=102956&orgId=33244",
-        "objectionLink": "https://digialm.com/EForms/loginAction.do?subAction=ViewLoginPage&formId=102956&orgId=33244",
-        "detailPage": "../jobs/railway-rrb-alp-2026.html",
-        "updatedAt": "2026-11-13",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "answerkey-sheet-0091-20261113190521-f68690e4",
         "title": "UPSSSC Lower PCS Mains 2026 Revised Answer Key",
         "organization": "Uttar Pradesh Subordinate Services Selection Commission (UPSSSC)",

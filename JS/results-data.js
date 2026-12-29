@@ -4,6 +4,31 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0256-20261229213039-a4a4341c",
+        "title": "RRB Assistant Loco Pilot (ALP) Recruitment 2026 Result",
+        "organization": "Railway Recruitment Board (RRB) – Ministry of Railways",
+        "department": "RRB",
+        "category": "Railway",
+        "year": "2026",
+        "resultDate": "2026-12-29",
+        "status": "released",
+        "tags": [
+            "RRB ALP 2026",
+            "Assistant Loco Pilot",
+            "Railway Recruitment",
+            "CEN 01/2026",
+            "Answer Key 2026",
+            "Objection Window"
+        ],
+        "resultLink": "https://rrb.indianrailways.gov.in/",
+        "detailPage": "../jobs/railway-rrb-alp-2026.html",
+        "updatedAt": "2026-12-29",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0255-20261228215046-e1b7ab6c",
         "title": "RRB Technician CEN 02/2026 – Grade I Signal & Grade III Recruitment Result",
         "organization": "Railway Recruitment Board (RRB)",
