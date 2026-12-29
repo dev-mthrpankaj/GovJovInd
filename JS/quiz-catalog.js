@@ -243,7 +243,7 @@
 </article>`;
   }
 
-  // "Last attempted: Today · 3 attempts" for quizzes the student has taken.
+  // "Last attempt: 40% · Yesterday" for quizzes the student has taken (best % is shown in the card head).
   // Server dates come as "YYYY-MM-DD HH:MM:SS" (site time, IST); local ones as ISO.
   function lastAttemptedHtml(p, nowMs) {
     const raw = p && p.completedAt;
@@ -257,9 +257,9 @@
     else if (days === 1) label = "Yesterday";
     else if (days < 7) label = `${days} days ago`;
     else label = `${when.getDate()} ${MONTHS[when.getMonth()]}${when.getFullYear() !== now.getFullYear() ? ` ${when.getFullYear()}` : ""}`;
-    const count = num(p.attemptCount, 0);
     const title = `${when.getDate()} ${MONTHS[when.getMonth()]} ${when.getFullYear()}`;
-    return `<p class="qz-last"><i class="far fa-clock" aria-hidden="true"></i><span>Last attempted: <time datetime="${esc(when.toISOString())}" title="${esc(title)}">${esc(label)}</time>${count > 1 ? ` · ${count} attempts` : ""}</span></p>`;
+    const lastPct = Number.isFinite(Number(p.lastPercentage)) ? Math.max(0, Math.min(100, Math.round(Number(p.lastPercentage)))) : null;
+    return `<p class="qz-last"><i class="far fa-clock" aria-hidden="true"></i><span>Last attempt: ${lastPct !== null ? `<b>${lastPct}%</b> · ` : ""}<time datetime="${esc(when.toISOString())}" title="${esc(title)}">${esc(label)}</time></span></p>`;
   }
 
   function subjectDisplay(q) {
