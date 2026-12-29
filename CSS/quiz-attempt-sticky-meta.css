@@ -798,3 +798,177 @@ body.quiz-attempt-route #submitModal [data-action="submit-now"]:focus-visible {
     animation: none !important;
   }
 }
+
+/* ===== Attempt screen fixes for phones and tablets (2026-12-29) ===== */
+
+/* Tablets and small laptops: the question card used to stretch its rows,
+   leaving a big gap above and below the question and very tall options. */
+@media (max-width: 1119px) {
+  body.quiz-attempt-route .question-card { align-content: start !important; }
+  body.quiz-attempt-route .option-list { align-content: start !important; }
+
+  /* The "Saving/Saved" pill was cut off ("Sav"); show the icon only. */
+  body.quiz-attempt-route .attempt-save-indicator {
+    width: 28px !important;
+    min-width: 28px !important;
+    padding: 0 !important;
+    position: relative !important;
+  }
+  body.quiz-attempt-route .attempt-save-indicator span {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+  }
+
+  body.quiz-attempt-route .palette-close {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+  }
+
+  /* Keep the first-visit cookie notice above the answer buttons. */
+  body.quiz-attempt-route.gju-quiz-exam-mode .gju-cookie-consent {
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Top bar: the palette (menu) button was pushed off the right edge on 320px phones. */
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-appbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-title-block {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 5px !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-title-block > div { min-width: 0 !important; overflow: hidden !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode #examTitle {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-language-toggle {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-language-toggle span { display: none !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-language-toggle select {
+    width: 80px !important;
+    min-width: 0 !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 2px 0 7px !important;
+    font-size: 12px !important;
+    border: 1px solid var(--qa-border) !important;
+    border-radius: 8px !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-appbar-actions {
+    flex: 0 0 auto !important;
+    gap: 4px !important;
+    margin-left: 0 !important;
+  }
+
+  /* Bigger tap targets (were 30x30). */
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-icon-btn,
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-theme-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-topbar {
+    height: 50px !important;
+    min-height: 50px !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-main { grid-template-rows: 50px minmax(0, 1fr) auto !important; }
+
+  /* Bottom bar: bring back "Previous" as an arrow button (it was hidden on phones). */
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions {
+    grid-template-columns: 44px 52px minmax(0, 1fr) minmax(0, 1.25fr) !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions:has([data-action="prev-question"][hidden]) {
+    grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.25fr) !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions [data-action="prev-question"]:not([hidden]) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    font-size: 0 !important;
+    gap: 0 !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions [data-action="prev-question"] i {
+    display: inline-block !important;
+    font-size: 15px !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions .mobile-clear-action { grid-column: 2 !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions [data-action="mark-next"] { grid-column: 3 !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions [data-action="save-next"] { grid-column: 4 !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions:has([data-action="prev-question"][hidden]) .mobile-clear-action { grid-column: 1 !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions:has([data-action="prev-question"][hidden]) [data-action="mark-next"] { grid-column: 2 !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions:has([data-action="prev-question"][hidden]) [data-action="save-next"] { grid-column: 3 !important; }
+
+  /* Compact cookie notice so it does not cover the question. */
+  body.quiz-attempt-route.gju-quiz-exam-mode .gju-cookie-consent {
+    bottom: calc(66px + env(safe-area-inset-bottom)) !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .gju-cookie-consent__text { font-size: 11.5px !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .gju-cookie-consent__button { width: auto !important; flex: 0 0 auto !important; }
+}
+
+@media (max-width: 374px) {
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-icon-btn,
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-theme-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-language-toggle select { width: 74px !important; height: 34px !important; min-height: 34px !important; padding-left: 5px !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode #timerText { font-size: 15.5px !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions {
+    grid-template-columns: 40px 46px minmax(0, 1fr) minmax(0, 1.2fr) !important;
+    gap: 4px !important;
+  }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-actions:has([data-action="prev-question"][hidden]) {
+    grid-template-columns: 50px minmax(0, 1fr) minmax(0, 1.2fr) !important;
+  }
+}
+
+/* Tablets: keep the palette button inside the top bar. */
+@media (min-width: 768px) and (max-width: 1119px) {
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-appbar { display: flex !important; flex-wrap: nowrap !important; min-width: 0 !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-title-block { flex: 1 1 auto !important; min-width: 0 !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-title-block > div { min-width: 0 !important; overflow: hidden !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode #examTitle { min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-language-toggle,
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-appbar-actions { flex: 0 0 auto !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-language-toggle select { min-height: 34px !important; height: 34px !important; }
+  body.quiz-attempt-route.gju-quiz-exam-mode .exam-icon-btn,
+  body.quiz-attempt-route.gju-quiz-exam-mode .quiz-theme-toggle { width: 38px !important; height: 38px !important; min-width: 38px !important; min-height: 38px !important; padding: 0 !important; }
+}
+
+/* Dark mode: "Not Answered" squares now match the red legend dot (they looked like "Not Visited"). */
+body.quiz-attempt-route[data-quiz-theme="dark"] .palette-btn.not-answered {
+  background: rgba(225, 29, 72, 0.14) !important;
+  border-color: rgba(251, 113, 133, 0.55) !important;
+  color: #fda4af !important;
+}
