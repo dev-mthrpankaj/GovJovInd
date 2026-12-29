@@ -52,7 +52,7 @@
     "general-awareness": { name: "General Awareness", page: "general-awareness-quizzes.html", subjects: ["gk-gs", "general-awareness", "gk", "general-knowledge"], exams: ["gk-gs", "general-awareness"], icon: "fa-landmark", short: "History, polity, geography, economy" },
     "general-science": { name: "General Science", page: "general-science-quizzes.html", subjects: ["general-science", "science"], exams: ["general-science"], icon: "fa-flask", short: "Physics, chemistry, biology" },
     computer: { name: "Computer", page: "computer-quizzes.html", subjects: ["computer", "computer-awareness"], exams: ["computer"], icon: "fa-microchip", short: "Hardware, networks, MS Office" },
-    // Mool Vidhi sets are published under an exam (UP Police) but each covers one law, so they also get a topic-wise subject page.
+    // Mool Vidhi sets are published under an exam (UP Police) but each covers one law, so they are listed on their own topic-wise page instead of the exam page.
     "mool-vidhi": { name: "Mool Vidhi", page: "mool-vidhi-quizzes.html", subjects: ["mool-vidhi"], exams: ["mool-vidhi"], anyFamily: true, icon: "fa-scale-balanced", short: "BNS, BNSS, IT Act, protection laws" },
     "current-affairs": { name: "Current Affairs", page: "current-affairs-quizzes.html", subjects: ["current-affairs"], exams: ["current-affairs"], icon: "fa-newspaper", short: "National, international, schemes" }
   };
@@ -177,12 +177,15 @@
     return rawList(payload).filter((x) => x && typeof x === "object").map(normalize);
   }
 
-  function forFamily(list, family) { return sortNewest(list.filter((q) => q.family === family)); }
+  // Subjects with their own page for every exam (such as Mool Vidhi) are listed only on that page.
+  function ownPage(q) { const k = pageSubject(q); return !!(k && SUBJECTS[k].anyFamily); }
+  function forFamily(list, family) { return sortNewest(list.filter((q) => q.family === family && !ownPage(q))); }
   function forSubject(list, key) { return sortNewest(list.filter((q) => pageSubject(q) === key)); }
 
   // Where the attempt page should send the visitor back to.
   function attemptHref(q, page) {
     const base = `quiz-attempt.html?quiz=${encodeURIComponent(q.id)}`;
+    if (ownPage(q)) return `${base}&family=topic-wise&subject=${encodeURIComponent(SUBJECTS[pageSubject(q)].exams[0])}`;
     if (page && page.type === "family") return `${base}&family=${encodeURIComponent(page.key)}`;
     if (page && page.type === "subject") return `${base}&family=topic-wise&subject=${encodeURIComponent(SUBJECTS[page.key].exams[0])}`;
     if (q.family && q.family !== "topic-wise" && FAMILIES[q.family]) return `${base}&family=${encodeURIComponent(q.family)}`;
