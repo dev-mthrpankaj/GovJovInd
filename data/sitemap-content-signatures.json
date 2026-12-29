@@ -2,24 +2,24 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "2b624598078f7f01c0d708803b413006182d82093634e80649e0b638ef377431",
-      "lastmod": "2026-12-28"
+      "signature": "c6c1574cb2ef80b4046ab5d15fc4615dfefb384d1b9fe93eab88c7a70682efb7",
+      "lastmod": "2026-12-29"
     },
     "HTML/about-us.html": {
-      "signature": "5dbfb5dd1e3685dc0a54d88dde9fee5c6a1c06d092f42455b563da20075acced",
-      "lastmod": "2026-12-28"
+      "signature": "637fe0f0961f612f7ba195930062dd59c10a2521c611e21ab45acce596e0a86b",
+      "lastmod": "2026-12-29"
     },
     "HTML/admitcard.html": {
-      "signature": "c614ad0102092b6f29d5d3808149793a2ab1b1367d597d2df9b541853dddbf18",
-      "lastmod": "2026-12-28"
+      "signature": "cfaf0e63986636a27cb0a0bfb7327a23e2ae8e6c29223594ffa45b23e131bcc2",
+      "lastmod": "2026-12-29"
     },
     "HTML/answer-key.html": {
-      "signature": "6571ce05d5eb427e0da0d73e9cf3e86f03736d0e9e7270a5b6f05e658520d9b3",
-      "lastmod": "2026-12-28"
+      "signature": "9bc9b0d297993af1b6b6526e6f817e8334c2d0990b9269a4e559d6859c8d8afd",
+      "lastmod": "2026-12-29"
     },
     "HTML/banking-quizzes.html": {
-      "signature": "fb8a8aab961b137d42b01aa02a189685799be71d6c7653d4799e672bd73a8c95",
-      "lastmod": "2026-12-07"
+      "signature": "a9a555bd463b91abecd3bc04578cfe9f69e4f5d4b9f5c0c94c9be7e1fa2334f5",
+      "lastmod": "2026-12-28"
     },
     "HTML/computer-quizzes.html": {
       "signature": "9e244e8eb0cc697fde0b33b3203b7507f13e442bfcd24e6db6ce130c3dafb38a",
@@ -58,24 +58,24 @@
       "lastmod": "2026-12-14"
     },
     "HTML/hindi-quizzes.html": {
-      "signature": "a7bff4500fd9988edcdf14aa11fe482128385942639ee564fd35a696be9f1aae",
-      "lastmod": "2026-12-25"
+      "signature": "8fe119b9f8657121ea87017cd2520bb16d544099df57b4f93a942e6d31925f24",
+      "lastmod": "2026-12-28"
     },
     "HTML/image-to-pdf.html": {
       "signature": "898e8ce9e5ef8ffdd18f4a115ba06f2c64a509b950c611217bb9e0c63cacef72",
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "0da3796115074243b34b1968581708a3c24b92ca5c220236c34859075003d3a6",
-      "lastmod": "2026-12-28"
+      "signature": "308b9458a96bd5f1d314f144c3a02e918070844d02f7702cf6ad5fa93ed4e367",
+      "lastmod": "2026-12-29"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
       "lastmod": "2026-12-15"
     },
     "HTML/maths-quizzes.html": {
-      "signature": "b85457eb913c4e6838f8c4a539c2c3013ecaed5cc027beeb0452e65b9e18e1a8",
-      "lastmod": "2026-12-25"
+      "signature": "9358410b8c9ac135760e834add86ed0bf5f42fecd0b450f55ba2cbbf2682b0b6",
+      "lastmod": "2026-12-28"
     },
     "HTML/passport-photo-print.html": {
       "signature": "c8a1ed4cc846321417e87741c38675b6936c5cff015151213ce96b8c0f85aa21",
@@ -110,8 +110,8 @@
       "lastmod": "2026-08-19"
     },
     "HTML/police-quizzes.html": {
-      "signature": "ea641b0b7a7361e76d550ee38390217f9fa8a34b895832bccd29c28f9808b78b",
-      "lastmod": "2026-12-25"
+      "signature": "66879a99591ba20484ee365419403152834fabc5d151defae1e936955a7c7218",
+      "lastmod": "2026-12-28"
     },
     "HTML/print-service.html": {
       "signature": "29a1dd203598dded44ed265f70675a69b1de97a871db4c21f60776f205544ee9",
@@ -122,8 +122,8 @@
       "lastmod": "2026-11-04"
     },
     "HTML/quiz.html": {
-      "signature": "cb88aab4c919cd955eac3cb2116567449aa0fece9f88f0ad2ec8d317065aec54",
-      "lastmod": "2026-12-25"
+      "signature": "21454d2b3ca221548cb81859efd420ba820cd81b86bb0f7022fbb548a5ea5463",
+      "lastmod": "2026-12-28"
     },
     "HTML/rank-analytics.html": {
       "signature": "8619f39ce814bcbb0475e0706cb52f02df092e0c8815542c89635aaa83a154e2",
@@ -166,8 +166,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "bd614d5ad780d343272d461aecb2a92f65f1bd89db26f9bd48cdfac2cee2e9bd",
-      "lastmod": "2026-12-28"
+      "signature": "2c899796ceb5bc7f13a738ad749a98e2756d71cc179251887951f57c30465c1b",
+      "lastmod": "2026-12-29"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -178,8 +178,8 @@
       "lastmod": "2026-12-22"
     },
     "HTML/ssc-quizzes.html": {
-      "signature": "b39869dd11590ffb48251fd17c7655f9ce71352d45271a031ed3af0654d39f94",
-      "lastmod": "2026-12-07"
+      "signature": "95b266c9bbd0597bb1548a0cb3cf99c85bd33375167459d520a3de9779ab7d69",
+      "lastmod": "2026-12-28"
     },
     "HTML/store-product.html": {
       "signature": "6e7c8c9c2f0bbe4acf89a908efd2b5c4be4bf825febe8bcba3738d4a72b3e4b1",
