@@ -52,12 +52,12 @@
       const best = num(a.bestPercentage, num(a.percentage));
       const cur = map.get(id);
       if (!cur) {
-        map.set(id, { completedAt: a.completedAt || a.timestamp, bestPercentage: best, bestScore: num(a.score, NaN), bestMaxScore: num(a.maxScore, NaN), attemptCount: 1, rank: null, rankedUsers: null, _t: when });
+        map.set(id, { completedAt: a.completedAt || a.timestamp, lastPercentage: num(a.percentage, best), bestPercentage: best, bestScore: num(a.score, NaN), bestMaxScore: num(a.maxScore, NaN), attemptCount: 1, rank: null, rankedUsers: null, _t: when });
         return;
       }
       cur.attemptCount += 1;
       if (best > cur.bestPercentage) { cur.bestPercentage = best; cur.bestScore = num(a.score, NaN); cur.bestMaxScore = num(a.maxScore, NaN); }
-      if (when > cur._t) { cur.completedAt = a.completedAt || a.timestamp; cur._t = when; }
+      if (when > cur._t) { cur.completedAt = a.completedAt || a.timestamp; cur.lastPercentage = num(a.percentage, best); cur._t = when; }
     });
     return map;
   }
@@ -114,6 +114,7 @@
         const same = l && Math.abs(num(l.bestPercentage) - pct) < 0.01;
         map.set(id, {
           completedAt: row.completedAt,
+          lastPercentage: num(row.percentage, pct),
           bestPercentage: pct,
           bestScore: num(row.bestScore, num(row.score, same ? l.bestScore : NaN)),
           bestMaxScore: num(row.bestMaxScore, num(row.maxScore, same ? l.bestMaxScore : NaN)),

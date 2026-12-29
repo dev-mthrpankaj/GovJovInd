@@ -228,6 +228,7 @@
         return `<button type="button" class="qz-challenge" data-challenge data-quiz-id="${esc(q.id)}" data-quiz-title="${esc(q.title)}" data-score="${score}" data-max-score="${max}" data-percent="${best}" data-href="${esc(attemptHref(q, page))}"><i class="fas fa-user-group" aria-hidden="true"></i><span>Challenge a friend</span></button>`;
       })()
       : "";
+    const lastLine = attempted ? lastAttemptedHtml(p, c.now) : "";
     const resultLink = attempted && c.loggedIn
       ? `<a class="qz-result" href="${esc(attemptHref(q, page))}&amp;view=result" aria-label="View your last result: ${esc(q.title)}"><i class="fas fa-chart-bar" aria-hidden="true"></i><span>View result</span></a>`
       : "";
@@ -237,9 +238,28 @@
   <div class="qz-row-head">${subjectChip}${lv ? `<span class="qz-level" data-level="${lv.key}" title="${esc(lv.label)}"><i></i><i></i><i></i><span>${esc(lv.label)}</span></span>` : ""}${status}</div>
   <h3 class="qz-title"><a href="${esc(attemptHref(q, page))}">${esc(q.title)}</a></h3>
   <p class="qz-meta"><span>${q.questions || "—"} questions</span><span>${q.duration} min</span><span>${esc(marking(q))}</span></p>
-  ${topicLine}
+  ${topicLine}${lastLine}
   <div class="qz-row-foot">${challenge}${resultLink}<a class="qz-start" href="${esc(attemptHref(q, page))}" aria-label="${attempted ? "Try again" : "Start"}: ${esc(q.title)}">${attempted ? "Try again" : "Start"}<i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
 </article>`;
+  }
+
+  // "Last attempt: 40% · Yesterday" for quizzes the student has taken (best % is shown in the card head).
+  // Server dates come as "YYYY-MM-DD HH:MM:SS" (site time, IST); local ones as ISO.
+  function lastAttemptedHtml(p, nowMs) {
+    const raw = p && p.completedAt;
+    const when = raw ? new Date(/^\d{4}-\d{2}-\d{2} \d/.test(String(raw)) ? String(raw).replace(" ", "T") : raw) : null;
+    if (!when || Number.isNaN(when.getTime())) return "";
+    const now = new Date(nowMs || Date.now());
+    const dayStart = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const days = Math.round((dayStart(now) - dayStart(when)) / 86400000);
+    let label;
+    if (days <= 0) label = "Today";
+    else if (days === 1) label = "Yesterday";
+    else if (days < 7) label = `${days} days ago`;
+    else label = `${when.getDate()} ${MONTHS[when.getMonth()]}${when.getFullYear() !== now.getFullYear() ? ` ${when.getFullYear()}` : ""}`;
+    const title = `${when.getDate()} ${MONTHS[when.getMonth()]} ${when.getFullYear()}`;
+    const lastPct = Number.isFinite(Number(p.lastPercentage)) ? Math.max(0, Math.min(100, Math.round(Number(p.lastPercentage)))) : null;
+    return `<p class="qz-last"><i class="far fa-clock" aria-hidden="true"></i><span>Last attempt: ${lastPct !== null ? `<b>${lastPct}%</b> · ` : ""}<time datetime="${esc(when.toISOString())}" title="${esc(title)}">${esc(label)}</time></span></p>`;
   }
 
   function subjectDisplay(q) {
