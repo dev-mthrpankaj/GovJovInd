@@ -648,6 +648,86 @@
         return startQuiz(quizId, forceNew);
     };
 
+    // Re-open the student's last submitted result for a quiz.
+    // The backend (practice-quiz-api/progress.php?quiz_key=...) already keeps the
+    // option ticked on every question of the latest attempt. Questions, answer key
+    // and explanations come from the published quiz file, so the same result and
+    // review screens can be rebuilt after the student has left the page.
+    // Returns "shown", "none" (no saved attempt), "auth", "missing" or "error".
+    async function showSavedResult(quizId) {
+        if (!quizId) return "missing";
+        if (!(await requireFirebaseAuth(quizId))) return "auth";
+        const quizSet = await loadQuizSet(quizId);
+        if (!quizSet) return "missing";
+        const questions = getQuestionsForSet(quizSet);
+        if (!questions.length) return "missing";
+
+        let data = null;
+        try {
+            const token = await getResultFirebaseToken();
+            if (!token) return "auth";
+            const response = await fetch("https://test.govjobupdates.com/live-test/practice-quiz-api/progress.php?quiz_key=" + encodeURIComponent(quizId), {
+                method: "GET",
+                mode: "cors",
+                cache: "no-store",
+                headers: { Accept: "application/json", Authorization: "Bearer " + token }
+            });
+            data = await response.json().catch(function () { return null; });
+            if (!response.ok || !data || data.success !== true) return "error";
+        } catch (error) {
+            console.warn("[GJU Quizzes] Saved result lookup failed:", error);
+            return "error";
+        }
+
+        const progress = data.progress;
+        const rows = Array.isArray(data.answers) ? data.answers : [];
+        if (!progress || !rows.length) return "none";
+
+        const byNumber = {};
+        rows.forEach(function (row) {
+            const number = Number(row && row.questionNumber);
+            if (number > 0) byNumber[number] = row;
+        });
+
+        stopTimer();
+        state.language = normalizeQuizLanguage(progress.language || state.language);
+        state.quizSet = quizSet;
+        state.questions = questions;
+        state.answers = questions.map(function (question, index) {
+            const row = byNumber[index + 1];
+            const selected = row ? Number(row.selectedOption) : NaN;
+            const optionCount = Array.isArray(question.options) ? question.options.length : 5;
+            return row && row.selectedOption !== null && Number.isInteger(selected) && selected >= 0 && selected < optionCount ? selected : null;
+        });
+        state.statuses = questions.map(function (_question, index) {
+            const row = byNumber[index + 1];
+            const status = row && typeof row.status === "string" ? row.status : "";
+            if (["answered", "not-answered", "marked", "answered-marked", "not-visited"].indexOf(status) !== -1) return status;
+            return state.answers[index] === null ? "not-visited" : "answered";
+        });
+        state.statusCounts = countStatuses(state.statuses);
+        state.current = 0;
+        const timeTaken = Math.max(0, Number(progress.timeTakenSeconds) || 0);
+        state.startedAt = Date.now() - timeTaken * 1000;
+
+        const result = calculateResult(progress.completionReason || "manual");
+        if (progress.latestAttemptId) result.id = String(progress.latestAttemptId);
+        if (progress.completedAt) {
+            const completed = new Date(String(progress.completedAt).replace(" ", "T"));
+            if (!Number.isNaN(completed.getTime())) result.completedAt = completed.toISOString();
+        }
+        result.fromServer = true;
+        state.result = result;
+        // Do not call saveAttempt(): this attempt is already on the server.
+        renderResult();
+        showView("result");
+        return "shown";
+    }
+
+    window.GJU_SHOW_SAVED_RESULT = function (quizId) {
+        return showSavedResult(quizId);
+    };
+
     async function loadQuizSet(quizId) {
         const loaded = await registry.loadQuizById?.(quizId);
         return loaded || registry.getQuizById(quizId);

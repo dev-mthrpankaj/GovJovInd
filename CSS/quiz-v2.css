@@ -178,6 +178,9 @@ body.qz-body {
 .is-done .qz-start:hover { background: var(--blue-soft); }
 .qz-challenge { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .85rem; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .qz-challenge:hover { border-color: var(--ok); color: var(--ok); }
+.qz-row-foot { flex-wrap: wrap; }
+.qz-result { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .85rem; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink) !important; font-size: .9rem; font-weight: 700; text-decoration: none; }
+.qz-result:hover { border-color: var(--blue); color: var(--blue) !important; }
 
 .qz-empty { padding: 1.5rem; border-radius: 14px; background: #fff; border: 1px dashed var(--line); text-align: center; display: grid; justify-items: center; gap: .7rem; }
 .qz-empty[hidden] { display: none; }

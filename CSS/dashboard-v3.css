@@ -279,6 +279,7 @@ body.db-page main.auth-page { max-width: 1120px; padding: clamp(1rem, 2.5vw, 1.7
 .db-retake { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; font-size: .9rem; text-decoration: none; }
 .db-retake:hover { text-decoration: underline; text-underline-offset: 3px; }
 .db-retake i { font-size: .8rem; }
+.db-actions { display: flex; flex-wrap: wrap; gap: .35rem .9rem; }
 
 /* rank predictor */
 .db-exams { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
