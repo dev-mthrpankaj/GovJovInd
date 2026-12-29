@@ -184,6 +184,8 @@ body.qz-body {
 .qz-empty-note { grid-column: 1 / -1; padding: 1rem; color: var(--muted); }
 .qz-pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem; margin-top: .5rem; }
 .qz-pager[hidden] { display: none; }
+/* style.css styles every <nav> as the mobile menu (fixed, slid off-screen); the pager is a <nav> too, so keep it in the page flow. */
+nav.qz-pager { position: static; top: auto; left: auto; right: auto; transform: none; transition: none; background: transparent; border: 0; box-shadow: none; order: 0; }
 .qz-page { min-width: 42px; min-height: 42px; padding: .3rem .7rem; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
 .qz-page:hover:not([disabled]) { border-color: var(--blue); color: var(--blue); }
 .qz-page[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
