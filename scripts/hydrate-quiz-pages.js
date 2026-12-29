@@ -53,7 +53,7 @@ function replaceBlock(html, name, content, file) {
 
 function familyCards(list) {
   return Object.entries(C.FAMILIES).map(([key, f]) => {
-    const n = list.filter((q) => q.family === key).length;
+    const n = C.forFamily(list, key).length;
     return `<a class="qz-family" href="${f.page}" data-family="${key}"><span class="qz-family-icon">${C.icon(key)}</span><span class="qz-family-text"><strong>${C.esc(f.title)}</strong><span>${C.esc(f.short)}</span></span><span class="qz-family-count">${n ? `<b>${n}</b> ${n === 1 ? "quiz" : "quizzes"}` : ""}</span></a>`;
   }).join("\n");
 }
