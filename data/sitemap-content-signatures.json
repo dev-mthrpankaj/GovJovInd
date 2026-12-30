@@ -2,16 +2,16 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "6d1f9788dc37aea0d95ff41d108b5a2fa4c7fa10263570d0e60327a7b7cd22d4",
+      "signature": "a64028c78e0d8a4490e7783287f789a3660338ca447d57ae3aae678e74101eca",
       "lastmod": "2026-12-30"
     },
     "HTML/about-us.html": {
-      "signature": "c720996c9524f62034f76eb5774c29e122e2a9e7e24eb2da31ad7c6e838404db",
-      "lastmod": "2026-12-29"
+      "signature": "8eff4a774c082b2ffa1967c46b9599dc62c28901ee514a8c32d61e5b1e3ed3e3",
+      "lastmod": "2026-12-30"
     },
     "HTML/admitcard.html": {
-      "signature": "1b8e28a719b4e949a97a560d7a9582dc704147e5ec8b09b959128b9be95cfc5d",
-      "lastmod": "2026-12-29"
+      "signature": "c920c8af0cdafb4e7b8e52d00fe957fea8b60fce39da9fe20f8b3e200e2d624f",
+      "lastmod": "2026-12-30"
     },
     "HTML/answer-key.html": {
       "signature": "9c1ac303e31a486cd0b61ea2a6a8fa2f034ae3150fa29a0888a5f06ea1b55335",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "754811513f879c044a0a2ea4af0f8b4add18109c747cb05f1624bc8f82302604",
-      "lastmod": "2026-12-29"
+      "signature": "fbba792f68c1ecd4685d310d44bddc670d86877e34d106dea04d924d1c3e653c",
+      "lastmod": "2026-12-30"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -170,7 +170,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "a27f115e52790846bca9caf9c87680055d4242ec8b8176192b3a17d580607056",
+      "signature": "d126a3c566a9b8dca32e175aebdf8c926f78edc7bb5270bf288ff8902f1f0b1d",
       "lastmod": "2026-12-30"
     },
     "HTML/rrb-quizzes.html": {
@@ -1170,8 +1170,8 @@
       "lastmod": "2026-12-30"
     },
     "jobs/nhpc-trainee-2026.html": {
-      "signature": "44377bd5d5c2ccbf4e357ed2988b635116028e2e84011f9efec19be84ca6f120",
-      "lastmod": "2026-12-27"
+      "signature": "86af7059890abddb25030f2c68430d8c238d27e55470294b85a39d377f5aa0cf",
+      "lastmod": "2026-12-30"
     },
     "jobs/nhpc-trainee-engineers-2026.html": {
       "signature": "8d8071a83177edc0dddfa23318ee00f1ce630dbf94e8405099fe17ac2810f17a",
