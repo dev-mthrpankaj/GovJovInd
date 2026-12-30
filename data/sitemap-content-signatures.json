@@ -2,8 +2,8 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "8fe2f89a918f830b5fe0212b1e19cd4b41209bbbe7769ab5585bff7c8b36787e",
-      "lastmod": "2026-12-29"
+      "signature": "6d1f9788dc37aea0d95ff41d108b5a2fa4c7fa10263570d0e60327a7b7cd22d4",
+      "lastmod": "2026-12-30"
     },
     "HTML/about-us.html": {
       "signature": "c720996c9524f62034f76eb5774c29e122e2a9e7e24eb2da31ad7c6e838404db",
@@ -14,8 +14,8 @@
       "lastmod": "2026-12-29"
     },
     "HTML/answer-key.html": {
-      "signature": "6c07f1055d6693d7999e04f7f5598e7ef63d75df6b5301f7b012e2b66f7801de",
-      "lastmod": "2026-12-29"
+      "signature": "9c1ac303e31a486cd0b61ea2a6a8fa2f034ae3150fa29a0888a5f06ea1b55335",
+      "lastmod": "2026-12-30"
     },
     "HTML/banking-quizzes.html": {
       "signature": "a9a555bd463b91abecd3bc04578cfe9f69e4f5d4b9f5c0c94c9be7e1fa2334f5",
@@ -170,8 +170,8 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "67cb52400b8ee9fd6a5da753cf23c19634a54f22fe9a24c3d8590c4baa617b02",
-      "lastmod": "2026-12-29"
+      "signature": "a27f115e52790846bca9caf9c87680055d4242ec8b8176192b3a17d580607056",
+      "lastmod": "2026-12-30"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
@@ -1110,16 +1110,16 @@
       "lastmod": "2026-12-26"
     },
     "jobs/mppgcil-iti-apprentice-2026.html": {
-      "signature": "f00d89469c3928bc94af23d07c978721343af6080d43e7f0d9ff53f0ed6cd6d1",
-      "lastmod": "2026-12-26"
+      "signature": "c26d3cc9c402f26db8cd0ff8f001da07104973d6501d9eaef5b217d060001f82",
+      "lastmod": "2026-12-30"
     },
     "jobs/mppsc-assistant-professor-admit-card.html": {
       "signature": "74a14b57424eb8525620389091f4f02ae0d2ca692a4276f807ab52debbf46f98",
       "lastmod": "2026-12-26"
     },
     "jobs/mppsc-assistant-professor.html": {
-      "signature": "29ae7c2bceb377d710b0f67e46d5a62dbdc2f4e0da91d5d2852ac770f7b8e4da",
-      "lastmod": "2026-12-24"
+      "signature": "6d7e913dc1dc558a8d1a4700b98ec20c5e327c25e20d8cca6c88ee6e4ddbd009",
+      "lastmod": "2026-12-30"
     },
     "jobs/mppsc-assistant-town-planner-2026.html": {
       "signature": "cb9d7d4378063011191b6dc1a5333db4ac5d370984c9477b61e0bfda7828610b",
@@ -1142,8 +1142,8 @@
       "lastmod": "2026-12-26"
     },
     "jobs/national-insurance-nicl-ao-2026.html": {
-      "signature": "f7ec6da49ed10ab81b34a2623bde14b16e01903efea0f28222e20110129c39a2",
-      "lastmod": "2026-12-26"
+      "signature": "4162edb5fc3fec333a18cee85e01d63976cce9513ddba47fd15be7ee49a6bc74",
+      "lastmod": "2026-12-30"
     },
     "jobs/naval-dockyard-apprentices-oct26.html": {
       "signature": "6d32392087dee184c3ee24977ca8d64c2a7ba07ba1649aefe063b79f88894c79",
