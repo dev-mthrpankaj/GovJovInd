@@ -4,6 +4,31 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0255-20261228215046-e1b7ab6c",
+        "title": "RRB Technician CEN 02/2026 – Grade I Signal & Grade III Recruitment Result",
+        "organization": "Railway Recruitment Board (RRB)",
+        "department": "RRB",
+        "category": "Railway",
+        "year": "2026",
+        "resultDate": "2026-12-28",
+        "status": "released",
+        "tags": [
+            "RRB Technician",
+            "CEN 02/2026",
+            "Technician Grade I Signal",
+            "Technician Grade III",
+            "Railway Recruitment 2026",
+            "RRB Answer Key 2026"
+        ],
+        "resultLink": "https://rrb.indianrailways.gov.in/-/image/1798435630191Result_and_Cut_Off_for_DV_Tech_Gr_I_CEN_02_2026_28_12_2026.pdf/examsDocuments",
+        "detailPage": "../jobs/railway-rrb-technician-cen-02-2026.html",
+        "updatedAt": "2026-12-30",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0257-20261230091647-fb04542a",
         "title": "MPESB MP Police ASI Subedar & Steno Recruitment 2026 Result",
         "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
@@ -47,31 +72,6 @@ window.GovJobUpdatesResults = [
         "resultLink": "https://rrb.indianrailways.gov.in/",
         "detailPage": "../jobs/railway-rrb-alp-2026.html",
         "updatedAt": "2026-12-29",
-        "telegramStatus": "draft",
-        "telegramReady": "no",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "result-sheet-0255-20261228215046-e1b7ab6c",
-        "title": "RRB Technician CEN 02/2026 – Grade I Signal & Grade III Recruitment Result",
-        "organization": "Railway Recruitment Board (RRB)",
-        "department": "RRB",
-        "category": "Railway",
-        "year": "2026",
-        "resultDate": "2026-12-28",
-        "status": "released",
-        "tags": [
-            "RRB Technician",
-            "CEN 02/2026",
-            "Technician Grade I Signal",
-            "Technician Grade III",
-            "Railway Recruitment 2026",
-            "RRB Answer Key 2026"
-        ],
-        "resultLink": "https://rrb.indianrailways.gov.in/-/image/1798435630191Result_and_Cut_Off_for_DV_Tech_Gr_I_CEN_02_2026_28_12_2026.pdf/examsDocuments",
-        "detailPage": "../jobs/railway-rrb-technician-cen-02-2026.html",
-        "updatedAt": "2026-12-28",
         "telegramStatus": "draft",
         "telegramReady": "no",
         "detailPageSource": "sheet",

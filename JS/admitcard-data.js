@@ -4,6 +4,58 @@
 
 window.GovJobUpdatesAdmitCards = [
     {
+        "id": "admit-sheet-0318-20261230212157-79996f88",
+        "title": "HTET 2027 Exam Update",
+        "organization": "Board of School Education (BSEH)",
+        "department": "BSEH",
+        "category": "Central Government",
+        "year": "2027",
+        "examDate": "2027-01-10",
+        "examEndDate": "",
+        "releaseDate": "2027-01-10",
+        "status": "upcoming",
+        "tags": [
+            "HTET 2027",
+            "HTET 2027 Online Form",
+            "BSEH Recruitment",
+            "BSEH Notification",
+            "Government Jobs"
+        ],
+        "downloadLink": "",
+        "detailPage": "../jobs/haryana-htet-2027.html",
+        "updatedAt": "2026-12-30",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "admit-sheet-0319-20261230212330-806e047a",
+        "title": "MP NHM Samvida Staff Nurse Recruitment 2026 (301 Posts) Admit Card for 301 Post",
+        "organization": "National Health Mission, Madhya Pradesh (MP NHM)",
+        "department": "NHMMPMN",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2027-01-13",
+        "examEndDate": "",
+        "releaseDate": "2026-12-30",
+        "status": "available",
+        "tags": [
+            "MP NHM Staff Nurse 2026",
+            "Samvida Staff Nurse",
+            "MP Health Recruitment",
+            "B.Sc. Nursing Jobs",
+            "Madhya Pradesh Govt Jobs"
+        ],
+        "downloadLink": "https://cdn3.digialm.com//EForms/configuredHtml/2552/104164/eWLhbnOHOfRBVS6JTO/login.html",
+        "detailPage": "../jobs/mp-nhm-staff-nurse-2026.html",
+        "updatedAt": "2026-12-30",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "admit-sheet-0317-20261228215752-648f90da",
         "title": "UPESSC UP Head Master Recruitment 2026 (1172 Posts) Exam City for 1172 Post",
         "organization": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
