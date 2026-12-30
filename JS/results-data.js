@@ -4,6 +4,30 @@
 
 window.GovJobUpdatesResults = [
     {
+        "id": "result-sheet-0257-20261230091647-fb04542a",
+        "title": "MPESB MP Police ASI Subedar & Steno Recruitment 2026 Result",
+        "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
+        "department": "MPESB",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-11-23",
+        "status": "released",
+        "tags": [
+            "MPESB MP Police",
+            "ASI Ministerial",
+            "Subedar Steno",
+            "MP Police Jobs",
+            "Admit Card 2026"
+        ],
+        "resultLink": "https://esb.mp.gov.in/results/RESULT_26/Subedar_Steno_ASI_RES26/default_Results.htm",
+        "detailPage": "../jobs/mpesb-mp-police-asi-subedar-2026.html",
+        "updatedAt": "2026-12-30",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0256-20261229213039-a4a4341c",
         "title": "RRB Assistant Loco Pilot (ALP) Recruitment 2026 Result",
         "organization": "Railway Recruitment Board (RRB) – Ministry of Railways",
