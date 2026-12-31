@@ -6,15 +6,43 @@
   function prepare(items) {
     return items.filter(x=>x && typeof x.title==='string' && typeof x.url==='string').map(item=>({...item,_title:words(item.title).join(' '),_category:words(item.category).join(' '),_text:words(`${item.title} ${item.description||''} ${item.keywords||''} ${item.category||''}`).join(' ')}));
   }
+  const day=v=>/^20\d\d-\d\d-\d\d/.test(String(v||''))?String(v).slice(0,10):'';
+  const todayIST=()=>new Date(Date.now()+19800000).toISOString().slice(0,10);
+  const eventDay=row=>day(row.resultDate)||day(row.releaseDate)||day(row.startDate)||day(row.examDate);
+  // When this became news: the day it came out; for a day still to come, the day the row was updated.
+  function rowDate(row, today) {
+    const now=today||todayIST(), own=eventDay(row), up=day(row.updatedAt);
+    if(own&&own<=now)return own;
+    return up&&up<=now?up:own?now:'';
+  }
+  function rowNote(row, group, today) {
+    const now=today||todayIST(), own=eventDay(row);
+    if(group==='Jobs')return [own&&`Form ${own>now?'opens':'started'}: ${dayText(own)}`,day(row.lastDate)&&`Last date: ${dayText(row.lastDate)}`].filter(Boolean).join(' · ');
+    return own?`${own>now?'Date':group==='Results'?'Result':'Released'}: ${dayText(own)}`:'';
+  }
+  function dayText(iso) {
+    const m=/^(20\d\d)-(\d\d)-(\d\d)/.exec(String(iso||''));
+    return m?`${Number(m[3])} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[2]-1]||''} ${m[1]}`:'';
+  }
+  // Order: 1. every word is in the name (or names the section), 2. the section the words ask for, 3. the newest update, 4. the closest name.
   function search(items, query, category='All') {
     const tokens=words(query).slice(0,12), phrase=tokens.join(' ');
+    const contains=(text,token)=>text.split(' ').some(word=>word.startsWith(token));
     return items.filter(x=>category==='All'||x.category===category).map(item=>{
-      if (!tokens.length) return {item,score:0};
-      const contains=(text,token)=>text.split(' ').some(word=>word.startsWith(token));
+      const date=item.date||'';
+      if (!tokens.length) return {item,date,fit:0,section:0,score:0};
       if (!tokens.every(t=>contains(item._text,t))) return null;
-      const score=(item._title===phrase?150:0)+((` ${item._title} `).includes(` ${phrase} `)?60:0)+tokens.reduce((n,t)=>n+(contains(item._title,t)?12:0)+(contains(item._category,t)?4:0),0);
-      return {item,score};
-    }).filter(Boolean).sort((a,b)=>b.score-a.score||a.item.title.localeCompare(b.item.title)).map(x=>x.item);
+      const inTitle=tokens.map(t=>contains(item._title,t)), inSection=tokens.map(t=>contains(item._category,t));
+      // "SSC" means the Staff Selection Commission; the Army and Navy "SSC" entries come after it unless they are asked for.
+      const otherSsc=tokens.includes('ssc')&&/\b(army|navy|air force)\b/.test(item._title)&&!/\b(army|navy|air|officer|technical|tech)\b/.test(phrase);
+      const fit=item._title===phrase?2:!otherSsc&&tokens.every((t,i)=>inTitle[i]||inSection[i])?1:0;
+      const section=inSection.filter(Boolean).length;
+      const score=((` ${item._title} `).includes(` ${phrase} `)?60:0)+tokens.reduce((n,t,i)=>n+(inTitle[i]?12:0)+(inSection[i]?4:0),0);
+      return {item,date,fit,section,score};
+    }).filter(Boolean).sort((a,b)=>b.fit-a.fit||b.section-a.section||b.date.localeCompare(a.date)||b.score-a.score||a.item.title.localeCompare(b.item.title)).map(x=>x.item);
+  }
+  function latest(items, count=8) {
+    return items.filter(x=>x.date&&/^(Jobs|Admit Cards|Answer Keys|Results)$/.test(x.category)).sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title)).slice(0,count);
   }
   function safeUrl(value, base) {
     try {
@@ -31,7 +59,7 @@
       return [{title:row.title,url:safe.slice(new URL(base).href.length),category:'Articles',description:String(row.excerpt||row.description||'').slice(0,260),keywords:[row.category,...(Array.isArray(row.tags)?row.tags:[])].filter(Boolean).join(' '),live:true}];
     });
   }
-  const api={normalize,prepare,search,safeUrl,articleRecords};
+  const api={normalize,prepare,search,safeUrl,articleRecords,rowDate,rowNote,dayText,latest};
   if (typeof module==='object' && module.exports) {module.exports=api;return;}
   if (!root.document || root.GJUSiteSearch) return;
   root.GJUSiteSearch=api;
@@ -56,17 +84,18 @@
     if (!dialog?.open) return;
     const query=input.value.trim();
     const matches=search(indexed.length?indexed:prepare(quick),query,category);
-    const list=(!query && category==='All')||(failed&&!matches.length)?prepare(quick):matches;
+    const list=!query&&category==='All'?[...latest(indexed),...prepare(quick)]:failed&&!matches.length?prepare(quick):matches;
     results.replaceChildren();
     for(const item of list.slice(0,limit)) {
       const url=safeUrl(item.url,base);if(!url)continue;
       const li=node('li'),a=node('a','gju-search-result');a.href=url;
       const text=node('span','gju-search-result-copy');text.append(node('strong','',item.title));
       if(item.description)text.append(node('span','gju-search-description',item.description));
+      if(item.note)text.append(node('span','gju-search-date',item.note));
       a.append(text,node('span','gju-search-category',item.category));li.append(a);results.append(li);
     }
     if (!list.length) results.append(node('li','gju-search-empty',loaded?'No matches. Try an exam name, subject or tool, or choose All.':failed?'The full search index could not load. Try again, or use a quick link.':'Searching the website…'));
-    status.textContent=failed?'Some search results are unavailable. Try again.':!loaded?'Loading website search…':(!query&&category==='All'?'Popular destinations':`${matches.length} result${matches.length===1?'':'s'}${query?` for “${query}”`:''}`)+(remoteState?` · ${remoteState}`:'');
+    status.textContent=failed?'Some search results are unavailable. Try again.':!loaded?'Loading website search…':(!query&&category==='All'?'Latest updates and quick links':`${matches.length} result${matches.length===1?'':'s'}${query?` for “${query}”`:''}`)+(remoteState?` · ${remoteState}`:'');
     results.setAttribute('aria-busy',String(!loaded&&!failed));
     more.hidden=(!query&&category==='All')||list.length<=limit;
     retry.hidden=!failed;
@@ -129,6 +158,8 @@
               category:group,
               description:String(row.organization||row.description||'').slice(0,260),
               keywords:[row.department,row.category,row.qualification,...(Array.isArray(row.tags)?row.tags:[])].filter(Boolean).join(' '),
+              date:rowDate(row),
+              note:rowNote(row,group),
               live:true
             });
           }

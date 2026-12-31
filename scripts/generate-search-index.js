@@ -47,6 +47,7 @@ const listedPages = new Set(listingRows.flatMap(({rows,fallback}) => rows.map(ro
 const stageFromTitle = title => /\bresult|merit list|score ?card|cut-?off/i.test(title) ? 'Results'
   : /answer key|response sheet/i.test(title) ? 'Answer Keys'
   : /admit card|hall ticket|exam city|call letter/i.test(title) ? 'Admit Cards' : 'Jobs';
+const {rowDate, rowNote} = require('../JS/site-search.js');
 const pageText = new Map();
 const add = record => { if (record.title && record.url && record.category) records.set(`${record.url}|${record.category}`, record); };
 const files = execFileSync('git', ['ls-files', '-z'], {cwd:root, encoding:'utf8'}).split('\0');
@@ -74,7 +75,7 @@ for (const {group,fallback,rows} of listingRows) {
     const url = exists ? link.pathname.slice(1)+link.search+link.hash : `${fallback}?q=${encodeURIComponent(row.title)}`;
     const page = exists ? pageText.get(relative) : null;
     const own = decode([row.department,row.category,row.qualification,...(Array.isArray(row.tags)?row.tags:[])].filter(Boolean).join(' '));
-    add({title:decode(row.title),url,category:group,description:decode(row.organization || row.description || '').slice(0,260),keywords:`${own} ${page ? page.keywords.slice(0,600) : ''}`.trim()});
+    add({title:decode(row.title),url,category:group,description:decode(row.organization || row.description || '').slice(0,260),keywords:`${own} ${page ? page.keywords.slice(0,600) : ''}`.trim(),date:rowDate(row),note:rowNote(row,group)});
   }
 }
 add({title:'My Dashboard and Performance Analysis',url:'HTML/dashboard.html',category:'Tools',description:'Sign in to review your quiz performance and preparation progress.',keywords:'accuracy score history analytics dashboard डैशबोर्ड'});

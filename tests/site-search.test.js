@@ -76,3 +76,18 @@ test('article catalogue rejects invalid/external URLs and supports nested deploy
  const rows=articleRecords([{title:'Article',url:'student-hub/a.html'}],base+'project/');
  assert.equal(rows[0].url,'HTML/student-hub/a.html');
 });
+
+test('the newest update comes first; the name still has to match',()=>{
+  const {rowDate,latest}=require('../JS/site-search.js');
+  const rows=prepare([
+    {title:'UP Home Guard Guide',url:'a',category:'Articles'},
+    {title:'UP Police Home Guard Recruitment',url:'b',category:'Jobs',date:'2025-11-18'},
+    {title:'UP Police Home Guard Score Card',url:'c',category:'Results',date:'2026-10-24'},
+    {title:'Bihar Police Result',url:'d',category:'Results',date:'2026-12-30',keywords:'home guard up'}
+  ]);
+  assert.deepEqual(search(rows,'UP HOME').map(x=>x.url),['c','b','a','d']);
+  assert.deepEqual(search(rows,'police result').map(x=>x.url).slice(0,2),['d','c']);
+  assert.deepEqual(latest(rows,2).map(x=>x.url),['d','c']);
+  assert.equal(rowDate({startDate:'2027-01-05',updatedAt:'2026-12-28'},'2026-12-31'),'2026-12-28');
+  assert.equal(rowDate({resultDate:'2026-10-24',updatedAt:'2026-12-31'},'2026-12-31'),'2026-10-24');
+});
