@@ -858,7 +858,7 @@ window.addEventListener('pageshow', markPageLoaded);
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
-  if (!link) return;
+  if (!link || event.defaultPrevented) return;
 
   const href = link.getAttribute('href');
   const isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
@@ -1152,11 +1152,11 @@ if ('IntersectionObserver' in window) {
   const base = new URL('../', document.currentScript.src);
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('CSS/site-search.css?v=20261231-latest', base).href;
+  style.href = new URL('CSS/site-search.css?v=20261231-static', base).href;
   style.dataset.gjuSearchLoader = 'true';
   style.addEventListener('load', () => {
     const script = document.createElement('script');
-    script.src = new URL('JS/site-search.js?v=20261231-latest', base).href;
+    script.src = new URL('JS/site-search.js?v=20261231-static', base).href;
     script.async = true;
     document.head.appendChild(script);
   }, { once: true });

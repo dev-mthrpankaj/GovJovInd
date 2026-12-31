@@ -23,6 +23,11 @@ const dataPath = path.join(root, 'JS', 'rank-predictor-exams-data.js');
 const configPath = path.join(root, 'JS', 'rank-predictor-config.js');
 const templatePath = path.join(root, 'rank-predictor', 'rrb-je', 'index.html');
 // The site has ONE header and ONE footer: they are copied from HTML/rank-predictor.html, so this script never brings an old copy back.
+const siteAsset = (file) => {   // "/CSS/style.css?v=..." with the version the site uses now
+  const page = fs.readFileSync(path.join(root, 'HTML', 'rank-predictor.html'), 'utf8');
+  const found = page.match(new RegExp(`${file.replace('.', '\\.')}(\\?v=[^"]*)?"`));
+  return `/${file}${(found && found[1]) || ''}`;
+};
 const siteChrome = (tag) => {
   const page = fs.readFileSync(path.join(root, 'HTML', 'rank-predictor.html'), 'utf8');
   const found = page.match(new RegExp(`<${tag}>[\\s\\S]*?</${tag}>`));
@@ -861,7 +866,8 @@ function buildCategoryLandingPage(page, exams) {
     <link rel="icon" type="image/png" sizes="16x16" href="/Assets/Home%20Page/favicon-16x16.png">
     <link rel="shortcut icon" href="/Assets/Home%20Page/favicon.ico">
     <link rel="apple-touch-icon" href="/Assets/Home%20Page/apple-icon.png">
-    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="preload" as="font" type="font/woff2" href="/Assets/vendor/fonts/google/6ab57b19c69b5042.woff2" crossorigin>
+    <link rel="stylesheet" href="${siteAsset("CSS/style.css")}">
     <link rel="stylesheet" href="/CSS/rank-predictor.css?v=20261207-fixes">
     <link rel="stylesheet" href="/Assets/vendor/fontawesome/css/all.min.css">
 </head>
@@ -907,7 +913,7 @@ function buildCategoryLandingPage(page, exams) {
     </main>
     <nav class="candidate-bottom-nav" aria-label="Primary mobile navigation"><a href="/" aria-label="Home"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a><a href="/HTML/rank-predictor.html" class="is-active" aria-label="Rank"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Rank</span></a><a href="/HTML/quiz.html" aria-label="Quiz"><i class="fas fa-stopwatch" aria-hidden="true"></i><span>Quiz</span></a><a href="/HTML/up-certificate-services.html" aria-label="UP Doc"><i class="fas fa-certificate" aria-hidden="true"></i><span>UP Doc</span></a><a href="/HTML/latest-jobs.html" aria-label="Jobs"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Jobs</span></a></nav>
     ${siteChrome("footer")}
-    <script src="/JS/script.js?v=20260815-scroll-fix" defer></script>
+    <script src="${siteAsset("JS/script.js")}" defer></script>
     <script src="/JS/firebase-config.js" defer></script>
     <script type="module" src="/JS/firebase-analytics.js"></script>
     <script type="module" src="/JS/firebase-visitors.js"></script>

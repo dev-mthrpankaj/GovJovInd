@@ -227,8 +227,9 @@
   function init() {
     const header=document.querySelector('header .header-container');
     if(!header||typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
-    trigger=node('button','gju-search-trigger');trigger.type='button';trigger.setAttribute('aria-label','Search GovJobUpdates');trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','gju-site-search');
-    trigger.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span>';
+    // The box is already in the page's header (a link to the job list if this script is missing); here it only learns to open the search window.
+    trigger=header.querySelector('.gju-search-trigger');const drawn=Boolean(trigger);if(!drawn)trigger=node('a','gju-search-trigger');trigger.setAttribute('role','button');trigger.tabIndex=0;trigger.setAttribute('aria-label','Search GovJobUpdates');trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','gju-site-search');
+    if(!drawn)trigger.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="long">Search jobs, exams...</span><span class="short">Search</span>';
     dialog=node('dialog','gju-site-search');dialog.id='gju-site-search';dialog.setAttribute('aria-labelledby','gju-search-title');
     const top=node('div','gju-search-top');const title=node('h2','','Search GovJobUpdates');title.id='gju-search-title';const close=node('button','gju-search-close','×');close.type='button';close.setAttribute('aria-label','Close search');close.addEventListener('click',()=>dialog.close());top.append(title,close);
     const form=node('form','gju-search-form');form.setAttribute('role','search');const label=node('label','gju-search-label','Search jobs, exams, quizzes, articles and tools');label.htmlFor='gju-search-input';
@@ -240,8 +241,9 @@
     results=node('ul','gju-search-results');results.id='gju-search-results';
     more=node('button','gju-search-more','Show more results');more.type='button';more.hidden=true;more.addEventListener('click',()=>{const count=results.children.length;limit+=30;render();results.children[count]?.querySelector('a')?.focus();});
     retry=node('button','gju-search-more','Retry search');retry.type='button';retry.hidden=true;retry.addEventListener('click',()=>loadIndex());
-    dialog.append(top,form,filters,status,retry,results,more);document.body.append(dialog);header.insertBefore(trigger,header.querySelector('.header-auth-actions')); header.classList.add('gju-has-search');
-    trigger.addEventListener('click',openSearch);
+    dialog.append(top,form,filters,status,retry,results,more);document.body.append(dialog);if(!drawn)header.insertBefore(trigger,header.querySelector('.header-auth-actions'));
+    trigger.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey)return;event.preventDefault();openSearch();});
+    trigger.addEventListener('keydown',event=>{if(event.key===' '){event.preventDefault();openSearch();}});
     dialog.addEventListener('close',()=>{document.documentElement.classList.remove('gju-site-search-open');trigger.setAttribute('aria-expanded','false');(previousFocus?.isConnected?previousFocus:trigger).focus();});
     dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
     input.addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{limit=30;render();},120);});

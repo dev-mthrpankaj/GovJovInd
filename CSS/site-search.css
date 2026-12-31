@@ -1,30 +1,5 @@
 html.gju-site-search-open { overflow: hidden; }
-/* Shared search: namespaced controls; no footer or page-layout overrides. */
-header .gju-has-search .gju-search-trigger {
-  order: 3; flex: 0 0 38px; display: inline-flex; align-items: center; justify-content: center;
-  gap: 8px; width: 38px; height: 38px; min-width: 38px; padding: 0;
-  border: 1px solid #a7c1e6; border-radius: 11px; background: #f8fbff; color: #174a8b;
-  font: 600 14px/1 system-ui, sans-serif; cursor: pointer; box-shadow: none;
-}
-header .gju-search-trigger > span { display: none; }
-header .gju-search-trigger > svg { flex: 0 0 19px; }
-header .gju-has-search .gju-search-trigger:hover { background: #fff; border-color: #2563eb; }
-header .gju-has-search .gju-search-trigger:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
-@media (min-width: 1500px) {
-  header .gju-has-search .gju-search-trigger { width: 98px; flex-basis: 98px; }
-  header .gju-search-trigger > span { display: inline; }
-}
-@media (max-width: 767px) {
-  header .gju-has-search .logo-container { flex: 1 1 auto; min-width: 0; }
-  header .gju-has-search .logo { min-width: 0; }
-  header .gju-has-search .header-auth-actions { margin-left: 0; }
-}
-@media (max-width: 390px) {
-  header .gju-has-search { gap: 5px; }
-  header .gju-has-search .logo-container { gap: 4px; }
-  header .gju-has-search .header-tiranga { display: none; }
-  header .gju-has-search .logo { font-size: .9rem; }
-}
+/* Only the search window. The search box in the header is in style.css (section HEADER + FOOTER). */
 .gju-site-search {
   box-sizing: border-box; position: fixed; inset: 0; width: min(760px, calc(100% - 32px));
   height: fit-content; max-height: min(760px, calc(100dvh - 48px)); margin: auto; padding: 22px;
