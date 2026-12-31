@@ -2,7 +2,7 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "bba0adcb1118f59e676234cc77f6354f42ec1ec5598c82156560a56d355b9656",
+      "signature": "434e7592ad2ac2491fc80332892603b496147ea81ff174fdcb76e65ca0cc2d80",
       "lastmod": "2026-12-31"
     },
     "HTML/about-us.html": {
@@ -10,11 +10,11 @@
       "lastmod": "2026-12-30"
     },
     "HTML/admitcard.html": {
-      "signature": "07316f8b41005d4ff47ef62031ffe88a660ac3b39bf04f0f644ee81d8e6812ea",
+      "signature": "99f8abec12f617fd433960601ce8bf26ebefa9664b11d5ebe252302468f20fed",
       "lastmod": "2026-12-31"
     },
     "HTML/answer-key.html": {
-      "signature": "876a6c449ed8acf1cde4bc1952657751ce7c92528262fec9f0776444c594e1e5",
+      "signature": "0eb2841424f260711ee71374a72639ca2e154b0e06c743cd23c90904ba6cc5b4",
       "lastmod": "2026-12-31"
     },
     "HTML/banking-quizzes.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "a4947a5dd0b294cdea6f0d169869e192b772fe3fb6b6badc6ca809dcde4ff3a0",
+      "signature": "bc7c7e3b2e3770cab4adf93193ab302c784520933636956984f9b4111fe4c9a8",
       "lastmod": "2026-12-31"
     },
     "HTML/live-test-info.html": {
@@ -170,7 +170,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "1a1212659abc72111cc421cfa018153baa4d9bf24792fc1db7d3a21fada18725",
+      "signature": "144036172984729117dd9e8f8a794b0e99b3f2701e4e45a7adffe917d13a2755",
       "lastmod": "2026-12-31"
     },
     "HTML/rrb-quizzes.html": {
@@ -518,7 +518,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/afms-medical-officer-2026.html": {
-      "signature": "628f32ae7d607600a6f96cf33bf562c541e21ba35dd3a845fed16e64e6681b02",
+      "signature": "52acc42518993ce35a554d63d84978ee7f41ea22562a42b8a56972c7c593a4d5",
       "lastmod": "2026-12-31"
     },
     "jobs/aibe-xxii-2026.html": {
@@ -534,11 +534,11 @@
       "lastmod": "2026-12-24"
     },
     "jobs/allahabad-high-court-aro-ro-2026.html": {
-      "signature": "3c616beeb98df8aee9cbf56131ed6db049ebe35e2b1c8cd4823d12b6345e31b2",
+      "signature": "282058d0f0b08c122f80c6cf908fba57477de577adbb1c4c98a78a135317ac19",
       "lastmod": "2026-12-31"
     },
     "jobs/allahabad-high-court-private-secretary-2026.html": {
-      "signature": "3f6baf0528558033f69440ab32a57b6a412678ebd28127de113599eacd4dc2d0",
+      "signature": "505c76d07fb4c41b6d0155d1ad4789cf38a141436fac7295ed0d58f3e068e7be",
       "lastmod": "2026-12-31"
     },
     "jobs/allahabad-high-court-uphjs-2027.html": {
@@ -626,7 +626,7 @@
       "lastmod": "2026-12-24"
     },
     "jobs/bpsc-72nd-2026.html": {
-      "signature": "002ddf95f6b7e08b59d229ecbd7ebe8019c957750c1790a385522223c6df9a7b",
+      "signature": "4a863b5edec4a3054de23b2ca780b84263b55f1af9fee3ec46fe7be529969176",
       "lastmod": "2026-12-31"
     },
     "jobs/bpsc-aedo-2026.html": {
@@ -650,7 +650,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/bpsc-bihar-teacher-tre-4-0-2026.html": {
-      "signature": "2610eb71f41a1f8226d09829ae32bc13b830a2d6ab33d4c7efb11d3864aeec51",
+      "signature": "37d103502674176e280f1ab1452eab55b0d27170a8a94e553dec45e358f6e0dd",
       "lastmod": "2026-12-31"
     },
     "jobs/bpsc-district-arts-culture-officer-2026.html": {
@@ -682,7 +682,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/bssc-stenographer-432-post.html": {
-      "signature": "a98b55ceb3a0cca92070f6656d58cd7b0613e16a1bd242632940fd5254b2fe8d",
+      "signature": "4f43dd8c624146046f9b3f67c45b7da93a8694f820c4f4b2a369778c13a4ba53",
       "lastmod": "2026-12-31"
     },
     "jobs/btsc-fishery-extension-officer-2026.html": {
@@ -702,7 +702,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/cbse-kvs-nvs-various-post-2025.html": {
-      "signature": "0fc33f0a47dc140bbbc22d6fd2254a8358bc2c81f9f02ea2592031eafc66bb86",
+      "signature": "d115eb494438b3f36d1b8741b9bf942e9e4ceb92c20cc537d233d1d8e142d570",
       "lastmod": "2026-12-31"
     },
     "jobs/cci-various-post-2026.html": {
@@ -774,7 +774,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/crpf-constable-tradesman-2026.html": {
-      "signature": "e7c374a53a3c2e2d04768aeae68ac4ba5d2189558cf2a895fade453ee2f83484",
+      "signature": "dea99f36638dde8817c95a279c6533e3f2b6982e5624e5269b9f773a7c8c3fc7",
       "lastmod": "2026-12-31"
     },
     "jobs/crpf-paramedical-staff-2027.html": {
@@ -802,7 +802,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/ctet-september-2026.html": {
-      "signature": "0316da97f67fea0579f2bce7e34a867d6430554f6334fa3973dd47fdb851ab0c",
+      "signature": "0eb045de5ec77bbf8dac7792e3f463b23789958e1ae1221b02cb2d170e3d1b68",
       "lastmod": "2026-12-31"
     },
     "jobs/cwc-assistant-manager-2026.html": {
@@ -854,7 +854,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/dsssb-junior-engineer-mts-2026.html": {
-      "signature": "65479077d7f06036bec1371e73596187d5de2b54d8a285d6f4f9d477201144e0",
+      "signature": "c96984c2ec394ff28f32c5b433818e5b047a58c2874d2cc18ba1a3fdb862f550",
       "lastmod": "2026-12-31"
     },
     "jobs/dsssb-result.html": {
@@ -930,7 +930,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/ibps-rrb-xv-2026.html": {
-      "signature": "4ef6cf4f49f06bcb2b924c48445c85ad7703d20ed51022b31f79ed8f5bc4406b",
+      "signature": "a15afabb71057e14bb4eaa6047b5309d32c31a5b56739f915a5064d3a2161b8d",
       "lastmod": "2026-12-31"
     },
     "jobs/ibps-so-2026.html": {
@@ -1006,7 +1006,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/isro-ursc-technician-b-driver-2026.html": {
-      "signature": "d68c3b871cc3bd7dc1f1a6d6331caac33e22c2b6c84117a7c12075fc2a032895",
+      "signature": "65b1b493df588fbbf87db35c764e136426656f110cfbf8d1529400dbb7cc186f",
       "lastmod": "2026-12-31"
     },
     "jobs/itbp-head-constable-sep26.html": {
@@ -1042,7 +1042,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/lic-hfl-apprentice-2026.html": {
-      "signature": "508a9dab8f1e5832ede471803d5b8a44bcd8bb0eddcb9e0494f53fef14c18ffa",
+      "signature": "fda128ab3668d978ac88c27a1f2014b7b7dcc59df85b015ee82d199f39b336f3",
       "lastmod": "2026-12-31"
     },
     "jobs/lic-hfl-junior-assistant-2027.html": {
@@ -1082,7 +1082,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/mpesb-constable-2026.html": {
-      "signature": "513017efe74fca1388007c36d0bc292ef8ca7f78daf3cc442c2d223d436e1fe2",
+      "signature": "c757f93785cda9322d9155a665a9a89fc42c99b642f53041bfc18806cdc63472",
       "lastmod": "2026-12-31"
     },
     "jobs/mpesb-group-2-sub-group-4-2026.html": {
@@ -1250,7 +1250,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/ongc-engineer-graduate-trainee.html": {
-      "signature": "61e05e30891fd722e7ca3d85558841c676a19a3ec46e0486f401e88d1c4f92c4",
+      "signature": "e040a9bedcb2c7bd67d6b80af804e064f220be7bca2fd2433aec8ed14aa014e7",
       "lastmod": "2026-12-31"
     },
     "jobs/patna-high-court-assistant-2026.html": {
@@ -1286,7 +1286,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/railway-rrb-ntpc-graduate-cen-06-2025.html": {
-      "signature": "037a14adf7b799e21eb341774c7339476fe41fe6fbffc2da0789e8dfde61d2ce",
+      "signature": "408ab274fa905e1d91a045038b1142a4262ae0d3d0acc85a01e6bcad5f7301c2",
       "lastmod": "2026-12-31"
     },
     "jobs/railway-rrb-ntpc-graduate-level-06-2026.html": {
@@ -1294,7 +1294,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/railway-rrb-ntpc-inter-level-cen-07-2025.html": {
-      "signature": "77e06e377d1f3193702637f95169e7839a356fb2d93aa985dccc4a96d76be44f",
+      "signature": "d4c536bfd1a2a831cf613bb1afc5c4122e279b98f5c50e152a627492719ac3ee",
       "lastmod": "2026-12-31"
     },
     "jobs/railway-rrb-ntpc-under-graduate-2026.html": {
@@ -1302,11 +1302,11 @@
       "lastmod": "2026-12-31"
     },
     "jobs/railway-rrb-technician-cen-02-2026.html": {
-      "signature": "22a7d0b4d8d95b1956ebcc30f48cd8a79ced38ce6e9724cbf62c80d5e1f72202",
+      "signature": "efecfed6fcf9d250881c7defe32658cbd2c1a6f9d37beaad3519d14c71e4a069",
       "lastmod": "2026-12-31"
     },
     "jobs/rajasthan-ldc-online-form.html": {
-      "signature": "a7944da1219ac59deabc6750362acdd3bd2fa63976d9784ee07ef9326ed27491",
+      "signature": "dd2d1806663fd7b159fc6e62403fb83aa91e1503b629aab03f2ca13d92e4c8c0",
       "lastmod": "2026-12-31"
     },
     "jobs/rajasthan-rpsc-ras-2026.html": {
@@ -1318,7 +1318,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/rbi-assistant-2026.html": {
-      "signature": "c447cfb17369ead4f09129746aad326889d6579d020a08cdf5d14e55ae5aac4c",
+      "signature": "3c86c3bb70da6f3558b9f1e6ec19c4142f88e5814e05d761e86b7c74a9eb6bda",
       "lastmod": "2026-12-31"
     },
     "jobs/rbi-officer-grade-a-2026.html": {
@@ -1334,7 +1334,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/rpsc-apo-2026.html": {
-      "signature": "c503bc738256dc042429b94da0d451b9df0a86684d43cd1426ad11a488f08c32",
+      "signature": "be634254d068d3a916e7f41122f42b231f3fd17ce10d3ecb1978b855f426a093",
       "lastmod": "2026-12-31"
     },
     "jobs/rpsc-protection-officer-2025.html": {
@@ -1370,11 +1370,11 @@
       "lastmod": "2026-12-31"
     },
     "jobs/rrb-je-junior-engineer-2025.html": {
-      "signature": "0786942a09bae55696aca40316420ab12b1f3dbf7bcf67bcf34c5cdf8541dea2",
+      "signature": "19832c34a75d0aae7d9d65f68c5610e74244eaddf4fe41640d408622ea1eabc1",
       "lastmod": "2026-12-31"
     },
     "jobs/rrb-junior-engineer-2026.html": {
-      "signature": "6da4fa3203f9109b4304fd85e183e9bcdfe02d2973fa5536d0ef8c814378489a",
+      "signature": "0bbaa8c8e521ebe6e9c3f33b00c34c0756738474cd8c180839dde49fe3dcebe0",
       "lastmod": "2026-12-31"
     },
     "jobs/rrb-railway-alp.html": {
@@ -1486,7 +1486,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/southern-railway-apprentices-2026.html": {
-      "signature": "a1e1641ec4ee124aecc15b9e0b3489c338db7c7e1fa18a795288b2d32edf6327",
+      "signature": "5422e41cd93efc552a7f9725f1d881ebc0fd32fce8f551dc0c66aa62a4822926",
       "lastmod": "2026-12-31"
     },
     "jobs/ssb-head-constable-admit-card.html": {
@@ -1494,11 +1494,11 @@
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-cgl-2026.html": {
-      "signature": "f4e84862c647cb5d827fe25e9230b6b66b4cb762b4b351c30b56164453040654",
+      "signature": "0ecaed04b87012a285e685a1e3ba314e6cbf01d52db757ae46a15c7c2404b7ec",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-chsl-2026.html": {
-      "signature": "0d29bd3fceae7b47ef8e4bc9bc8522181d092c3d17ae7f6ed4581a937ffa000e",
+      "signature": "fab2024a7bd190cc028c3ba2b7db64f32a083ff23f029ac5029094fabd883def",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-chsl-june-2025.html": {
@@ -1510,15 +1510,15 @@
       "lastmod": "2026-12-24"
     },
     "jobs/ssc-cpo-si-2025.html": {
-      "signature": "5791bc843db69198aba1b3bdfe0995b259102bfd50a275b9886ea9cae3d5d813",
+      "signature": "b774633dde1e0017a6d3fe989d4f9bf4b3ef9f5c0ab88b093dda672465aa7336",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-cpo-si-2026.html": {
-      "signature": "c003a770d2a797b8107a97ab98c24c0106f72da9bf9f834da4607a8eb81c2492",
+      "signature": "148b7e1357dd330552e07c5c1c5b88cf3f1c33d5d6e7a5b069e141b9155e7457",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-delhi-police-constable-driver-2025.html": {
-      "signature": "da8bf6a77cab40576523def319d85aebcca3719dda637d45f7c88a141a93890a",
+      "signature": "326225cca0b5f3c403829c629f4e5726ce78e4afef62dd4bbeae02c4ed41806a",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-delhi-police-constable-executive-2025.html": {
@@ -1526,11 +1526,11 @@
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-delhi-police-hc-awo-tpo-exam-2025.html": {
-      "signature": "41336061823dd7c8bfb44b5ea7aeec8f63c7e6179c355daf91b311ab46ad5331",
+      "signature": "0721b1cea49803109f194917740b69e4e40382aa289f5ec086b1f03d26e58ccd",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-delhi-police-hc-ministerial-2025.html": {
-      "signature": "39c49237112fbd3038b7a2744470bac40fff9ad080fb43b5fc431183c621eabe",
+      "signature": "8813515d9f3f588833da0024361acb8852f73f38703e2845ba12c7706c8988d6",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-gd-constable-2026.html": {
@@ -1538,7 +1538,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-je-junior-engineer-2026.html": {
-      "signature": "91a5a065c7c74f27ca71380e11dd088c9409cc2437e59deeffa44bbcd3a3e66f",
+      "signature": "030d8bda31ee628276342d7b08fb9e230ba85e68e0f7748d605808b2afc72533",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-mts-havaldar-2025.html": {
@@ -1550,7 +1550,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-stenographer-2026.html": {
-      "signature": "0048197a8133ca2a505e4700f95bf3593619f688aba4f8baeddf6a0b1e7ca789",
+      "signature": "f5212972cd4a27c3220d929e5c8ae3f43bb9aea1c5f8ab72145c15b96adf0d34",
       "lastmod": "2026-12-31"
     },
     "jobs/ssc-stenographer.html": {
@@ -1626,11 +1626,11 @@
       "lastmod": "2026-12-31"
     },
     "jobs/up-police-constable-2027.html": {
-      "signature": "654129cd3cd9ceb5ae1e45beb10ef82c4053c1549bcecd329248058a72235a5d",
+      "signature": "f8e4a351afd4a48316b5a921cf30003f56af07d686c5448d52d9b342f6eb3c8b",
       "lastmod": "2026-12-31"
     },
     "jobs/up-police-constable-32679.html": {
-      "signature": "26980736f39d62a72ad019b3059570e181dbfa9dec0b90f2708abc1827d03ff3",
+      "signature": "e83f2765e5516d2383af549c442e544d18920105e1a54d53b1ce2c76f3c2453a",
       "lastmod": "2026-12-31"
     },
     "jobs/up-police-home-guard-2025.html": {
@@ -1638,7 +1638,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/up-police-si-2027.html": {
-      "signature": "251d127157b7d5e37432d302380cf46e6c871f16a67a14ac3b5aff2f8373f2cd",
+      "signature": "066a838e213df52b963d692cb1fef6564c4002eee16a486d090c197421256a54",
       "lastmod": "2026-12-31"
     },
     "jobs/up-police-si-confidential-asi-clerk-asi-accounts-dec-2026.html": {
@@ -1722,7 +1722,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/uppsc-pre-2026.html": {
-      "signature": "1e566d02e39cdd9c25f642b493c3fc489209b200e11c89b804a29526ebf63672",
+      "signature": "35e8d16b911510c171cebfe5195764f1569948d617dcab7737d0ecd111ab965d",
       "lastmod": "2026-12-31"
     },
     "jobs/uppsc-pre.html": {
@@ -1738,7 +1738,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/uppsc-various-post-2026.html": {
-      "signature": "03137cf95c9600b0724ac844ef733fbb236699655f7d852b52b47d4ba1e7eb48",
+      "signature": "4802c02f7936f2f567fae4c647de8658d3152e3f597a2931dd5435a022f5c329",
       "lastmod": "2026-12-31"
     },
     "jobs/upsc-capf-cpf-assistant-commandant-2026.html": {
@@ -1766,7 +1766,7 @@
       "lastmod": "2026-12-28"
     },
     "jobs/upsc-epfo-apfc-2026.html": {
-      "signature": "b56180b0657f8ab55b646f85dbdf255ceb1fa538f92356f9f0c190c048a4a307",
+      "signature": "d0835668bfd14a5ba7b39b98e8f6515bfbb89c0370893f3961f24799dd7cf8ef",
       "lastmod": "2026-12-31"
     },
     "jobs/upsc-nda-2027.html": {
@@ -1786,11 +1786,11 @@
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-assistant-boring-technician-2026.html": {
-      "signature": "99113576c4b48a6bf8411c76b798eddd4fe11b56b19a09dc6375ce9b0df8e96d",
+      "signature": "fb4679b1c19946d9897d582d25839bf7b1633ff29e82ec5b084cb56f3fa7af5c",
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-cane-supervisor-2026.html": {
-      "signature": "66743275fb20ee01c8a6de69f8dd915cb1a1384d37508f8c17ce710b9df39299",
+      "signature": "50fbe4916e4e53ae7f5a08749359f9d2cceb4683d8bfed457f8f9ece29e1d018",
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-cartographer-advt-no-11-exam-2023.html": {
@@ -1814,7 +1814,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-forest-guard-2026.html": {
-      "signature": "3c7c59dc920a586b0fb7b61170365c8d31459ae3a29c13a6a07595b4d41f1a96",
+      "signature": "32c743da873527a12186fece34c43e98e72621a57a1c4423339e322f948c3250",
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-havaldar-instructor-2026.html": {
@@ -1838,7 +1838,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-lekhpal-advt-02-exam-2025.html": {
-      "signature": "bc3cb3942f8759ffe93fe70c991cd8b4612b3d3ba3d37c480a44d886f27fa952",
+      "signature": "4f926bafd8aa5d6f258f767f59d544c78279ac8994bc8700cffae454e5a16ba4",
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-livestock-extension-2026.html": {
@@ -1850,7 +1850,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-lower-pcs-inter-2026.html": {
-      "signature": "993b1dbe5826187b66e0880638fd03c4a8f8721b4e3c69b4eed6e6c2a79727fe",
+      "signature": "03e9d5c14dd96bd770ad34e11f0d3c8e59d078b1e3e5b0764cffed5db96cb726",
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-moharir-07-2022.html": {
@@ -1870,7 +1870,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-pharmacist-2026.html": {
-      "signature": "08be0f762b4cca25fcba830f9a88ed1eb154f61087abd849d7a7e979d401e11a",
+      "signature": "536d53e803eb0d9b75ad104fcf702dacd00f10d5ceb7797caa8ae918d2acdb4c",
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-physical-instructor-2026.html": {
@@ -1878,7 +1878,7 @@
       "lastmod": "2026-12-30"
     },
     "jobs/upsssc-platoon-commander-block-organizer-2026.html": {
-      "signature": "757eb8202b98e8e923f620f5dd139242be985159c938120d580046887c9043ca",
+      "signature": "ee25f02922bf1f30e8048cffc0f9a08eda77ad0fdc394226af7c495978a36a27",
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-senior-instructor-cadre-2026.html": {
