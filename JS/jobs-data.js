@@ -1636,7 +1636,7 @@ window.GovJobUpdatesJobs = [
             "Graduate Officer Entry"
         ],
         "applyLink": "https://upsconline.nic.in/candidate/realms/candidate-portal/protocol/openid-connect/auth?client_id=account&redirect_uri=https%3A%2F%2Fupsconline.nic.in%2Fcandidate%2Frealms%2Fcandidate-portal%2Faccount%2Flogin-redirect&state=0%2F56d4c031-f84d-3a97-7c1b-71e6eeb99b1b&response_type=code&scope=openid",
-        "officialNotification": "https://www.upsc.gov.in/examination-calendar/",
+        "officialNotification": "https://files.govjobupdates.com/Notifications/upsc-cds-2027-notification.pdf",
         "detailPage": "../jobs/upsc-cds-2027.html",
         "updatedAt": "2026-11-25",
         "telegramStatus": "ready",
@@ -1666,7 +1666,7 @@ window.GovJobUpdatesJobs = [
             "Indian Armed Forces"
         ],
         "applyLink": "https://upsconline.nic.in/candidate/realms/candidate-portal/protocol/openid-connect/auth?client_id=account&redirect_uri=https%3A%2F%2Fupsconline.nic.in%2Fcandidate%2Frealms%2Fcandidate-portal%2Faccount%2Flogin-redirect&state=0%2Fcc3eba0c-04cb-4d80-dddc-a25ec78d74d2&response_type=code&scope=openid",
-        "officialNotification": "https://upsc.gov.in/whats-new",
+        "officialNotification": "https://files.govjobupdates.com/Notifications/upsc-nda-2027-notification.pdf",
         "detailPage": "../jobs/upsc-nda-2027.html",
         "updatedAt": "2026-11-25",
         "telegramStatus": "ready",
@@ -2458,7 +2458,7 @@ window.GovJobUpdatesJobs = [
             "MBBS Recruitment"
         ],
         "applyLink": "https://join.afms.gov.in/",
-        "officialNotification": "https://join.afms.gov.in/",
+        "officialNotification": "https://files.govjobupdates.com/Notifications/afms-medical-officer-2026-notification.pdf",
         "detailPage": "../jobs/afms-medical-officer-2026.html",
         "updatedAt": "2026-11-02",
         "telegramStatus": "ready",
