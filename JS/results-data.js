@@ -1528,7 +1528,7 @@ window.GovJobUpdatesResults = [
         "department": "BPCL",
         "category": "Public Sector",
         "year": "2026",
-        "resultDate": "2026-10-11",
+        "resultDate": "2026-10-21",
         "status": "released",
         "tags": [],
         "resultLink": "https://www.bharatpetroleum.in/careers/job-openings",
