@@ -28,6 +28,28 @@ window.GovJobUpdatesResults = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "result-sheet-0145-20260911222242-fef87645",
+        "title": "MPPSC Assistant Professor Result 2026 for 148 Post",
+        "organization": "Madhya Pradesh Public Service Commission (MPPSC)",
+        "department": "MPPSC",
+        "category": "State Government",
+        "year": "2026",
+        "resultDate": "2026-09-11",
+        "status": "released",
+        "tags": [
+            "MPPSC Assistant Professor",
+            "MPPSC Recruitment 2026",
+            "MP Govt Jobs"
+        ],
+        "resultLink": "https://mppsc.mp.gov.in/Results",
+        "detailPage": "../jobs/mppsc-assistant-professor.html",
+        "updatedAt": "2026-12-31",
+        "telegramStatus": "ready",
+        "telegramReady": "yes",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0171-20261007201954-11073020",
         "title": "SSC Multi-Tasking (Non-Technical) Staff & Havaldar (CBIC & CBN) Examination 2025 Final Result",
         "organization": "Staff Selection Commission (SSC)",
@@ -1858,24 +1880,6 @@ window.GovJobUpdatesResults = [
         "resultLink": "https://vidhanparishad.bihar.gov.in/document/Recruitment/2026/LDC_Result.pdf",
         "detailPage": "../jobs/bihar-vidhan-parishad-admit-card.html",
         "updatedAt": "2026-09-15",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "result-sheet-0145-20260911222242-fef87645",
-        "title": "MPPSC Assistant Professor Result 2026 for 1930 Post",
-        "organization": "Madhya Pradesh Public Service Commission",
-        "department": "MPPSC",
-        "category": "State Government",
-        "year": "2026",
-        "resultDate": "2026-09-11",
-        "status": "released",
-        "tags": [],
-        "resultLink": "https://mppsc.mp.gov.in/whats-new",
-        "detailPage": "../jobs/mppsc-assistant-professor.html",
-        "updatedAt": "2026-09-11",
         "telegramStatus": "ready",
         "telegramReady": "yes",
         "detailPageSource": "sheet",
