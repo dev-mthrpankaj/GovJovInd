@@ -2,7 +2,7 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "27146472002d0b16d2c55a39a0f57435094ec59b42e950b5a1db2d9375ea64c0",
+      "signature": "95221d6312c3e53f3aece2582de22500ea3cf26b353edbec847ae1eee15248fa",
       "lastmod": "2026-12-31"
     },
     "HTML/about-us.html": {
@@ -10,11 +10,11 @@
       "lastmod": "2026-12-31"
     },
     "HTML/admitcard.html": {
-      "signature": "f6fa88a41935e3aa3c94b5061f3793a68c462d2aabb0ea4bc62fcb73e940fe6b",
+      "signature": "54d038829c584982fcc478e7c6534d3814c6f7659b7a4fd95e1d132a1938dfe1",
       "lastmod": "2026-12-31"
     },
     "HTML/answer-key.html": {
-      "signature": "4103caa588588a74e3673e2792171439824ee0ecdbfce37659d1af32c2d0d4d5",
+      "signature": "75a504322b57a386bd91bf1b5466b39a9e89def0fc28bc38eea8d187ddd59290",
       "lastmod": "2026-12-31"
     },
     "HTML/banking-quizzes.html": {
@@ -170,7 +170,7 @@
       "lastmod": "2026-12-01"
     },
     "HTML/results.html": {
-      "signature": "f5345fbcd8a64f51ca6c299c0ffbcaef3c4a5a886cb96bdae0e8667f28c47d25",
+      "signature": "345c263a0b23bc99fad682243f0f7739e85956739dc46a9942aa921cdcf057fc",
       "lastmod": "2026-12-31"
     },
     "HTML/rrb-quizzes.html": {
@@ -206,12 +206,12 @@
       "lastmod": "2026-12-26"
     },
     "HTML/student-hub/best-running-shoes-physical-test-delhi-police-cpo.html": {
-      "signature": "7e4f58e00fac46d9b6fe27e03b5e48a68b58136f3cbc5bff9ddd92d16156c1b6",
-      "lastmod": "2026-12-26"
+      "signature": "61da1b1c2f7a3a3e2db03b771052187b68dd357cf59101b945129cebf1e745f5",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/best-ssc-cgl-books-2026.html": {
-      "signature": "e7112303964fefe50482f61f2f5eee8e7cae288d70b3a7a1fbc7a0c09f7dd50f",
-      "lastmod": "2026-12-14"
+      "signature": "25aef674aac07cfceddd85df301c69446935aebf6cf65049e5d0db5f22e23c2c",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/caste-census-india-current-affairs.html": {
       "signature": "4843cb0815e140795f9f13b812bd384086452a6c33596a288d6d4876ddd69bc0",
@@ -366,40 +366,40 @@
       "lastmod": "2026-12-26"
     },
     "HTML/student-hub/ssc-cgl-2026-15-minute-section-timing-strategy.html": {
-      "signature": "e9bb2619b6d30bf348a695320ff465b456a84bbf2dc5e011bf286df6d0605988",
-      "lastmod": "2026-12-26"
+      "signature": "c52a9cb2986d6deb00f8bc3a80bf4064c7d03f9a8714fae5db5bbf4f22c4acea",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-cgl-2026-exam-date.html": {
-      "signature": "729b0f27d73f9a67d96b71d2c5d3c76f9d95b716fc60dcaf7f37705fe9f63265",
-      "lastmod": "2026-12-26"
+      "signature": "61c8b0713a8f9b46c569b8a45867059dc66919fa424854c72d772d380bf6ec9d",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-cgl-tier-2-previous-year-papers.html": {
-      "signature": "746ce24a14cb5a470a40e5d400ea4d91216e64384f847c1ef1fc2ecf6484a101",
-      "lastmod": "2026-12-24"
+      "signature": "056e74f4e33749d43f8a5b9a73be1126955480a915877f2def4d82a1bdb76ed0",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-cgl-typing-test-rules-explained.html": {
-      "signature": "c42540c63fabe4a49e385310c57ce3539dc8d02ef3f8908eb47ffe4e51473d24",
-      "lastmod": "2026-12-15"
+      "signature": "85b2952e0f67f23cc562102697864be82d12fa5862b660577951ff0a44912dce",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-cgl-vs-ibps-po-2026-comparison.html": {
-      "signature": "f3d6763bf858c5cc04411a5de21bd2cf09429755dc7d8f33e4c54ce653874d43",
-      "lastmod": "2026-12-22"
+      "signature": "726e2e2dbb2747f087197e59e93547ccb8ad8bba5198d3f71368fc26911410f2",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-chsl-2025-option-cum-preference-choice-filling-guide.html": {
-      "signature": "6f26be077a8d2a3ccc83d07d4035db52965ae4c7b63fcdaadae2dd7c93c8154e",
-      "lastmod": "2026-12-26"
+      "signature": "c2d182e93e2eabec89a8a5512aa8d10c14a058379bdcdb0e6091c192866413c0",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-chsl-syllabus-2026.html": {
-      "signature": "0c9b26d22ee1a2670aded52711309fedeb52933f188df5e9558b68d77fe8aeda",
-      "lastmod": "2026-12-24"
+      "signature": "9222c615c10a9d6b6c7e397ed1c0f4314c3b1853d6fb38db81a2f567b52e930c",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-cpo-2026-exam-pattern.html": {
-      "signature": "3afdc297b88f158f68e1ad89c7b6ed0be3e88da91b7b984acf85c94a56c7d9ec",
-      "lastmod": "2026-12-26"
+      "signature": "b3a50e8a2f92aaad8579d6b7868cf17d1d5c0c12704b7fa143cc41af2f168182",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-cpo-previous-year-pyqs.html": {
-      "signature": "298264041a2c5b9878a5a107be38c690bdab8008df33c66f0c622accd5b050e2",
-      "lastmod": "2026-12-16"
+      "signature": "9def86d0f40d466ae39b62cb2f281e8a987475bf6c8a6e5f663caf806492f0f4",
+      "lastmod": "2026-12-31"
     },
     "HTML/student-hub/telegram-ban-in-india-paper-leak-social-media-truth.html": {
       "signature": "46071cd59a9f415bce583805207b9d0c2e48d30ae8d202166f1d5da021975544",
