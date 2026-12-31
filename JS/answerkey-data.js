@@ -262,11 +262,11 @@ window.GovJobUpdatesAnswerKeys = [
         "department": "UPSSSC",
         "category": "State Government",
         "year": "2026",
-        "examDate": "",
+        "examDate": "2026-12-21",
         "examEndDate": "",
         "releaseDate": "2026-12-23",
         "objectionLastDate": "",
-        "status": "available",
+        "status": "objection-closed",
         "tags": [
             "UPSSSC Livestock Extension Officer",
             "UPSSSC Eligibility Result 2026",
