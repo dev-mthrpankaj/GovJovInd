@@ -5,7 +5,7 @@
 window.GovJobUpdatesResults = [
     {
         "id": "result-sheet-0171-20261007201954-11073020",
-        "title": "SSC Multi-Tasking (Non-Technical) Staff & Havaldar (CBIC & CBN) Examination 2025 Result",
+        "title": "SSC Multi-Tasking (Non-Technical) Staff & Havaldar (CBIC & CBN) Examination 2025 Final Result",
         "organization": "Staff Selection Commission (SSC)",
         "department": "SSC",
         "category": "Central Government",
@@ -149,7 +149,7 @@ window.GovJobUpdatesResults = [
     },
     {
         "id": "result-sheet-0262-20261231002137-a9721d1f",
-        "title": "UPSSSC Junior Engineer Agriculture Recruitment 2026 Eligibility Result",
+        "title": "UPSSSC Junior Engineer Agriculture Recruitment 2026 Result",
         "organization": "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)",
         "department": "UPSSSC",
         "category": "State Government",
@@ -236,6 +236,30 @@ window.GovJobUpdatesResults = [
         ],
         "resultLink": "https://upsssc.gov.in/Online_App/Results.aspx?ID=179&Result_Type=P&Exam_Code=7&Advt_Code=737&Dept_Code=670&Post_Code=1&OnlyIntview=No",
         "detailPage": "../jobs/upsssc-sports-directorate-2026.html",
+        "updatedAt": "2026-12-31",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "result-sheet-0266-20261231012757-9936299e",
+        "title": "ISRO ISTRAC Various Post Recruitment 2026 Result",
+        "organization": "ISRO Telemetry Tracking & Command Network (ISTRAC)",
+        "department": "ISTRAC",
+        "category": "Central Government",
+        "year": "2026",
+        "resultDate": "2026-12-29",
+        "status": "released",
+        "tags": [
+            "ISRO",
+            "ISTRAC",
+            "Technical Assistant",
+            "Scientific Assistant",
+            "2026"
+        ],
+        "resultLink": "https://www.isro.gov.in/ISTRACRecruitment4.html",
+        "detailPage": "../jobs/isro-istrac-2026.html",
         "updatedAt": "2026-12-31",
         "telegramStatus": "draft",
         "telegramReady": "no",

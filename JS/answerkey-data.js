@@ -144,6 +144,34 @@ window.GovJobUpdatesAnswerKeys = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "answerkey-sheet-0137-20261231012928-f09ec155",
+        "title": "MPESB Primary and Secondary Teachers MSPSTET Recruitment 2026 Answer Key",
+        "organization": "Madhya Pradesh Employees Selection Board (MPESB)",
+        "department": "MPESB",
+        "category": "State Government",
+        "year": "2026",
+        "examDate": "2026-12-20",
+        "examEndDate": "",
+        "releaseDate": "2026-12-27",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "MPESB",
+            "MSPSTET",
+            "Teacher Eligibility Test",
+            "Madhya Pradesh",
+            "2026"
+        ],
+        "downloadLink": "https://chayan.mponline.gov.in/PORTAL/Services/PMSTET/objection/ObjEntryForm.aspx",
+        "objectionLink": "",
+        "detailPage": "../jobs/mpesb-mspstet-2026.html",
+        "updatedAt": "2026-12-31",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0133-20261227214023-bcdc53cb",
         "title": "NTA UGC NET JRF December 2026 National Eligibility Test Answer Key",
         "organization": "National Testing Agency (NTA) – University Grants Commission (UGC)",

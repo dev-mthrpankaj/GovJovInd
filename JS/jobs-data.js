@@ -394,36 +394,6 @@ window.GovJobUpdatesJobs = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "job-sheet-0284-20261016210730-773542d2",
-        "title": "UPSSSC Lower PCS 10+2 Online Form 2026 for 1784 Post  for 1784 Post",
-        "organization": "Uttar Pradesh Subordinate Services Selection Commission (UPSSSC)",
-        "department": "UPSSSC",
-        "category": "State Government",
-        "year": "2026",
-        "qualification": "UPSSSC PET 2025 Scorecard + Intermediate (10+2)",
-        "totalPosts": "1784",
-        "startDate": "2026-11-10",
-        "lastDate": "2026-12-01",
-        "status": "closed",
-        "tags": [
-            "UPSSSC Lower PCS",
-            "UPSSSC 10+2",
-            "Lower Subordinate Services",
-            "UPSSSC Inter Level 2026",
-            "UP Government Job"
-        ],
-        "applyLink": "https://upsssc.gov.in/AllNotifications.aspx",
-        "officialNotification": "https://doc.sarkariresults.org.in/upsssc-26exam-2026-notification.pdf",
-        "detailPage": "../jobs/upsssc-lower-pcs-inter-2026.html",
-        "updatedAt": "2026-12-24",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "needsReview": "no",
-        "qualificationSource": "qualification",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "job-sheet-0364-20261208213012-f534558f",
         "title": "BPSC District Arts & Culture Officer 2026 Online Form for 4 Post",
         "organization": "Bihar Public Service Commission (BPSC)",
