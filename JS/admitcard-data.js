@@ -91,7 +91,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-23",
         "examEndDate": "2026-12-31",
         "releaseDate": "2026-12-19",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "RRB NTPC Graduate Level 2026",
             "CEN 06/2026",
@@ -774,7 +774,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-31",
         "examEndDate": "",
         "releaseDate": "2026-12-28",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "ISRO URSC Technician B",
             "Heavy Vehicle Driver",
@@ -801,7 +801,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-12-31",
         "examEndDate": "",
         "releaseDate": "2026-12-13",
-        "status": "available",
+        "status": "exam-over",
         "tags": [
             "CWC Assistant Manager",
             "CWC Junior Executive",
@@ -1017,7 +1017,7 @@ window.GovJobUpdatesAdmitCards = [
         "examDate": "2026-11-30",
         "examEndDate": "2026-12-31",
         "releaseDate": "2026-11-26",
-        "status": "available",
+        "status": "exam-over",
         "tags": [],
         "downloadLink": "https://ssc.gov.in/login",
         "detailPage": "../jobs/ssc-chsl-2026.html",
