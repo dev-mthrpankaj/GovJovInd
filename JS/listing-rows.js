@@ -184,10 +184,17 @@
     return n >= 0 && n <= 3;
   }
 
+  /* The day the thing really came out. An old result whose row was only edited today must not look like today's news.
+     Jobs keep the day of their last update; a date that is still ahead does not count yet. */
+  function newsDay(kind, r, t) {
+    const up = parse(r.updatedAt), d = kindOf(kind).posted(r);
+    return kind !== "jobs" && d && d <= t ? d : up || d || new Date(0);
+  }
+
   /* Default order: anything still useful first, newest first; finished items go last. */
   function sortLatest(kind, items, t) {
     const k = kindOf(kind);
-    const updated = (r) => parse(r.updatedAt) || k.posted(r) || new Date(0);
+    const updated = (r) => newsDay(kind, r, t);
     return [...items].sort((a, b) => (k.past(k.status(a, t)) - k.past(k.status(b, t))) || (updated(b) - updated(a)));
   }
 
@@ -233,5 +240,5 @@
     }).replace(/</g, "\\u003c");
   }
 
-  return { KINDS, parse, fmt, iso, esc, text, todayLocal, todayIST, detailHref, status, isNew, sortLatest, row, refreshNotes, itemListJson };
+  return { KINDS, parse, fmt, iso, esc, text, todayLocal, todayIST, detailHref, status, isNew, newsDay, sortLatest, row, refreshNotes, itemListJson };
 }));

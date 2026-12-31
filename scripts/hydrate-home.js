@@ -44,13 +44,19 @@ const text = (v, f = "") => (v === undefined || v === null || String(v).trim() =
 const esc = (v) => text(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
 const decode = (v) => String(v || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 const hasUrl = (v) => /^https?:\/\//i.test(text(v));
+// The day the thing really came out (result / release date). A row that was only edited today is not today's news.
+// A job has no such date here and keeps the day of its last update; a date still ahead does not count yet.
+const newsDay = (r) => {
+  const d = parseDate(r.resultDate) || parseDate(r.releaseDate);
+  return d && d <= todayIST ? d : parseDate(r.updatedAt);
+};
 const isNew = (r) => {
-  const u = parseDate(r.updatedAt);
+  const u = newsDay(r);
   if (!u) return false;
   const n = daysBetween(u, todayIST);
   return n >= 0 && n <= 2;
 };
-const dateOf = (r) => parseDate(r.updatedAt) || new Date(0);
+const dateOf = (r) => newsDay(r) || new Date(0);
 
 /* ---------- data loading ---------- */
 function loadGlobal(file, globalName) {
@@ -245,9 +251,9 @@ const tickerPicks = [
     .map((r) => ({ r, near: nearestFuture(r, ["examDate", "examEndDate"]) })).filter((x) => x.near)
     .sort((a, b) => a.near - b.near || latestOf(b.r, ["updatedAt", "releaseDate"]) - latestOf(a.r, ["updatedAt", "releaseDate"])).map((x) => x.r)],
   ["Answer Key", keys.filter((r) => !SKIP.has(rawStatus(r)))
-    .sort((a, b) => latestOf(b, ["updatedAt", "releaseDate", "examDate"]) - latestOf(a, ["updatedAt", "releaseDate", "examDate"]))],
+    .sort((a, b) => dateOf(b) - dateOf(a))],
   ["Result", results.filter((r) => !SKIP.has(rawStatus(r)))
-    .sort((a, b) => latestOf(b, ["updatedAt", "resultDate", "releaseDate"]) - latestOf(a, ["updatedAt", "resultDate", "releaseDate"]))],
+    .sort((a, b) => dateOf(b) - dateOf(a))],
 ].flatMap(([label, list]) => list.slice(0, 4).map((r) => ({ label, r })));
 const tickerLinks = (hidden) => tickerPicks
   .map(({ label, r }) => `<a class="ticker-item" href="${esc(rootLink(r.detailPage))}"${hidden ? ' aria-hidden="true" tabindex="-1"' : ""}>${esc(label)}: ${esc(r.title)}</a>`)
