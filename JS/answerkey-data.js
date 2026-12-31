@@ -451,6 +451,34 @@ window.GovJobUpdatesAnswerKeys = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "answerkey-sheet-0142-20261231111501-0ddd861e",
+        "title": "Coast Guard Navik Yantrik Recruitment 2026 Answer Key",
+        "organization": "Join Indian Coast Guard",
+        "department": "JICG",
+        "category": "Central Government",
+        "year": "2026",
+        "examDate": "2026-11-17",
+        "examEndDate": "",
+        "releaseDate": "2026-12-17",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "Coast Guard Navik Yantrik",
+            "CGEPT 2027",
+            "Navik GD",
+            "Yantrik",
+            "Indian Coast Guard"
+        ],
+        "downloadLink": "https://cgept.parikshasaarthi.in/candidate/login",
+        "objectionLink": "",
+        "detailPage": "../HTML/answer-key.html",
+        "updatedAt": "2026-12-31",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "fallback",
+        "detailPageNeedsReview": "yes"
+    },
+    {
         "id": "answerkey-sheet-0133-20261227214023-bcdc53cb",
         "title": "NTA UGC NET JRF December 2026 National Eligibility Test Answer Key",
         "organization": "National Testing Agency (NTA) – University Grants Commission (UGC)",

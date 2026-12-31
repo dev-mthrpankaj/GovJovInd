@@ -530,6 +530,30 @@ window.GovJobUpdatesResults = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "result-sheet-0274-20261231111522-69aa9fa4",
+        "title": "UP Police Home Guard Recruitment 2025 Score Card",
+        "organization": "UP Police Recruitment and Promotion Board (UPPRPB) – Home Guard",
+        "department": "UPPRPB",
+        "category": "State Government",
+        "year": "2025",
+        "resultDate": "2026-10-24",
+        "status": "released",
+        "tags": [
+            "UP Police Home Guard",
+            "UPPRPB Home Guard",
+            "Home Guard Recruitment 2025",
+            "UP Home Guard Final Result 2026",
+            "41,424 Posts"
+        ],
+        "resultLink": "https://www.hgupexam2025.com/hgrequestmail/loginpage.aspx",
+        "detailPage": "../HTML/results.html",
+        "updatedAt": "2026-12-31",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "fallback",
+        "detailPageNeedsReview": "yes"
+    },
+    {
         "id": "result-sheet-0255-20261228215046-e1b7ab6c",
         "title": "RRB Technician CEN 02/2026 – Grade I Signal & Grade III Recruitment Result",
         "organization": "Railway Recruitment Board (RRB)",

@@ -582,6 +582,32 @@ window.GovJobUpdatesAdmitCards = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "admit-sheet-0335-20261231111513-73ac6058",
+        "title": "NTA JEE Main 2027 Session 1 Exam City Details",
+        "organization": "National Testing Agency (NTA)",
+        "department": "NTA",
+        "category": "Central Government",
+        "year": "2027",
+        "examDate": "2027-01-20",
+        "examEndDate": "",
+        "releaseDate": "2026-12-30",
+        "status": "available",
+        "tags": [
+            "NTA JEE Main 2027",
+            "JEE Main Session 1",
+            "Engineering Admission 2027",
+            "B.Tech Admission",
+            "NTA Online Form 2027"
+        ],
+        "downloadLink": "https://examinationservices.nic.in/ExamCityServicex27/AuthForCityJEE27/LogIn",
+        "detailPage": "../HTML/admitcard.html",
+        "updatedAt": "2026-12-31",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "fallback",
+        "detailPageNeedsReview": "yes"
+    },
+    {
         "id": "admit-sheet-0308-20261211224623-4579f42a",
         "title": "BPSC Bihar Teacher TRE 4.0 Recruitment 2026 Exam Date for 33320 Post",
         "organization": "Bihar Public Service Commission (BPSC)",
