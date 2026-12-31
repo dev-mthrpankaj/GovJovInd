@@ -895,7 +895,7 @@ window.GovJobUpdatesJobs = [
             "2026"
         ],
         "applyLink": "https://ruhsmomedical.com/",
-        "officialNotification": "https://doc.sarkariresults.org.in/RUHS_Medical_Officer_Sep26.pdf",
+        "officialNotification": "https://ruhsraj.org/",
         "detailPage": "../jobs/ruhs-medical-officer-2026.html",
         "updatedAt": "2026-12-13",
         "telegramStatus": "draft",

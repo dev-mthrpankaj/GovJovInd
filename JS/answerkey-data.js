@@ -722,7 +722,7 @@ window.GovJobUpdatesAnswerKeys = [
             "JAC Ranchi",
             "JTET Admit Card 2026"
         ],
-        "downloadLink": "https://jac-projects.s3.ap-south-1.amazonaws.com/JHTET_2026/PRODUCTION_CANDIDATE_DOCS/NOTICES/1798093145_d09f2b1060.pdf?response-content-type=application%2Fpdf&response-content-disposition=inline&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYBPIGXBXP63UTJ4E%2F20261224%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T064056Z&X-Amz-SignedHeaders=host&X-Amz-Expires=3600&X-Amz-Signature=6a32ea6813ac26cca60da7f0e49ff2e6593343fdb3db9bb23c8f016eb4fca403",
+        "downloadLink": "https://jacexamportal.in/",
         "objectionLink": "",
         "detailPage": "../jobs/jharkhand-teacher-eligibility-test-2026.html",
         "updatedAt": "2026-12-24",
