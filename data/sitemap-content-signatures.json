@@ -26,8 +26,8 @@
       "lastmod": "2026-12-14"
     },
     "HTML/contact.html": {
-      "signature": "ba763573d6607cca2748fc11afa87b6e315383e046fda62c6b9e0dc7f57efebe",
-      "lastmod": "2026-10-04"
+      "signature": "3dc613dc33a94551ee305085342e49cf24b7baa634d45618ef37bab20adc17f3",
+      "lastmod": "2026-12-31"
     },
     "HTML/current-affairs-quizzes.html": {
       "signature": "5c7039eb14119a931f9276a85e3f9ab3dceda52a828bcec98ba3e8ad6a8fc863",
@@ -166,8 +166,8 @@
       "lastmod": "2026-08-28"
     },
     "HTML/refund-policy.html": {
-      "signature": "f7766dcaafc530ec67c501a7ea6c37069c44deab3ffd4ca855144d5c47ca0d1e",
-      "lastmod": "2026-12-01"
+      "signature": "f66ae221eca78b4d939e55379e89a5d88c42bce50840492d54f95a8d4fb8cb8c",
+      "lastmod": "2026-12-31"
     },
     "HTML/results.html": {
       "signature": "345c263a0b23bc99fad682243f0f7739e85956739dc46a9942aa921cdcf057fc",
@@ -176,6 +176,10 @@
     "HTML/rrb-quizzes.html": {
       "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
       "lastmod": "2026-12-14"
+    },
+    "HTML/shipping-policy.html": {
+      "signature": "99aab204bab19139ce2265746dda1b86ffbb2255a053412b1a8ef6de722f7b51",
+      "lastmod": "2026-12-31"
     },
     "HTML/signature-resizer.html": {
       "signature": "ff51dd94ecca344f6217d6ecf91ba979047affb8234db6a1eba6b0954f9d0326",
