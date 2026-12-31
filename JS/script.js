@@ -315,22 +315,20 @@ const getHrefPageName = (href) => {
 };
 
 const normalizeHeaderActiveLinks = (navRoot = document.querySelector('header nav')) => {
+  // Same rules as chrome_std.py: one highlighted item, decided by the page address.
   if (!navRoot) return;
-  const currentPage = getCurrentSectionPageName() || 'index.html';
   const links = Array.from(navRoot.querySelectorAll('a[href]'));
-  if (isNotFoundPage()) {
-    links.forEach((link) => link.classList.remove('active'));
-    return;
+  const path = window.location.pathname.replace(/\\/g, '/').toLowerCase().replace(/index\.html$/, '');
+  let label = '';
+  if (!isNotFoundPage()) {
+    if (path === '/' || path === '') label = 'Home';
+    else if (/\/typing-test(?:\/|$)/.test(path)) label = 'Typing Test';
+    else if (/\/rank-predictor(?:\/|\.html$)/.test(path)) label = 'Rank Predictor';
+    else if (/\/html\/student-hub(?:\/|\.html$)/.test(path)) label = 'Student Hub';
+    else if (/\/html\/(?:quiz|[a-z-]+-quizzes)\.html$/.test(path)) label = 'Quiz';
   }
-  const path = window.location.pathname.replace(/\\/g, '/').toLowerCase();
-  const activeLink = links.find((link) => getHrefPageName(link.getAttribute('href')) === currentPage)
-    || (/\/html\/student-hub\/[^/]+\.html$/i.test(path)
-      ? links.find((link) => getHrefPageName(link.getAttribute('href')) === 'student-hub.html')
-      : null)
-    || (/\/typing-test(?:\/|$)/i.test(path)
-      ? links.find((link) => /typing-test/i.test(link.getAttribute('href') || ''))
-      : null);
-
+  const samePath = (link) => { try { return new URL(link.href).pathname.toLowerCase() === path; } catch { return false; } };
+  const activeLink = isNotFoundPage() ? null : links.find((link) => (label ? link.textContent.trim() === label : samePath(link)));
   links.forEach((link) => {
     link.classList.toggle('active', link === activeLink);
   });
@@ -340,6 +338,7 @@ const getSharedNavMarkup = () => {
   const items = [
     ['index.html', 'Home'],
     ['latest-jobs.html', 'Jobs'],
+    ['live-test-info.html', 'Live Test'],
     ['admitcard.html', 'Admit Card'],
     ['answer-key.html', 'Answer Key'],
     ['results.html', 'Results'],
@@ -348,8 +347,7 @@ const getSharedNavMarkup = () => {
     ['rank-predictor.html', 'Rank Predictor'],
     ['student-hub.html', 'Student Hub'],
     ['documents.html', 'Documents'],
-    ['up-certificate-services.html', 'UP Services'],
-    ['about-us.html', 'About Us']
+    ['up-certificate-services.html', 'UP Services']
   ];
   return items.map(([page, label]) => `<li><a href="${getSharedPageHref(page)}"${getActivePageClass(page)}>${label}</a></li>`).join('');
 };
@@ -480,6 +478,7 @@ const ensureSharedFooter = () => {
         <ul>
           <li><a href="${getSharedPageHref('index.html')}">Home</a></li>
           <li><a href="${getSharedPageHref('latest-jobs.html')}">Jobs</a></li>
+          <li><a href="${getSharedPageHref('live-test-info.html')}">Live Test</a></li>
           <li><a href="${getSharedPageHref('admitcard.html')}">Admit Card</a></li>
           <li><a href="${getSharedPageHref('answer-key.html')}">Answer Key</a></li>
           <li><a href="${getSharedPageHref('results.html')}">Results</a></li>
@@ -492,11 +491,12 @@ const ensureSharedFooter = () => {
         <ul>
           <li><a href="${getSharedPageHref('quiz.html')}">Quiz</a></li>
           <li><a href="${getSharedPageHref('student-hub.html')}">Student Hub</a></li>
+          <li><a href="${getSharedPageHref('write-for-us.html')}">Write for Us</a></li>
           <li><a href="${getSharedPageHref('documents.html')}">Documents</a></li>
           <li><a href="${getSharedPageHref('up-certificate-services.html')}">UP Services</a></li>
+          <li><a href="${getSharedPageHref('up-certificate-status.html')}">Track Certificate</a></li>
           <li><a href="${getSharedPageHref('about-us.html')}">About Us</a></li>
           <li><a href="${getSharedPageHref('contact.html')}">Contact</a></li>
-          <li><a href="${getSharedPageHref('refund-policy.html')}">Refund Policy</a></li>
         </ul>
       </div>
       <div class="footer-section">
@@ -516,7 +516,7 @@ const ensureSharedFooter = () => {
     footer.appendChild(copyright);
   }
   if (!copyright.textContent.trim()) {
-    copyright.innerHTML = `&copy; 2026 GovJobUpdates. All rights reserved. | <a href="${getSharedPageHref('privacy-policy.html')}">Privacy Policy</a> | <a href="${getSharedPageHref('terms.html')}">Terms of Use</a> | <a href="${getSharedPageHref('refund-policy.html')}">Refund Policy</a> | <a href="${getSharedPageHref('disclaimer.html')}">Disclaimer</a>`;
+    copyright.innerHTML = `&copy; 2026 GovJobUpdates. All rights reserved. | <a href="${getSharedPageHref('privacy-policy.html')}">Privacy Policy</a> | <a href="${getSharedPageHref('terms.html')}">Terms of Use</a> | <a href="${getSharedPageHref('refund-policy.html')}">Refund Policy</a> | <a href="${getSharedPageHref('shipping-policy.html')}">Shipping Policy</a> | <a href="${getSharedPageHref('live-test-info.html')}">Live Test Rules</a> | <a href="${getSharedPageHref('disclaimer.html')}">Disclaimer</a>`;
   }
 };
 

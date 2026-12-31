@@ -4725,3 +4725,40 @@ header nav a[aria-current="page"] {
 @media (prefers-reduced-motion: reduce) {
   .home-page main *, .home-page main *::before, .home-page main *::after { animation: none !important; transition: none !important; }
 }
+
+/* =====================================================================
+   HEADER + FOOTER  -  change ONLY the values in this first block.
+   The header and footer are the same on every page, so one change here
+   is seen on the whole site.
+   ===================================================================== */
+:root {
+  /* header */
+  --hf-header-bg: rgba(219, 234, 254, .86);      /* background of the top bar        */
+  --hf-header-line: rgba(147, 197, 253, .78);    /* thin line under the top bar      */
+  --hf-logo-color: var(--secondary);             /* "GovJob"                         */
+  --hf-logo-color-2: #1d4ed8;                    /* "Updates"                        */
+  --hf-menu-color: var(--text);                  /* menu words                       */
+  --hf-menu-color-active: #1d4ed8;               /* menu word of the open page/hover */
+  --hf-menu-size: clamp(.78rem, .78vw, .9rem);   /* menu text size on a computer     */
+  /* footer */
+  --hf-footer-bg: radial-gradient(circle at 12% 0%, rgba(96, 165, 250, .22), transparent 32%), linear-gradient(135deg, #082f66 0%, #0b4ea2 48%, #0f172a 100%);
+  --hf-footer-title: #ffffff;                    /* headings                         */
+  --hf-footer-text: #dbeafe;                     /* text and links                   */
+  --hf-footer-link-hover: #ffffff;               /* link under the mouse             */
+  --hf-footer-size: .95rem;                      /* text size                        */
+  --hf-footer-gap: .35rem;                       /* space between two links          */
+}
+
+/* ---- the lines below only use the values above ---- */
+header, body > header { background: var(--hf-header-bg) !important; border-bottom-color: var(--hf-header-line) !important; }
+header .logo { color: var(--hf-logo-color); }
+header .logo span { color: var(--hf-logo-color-2); }
+header nav a { color: var(--hf-menu-color); }
+header nav a:hover, header nav a:focus-visible, header nav a.active, header nav a[aria-current="page"] { color: var(--hf-menu-color-active); }
+@media (min-width: 1280px) { header nav a { font-size: var(--hf-menu-size); } }
+footer { background: var(--hf-footer-bg); }
+.footer-section h3 { color: var(--hf-footer-title); }
+.footer-section p, .footer-section li, .footer-section a { color: var(--hf-footer-text); font-size: var(--hf-footer-size); }
+.footer-section ul { gap: var(--hf-footer-gap); }
+.copyright, .copyright a { color: var(--hf-footer-text); }
+.footer-section a:hover, .footer-section a:focus-visible, .copyright a:hover, .copyright a:focus-visible { color: var(--hf-footer-link-hover); }
