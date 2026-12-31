@@ -387,15 +387,11 @@ const ensureSharedHeader = () => {
     logoContainer.innerHTML = `
       <img src="${logo96}" alt="GovJobUpdates Logo" class="logo-img" width="46" height="46" decoding="async" onerror="this.onerror=null;this.src='${logo32}'">
       <a href="${getHomeHref()}" class="logo">GovJob<span>Updates</span></a>
-      <span class="header-tiranga" aria-hidden="true"></span>
     `;
   } else {
     ensureLogoImageDimensions(logoContainer);
     const logoLink = logoContainer.querySelector('a.logo');
     if (logoLink && !logoLink.getAttribute('href')) logoLink.setAttribute('href', getHomeHref());
-  }
-  if (!logoContainer.querySelector('.header-tiranga')) {
-    logoContainer.insertAdjacentHTML('beforeend', '<span class="header-tiranga" aria-hidden="true"></span>');
   }
 
   let menuToggle = container.querySelector('.menu-toggle');
