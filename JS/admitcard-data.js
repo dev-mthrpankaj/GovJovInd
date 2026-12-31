@@ -600,12 +600,12 @@ window.GovJobUpdatesAdmitCards = [
             "NTA Online Form 2027"
         ],
         "downloadLink": "https://examinationservices.nic.in/ExamCityServicex27/AuthForCityJEE27/LogIn",
-        "detailPage": "../HTML/admitcard.html",
+        "detailPage": "../jobs/nta-jee-mains-2027-session-1.html",
         "updatedAt": "2026-12-31",
         "telegramStatus": "draft",
         "telegramReady": "no",
-        "detailPageSource": "fallback",
-        "detailPageNeedsReview": "yes"
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
     },
     {
         "id": "admit-sheet-0308-20261211224623-4579f42a",
@@ -863,32 +863,6 @@ window.GovJobUpdatesAdmitCards = [
         ],
         "downloadLink": "https://recruitment.rajasthan.gov.in/knowlocationservlet",
         "detailPage": "../jobs/rpsc-protection-officer-2025.html",
-        "updatedAt": "2026-12-08",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
-        "id": "admit-sheet-0233-20261114182351-fbdeaf4d",
-        "title": "Coast Guard Navik Yantrik Recruitment 2026 Admit Card for 190 Post",
-        "organization": "Join Indian Coast Guard",
-        "department": "JICG",
-        "category": "Central Government",
-        "year": "2026",
-        "examDate": "2026-11-17",
-        "examEndDate": "2026-11-18",
-        "releaseDate": "2026-11-14",
-        "status": "exam-over",
-        "tags": [
-            "Coast Guard Navik Yantrik",
-            "CGEPT 2027",
-            "Navik GD",
-            "Yantrik",
-            "Indian Coast Guard"
-        ],
-        "downloadLink": "https://cgept.parikshasaarthi.in/candidate/login",
-        "detailPage": "../jobs/coast-guard-navik-yantrik-2026.html",
         "updatedAt": "2026-12-08",
         "telegramStatus": "ready",
         "telegramReady": "yes",

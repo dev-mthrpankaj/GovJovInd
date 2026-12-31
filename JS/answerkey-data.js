@@ -499,12 +499,12 @@ window.GovJobUpdatesAnswerKeys = [
         ],
         "downloadLink": "https://cgept.parikshasaarthi.in/candidate/login",
         "objectionLink": "",
-        "detailPage": "../HTML/answer-key.html",
+        "detailPage": "../jobs/coast-guard-navik-yantrik-2026.html",
         "updatedAt": "2026-12-31",
         "telegramStatus": "draft",
         "telegramReady": "no",
-        "detailPageSource": "fallback",
-        "detailPageNeedsReview": "yes"
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
     },
     {
         "id": "answerkey-sheet-0143-20261231130441-c7954d29",

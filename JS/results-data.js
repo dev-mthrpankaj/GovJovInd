@@ -594,12 +594,12 @@ window.GovJobUpdatesResults = [
             "41,424 Posts"
         ],
         "resultLink": "https://www.hgupexam2025.com/hgrequestmail/loginpage.aspx",
-        "detailPage": "../HTML/results.html",
+        "detailPage": "../jobs/up-police-home-guard-2025.html",
         "updatedAt": "2026-12-31",
         "telegramStatus": "draft",
         "telegramReady": "no",
-        "detailPageSource": "fallback",
-        "detailPageNeedsReview": "yes"
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
     },
     {
         "id": "result-sheet-0255-20261228215046-e1b7ab6c",
