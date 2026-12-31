@@ -591,6 +591,34 @@ window.GovJobUpdatesAnswerKeys = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "answerkey-sheet-0146-20261231212529-9ada2a35",
+        "title": "NTA CSIR UGC NET December 2026 Examination (JRF & Lectureship) Answer Key",
+        "organization": "National Testing Agency (NTA) – CSIR",
+        "department": "NTA",
+        "category": "Central Government",
+        "year": "2026",
+        "examDate": "2026-12-19",
+        "examEndDate": "",
+        "releaseDate": "2026-12-31",
+        "objectionLastDate": "",
+        "status": "objection-closed",
+        "tags": [
+            "NTA CSIR UGC NET 2026",
+            "CSIR NET December 2026",
+            "CSIR NET Exam City",
+            "JRF & Assistant Professor",
+            "NTA Eligibility Exam"
+        ],
+        "downloadLink": "https://examinationservices.nic.in/ExamSys27/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFTqGsyg38PlGNCGSuvSzsiU0N2QIZeKq/cbFBgqeJZQh",
+        "objectionLink": "",
+        "detailPage": "../jobs/nta-csir-ugc-net-december-2026.html",
+        "updatedAt": "2026-12-31",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "answerkey-sheet-0133-20261227214023-bcdc53cb",
         "title": "NTA UGC NET JRF December 2026 National Eligibility Test Answer Key",
         "organization": "National Testing Agency (NTA) – University Grants Commission (UGC)",

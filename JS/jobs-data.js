@@ -825,7 +825,7 @@ window.GovJobUpdatesJobs = [
         "qualification": "Graduate degree or post-wise banking qualification as per official notification.",
         "totalPosts": "500",
         "startDate": "2026-12-16",
-        "lastDate": "2026-12-31",
+        "lastDate": "2027-01-14",
         "status": "active",
         "tags": [
             "Bank of Maharashtra Generalist Officer 2026",

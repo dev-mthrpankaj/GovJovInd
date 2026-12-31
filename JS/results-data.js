@@ -315,7 +315,7 @@ window.GovJobUpdatesResults = [
     },
     {
         "id": "result-sheet-0262-20261231002137-a9721d1f",
-        "title": "UPSSSC Junior Engineer Agriculture Recruitment 2026 Result",
+        "title": "UPSSSC Junior Engineer Agriculture Recruitment 2026 Eligibility Result",
         "organization": "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)",
         "department": "UPSSSC",
         "category": "State Government",
@@ -624,6 +624,30 @@ window.GovJobUpdatesResults = [
         "detailPageNeedsReview": "no"
     },
     {
+        "id": "result-sheet-0275-20261231212401-bcb61fe0",
+        "title": "BOB Local Bank Officer (LBO) Recruitment 2026 Result",
+        "organization": "Bank of Baroda (BOB)",
+        "department": "BOB",
+        "category": "Banking",
+        "year": "2026",
+        "resultDate": "2026-12-31",
+        "status": "released",
+        "tags": [
+            "BOB Recruitment",
+            "Bank Jobs",
+            "Local Bank Officer",
+            "LBO",
+            "2026"
+        ],
+        "resultLink": "https://bankofbaroda.bank.in/career/current-opportunities",
+        "detailPage": "../jobs/bob-local-bank-officer-2026.html",
+        "updatedAt": "2026-12-31",
+        "telegramStatus": "draft",
+        "telegramReady": "no",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
         "id": "result-sheet-0255-20261228215046-e1b7ab6c",
         "title": "RRB Technician CEN 02/2026 – Grade I Signal & Grade III Recruitment Result",
         "organization": "Railway Recruitment Board (RRB)",
@@ -820,7 +844,7 @@ window.GovJobUpdatesResults = [
     },
     {
         "id": "result-sheet-0252-20261224093804-3e62cdf1",
-        "title": "UPSSSC Physical Instructor (Vyayam Prashikshak) Recruitment 2026 Result",
+        "title": "UPSSSC Physical Instructor (Vyayam Prashikshak) Recruitment 2026 Eligibility Result",
         "organization": "UPSSSC, Lucknow – Youth Welfare & Provincial Guard Directorate",
         "department": "ULYWPGD",
         "category": "Central Government",
