@@ -2,11 +2,11 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "877b0aab8e0f3c36dc7419fd4104eba733c4bdb182b4616d2670ce61e713ceae",
+      "signature": "546d92f51070f327b19bc2d3247ff64231f77da1e7a7b440ae93e0917eec9b98",
       "lastmod": "2026-12-31"
     },
     "HTML/about-us.html": {
-      "signature": "a3500525934ef853c1f05d72097ebadec4ca286fdb56188062c23a559c722d06",
+      "signature": "60952c0b57531ce5043f412c4707c295d2c9b8f88ae7388fea80be0b5577809f",
       "lastmod": "2026-12-31"
     },
     "HTML/admitcard.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "a5765dc6539678519bc73b043f22cd0272dc304b2a8fc22d7249175dd33a8e61",
+      "signature": "efe72510d498f5cde65ff355df0bd8a7ca6e00d9168b7d2ce7cb5eb4e691a51c",
       "lastmod": "2026-12-31"
     },
     "HTML/live-test-info.html": {
@@ -854,7 +854,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/dsssb-group-b-c-various-post-2027.html": {
-      "signature": "6310913eccc3285357a78882cb1ec32fec9309d96c8c124a9ad85b41007bbabb",
+      "signature": "df94c75bb1bddc962533e70be48419763dbe5aacd4173faba471d884f9a6be08",
       "lastmod": "2026-12-31"
     },
     "jobs/dsssb-junior-engineer-mts-2026.html": {
@@ -1086,7 +1086,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/mpesb-constable-2026.html": {
-      "signature": "6932d0fca158303dc27280bff17b441434eed838d060904e63449af9cd6fabd2",
+      "signature": "9f5033c890a9b318bf548cad7226f920b61f7ae2c1dba56dd7ee6ad78ebf9efc",
       "lastmod": "2026-12-31"
     },
     "jobs/mpesb-group-2-sub-group-4-2026.html": {
@@ -1586,11 +1586,11 @@
       "lastmod": "2026-12-31"
     },
     "jobs/ukpsc-assistant-engineer-2027.html": {
-      "signature": "cd78731e71251dfcbc0f51f137c55e63810668baa11ca4021d97d42306dd7247",
+      "signature": "6c6a136e46b1564b45e94a32d6b249d822bcd04fefc3fad744f686bd222e078d",
       "lastmod": "2026-12-31"
     },
     "jobs/ukpsc-junior-engineer-2027.html": {
-      "signature": "46067c2c53a65d503a78cc0200832447b27f592904051542a67a4102effa7d7f",
+      "signature": "3ab3847d8eb20bcc339d2aeb621a8305dd79517f63db5b1bb74425ceace50011",
       "lastmod": "2026-12-31"
     },
     "jobs/ukpsc-upper-pcs-2026.html": {
