@@ -2,20 +2,20 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "b8fdc5763c4cbf4b51f544036099eaa5e880583eb11d32df91a978ed923fd89d",
+      "signature": "a2535b109e54bbef8fae6b8f1f2df9afa810ae1fbfb3ca385acd3be71ad0a686",
       "lastmod": "2027-01-01"
     },
     "HTML/about-us.html": {
-      "signature": "a5f3761eaec1a17fd35cfe6289d837acfd40bfd39953f551d5d511d3ff29220c",
-      "lastmod": "2026-12-31"
+      "signature": "7b1dece6ccda2055d3853aa69353f80abd80eeb99b28a051fec558b11789ea9e",
+      "lastmod": "2027-01-01"
     },
     "HTML/admitcard.html": {
-      "signature": "95620413681d2c2fe674df5b1c6ab539791e167f8d42eab534df376f0741c9ac",
-      "lastmod": "2026-12-31"
+      "signature": "f6a9db766228227ed6fe1a0474e539ede8cb7a90703b14a6a4defaee3d1f7bab",
+      "lastmod": "2027-01-01"
     },
     "HTML/answer-key.html": {
-      "signature": "ad8b2c02a33df8c23391244addfef6fcff38523e84539c66f70d9a926b2fe116",
-      "lastmod": "2026-12-31"
+      "signature": "47f1d5d157603f38e2dd8009aab45c33e8381ca0addeecf7394fde0f7f3095ee",
+      "lastmod": "2027-01-01"
     },
     "HTML/banking-quizzes.html": {
       "signature": "a9a555bd463b91abecd3bc04578cfe9f69e4f5d4b9f5c0c94c9be7e1fa2334f5",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "059d0a9e41b0c87b5f61314173c36452f18bcbc5e45f5ce7b74a1609292731b3",
-      "lastmod": "2026-12-31"
+      "signature": "8496b2fd52f9ad597f440d4298c462c6fbb9e8577f07689fc70749cc334b7700",
+      "lastmod": "2027-01-01"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -126,8 +126,8 @@
       "lastmod": "2026-11-04"
     },
     "HTML/quiz.html": {
-      "signature": "e28d2ba055840e452d9dadf1ad4278aebc022a05793b818a99638e5c5b9d1233",
-      "lastmod": "2026-12-29"
+      "signature": "6e39aa346dba9e0199bfc38bfe1d83cf8768468905496846b8b170969bfd2832",
+      "lastmod": "2027-01-01"
     },
     "HTML/rank-analytics.html": {
       "signature": "8619f39ce814bcbb0475e0706cb52f02df092e0c8815542c89635aaa83a154e2",
@@ -170,12 +170,12 @@
       "lastmod": "2026-12-31"
     },
     "HTML/results.html": {
-      "signature": "f17ff0d8cee7a3db863e17a2a90a7d0ff38cbc8c5b2e7262eee7a4b3480c5cb5",
-      "lastmod": "2026-12-31"
+      "signature": "b7f098fc2f30fb5795396bdaa926a6a4e27e9928721675299af0d8be87938c74",
+      "lastmod": "2027-01-01"
     },
     "HTML/rrb-quizzes.html": {
-      "signature": "2f6cedbaea1e257a9635187da8149a58d88dc4819e2a3836fe84d9a85e42bfcf",
-      "lastmod": "2026-12-14"
+      "signature": "c885dc71799e3dc36f8d447561ba56047a795acb8117d62f3bd62a7f726fb9c7",
+      "lastmod": "2027-01-01"
     },
     "HTML/shipping-policy.html": {
       "signature": "99aab204bab19139ce2265746dda1b86ffbb2255a053412b1a8ef6de722f7b51",
@@ -806,7 +806,7 @@
       "lastmod": "2027-01-01"
     },
     "jobs/cwc-assistant-manager-2026.html": {
-      "signature": "b725af0de8f988e2ddbc697a87af92583bd97ee0ef70630d039900a806e41a0e",
+      "signature": "09ada121b7eb9884199894b33274273247b09bf8c1be771fcfbabc665cdfa877",
       "lastmod": "2027-01-01"
     },
     "jobs/dav-public-school-2026.html": {
@@ -1318,7 +1318,7 @@
       "lastmod": "2027-01-01"
     },
     "jobs/rajasthan-ldc-online-form.html": {
-      "signature": "9ff2366a724ed429ecc6f5f977fa2e3ce12ec3b1732e6159934c42ecc8191c88",
+      "signature": "d236cf9f5c03dc0db817c5fe6d6121a4ef00f7c0111d89287748784f72f50f3e",
       "lastmod": "2027-01-01"
     },
     "jobs/rajasthan-rpsc-ras-2026.html": {
