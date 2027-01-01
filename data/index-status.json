@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-31T07:33:21.022Z",
+ "generated_at": "2027-01-01T07:47:56.870Z",
  "property": "sc-domain:govjobupdates.com",
  "totals": {
-  "pages": 511,
+  "pages": 514,
   "indexed": 16,
-  "not_indexed": 495,
+  "not_indexed": 498,
   "errors": 0
  },
  "sections": {
   "Jobs": {
-   "total": 349,
+   "total": 351,
    "indexed": 14
   },
   "Student Hub": {
@@ -25,15 +25,12 @@
    "indexed": 0
   },
   "Main & Tools": {
-   "total": 52,
+   "total": 53,
    "indexed": 1
   }
  },
  "newly_indexed_today": [],
- "dropped_today": [
-  "https://govjobupdates.com/jobs/mpesb-agriculture-extension-officer-2026.html",
-  "https://govjobupdates.com/jobs/uksssc-aao-2026.html"
- ],
+ "dropped_today": [],
  "quota_reached": false,
  "pages": [
   {
@@ -48,7 +45,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/aai-manager-junior-executive-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -65,7 +62,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/afcat-01-2027.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -73,7 +70,7 @@
   {
    "url": "https://govjobupdates.com/jobs/afcat-02-2026.html",
    "section": "Jobs",
-   "title": "AFCAT 02/2026 Result - 353 Vacancies, July 2027 Course",
+   "title": "AFCAT 02/2026 Result – Declared, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -82,7 +79,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/afcat-02-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -99,7 +96,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/afms-medical-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -116,7 +113,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/aibe-xxii-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -133,7 +130,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/aiims-norcet-11th-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -141,7 +138,7 @@
   {
    "url": "https://govjobupdates.com/jobs/aiims-rajkot-senior-resident-2026.html",
    "section": "Jobs",
-   "title": "AIIMS Rajkot Senior Resident 2026 Interview Concluded - Result Awaited, Check Merit List",
+   "title": "AIIMS Rajkot Senior Resident Interview 2026 – Final Result",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -150,7 +147,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/aiims-rajkot-senior-resident-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -167,7 +164,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/allahabad-high-court-aro-ro-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -175,7 +172,7 @@
   {
    "url": "https://govjobupdates.com/jobs/allahabad-high-court-private-secretary-2026.html",
    "section": "Jobs",
-   "title": "AHC Private Secretary Mains Exam City Slip 2026 – Out",
+   "title": "AHC Private Secretary Mains Admit Card 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -184,7 +181,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/allahabad-high-court-private-secretary-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -201,7 +198,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -209,7 +206,7 @@
   {
    "url": "https://govjobupdates.com/jobs/andaman-nicobar-mazdoor-2026.html",
    "section": "Jobs",
-   "title": "Andaman & Nicobar Mazdoor 2026 Applications Closed",
+   "title": "Andaman & Nicobar Mazdoor 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -218,7 +215,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/andaman-nicobar-mazdoor-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -226,7 +223,7 @@
   {
    "url": "https://govjobupdates.com/jobs/asrb-icar-technical-assistant-2026.html",
    "section": "Jobs",
-   "title": "ASRB ICAR Technical Assistant Online Form 2026",
+   "title": "ASRB ICAR Technical Assistant 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -235,7 +232,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/asrb-icar-technical-assistant-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -243,7 +240,7 @@
   {
    "url": "https://govjobupdates.com/jobs/assam-rifle-rally-2026.html",
    "section": "Jobs",
-   "title": "Assam Rifle Rally 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "Assam Rifle Rally Online Form 2026 – Apply for 354 Posts",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -252,7 +249,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/assam-rifle-rally-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -260,7 +257,7 @@
   {
    "url": "https://govjobupdates.com/jobs/aud-delhi-non-teaching-2026.html",
    "section": "Jobs",
-   "title": "AUD Delhi Non-Teaching 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "AUD Delhi Non-Teaching 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -269,7 +266,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/aud-delhi-non-teaching-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -277,7 +274,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bank-of-india-so-2026.html",
    "section": "Jobs",
-   "title": "Bank of India SO Admit Card 2026 Out: Exam Date & Link",
+   "title": "Bank of India SO 2026 – Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -286,7 +283,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bank-of-india-so-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -303,7 +300,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bank-of-maharashtra-generalist-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -311,7 +308,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bbmb-hindi-translator-2026.html",
    "section": "Jobs",
-   "title": "BBMB Hindi Translator 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "BBMB Hindi Translator 2026 – Merit List and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -320,7 +317,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bbmb-hindi-translator-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -337,7 +334,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bceceb-sr-resident-tutor-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -345,7 +342,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bel-probationary-engineer-2026.html",
    "section": "Jobs",
-   "title": "BEL Probationary Engineer 2026 Answer Key Out for 350 Posts",
+   "title": "BEL Probationary Engineer Answer Key 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -354,7 +351,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bel-probationary-engineer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -371,7 +368,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bhel-artisan-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -379,7 +376,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bhu-non-teaching-2026.html",
    "section": "Jobs",
-   "title": "BHU Non-Teaching Recruitment 2026 Applications Closed",
+   "title": "BHU Non-Teaching 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -388,7 +385,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bhu-non-teaching-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -396,7 +393,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bhu-non-teaching-post-nov26.html",
    "section": "Jobs",
-   "title": "BHU Non Teaching 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "BHU Non Teaching 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -405,7 +402,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bhu-non-teaching-post-nov26.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -413,7 +410,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bihar-blet-2026.html",
    "section": "Jobs",
-   "title": "Bihar BLET 2026 Admit Card Out",
+   "title": "Bihar BLET Exam 2026 – Over, Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -422,7 +419,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -430,7 +427,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bihar-bpsc-pcs-pre.html",
    "section": "Jobs",
-   "title": "BPSC 71st CCE DV Schedule 2026 Out: Mains Result & Link",
+   "title": "BPSC 71st CCE DV Date 2025 – Notice Out",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -439,7 +436,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bihar-bpsc-pcs-pre.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -456,7 +453,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bihar-slet-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -473,7 +470,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bihar-stet-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -481,7 +478,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bihar-vidhan-parishad-admit-card.html",
    "section": "Jobs",
-   "title": "Bihar Vidhan Parishad LDC, DEO Final Result 2026 - Download Merit List",
+   "title": "Bihar Vidhan Parishad LDC, DEO Final Result 2026 – Declared",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -490,7 +487,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bihar-vidhan-parishad-admit-card.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -498,7 +495,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bob-local-bank-officer-2026.html",
    "section": "Jobs",
-   "title": "BOB Local Bank Officer LBO Admit Card 2026 Out - Exam Date, Download Link",
+   "title": "BOB LBO Result 2026 – Declared, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -507,7 +504,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bob-local-bank-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -524,7 +521,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bob-so-various-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -532,7 +529,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bpcl-non-management-post-2026.html",
    "section": "Jobs",
-   "title": "BPCL Non Management Result 2026 Out - Skill Test / SPT Date, Cut Off & Final Merit",
+   "title": "BPCL Non Management Result 2026 – Declared, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -541,7 +538,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpcl-non-management-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -558,7 +555,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-72nd-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -566,7 +563,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bpsc-aedo-2026.html",
    "section": "Jobs",
-   "title": "BPSC AEDO Online Form 2026 – Apply for 935 Posts",
+   "title": "BPSC AEDO 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -575,7 +572,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-aedo-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -592,7 +589,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-aes-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -609,7 +606,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-ageqd-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -626,7 +623,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-agriculture-various-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -643,7 +640,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-assistant-section-officer-aso.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -660,7 +657,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-bihar-teacher-tre-4-0-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -677,7 +674,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-district-arts-culture-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -694,7 +691,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-exploration-excavation-officer-assistant-director-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -711,7 +708,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpsc-prosecution-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -728,7 +725,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bpssc-police-company-commander-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-30",
    "changed_on": "2026-12-30"
@@ -745,7 +742,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bsf-constable-tradesman-july-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -762,7 +759,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bsf-hc-ro-rm-august25.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -770,7 +767,7 @@
   {
    "url": "https://govjobupdates.com/jobs/bsf-si-sub-inspector-ldce-2026.html",
    "section": "Jobs",
-   "title": "BSF SI LDCE 2026: Apply Online for 1167 Posts",
+   "title": "BSF SI LDCE 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -779,7 +776,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bsf-si-sub-inspector-ldce-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -796,7 +793,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/bssc-stenographer-432-post.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -813,7 +810,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/btsc-fishery-extension-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -821,7 +818,7 @@
   {
    "url": "https://govjobupdates.com/jobs/btsc-food-safety-officer-29-2026.html",
    "section": "Jobs",
-   "title": "BTSC Food Safety Officer 2026 Applications Closed",
+   "title": "BTSC Food Safety Officer 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -830,7 +827,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/btsc-food-safety-officer-29-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -847,7 +844,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/btsc-touring-veterinary-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -864,7 +861,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/canara-bank-apprentice-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -881,7 +878,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cbse-kvs-nvs-various-post-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -898,7 +895,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cci-various-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-29",
    "changed_on": "2026-12-29"
@@ -915,7 +912,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/centraln-railway-rrc-apprentices-nov26.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -923,7 +920,7 @@
   {
    "url": "https://govjobupdates.com/jobs/cgpsc-admit-card.html",
    "section": "Jobs",
-   "title": "CGPSC SSE 2025 Mains Result 2026 - State Service Exam",
+   "title": "CGPSC SSE Mains Result 2025 – Declared, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -932,7 +929,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cgpsc-admit-card.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -940,7 +937,7 @@
   {
    "url": "https://govjobupdates.com/jobs/cgpsc-adppo-2026.html",
    "section": "Jobs",
-   "title": "CGPSC ADPPO Written Exam 2026 Completed - Answer Key & Result Awaited",
+   "title": "CGPSC ADPPO Answer Key 2026 – Out, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -949,7 +946,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cgpsc-adppo-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -966,7 +963,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -974,7 +971,7 @@
   {
    "url": "https://govjobupdates.com/jobs/chandigarh-gmch-2026.html",
    "section": "Jobs",
-   "title": "Chandigarh GMCH 2026 Result Out for 242 Posts",
+   "title": "Chandigarh GMCH Exam 2026 – Over, Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -983,7 +980,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/chandigarh-gmch-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1000,7 +997,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/chhattisgarh-set-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1008,7 +1005,7 @@
   {
    "url": "https://govjobupdates.com/jobs/cihts-sarnath-non-teaching-2026.html",
    "section": "Jobs",
-   "title": "CIHTS Sarnath Non-Teaching Recruitment 2026: Apply Online",
+   "title": "CIHTS Sarnath Non-Teaching 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1017,7 +1014,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cihts-sarnath-non-teaching-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-23",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -1034,7 +1031,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cisf-constable-driver-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -1051,7 +1048,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cisf-constable-fire-admit-card.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -1068,7 +1065,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cisf-constable-tradesman.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1085,7 +1082,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/clat-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-22",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -1093,7 +1090,7 @@
   {
    "url": "https://govjobupdates.com/jobs/cmd-green-marshal-2026.html",
    "section": "Jobs",
-   "title": "CMD Green Marshal 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "CMD Green Marshal 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1102,7 +1099,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cmd-green-marshal-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1119,7 +1116,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1136,7 +1133,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/coconut-various-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1153,7 +1150,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/concor-mt-assistant-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1161,7 +1158,7 @@
   {
    "url": "https://govjobupdates.com/jobs/cpcl-executive-2026.html",
    "section": "Jobs",
-   "title": "CPCL Executive 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "CPCL Executive 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1170,7 +1167,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cpcl-executive-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -1187,7 +1184,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1195,7 +1192,7 @@
   {
    "url": "https://govjobupdates.com/jobs/crpf-paramedical-staff-2027.html",
    "section": "Jobs",
-   "title": "CRPF Paramedical Staff Online Form 2027 – Starts 1 Jan",
+   "title": "CRPF Paramedical Staff Online Form 2027 – Apply for 502 Posts",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1204,7 +1201,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/crpf-paramedical-staff-2027.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1221,7 +1218,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/csbc-bihar-police-constable-gd-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1229,7 +1226,7 @@
   {
    "url": "https://govjobupdates.com/jobs/csc-aadhar-supervisor-operator-2026.html",
    "section": "Jobs",
-   "title": "CSC Aadhaar Supervisor Operator 2026 Applications Closed",
+   "title": "CSC Aadhaar Supervisor Operator 2026 – Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1238,7 +1235,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/csc-aadhar-supervisor-operator-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1255,32 +1252,15 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/csir-ngri-technician-sep26.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
   },
   {
-   "url": "https://govjobupdates.com/jobs/cspdcl-various-post-online-form-2026.html",
-   "section": "Jobs",
-   "title": "CSPDCL Various Post 2026 Applications Closed - Exam Date & Admit Card Updates",
-   "indexed": false,
-   "verdict": "NEUTRAL",
-   "coverage": "URL is unknown to Google",
-   "last_crawl": "",
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-   "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
-   "google_canonical": "",
-   "checked": "2026-12-31",
-   "indexed_since": "",
-   "dropped_on": "",
-   "changed_on": ""
-  },
-  {
    "url": "https://govjobupdates.com/jobs/csptcl-various-post-2026.html",
    "section": "Jobs",
-   "title": "CSPTCL Various Post 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "CSPTCL Various Post 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1289,7 +1269,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/csptcl-various-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-23",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1306,7 +1286,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ctet-september-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -1314,7 +1294,7 @@
   {
    "url": "https://govjobupdates.com/jobs/cwc-assistant-manager-2026.html",
    "section": "Jobs",
-   "title": "CWC Assistant Manager Admit Card 2026 – Out, Direct Link",
+   "title": "CWC Assistant Manager 2026 – Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1323,7 +1303,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/cwc-assistant-manager-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -1331,7 +1311,7 @@
   {
    "url": "https://govjobupdates.com/jobs/dav-public-school-2026.html",
    "section": "Jobs",
-   "title": "DAV Public School Admit Card 2026: 22 Nov Link & Exam Date",
+   "title": "DAV Public School 2026 – Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -1340,7 +1320,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1348,7 +1328,7 @@
   {
    "url": "https://govjobupdates.com/jobs/dda-result.html",
    "section": "Jobs",
-   "title": "DDA Result 2026 – Deputy Director Planning Provisional Select List",
+   "title": "DDA Various Post Result 2025 – Declared, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -1357,7 +1337,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1374,7 +1354,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/delhi-dsssb-sweeper-chowkidar-05-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1391,7 +1371,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/delhi-h-c-jr-judicial-assistant-restorer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -1408,7 +1388,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/delhi-high-court-hjs-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1416,7 +1396,7 @@
   {
    "url": "https://govjobupdates.com/jobs/delhi-university-assistant-2026.html",
    "section": "Jobs",
-   "title": "Delhi University Assistant 2026 Applications Closed",
+   "title": "Delhi University Assistant 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -1425,7 +1405,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1442,7 +1422,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/dhc-personal-assistant-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1450,7 +1430,7 @@
   {
    "url": "https://govjobupdates.com/jobs/district-court-rewari-stenographer-2026.html",
    "section": "Jobs",
-   "title": "Rewari Court Stenographer 2026 Applications Closed",
+   "title": "Rewari Court Stenographer 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1459,7 +1439,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/district-court-rewari-stenographer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-28",
    "changed_on": "2026-12-28"
@@ -1467,7 +1447,7 @@
   {
    "url": "https://govjobupdates.com/jobs/drrmlims-various-post-2026.html",
    "section": "Jobs",
-   "title": "DRRMLIMS Various Post 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "DRRMLIMS Various Post 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1476,7 +1456,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/drrmlims-various-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1484,7 +1464,7 @@
   {
    "url": "https://govjobupdates.com/jobs/dsssb-admit-card.html",
    "section": "Jobs",
-   "title": "DSSSB Admit Card 2026 Out: 15 December Exam Date & Link",
+   "title": "DSSSB December Exam Answer Key 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -1493,7 +1473,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1501,7 +1481,7 @@
   {
    "url": "https://govjobupdates.com/jobs/dsssb-answer-key.html",
    "section": "Jobs",
-   "title": "DSSSB Answer Key 2026 for Various Post - Download & Objection Link",
+   "title": "DSSSB Various Post Answer Key 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1510,10 +1490,27 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/dsssb-answer-key.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
+  },
+  {
+   "url": "https://govjobupdates.com/jobs/dsssb-group-b-c-various-post-2027.html",
+   "section": "Jobs",
+   "title": "DSSSB Group B, C Various Post Online Form 2027 – Starts 7 Jan",
+   "indexed": false,
+   "verdict": "NEUTRAL",
+   "coverage": "URL is unknown to Google",
+   "last_crawl": "",
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
+   "google_canonical": "",
+   "checked": "2027-01-01",
+   "indexed_since": "",
+   "dropped_on": "",
+   "changed_on": ""
   },
   {
    "url": "https://govjobupdates.com/jobs/dsssb-junior-engineer-mts-2026.html",
@@ -1527,7 +1524,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/dsssb-junior-engineer-mts-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -1535,7 +1532,7 @@
   {
    "url": "https://govjobupdates.com/jobs/dsssb-result.html",
    "section": "Jobs",
-   "title": "DSSSB Result 2026 Out: Court Attendant & PGT Merit List",
+   "title": "DSSSB Various Post Result 2026 – Declared, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1544,7 +1541,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/dsssb-result.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1552,7 +1549,7 @@
   {
    "url": "https://govjobupdates.com/jobs/dvc-executive-trainees-2026.html",
    "section": "Jobs",
-   "title": "DVC Executive Trainees 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "DVC Executive Trainees 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -1561,7 +1558,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1569,7 +1566,7 @@
   {
    "url": "https://govjobupdates.com/jobs/ecil-apprentice-2026.html",
    "section": "Jobs",
-   "title": "ECIL Apprentice 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "ECIL Apprentice DV 2026 – Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1578,7 +1575,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ecil-apprentice-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -1586,7 +1583,7 @@
   {
    "url": "https://govjobupdates.com/jobs/emrs-tgt-pgt-form-2025-7267-post.html",
    "section": "Jobs",
-   "title": "EMRS TGT PGT Tier 2 Result 2026 - ESSE 2025, 7267 Posts",
+   "title": "EMRS ESSE Mains Result 2025 – Declared, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1595,7 +1592,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/emrs-tgt-pgt-form-2025-7267-post.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -1612,7 +1609,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/exim-bank-mt-manager-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -1629,7 +1626,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1637,7 +1634,7 @@
   {
    "url": "https://govjobupdates.com/jobs/gsrtc-helper-2026.html",
    "section": "Jobs",
-   "title": "GSRTC Helper 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "GSRTC Helper 2026 – Merit List and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -1646,7 +1643,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1663,7 +1660,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/haryana-htet-2027.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -1671,7 +1668,7 @@
   {
    "url": "https://govjobupdates.com/jobs/hcl-apprentice-2026.html",
    "section": "Jobs",
-   "title": "HCL Apprentice 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "HCL Apprentice 2026 – Merit List and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1680,7 +1677,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/hcl-apprentice-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -1688,7 +1685,7 @@
   {
    "url": "https://govjobupdates.com/jobs/hp-high-court-various-post-2026.html",
    "section": "Jobs",
-   "title": "HP High Court Various Post 2026 Applications Closed",
+   "title": "HP High Court Various Post 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1697,7 +1694,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/hp-high-court-various-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1714,7 +1711,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/hppsc-hpas-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -1722,7 +1719,7 @@
   {
    "url": "https://govjobupdates.com/jobs/hprca-assistant-staff-nurse-12-2026.html",
    "section": "Jobs",
-   "title": "HPRCA Assistant Staff Nurse Admit Card 2026 Out - Exam Date, Download Link",
+   "title": "HPRCA Staff Nurse 2026 – Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1731,7 +1728,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/hprca-assistant-staff-nurse-12-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1748,7 +1745,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1765,7 +1762,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1782,7 +1779,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/iaf-medical-assistant-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1790,7 +1787,7 @@
   {
    "url": "https://govjobupdates.com/jobs/ibps-clerk-xvi-2026.html",
    "section": "Jobs",
-   "title": "IBPS Clerk XVI Mains Admit Card 2026 – Out, Direct Link",
+   "title": "IBPS Clerk XVI Mains 2026 – Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -1799,7 +1796,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ibps-clerk-xvi-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1816,7 +1813,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ibps-hindi-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -1833,7 +1830,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1850,7 +1847,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ibps-rrb-xv-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -1867,7 +1864,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ibps-so-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -1884,7 +1881,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1901,7 +1898,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/indian-air-force-agniveer-vayu-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -1918,7 +1915,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1935,7 +1932,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1952,7 +1949,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/indian-army-tes-57-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-23",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -1969,7 +1966,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -1986,7 +1983,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/indian-bank-apprentice-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2003,7 +2000,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/indian-coast-guard-01-2028-batch.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -2020,7 +2017,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2037,7 +2034,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2048,13 +2045,13 @@
    "title": "Indian Navy SSR / MR INET Mains Admit Card 2026 – Out",
    "indexed": false,
    "verdict": "NEUTRAL",
-   "coverage": "Discovered - currently not indexed",
+   "coverage": "URL is unknown to Google",
    "last_crawl": "",
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2071,7 +2068,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2088,7 +2085,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/iob-local-bank-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -2105,7 +2102,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/iocl-panipath-refinary-apprentice-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -2122,7 +2119,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2130,7 +2127,7 @@
   {
    "url": "https://govjobupdates.com/jobs/isro-icrb-2026.html",
    "section": "Jobs",
-   "title": "ISRO ICRB Result 2026 Out - Check Result for 244 Posts, Cut Off & Next Stage",
+   "title": "ISRO ICRB Result 2026 – Declared, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -2139,7 +2136,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/isro-icrb-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2156,7 +2153,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/isro-istrac-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2173,7 +2170,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/isro-ursc-technician-b-driver-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -2181,7 +2178,7 @@
   {
    "url": "https://govjobupdates.com/jobs/itbp-head-constable-sep26.html",
    "section": "Jobs",
-   "title": "ITBP Head Constable 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "ITBP Head Constable 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -2190,7 +2187,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2198,7 +2195,7 @@
   {
    "url": "https://govjobupdates.com/jobs/jharkhand-jssc-para-teacher-2026.html",
    "section": "Jobs",
-   "title": "Jharkhand JSSC Para Teacher 2026 Applications Closed",
+   "title": "Jharkhand JSSC Para Teacher 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -2207,7 +2204,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2224,7 +2221,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2232,7 +2229,7 @@
   {
    "url": "https://govjobupdates.com/jobs/jkssb-junior-engineer-2026.html",
    "section": "Jobs",
-   "title": "JKSSB JE 2026 Applications Closed - Exam Date & Admit Card",
+   "title": "JKSSB JE 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -2241,7 +2238,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2249,7 +2246,7 @@
   {
    "url": "https://govjobupdates.com/jobs/jmi-non-teaching-2026.html",
    "section": "Jobs",
-   "title": "JMI Non Teaching Recruitment 2026 Applications Closed",
+   "title": "JMI Non Teaching 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -2258,7 +2255,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/jmi-non-teaching-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -2266,7 +2263,7 @@
   {
    "url": "https://govjobupdates.com/jobs/jmi-teaching-recruitment-2026.html",
    "section": "Jobs",
-   "title": "JMI Teaching 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "JMI Teaching 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -2275,7 +2272,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/jmi-teaching-recruitment-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -2292,7 +2289,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/jssc-jilcce-inter-level-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2300,7 +2297,7 @@
   {
    "url": "https://govjobupdates.com/jobs/kea-textile-inspector-2026.html",
    "section": "Jobs",
-   "title": "KEA Textile Inspector 2026 Applications Closed",
+   "title": "KEA Textile Inspector 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -2309,7 +2306,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2326,7 +2323,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2343,7 +2340,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2351,16 +2348,16 @@
   {
    "url": "https://govjobupdates.com/jobs/manit-bhopal-non-teaching-2026.html",
    "section": "Jobs",
-   "title": "MANIT Bhopal Non Teaching 2026 Applications Closed",
+   "title": "MANIT Bhopal Non Teaching 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
-   "coverage": "Discovered - currently not indexed",
+   "coverage": "URL is unknown to Google",
    "last_crawl": "",
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2377,7 +2374,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/mecl-non-executive-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2394,7 +2391,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/mp-high-court-assistant-grade-iii-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2411,7 +2408,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2419,7 +2416,7 @@
   {
    "url": "https://govjobupdates.com/jobs/mp-nhm-staff-nurse-2026.html",
    "section": "Jobs",
-   "title": "MP NHM Staff Nurse 2026 Admit Card Out for 301 Posts",
+   "title": "MP NHM Staff Nurse Admit Card 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -2428,7 +2425,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2445,7 +2442,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2462,7 +2459,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2470,7 +2467,7 @@
   {
    "url": "https://govjobupdates.com/jobs/mpesb-agriculture-extension-officer-2026.html",
    "section": "Jobs",
-   "title": "MPESB Agriculture Extension Officer Admit Card 2026 Out",
+   "title": "MPESB AEO Answer Key 2026 – Out, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -2479,7 +2476,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/mpesb-agriculture-extension-officer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-31",
    "changed_on": "2026-12-31"
@@ -2496,7 +2493,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2504,7 +2501,7 @@
   {
    "url": "https://govjobupdates.com/jobs/mpesb-group-2-sub-group-4-2026.html",
    "section": "Jobs",
-   "title": "MPESB Group 2 Sub Group 4 Answer Key 2026 Out",
+   "title": "MPESB Group 2 Sub Group 4 Answer Key 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -2513,7 +2510,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2530,7 +2527,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2541,13 +2538,13 @@
    "title": "MP Police ASI Subedar Result 2026 – Declared, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
-   "coverage": "URL is unknown to Google",
+   "coverage": "Discovered - currently not indexed",
    "last_crawl": "",
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2564,7 +2561,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/mpesb-mp-police-constable-driver-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -2581,7 +2578,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/mpesb-mspstet-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -2589,7 +2586,7 @@
   {
    "url": "https://govjobupdates.com/jobs/mpesb-naib-tehsildar-2026.html",
    "section": "Jobs",
-   "title": "MPESB Naib Tehsildar 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "MPESB Naib Tehsildar Exam Date 2026 – 10 January 2027",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -2598,7 +2595,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2615,7 +2612,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/mpesb-van-rakshak-jail-prahari-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -2623,7 +2620,7 @@
   {
    "url": "https://govjobupdates.com/jobs/mppgcil-iti-apprentice-2026.html",
    "section": "Jobs",
-   "title": "MPPGCL ITI Apprentice 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "MPPGCL ITI Apprentice 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -2632,7 +2629,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2640,7 +2637,7 @@
   {
    "url": "https://govjobupdates.com/jobs/mppsc-assistant-professor-admit-card.html",
    "section": "Jobs",
-   "title": "MPPSC Assistant Professor Admit Card 2026 Out - Download Hall Ticket, Exam Date",
+   "title": "MPPSC Assistant Professor 2026 – Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -2649,7 +2646,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2657,7 +2654,7 @@
   {
    "url": "https://govjobupdates.com/jobs/mppsc-assistant-professor.html",
    "section": "Jobs",
-   "title": "MPPSC Assistant Professor Result 2026 Out | GovJobUpdates",
+   "title": "MPPSC Assistant Professor Result 2026 – Declared, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -2666,7 +2663,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2674,7 +2671,7 @@
   {
    "url": "https://govjobupdates.com/jobs/mppsc-assistant-town-planner-2026.html",
    "section": "Jobs",
-   "title": "MPPSC Assistant Town Planner Admit Card 2026 - Exam 20 September",
+   "title": "MPPSC Assistant Town Planner 2026 – Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -2683,7 +2680,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2700,7 +2697,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2717,7 +2714,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2734,7 +2731,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2751,7 +2748,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/nalco-non-executive-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -2768,7 +2765,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2776,7 +2773,7 @@
   {
    "url": "https://govjobupdates.com/jobs/naval-dockyard-apprentices-oct26.html",
    "section": "Jobs",
-   "title": "Naval Dockyard Apprentice 2026 Applications Closed",
+   "title": "Naval Dockyard Apprentice 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -2785,7 +2782,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/naval-dockyard-apprentices-oct26.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -2802,7 +2799,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2819,7 +2816,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2827,7 +2824,7 @@
   {
    "url": "https://govjobupdates.com/jobs/ncrtc-various-post-2026.html",
    "section": "Jobs",
-   "title": "NCRTC Various Post 2026 Answer Key Out for 90 Posts",
+   "title": "NCRTC Various Post Answer Key 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -2836,7 +2833,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2853,7 +2850,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/neet-pg-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -2861,7 +2858,7 @@
   {
    "url": "https://govjobupdates.com/jobs/nhpc-trainee-2026.html",
    "section": "Jobs",
-   "title": "NHPC Trainee Engineer & Officer Recruitment 2026: 47 Posts",
+   "title": "NHPC Trainee Engineer & Officer 2026 – Exam Date Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -2870,7 +2867,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2878,7 +2875,7 @@
   {
    "url": "https://govjobupdates.com/jobs/nhpc-trainee-engineers-2026.html",
    "section": "Jobs",
-   "title": "NHPC Trainee Engineer 2026 Applications Closed",
+   "title": "NHPC Trainee Engineer 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -2887,7 +2884,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/nhpc-trainee-engineers-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -2904,7 +2901,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2921,7 +2918,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -2929,7 +2926,7 @@
   {
    "url": "https://govjobupdates.com/jobs/nlc-executive-2026.html",
    "section": "Jobs",
-   "title": "NLC Graduate Executive 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "NLC Executive 2026 – Merit List and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -2938,7 +2935,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/nlc-executive-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -2955,7 +2952,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/north-western-railway-rrc-nwr-apprentices.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -2963,7 +2960,7 @@
   {
    "url": "https://govjobupdates.com/jobs/npc-technical-assistant-2026.html",
    "section": "Jobs",
-   "title": "NPC Technical Assistant 2026 Applications Closed",
+   "title": "NPC Technical Assistant 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -2972,7 +2969,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/npc-technical-assistant-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -2980,7 +2977,7 @@
   {
    "url": "https://govjobupdates.com/jobs/npcil-apprentice-2026.html",
    "section": "Jobs",
-   "title": "NPCIL Apprentice 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "NPCIL Apprentice 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -2989,7 +2986,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3006,7 +3003,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/nscl-national-seeds-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -3014,7 +3011,7 @@
   {
    "url": "https://govjobupdates.com/jobs/nspcl-field-engineer-2026.html",
    "section": "Jobs",
-   "title": "NSPCL Field Engineer 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "NSPCL Field Engineer 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3023,7 +3020,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3040,7 +3037,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3048,7 +3045,7 @@
   {
    "url": "https://govjobupdates.com/jobs/nta-csir-ugc-net-december-2026.html",
    "section": "Jobs",
-   "title": "NTA CSIR UGC NET December 2026 – Answer Key and Result Status",
+   "title": "NTA CSIR UGC NET December Answer Key 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3057,7 +3054,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3074,7 +3071,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3085,13 +3082,13 @@
    "title": "NTA JEE Main S1 Exam City Slip 2027 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
-   "coverage": "URL is unknown to Google",
+   "coverage": "Discovered - currently not indexed",
    "last_crawl": "",
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3099,7 +3096,7 @@
   {
    "url": "https://govjobupdates.com/jobs/nta-office-assistant-2026.html",
    "section": "Jobs",
-   "title": "NTA Office Assistant 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "NTA Office Assistant 2026 – Merit List and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3108,7 +3105,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3116,7 +3113,7 @@
   {
    "url": "https://govjobupdates.com/jobs/nta-rimcee-2027.html",
    "section": "Jobs",
-   "title": "NTA RIMCEE 2027 Admit Card Out: 06 Dec Exam & Link",
+   "title": "NTA RIMCEE Exam 2027 – Over, Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3125,7 +3122,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3142,7 +3139,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3150,7 +3147,7 @@
   {
    "url": "https://govjobupdates.com/jobs/ntpc-act-2026.html",
    "section": "Jobs",
-   "title": "NTPC ACT Admit Card 2026 - Assistant Chemist Trainee Exam",
+   "title": "NTPC ACT Exam 2026 – Over, Answer Key and Result Status",
    "indexed": true,
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
@@ -3159,7 +3156,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ntpc-act-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -3176,7 +3173,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3193,7 +3190,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3210,7 +3207,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ongc-engineer-graduate-trainee.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -3227,7 +3224,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3235,7 +3232,7 @@
   {
    "url": "https://govjobupdates.com/jobs/pau-ludhiana-2026-2.html",
    "section": "Jobs",
-   "title": "PAU Ludhiana Recruitment 2026 Applications Closed",
+   "title": "PAU Ludhiana 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3244,7 +3241,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3261,7 +3258,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3278,7 +3275,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3286,7 +3283,7 @@
   {
    "url": "https://govjobupdates.com/jobs/pgimer-group-c-various-post-2026.html",
    "section": "Jobs",
-   "title": "PGIMER Group C 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "PGIMER Group C 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3295,7 +3292,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3303,7 +3300,7 @@
   {
    "url": "https://govjobupdates.com/jobs/punjab-and-haryana-high-court-frash-2026.html",
    "section": "Jobs",
-   "title": "PHHC Frash 2026 Interview Update Out for 31 Posts",
+   "title": "PHHC Frash Interview 2026 – Final Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3312,7 +3309,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3329,7 +3326,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/railway-rrb-alp-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -3337,7 +3334,7 @@
   {
    "url": "https://govjobupdates.com/jobs/railway-rrb-isolated-categories-cen08-2025.html",
    "section": "Jobs",
-   "title": "RRB Isolated Categories Result 2026 Out - Score Card",
+   "title": "RRB Isolated Categories CEN 08/2025 Score Card 2025 – Out",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3346,7 +3343,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3363,7 +3360,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/railway-rrb-ntpc-graduate-cen-06-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -3371,7 +3368,7 @@
   {
    "url": "https://govjobupdates.com/jobs/railway-rrb-ntpc-graduate-level-06-2026.html",
    "section": "Jobs",
-   "title": "RRB NTPC Graduate Level Admit Card 2026 – Out, Direct Link",
+   "title": "RRB NTPC Graduate Level 2026 – Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -3380,7 +3377,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/railway-rrb-ntpc-graduate-level-06-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -3397,7 +3394,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3414,7 +3411,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3431,7 +3428,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/railway-rrb-technician-cen-02-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -3448,7 +3445,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3465,7 +3462,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3482,7 +3479,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3499,7 +3496,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3516,7 +3513,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/rbi-officer-grade-a-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -3533,7 +3530,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3541,7 +3538,7 @@
   {
    "url": "https://govjobupdates.com/jobs/rites-assistant-manager-oct26.html",
    "section": "Jobs",
-   "title": "RITES Assistant Manager 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "RITES Assistant Manager 2026 – Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3550,7 +3547,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3567,7 +3564,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/rpsc-apo-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -3584,7 +3581,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3592,7 +3589,7 @@
   {
    "url": "https://govjobupdates.com/jobs/rpsc-school-lecturer-pgt-teacher-aug25.html",
    "section": "Jobs",
-   "title": "RPSC School Lecturer PGT Result 2026 - 3225 Posts",
+   "title": "RPSC School Lecturer PGT Result 2025 – Declared, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3601,7 +3598,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3618,7 +3615,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3635,7 +3632,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3643,7 +3640,7 @@
   {
    "url": "https://govjobupdates.com/jobs/rpsc-sub-inspector-2021-re-exam-date.html",
    "section": "Jobs",
-   "title": "RPSC Sub Inspector 2021 Re-Exam Admit Card 2026 Out - Download Link",
+   "title": "RPSC SI Answer Key 2021 – Out, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3652,7 +3649,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3669,7 +3666,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3686,7 +3683,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3703,7 +3700,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3720,7 +3717,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3737,7 +3734,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3754,7 +3751,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/rrb-railway-alp.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-29",
    "changed_on": "2026-12-29"
@@ -3771,7 +3768,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3788,7 +3785,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3805,7 +3802,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3822,7 +3819,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/rrb-technician-cen-02-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -3839,7 +3836,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/rrc-er-apprentice-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -3856,7 +3853,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3873,7 +3870,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3890,7 +3887,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3907,7 +3904,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3924,7 +3921,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3941,7 +3938,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3949,7 +3946,7 @@
   {
    "url": "https://govjobupdates.com/jobs/rssb-junior-engineer-2026.html",
    "section": "Jobs",
-   "title": "RSSB Junior Engineer 2026 Applications Closed",
+   "title": "RSSB Junior Engineer 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -3958,7 +3955,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3975,7 +3972,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -3992,7 +3989,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4009,7 +4006,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4026,7 +4023,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4043,7 +4040,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4060,7 +4057,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4077,7 +4074,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/sbi-sco-2026-2.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -4094,7 +4091,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4111,7 +4108,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4119,7 +4116,7 @@
   {
    "url": "https://govjobupdates.com/jobs/sca-senior-personal-assistant-oct26.html",
    "section": "Jobs",
-   "title": "SCI Senior Personal Assistant 2026 Answer Key Out for 65 Posts",
+   "title": "SCI Senior Personal Assistant Answer Key 2026 – Out",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -4128,7 +4125,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4139,13 +4136,13 @@
    "title": "SCI Junior Court Attendant Answer Key 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
-   "coverage": "URL is unknown to Google",
+   "coverage": "Discovered - currently not indexed",
    "last_crawl": "",
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4162,7 +4159,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4170,7 +4167,7 @@
   {
    "url": "https://govjobupdates.com/jobs/sjvn-apprentice-2026.html",
    "section": "Jobs",
-   "title": "SJVN Apprentice 2026 Applications Closed - Exam & Admit Card",
+   "title": "SJVN Apprentice 2026 – Merit List and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -4179,7 +4176,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4196,7 +4193,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4213,7 +4210,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4230,7 +4227,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4247,7 +4244,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4264,7 +4261,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4281,7 +4278,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4289,7 +4286,7 @@
   {
    "url": "https://govjobupdates.com/jobs/ssc-combined-hindi-translator.html",
    "section": "Jobs",
-   "title": "SSC CHT 2025 Final Result Out for 437 Posts",
+   "title": "SSC CHT Mains Score Card 2025 – Out, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -4298,7 +4295,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4315,7 +4312,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4332,7 +4329,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ssc-cpo-si-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -4349,7 +4346,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ssc-delhi-police-constable-driver-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -4366,7 +4363,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ssc-delhi-police-constable-executive-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -4383,7 +4380,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ssc-delhi-police-hc-awo-tpo-exam-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -4400,7 +4397,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ssc-delhi-police-hc-ministerial-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -4417,7 +4414,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ssc-gd-constable-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -4434,7 +4431,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4451,7 +4448,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4468,7 +4465,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4485,7 +4482,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4502,7 +4499,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/ssc-stenographer.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -4519,7 +4516,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/supreme-court-of-india-court-master-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -4536,7 +4533,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4544,7 +4541,7 @@
   {
    "url": "https://govjobupdates.com/jobs/uco-bank-apprentice-2026.html",
    "section": "Jobs",
-   "title": "UCO Bank Apprentice Result 2026 Out: Merit List & DV Date",
+   "title": "UCO Bank Apprentice DV 2026 – Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -4553,7 +4550,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4570,7 +4567,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4587,7 +4584,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4604,7 +4601,41 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
+   "indexed_since": "",
+   "dropped_on": "",
+   "changed_on": ""
+  },
+  {
+   "url": "https://govjobupdates.com/jobs/ukpsc-assistant-engineer-2027.html",
+   "section": "Jobs",
+   "title": "UKPSC Assistant Engineer Online Form 2027 – Last Date 19 Jan",
+   "indexed": false,
+   "verdict": "NEUTRAL",
+   "coverage": "URL is unknown to Google",
+   "last_crawl": "",
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
+   "google_canonical": "",
+   "checked": "2027-01-01",
+   "indexed_since": "",
+   "dropped_on": "",
+   "changed_on": ""
+  },
+  {
+   "url": "https://govjobupdates.com/jobs/ukpsc-junior-engineer-2027.html",
+   "section": "Jobs",
+   "title": "UKPSC Junior Engineer Online Form 2027 – Apply for 289 Posts",
+   "indexed": false,
+   "verdict": "NEUTRAL",
+   "coverage": "URL is unknown to Google",
+   "last_crawl": "",
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
+   "google_canonical": "",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4621,7 +4652,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4629,7 +4660,7 @@
   {
    "url": "https://govjobupdates.com/jobs/uksssc-aao-2026.html",
    "section": "Jobs",
-   "title": "UKSSSC AAO Admit Card 2026 Out - Exam on 11 October, Download Link Active",
+   "title": "UKSSSC AAO Exam 2026 – Over, Answer Key and Result Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -4638,7 +4669,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/uksssc-aao-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-31",
    "changed_on": "2026-12-31"
@@ -4655,7 +4686,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4672,7 +4703,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/uksssc-draughtsman-other-post-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -4689,7 +4720,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/uksssc-graduate-level-recruitment-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -4706,7 +4737,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4714,7 +4745,7 @@
   {
    "url": "https://govjobupdates.com/jobs/uksssc-personal-assistant-2026.html",
    "section": "Jobs",
-   "title": "UKSSSC PA 2026 Admit Card Out for 101 Posts",
+   "title": "UKSSSC PA 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -4723,7 +4754,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4740,7 +4771,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4748,7 +4779,7 @@
   {
    "url": "https://govjobupdates.com/jobs/uksssc-si-2026.html",
    "section": "Jobs",
-   "title": "UKSSSC SI Online Form 2026 – Apply for 200 Posts",
+   "title": "UKSSSC SI 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -4757,7 +4788,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/uksssc-si-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -4765,7 +4796,7 @@
   {
    "url": "https://govjobupdates.com/jobs/up-anm-2026.html",
    "section": "Jobs",
-   "title": "UP ANM Training Result / Merit List 2026 Out for 1800 Seats",
+   "title": "UP ANM Training Result 2026 – Declared, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -4774,7 +4805,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4791,7 +4822,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4808,7 +4839,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/up-police-constable-2027.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -4825,7 +4856,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4842,7 +4873,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4859,7 +4890,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/up-police-si-2027.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -4876,7 +4907,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/up-police-si-confidential-asi-clerk-asi-accounts-dec-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -4893,7 +4924,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4910,7 +4941,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4927,7 +4958,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/up-tgt-2022.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -4944,7 +4975,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4961,7 +4992,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -4969,7 +5000,7 @@
   {
    "url": "https://govjobupdates.com/jobs/upessc-otr.html",
    "section": "Jobs",
-   "title": "UPESSC OTR 2026: Registration Link, Login & Steps",
+   "title": "UPESSC OTR 2026: Registration Link, Login, Photo Size & Steps",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -4978,7 +5009,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upessc-otr.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -4995,7 +5026,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5003,7 +5034,7 @@
   {
    "url": "https://govjobupdates.com/jobs/upessc-up-assistant-professor-2026.html",
    "section": "Jobs",
-   "title": "UPESSC Assistant Professor 2026 Result Out for 1936 Posts",
+   "title": "UPESSC Assistant Professor Answer Key 2026 – Out, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -5012,7 +5043,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5029,7 +5060,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upessc-up-head-master-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -5046,7 +5077,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5063,7 +5094,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upessc-up-primary-teacher-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -5080,7 +5111,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upessc-up-principal-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -5097,7 +5128,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5114,7 +5145,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upessc-up-tgt-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -5131,7 +5162,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5148,7 +5179,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5165,7 +5196,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5182,7 +5213,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5199,7 +5230,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5216,7 +5247,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5233,7 +5264,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5250,7 +5281,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/uppsc-ro-aro-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -5258,7 +5289,7 @@
   {
    "url": "https://govjobupdates.com/jobs/uppsc-various-post-2024.html",
    "section": "Jobs",
-   "title": "UPPSC Various Post Result 2024 Out for 109 Post - Check Result",
+   "title": "UPPSC Various Post Result 2024 – Declared, Direct Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -5267,7 +5298,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5284,7 +5315,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5301,7 +5332,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5318,7 +5349,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5335,7 +5366,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsc-cds-ii-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -5352,7 +5383,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5369,7 +5400,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5377,7 +5408,7 @@
   {
    "url": "https://govjobupdates.com/jobs/upsc-cms-admit-card.html",
    "section": "Jobs",
-   "title": "UPSC CMS Result 2026 - Combined Medical Services Written Result",
+   "title": "UPSC CMS Result 2026 – Declared, Direct Link and Dates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -5386,7 +5417,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5403,7 +5434,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5420,7 +5451,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsc-nda-2027.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -5437,7 +5468,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsc-nda-ii-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-30",
    "changed_on": "2026-12-30"
@@ -5445,7 +5476,7 @@
   {
    "url": "https://govjobupdates.com/jobs/upsc-various-post-2026.html",
    "section": "Jobs",
-   "title": "UPSC Various Post 2026 Applications Closed - Exam Date & Admit Card Updates",
+   "title": "UPSC Various Post 2026 – Exam Date and Admit Card Status",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -5454,7 +5485,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5471,7 +5502,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5488,7 +5519,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-assistant-boring-technician-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -5505,7 +5536,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5513,7 +5544,7 @@
   {
    "url": "https://govjobupdates.com/jobs/upsssc-cartographer-advt-no-11-exam-2023.html",
    "section": "Jobs",
-   "title": "UPSSSC Cartographer Mains Result 2026 – Advt 11-Exam/2023",
+   "title": "UPSSSC Cartographer Advt 11-Exam/2023 Mains Result – Declared",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -5522,7 +5553,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5539,7 +5570,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5556,7 +5587,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5573,7 +5604,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-excise-constable-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -5590,7 +5621,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5607,7 +5638,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-forest-guard-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -5624,7 +5655,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5641,7 +5672,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5658,7 +5689,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-junior-assistant-answer-key.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -5675,7 +5706,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5692,7 +5723,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5709,7 +5740,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-lekhpal-advt-02-exam-2025.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -5726,7 +5757,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5743,7 +5774,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-lower-pcs-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -5760,7 +5791,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-lower-pcs-inter-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -5777,7 +5808,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-moharir-07-2022.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -5785,7 +5816,7 @@
   {
    "url": "https://govjobupdates.com/jobs/upsssc-otr.html",
    "section": "Jobs",
-   "title": "UPSSSC OTR - One Time Registration, Login & Online Process",
+   "title": "UPSSSC OTR 2026: Registration, Login, Modify & Print Link",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -5794,7 +5825,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-otr.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -5811,7 +5842,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5828,7 +5859,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5845,7 +5876,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-pharmacist-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -5853,7 +5884,7 @@
   {
    "url": "https://govjobupdates.com/jobs/upsssc-physical-instructor-2026.html",
    "section": "Jobs",
-   "title": "UPSSSC Physical Instructor 2026 Result Out for 44 Posts",
+   "title": "UPSSSC Physical Instructor Eligibility Result 2026 – Declared",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -5862,7 +5893,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-physical-instructor-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -5879,7 +5910,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-platoon-commander-block-organizer-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -5896,7 +5927,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-senior-instructor-cadre-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -5913,7 +5944,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/upsssc-sports-directorate-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -5930,7 +5961,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5947,7 +5978,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/utet-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -5964,7 +5995,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/jobs/wcl-mining-sirdar-assistant-foreman-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-20",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -5981,7 +6012,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -5998,7 +6029,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6015,7 +6046,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6032,7 +6063,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6049,7 +6080,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6066,7 +6097,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6083,7 +6114,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6100,7 +6131,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6117,7 +6148,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/documents-required-for-government-job-applications-checklist.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6134,7 +6165,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6151,7 +6182,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6168,7 +6199,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6185,7 +6216,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6202,7 +6233,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6219,7 +6250,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6236,7 +6267,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6253,7 +6284,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/government-job-categories-group-a-b-c-d-explained.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -6270,7 +6301,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6287,7 +6318,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/how-cutoffs-merit-lists-decided-in-government-exams.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -6304,7 +6335,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6321,7 +6352,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6338,7 +6369,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6355,7 +6386,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/hssc-cet-group-d-2026-form-safe-preparation-plan.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -6372,7 +6403,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6389,7 +6420,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6406,7 +6437,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6423,7 +6454,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6440,7 +6471,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6457,7 +6488,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6474,7 +6505,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/lucknow-eco-garden-student-protest-12-june.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -6491,7 +6522,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6508,7 +6539,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/ncert-emergency-syllabus-1975-democracy-political-analysis.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-30",
    "changed_on": "2026-12-30"
@@ -6525,7 +6556,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6542,7 +6573,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6559,7 +6590,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6576,7 +6607,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6593,7 +6624,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6610,7 +6641,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6627,7 +6658,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6644,7 +6675,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6661,7 +6692,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6678,7 +6709,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6695,7 +6726,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/ssc-cgl-2026-15-minute-section-timing-strategy.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -6712,7 +6743,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6729,7 +6760,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/ssc-cgl-tier-2-previous-year-papers.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -6746,7 +6777,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6763,7 +6794,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6780,7 +6811,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/ssc-chsl-2025-option-cum-preference-choice-filling-guide.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -6797,7 +6828,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/ssc-chsl-syllabus-2026.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -6814,7 +6845,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/ssc-cpo-2026-exam-pattern.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -6831,7 +6862,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/ssc-cpo-previous-year-pyqs.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -6848,7 +6879,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6865,7 +6896,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6882,7 +6913,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6899,7 +6930,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6916,7 +6947,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6933,7 +6964,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6950,7 +6981,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/up-home-guard-2026-marks-rank-physical-document-guide.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -6967,7 +6998,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -6984,7 +7015,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/up-police-asi-previous-year-question-papers.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -7001,7 +7032,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/up-police-constable-previous-year-question-papers.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-18",
    "dropped_on": "2026-12-30",
    "changed_on": "2026-12-30"
@@ -7018,7 +7049,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/up-police-home-guard-previous-year-question-papers.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7035,7 +7066,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/up-police-previous-year-question-papers.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7052,7 +7083,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/up-police-si-previous-year-question-papers.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7069,7 +7100,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7086,7 +7117,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7103,7 +7134,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/uppsc-assistant-town-planner-2026-rank-predictor.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7120,7 +7151,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/upsssc-previous-year-question-papers.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-16",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7137,7 +7168,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/uptet-exam-guide-previous-year-papers.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7154,7 +7185,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7171,7 +7202,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub/what-happens-after-clearing-sarkari-naukri-exam.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -7188,7 +7219,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7205,7 +7236,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7222,7 +7253,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7230,7 +7261,7 @@
   {
    "url": "https://govjobupdates.com/rank-predictor/mpesb-group-2-subgroup-4/",
    "section": "Rank Predictor",
-   "title": "MPESB Group 2 Sub Group 4 Patwari Rank Predictor 2026",
+   "title": "MPESB Group 2 Sub Group 4 Patwari Rank Predictor 2027",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -7239,7 +7270,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7256,7 +7287,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7264,7 +7295,7 @@
   {
    "url": "https://govjobupdates.com/rank-predictor/railway/",
    "section": "Rank Predictor",
-   "title": "Railway Rank Predictor 2026 | GovJobUpdates",
+   "title": "Railway Rank Predictor 2027 | GovJobUpdates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -7273,7 +7304,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7281,7 +7312,7 @@
   {
    "url": "https://govjobupdates.com/rank-predictor/rrb-alp-cbt-2/",
    "section": "Rank Predictor",
-   "title": "RRB ALP CBT 2 Rank Predictor 2026 | GovJobUpdates",
+   "title": "RRB ALP CBT 2 Rank Predictor 2027 | GovJobUpdates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "URL is unknown to Google",
@@ -7290,7 +7321,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7307,7 +7338,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7324,7 +7355,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7341,7 +7372,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7358,7 +7389,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/rank-predictor/rrb-ntpc-graduate-cbt-1-2026/",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-21",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7375,7 +7406,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7392,7 +7423,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7409,7 +7440,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7426,7 +7457,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7443,7 +7474,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/rank-predictor/ssc-cgl-tier-1-2026/",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7451,7 +7482,7 @@
   {
    "url": "https://govjobupdates.com/rank-predictor/ssc-cgl/",
    "section": "Rank Predictor",
-   "title": "SSC CGL Rank Predictor 2026 | GovJobUpdates",
+   "title": "SSC CGL Rank Predictor 2027 | GovJobUpdates",
    "indexed": false,
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
@@ -7460,7 +7491,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/rank-predictor/ssc-cgl/",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -7477,7 +7508,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7494,7 +7525,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7511,7 +7542,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7528,7 +7559,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7545,7 +7576,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7562,7 +7593,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/banking-typing-language-practice.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7579,7 +7610,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/delhi-police-head-constable-ministerial-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7596,7 +7627,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/english-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7613,7 +7644,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/hindi-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -7630,7 +7661,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/ibps-clerk-csa-typing-language-practice.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7647,7 +7678,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/railway-accounts-clerk-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7664,7 +7695,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/railway-junior-clerk-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -7681,7 +7712,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/rbi-assistant-language-practice.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7698,7 +7729,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/rrb-ntpc-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -7715,7 +7746,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/sbi-clerk-typing-language-practice.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7732,7 +7763,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/ssc-cgl-dest.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -7749,7 +7780,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/ssc-chsl-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7766,7 +7797,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/ssc-selection-post-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7783,7 +7814,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/ssc-stenographer-practice.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -7800,7 +7831,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/up-government-clerical-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7817,7 +7848,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/up-police-computer-operator-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-16",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7834,7 +7865,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/typing-test/upsssc-junior-assistant-typing-test.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -7846,12 +7877,12 @@
    "indexed": true,
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
-   "last_crawl": "2026-12-30T15:25:42Z",
+   "last_crawl": "2027-01-01T06:30:21Z",
    "fetch": "SUCCESSFUL",
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "",
    "changed_on": ""
@@ -7868,7 +7899,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7885,7 +7916,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/admitcard.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7902,7 +7933,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/answer-key.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -7919,7 +7950,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/banking-quizzes.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -7936,7 +7967,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7953,7 +7984,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/contact.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -7970,7 +8001,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -7987,7 +8018,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/disclaimer.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -8004,7 +8035,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/documents.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -8021,7 +8052,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/download-app.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-23",
    "changed_on": "2026-12-23"
@@ -8038,7 +8069,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/english-quizzes.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -8055,7 +8086,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/general-awareness-quizzes.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8072,7 +8103,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8089,7 +8120,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/hindi-quizzes.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -8106,7 +8137,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8123,7 +8154,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/latest-jobs.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -8140,7 +8171,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8157,7 +8188,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/maths-quizzes.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -8174,7 +8205,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8191,7 +8222,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/passport-photo-print.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8208,7 +8239,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8225,7 +8256,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8242,7 +8273,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/photo-background-changer.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8259,7 +8290,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/photo-name-date.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-27",
    "changed_on": "2026-12-27"
@@ -8276,7 +8307,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/photo-resizer.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8293,7 +8324,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8310,7 +8341,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8327,7 +8358,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/police-quizzes.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -8344,7 +8375,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8361,7 +8392,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/privacy-policy.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -8378,7 +8409,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/quiz.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -8395,7 +8426,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8412,7 +8443,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/rank-predictor.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -8429,7 +8460,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8446,7 +8477,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8463,7 +8494,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8480,7 +8511,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/recruitment-openings.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8497,7 +8528,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8514,7 +8545,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/recruitment-status.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-25",
    "changed_on": "2026-12-25"
@@ -8531,7 +8562,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/recruitment.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-19",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8548,7 +8579,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/refund-policy.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -8565,7 +8596,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/results.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8582,7 +8613,24 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
+   "indexed_since": "",
+   "dropped_on": "",
+   "changed_on": ""
+  },
+  {
+   "url": "https://govjobupdates.com/HTML/shipping-policy.html",
+   "section": "Main & Tools",
+   "title": "Shipping and Delivery Policy | GovJobUpdates",
+   "indexed": false,
+   "verdict": "NEUTRAL",
+   "coverage": "URL is unknown to Google",
+   "last_crawl": "",
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
+   "google_canonical": "",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8599,7 +8647,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/signature-resizer.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -8616,7 +8664,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/ssc-quizzes.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8633,7 +8681,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8650,7 +8698,7 @@
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
    "indexing_allowed": "INDEXING_STATE_UNSPECIFIED",
    "google_canonical": "",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "",
    "dropped_on": "",
    "changed_on": ""
@@ -8667,7 +8715,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/student-hub.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -8684,7 +8732,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/terms.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
@@ -8701,7 +8749,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/up-certificate-services.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-15",
    "dropped_on": "2026-12-26",
    "changed_on": "2026-12-26"
@@ -8718,7 +8766,7 @@
    "robots": "ALLOWED",
    "indexing_allowed": "INDEXING_ALLOWED",
    "google_canonical": "https://govjobupdates.com/HTML/write-for-us.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "indexed_since": "2026-12-17",
    "dropped_on": "2026-12-24",
    "changed_on": "2026-12-24"
