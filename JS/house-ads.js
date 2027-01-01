@@ -14,7 +14,14 @@
    Rules this file keeps whatever the settings say: no pop-ups, nothing opens or plays sound on
    its own, other networks run in a sandboxed frame that can't redirect or cover the page,
    paid ads are labelled and their links marked rel="sponsored".
-   If the Ad Manager can't be reached, the built-in house promos run as before. */
+   If the Ad Manager can't be reached, the built-in house promos run as before.
+
+   Layout rules (content first), also whatever the settings say:
+   - slots are placed and their space reserved as soon as this file runs, from the last saved
+     settings (or the defaults), so the page never jumps when fresh settings arrive;
+   - nothing goes in the first screen of a page: the visitor sees the content first;
+   - at most 3 ad slots inside the content of a page, plus the right-margin skyscraper on wide screens;
+   - a slot already on screen is never removed or emptied; it falls back to house promos. */
 (function () {
   'use strict';
 
@@ -50,7 +57,7 @@
   var content = document.querySelector(ROOT);
   if (!content) return;
 
-  var VERSION = 'ha-20261224a';
+  var VERSION = 'ha-20270101a';
   if (!document.querySelector('link[href*="house-ads.css"]')) {
     var css = document.createElement('link');
     css.rel = 'stylesheet';
@@ -67,6 +74,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isPhone = window.matchMedia('(max-width: 767px)').matches;
   var DEFAULT_MODE = { rect: 'house', sky: 'house', lead: 'house', edge: 'off', bottom: 'off' };
+  var MAX_IN_CONTENT = 3;
 
   /* Never promote the page the visitor is already on, or the tool they are using. */
   var EXCLUDE = { typing: ['typing'], rank: ['rank'], score: /rank-result/i.test(PATH) ? ['rank'] : [] }[CONTEXT] || [];
@@ -165,6 +173,11 @@
       .then(function (d) { clearTimeout(timer); if (d && d.ok) { writeCache(d); return d; } return null; })
       .catch(function () { clearTimeout(timer); return null; });
   }
+  /* Settings used to place the slots right away: the last saved copy (up to 24 hours old) or null = defaults. */
+  function savedConfig() {
+    var c = readCache();
+    return c && Date.now() - c.t < 86400000 ? c.d : null;
+  }
   function loadConfig() {
     var c = readCache();
     if (c && Date.now() - c.t < CONFIG_FRESH_MS) return Promise.resolve(c.d);
@@ -176,7 +189,9 @@
   }
 
   var CFG = null;
-  function modeOf(slot) {
+  function setCfg(c) { CFG = c; window.__GJU_AD_CFG__ = c; }
+  function modeOf(slot, cfg) {
+    var CFG = cfg === undefined ? window.__GJU_AD_CFG__ : cfg;
     var r = CFG && CFG.rules && CFG.rules[CONTEXT] && CFG.rules[CONTEXT][slot];
     var m = r && r.mode ? r.mode : DEFAULT_MODE[slot];
     if (m === 'google' && (!CFG || !CFG.adsense || !r.unit)) m = 'off';
@@ -402,9 +417,16 @@
     if (state.visible && !state.seen[c.id]) { state.seen[c.id] = true; track('house_ad_view', state.slot, c); }
   }
 
+  function onOrAboveScreen(node) {
+    return node.getBoundingClientRect().top < window.innerHeight;
+  }
   function fill(state, list) {
     state.list = usableFor(list, state.slot, state.host);
     state.dots.textContent = '';
+    if (!state.list.length && state.host.isConnected && onOrAboveScreen(state.host)) {
+      /* Hiding it now would move the page under the visitor's eyes: show house promos instead. */
+      state.list = usableFor(rankList(poolFor(state.slot, 'house', liveDyn)), state.slot, state.host);
+    }
     if (!state.list.length) { state.host.hidden = true; return; }
     state.host.hidden = false;
     if (state.list.length > 1 && state.slot !== 'bottom') {
@@ -491,10 +513,11 @@
     return state;
   }
 
-  function build(host, slot, offset) {
-    var mode = modeOf(slot);
-    if (mode === 'google' || mode === 'network') return buildFixed(host, slot, mode);
-    return buildRotating(host, slot, offset);
+  function build(host, slot, offset, forced) {
+    var mode = forced || modeOf(slot);
+    var st = (mode === 'google' || mode === 'network') ? buildFixed(host, slot, mode) : buildRotating(host, slot, offset);
+    st.mode = mode;
+    return st;
   }
 
   /* ------------------------------------------------------------ in-page placement (unchanged spots) */
@@ -532,6 +555,7 @@
       var items = Array.prototype.filter.call(list.children, function (n) { return !n.classList.contains('gju-house-li'); });
       [8, 25].forEach(function (pos, i) {
         var li = inList[i];
+        if (li.__dropped) { if (li.parentNode) li.parentNode.removeChild(li); return; }
         if (items.length > pos) { if (li.parentNode !== list || li.previousElementSibling !== items[pos - 1]) list.insertBefore(li, items[pos]); }
         else if (li.parentNode) li.parentNode.removeChild(li);
       });
@@ -789,13 +813,18 @@
     };
   }
 
-  /* ------------------------------------------------------------ start */
-  function start(cfg) {
-    CFG = cfg;
-    if (CFG && CFG.enabled === false) return; /* master switch off: no ad slots anywhere */
-
-    var built = [];
-    var n = 0;
+  /* ------------------------------------------------------------ place (runs at once) */
+  function drop(host) {
+    var n = host.parentNode && host.parentNode.classList && host.parentNode.classList.contains('gju-house-li') ? host.parentNode : host;
+    n.__dropped = host.__dropped = true;
+    if (n.parentNode) n.parentNode.removeChild(n);
+  }
+  function reserve(host, slot) {
+    /* Give the empty slot its final height now (CSS min-height), before any creative loads. */
+    host.classList.add('gju-house', 'gju-house--' + slot);
+    if (slot === 'lead') sizeLead(host);
+  }
+  function place(cfg) {
     var leads = [], inline = [];
     var OTHER = { listing: placeListing, score: placeScore, tool: placeTool, hubpage: placeHubPage, home: placeHome }[CONTEXT];
     if (OTHER) {
@@ -803,17 +832,55 @@
       leads = got.leads; inline = got.rects;
     } else {
       inline = { hub: placeHub, jobs: placeJobs, quiz: placeQuiz, typing: placeTyping, rank: placeRank }[CONTEXT]();
-      var one = modeOf('lead') !== 'off' ? placeLead() : null;
+      var one = modeOf('lead', cfg) !== 'off' && CONTEXT !== 'quiz' ? placeLead() : null;
       if (one) leads = [one];
     }
-    var sky = modeOf('sky') !== 'off' ? placeSky() : null;
-    if (modeOf('rect') === 'off') { inline.forEach(function (a) { if (a.parentNode) a.parentNode.removeChild(a); }); inline = []; }
-    if (modeOf('lead') === 'off') { leads.forEach(function (a) { if (a.parentNode && a.parentNode.className !== 'gju-house-li') a.parentNode.removeChild(a); }); leads = []; }
+    if (modeOf('rect', cfg) === 'off') { inline.forEach(drop); inline = []; }
+    if (modeOf('lead', cfg) === 'off') { leads.forEach(drop); leads = []; }
+    /* Nothing in the first screen, and at most MAX_IN_CONTENT slots in the content. */
+    var items = leads.map(function (h) { return { h: h, slot: 'lead' }; })
+      .concat(inline.map(function (h) { return { h: h, slot: 'rect' }; }))
+      .filter(function (x) {
+        if (!x.h.isConnected) return x.slot === 'lead'; /* listing rows are seated later, always deep in the list */
+        var top = x.h.getBoundingClientRect().top + window.scrollY;
+        if (top < window.innerHeight) { drop(x.h); return false; }
+        return true;
+      })
+      .sort(function (a, b) {
+        if (!a.h.isConnected || !b.h.isConnected) return 0;
+        return a.h.compareDocumentPosition(b.h) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+      });
+    items.slice(MAX_IN_CONTENT).forEach(function (x) { drop(x.h); });
+    items = items.slice(0, MAX_IN_CONTENT);
+    items.forEach(function (x) { reserve(x.h, x.slot); });
+    var sky = modeOf('sky', cfg) !== 'off' ? placeSky() : null;
+    if (sky) reserve(sky, 'sky');
+    return { items: items, sky: sky };
+  }
 
+  /* ------------------------------------------------------------ start (final settings) */
+  function start(cfg, placed) {
+    setCfg(cfg);
+    var built = [];
+    var n = 0;
+    var all = placed.items.slice();
+    if (placed.sky) all.splice(0, 0, { h: placed.sky, slot: 'sky' });
+    if (CFG && CFG.enabled === false) {
+      /* Master switch off: take the slots away, except one the visitor is already looking at. */
+      all.forEach(function (x) { if (!onOrAboveScreen(x.h) || x.slot === 'sky') drop(x.h); else build(x.h, x.slot, 0, 'house'); });
+      return;
+    }
     /* Different starting creative per slot, so two slots on screen never match. */
-    leads.forEach(function (h) { var s = build(h, 'lead', n * 2); s.order = n++; built.push(s); });
-    if (sky) { var sk = build(sky, 'sky', n); sk.order = n++; built.push(sk); }
-    inline.forEach(function (p) { var s = build(p, 'rect', n * 2); s.order = n++; built.push(s); });
+    all.forEach(function (x) {
+      var mode = modeOf(x.slot);
+      if (mode === 'off') {
+        if (x.slot === 'sky' || !x.h.isConnected || !onOrAboveScreen(x.h)) { drop(x.h); return; }
+        mode = 'house'; /* already on screen: keep the space, show a house promo */
+      }
+      var s = build(x.h, x.slot, x.slot === 'sky' ? n : n * 2, mode);
+      s.order = n++;
+      built.push(s);
+    });
 
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
@@ -836,7 +903,7 @@
     }
 
     function fillAll() {
-      built.forEach(function (s) { if (s.rotating) fill(s, rankList(poolFor(s.slot, modeOf(s.slot), liveDyn))); });
+      built.forEach(function (s) { if (s.rotating) fill(s, rankList(poolFor(s.slot, s.mode, liveDyn))); });
     }
     fillAll();
     setInterval(tick, (CFG && CFG.rotate_ms) || 8000);
@@ -859,7 +926,7 @@
         liveDyn = dyn;
         built.forEach(function (s) {
           if (!s.rotating) return;
-          var m = modeOf(s.slot);
+          var m = s.mode;
           if (m !== 'house' && m !== 'mix') return;
           s.index = s.order % dyn.length;
           fill(s, rankList(poolFor(s.slot, m, dyn)));
@@ -868,5 +935,12 @@
       .catch(function () { /* keep static creatives */ });
   }
 
-  loadConfig().then(start, function () { start(null); });
+  var early = savedConfig();
+  if (early && early.enabled === false) {
+    loadConfig().then(function (cfg) { if (cfg && cfg.enabled !== false) start(cfg, place(cfg)); });
+    return;
+  }
+  setCfg(early);
+  var placed = place(early);
+  loadConfig().then(function (cfg) { start(cfg, placed); }, function () { start(null, placed); });
 })();
