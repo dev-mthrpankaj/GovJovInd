@@ -25,7 +25,7 @@ window.GovJobUpdatesAnswerKeys = [
         "downloadLink": "https://upsssc.gov.in/ViewPdf.aspx?ZN8URFFI860PhaxUu0xU10tgz62UQZ3LsU2YEr6U990=",
         "objectionLink": "",
         "detailPage": "../jobs/upsssc-forest-guard-2026.html",
-        "updatedAt": "2026-12-31",
+        "updatedAt": "2027-01-01",
         "telegramStatus": "ready",
         "telegramReady": "yes",
         "detailPageSource": "sheet",
