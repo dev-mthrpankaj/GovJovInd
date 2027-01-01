@@ -2012,3 +2012,31 @@
   color: #475569;
   font-size: .78rem;
 }
+
+/* Tables short enough to fit a phone without sideways scrolling. */
+@media (max-width: 700px) {
+  .blog-article-content table.article-data-table--fit {
+    min-width: 0;
+    width: 100%;
+  }
+  .blog-article-content .table-responsive:has(> .article-data-table--fit)::after {
+    display: none;
+  }
+  .blog-article-content .article-data-table--fit th,
+  .blog-article-content .article-data-table--fit td {
+    padding: .62rem .6rem;
+  }
+}
+.blog-article-content .law-map-table td:nth-child(1),
+.blog-article-content .law-map-table td:nth-child(2) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.blog-article-content .law-map-table td:nth-child(2) {
+  color: var(--secondary);
+  font-weight: 800;
+}
+.blog-article-content .law-map-table td:nth-child(1) {
+  color: inherit;
+  font-weight: 600;
+}
