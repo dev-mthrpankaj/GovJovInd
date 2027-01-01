@@ -263,6 +263,11 @@ body.home-v2 {
 .hv-shortcuts a + a { border-left: 1px solid var(--hv-line); }
 .hv-shortcuts i { font-size: 1.25rem; color: var(--hv-blue); }
 .hv-shortcuts a:hover { background: #eef3fb; }
+.hv-shortcuts--more { margin-top: calc(.6rem - clamp(1.25rem, 3vw, 2rem)); }
+.hv-shortcuts--more i { color: #0b5d3b; }
+.hv-shortcuts--more a:hover { background: #eef8f2; }
+.hv-shortcuts a.is-new { position: relative; }
+.hv-shortcut-new { position: absolute; top: .45rem; right: .45rem; padding: .05rem .4rem; border-radius: 99px; background: #e07b12; color: #fff; font-size: .66rem; font-weight: 800; line-height: 1.5; }
 
 /* ---------- notice board ---------- */
 .hv-board {
