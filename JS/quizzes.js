@@ -889,7 +889,7 @@
         syncQuestionLengthLayout(textMeta);
         renderQuestionMedia(question);
         syncQuestionMarks(question);
-        setText(elements.examDurationLabel, `Last ${formatNumber(state.quizSet.durationMinutes || 30)} Mins`);
+        setText(elements.examDurationLabel, `${formatNumber(state.quizSet.durationMinutes || 30)} min test`);
         elements.quizProgress.style.width = `${((state.current + 1) / state.questions.length) * 100}%`;
         updateAnsweredCount();
         updateQuestionTimerDisplay();
@@ -912,7 +912,9 @@
         if (!elements.markNextButton) return;
         const status = state.statuses[state.current] || "not-visited";
         const isMarked = status === "marked" || status === "answered-marked";
-        elements.markNextButton.textContent = isMarked ? "Unmark Review" : "Mark For Review";
+        const isLast = state.current >= state.questions.length - 1;
+        elements.markNextButton.textContent = isMarked ? "Unmark Review" : isLast ? "Mark for Review" : "Mark & Next";
+        elements.markNextButton.setAttribute("title", isMarked ? "Remove the review mark" : isLast ? "Mark this question to check again before submitting" : "Mark this question for review and go to the next one");
         elements.markNextButton.setAttribute("aria-pressed", String(isMarked));
         elements.markNextButton.classList.toggle("is-marked", isMarked);
     }
@@ -1125,8 +1127,14 @@
         renderPalette({ changedIndexes: [state.current] });
     }
 
+    // Exam-style "Mark for Review & Next": marking moves on to the next question;
+    // unmarking (or marking the last question) stays on the current one.
     function markAndNext() {
+        if (!state.questions[state.current]) return;
+        const status = state.statuses[state.current] || "not-visited";
+        const wasMarked = status === "marked" || status === "answered-marked";
         markForReview();
+        if (!wasMarked && state.current < state.questions.length - 1) goQuestion(state.current + 1);
     }
 
     function syncQuestionState() {
@@ -1327,10 +1335,39 @@
         state.result = result;
         clearPendingPersist();
         storage.remove("unfinished");
+        // Rank and leaderboard depend on this attempt reaching the server. The
+        // sync runs in the background, so wait for it instead of asking too early.
+        result.awaitingSync = true;
+        result.rankInfo = { status: "loading" };
+        result.leaderboardInfo = { status: "loading", rows: [] };
         saveAttempt(result);
         renderResult();
         showView("result");
+        window.setTimeout(function () { finishResultSync(result, null); }, RESULT_SYNC_FALLBACK_MS);
     }
+
+    const RESULT_SYNC_FALLBACK_MS = 12000;
+
+    function finishResultSync(result, progress) {
+        if (!result || !result.awaitingSync) return;
+        result.awaitingSync = false;
+        const rank = progress ? Number(progress.rank) : NaN;
+        const total = progress ? Number(progress.rankedUsers) : NaN;
+        result.rankInfo = Number.isFinite(rank) && rank > 0
+            ? { status: "ready", rank: rank, total: Number.isFinite(total) && total > 0 ? total : 0, firstAttemptOnly: Number(progress.attemptCount) > 1 }
+            : null;
+        result.leaderboardInfo = null;
+        // renderResult() fetches whatever is still missing (rank and/or leaderboard).
+        if (state.result === result && isViewVisible("result")) renderResult();
+    }
+
+    window.addEventListener("gju:quiz-progress-synced", function (event) {
+        const progress = event.detail && event.detail.progress;
+        const result = state.result;
+        if (!progress || !result || !result.awaitingSync) return;
+        if (String(progress.quizKey || "") !== String(result.quizId || "")) return;
+        finishResultSync(result, progress);
+    });
 
     function calculateResult(reason) {
         let correct = 0;
@@ -1514,13 +1551,14 @@
                             <span><i class="far fa-clock" aria-hidden="true"></i> ${formatTime(result.timeTaken)}</span>
                             <span><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i> ${result.reason === "time" ? "Auto-submitted" : "Attempt saved"}</span>
                         </div>
+                        ${result.wrong + result.unattempted > 0 ? `<button class="quiz-btn quiz-btn-primary result-top-review" type="button" data-action="review-answers"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Review ${result.wrong} wrong &amp; ${result.unattempted} skipped</button>` : ""}
                     </div>
                 </div>
             </article>
             <section class="result-panel result-key-metrics">
                 <div class="result-metric-grid">
                     ${renderResultMetric("Score", formatMarks(result.score), `Out of ${formatMarks(result.maxScore)}`, "fa-trophy", "primary")}
-                    ${renderResultMetric("Rank", formatQuizRank(result), result.rankInfo?.status === "ready" ? "Among ranked attempts" : result.rankInfo?.status === "loading" ? "Fetching rank..." : "Not available", "fa-medal", result.rankInfo?.status === "ready" ? "success" : "neutral")}
+                    ${renderResultMetric("Rank", formatQuizRank(result), result.rankInfo?.status === "ready" ? (result.rankInfo.firstAttemptOnly ? "From your first attempt (retakes are not ranked)" : "Among ranked attempts") : result.rankInfo?.status === "loading" ? "Fetching rank..." : "Not available", "fa-medal", result.rankInfo?.status === "ready" ? "success" : "neutral")}
                     ${renderResultMetric("Accuracy", `${formatNumber(result.accuracy)}%`, `${result.correct} of ${result.attempted} attempted`, "fa-bullseye", result.accuracy >= 70 ? "success" : "warning")}
                     ${renderResultMetric("Attempt Rate", `${formatNumber(insights.attemptRate)}%`, `${result.unattempted} left unattempted`, "fa-list-check", insights.attemptRate >= 85 ? "success" : "warning")}
                     ${renderResultMetric("Average Pace", `${insights.secondsPerQuestion}s`, "Per question", "fa-stopwatch", "neutral")}
@@ -1544,9 +1582,9 @@
                 </div>
                 <div class="result-topic-table" role="table" aria-label="Topic performance">
                     <div class="result-topic-head" role="row">
-                        <span role="columnheader">Topic</span><span role="columnheader">Result</span><span role="columnheader">Accuracy</span><span role="columnheader">Priority</span>
+                        <span role="columnheader">Topic</span><span role="columnheader">Result</span><span role="columnheader">Score</span><span role="columnheader">Priority</span>
                     </div>
-                    ${insights.topics.map(renderTopicRow).join("")}
+                    ${renderTopicRows(insights.topics)}
                 </div>
             </section>
             <section class="result-panel result-diagnosis-panel">
@@ -1586,7 +1624,7 @@
         const info = result && result.leaderboardInfo;
         if (!info || info.status === "loading") return '<div class="result-leaderboard-loading">Fetching the latest leaderboard…</div>';
         if (info.status !== "ready" || !Array.isArray(info.rows) || !info.rows.length) return '<div class="result-leaderboard-empty">Leaderboard is not available for this quiz yet.</div>';
-        return '<div class="result-leaderboard-table" role="table"><div class="result-leaderboard-head"><span>Rank</span><span>Participant</span><span>Score</span><span>Accuracy</span><span>Time</span></div>' +
+        return '<div class="result-leaderboard-table" role="table"><div class="result-leaderboard-head"><span>Rank</span><span>Participant</span><span>Score</span><span>Score %</span><span>Time</span></div>' +
             info.rows.map(function (row) {
                 const isCurrent = Number(row.rank) === Number(result.rankInfo && result.rankInfo.rank);
                 const participant = isCurrent ? (result.currentUserDisplayName || "You") : maskLeaderboardName(row.displayName || row.name || "");
@@ -1676,7 +1714,7 @@
             const row = rows.find((item) => String(item.quizKey || item.quizId || "").trim() === String(result.quizId).trim());
             const rank = row ? Number(row.rank) : NaN;
             const total = row ? Number(row.rankedUsers) : NaN;
-            result.rankInfo = response.ok && data && data.success === true && Number.isFinite(rank) && rank > 0 ? { status: "ready", rank: rank, total: Number.isFinite(total) && total > 0 ? total : 0 } : { status: "unavailable" };
+            result.rankInfo = response.ok && data && data.success === true && Number.isFinite(rank) && rank > 0 ? { status: "ready", rank: rank, total: Number.isFinite(total) && total > 0 ? total : 0, firstAttemptOnly: Number(row.attemptCount) > 1 } : { status: "unavailable" };
         } catch (error) {
             result.rankInfo = { status: "unavailable" };
             console.warn("[GJU Quizzes] Result rank lookup failed:", error);
@@ -1703,11 +1741,30 @@
         `;
     }
 
+    // Topic score counts every question in the topic, so a skipped question
+    // lowers it. (Accuracy over attempted questions alone hid skipped ones.)
+    function renderTopicRows(topics) {
+        const rows = Array.isArray(topics) ? topics : [];
+        const visible = rows.slice(0, TOPIC_ROWS_VISIBLE).map(renderTopicRow).join("");
+        if (rows.length <= TOPIC_ROWS_VISIBLE) return visible;
+        const extra = rows.slice(TOPIC_ROWS_VISIBLE);
+        return visible + `
+            <details class="result-topic-more">
+                <summary>Show all ${rows.length} topics (${extra.length} more)</summary>
+                ${extra.map(renderTopicRow).join("")}
+            </details>
+        `;
+    }
+
+    const TOPIC_ROWS_VISIBLE = 6;
+
     function renderTopicRow(topic) {
-        const tone = topic.accuracy >= 75 ? "strong" : topic.accuracy >= 50 ? "steady" : "focus";
-        const priority = topic.unattempted > 0 && topic.attempted === 0
-            ? "Not tested"
-            : topic.accuracy >= 75 ? "Maintain" : topic.accuracy >= 50 ? "Practise" : "Revise first";
+        const score = Number(topic.score) || 0;
+        const tone = score >= 75 ? "strong" : score >= 50 ? "steady" : "focus";
+        const priority = topic.attempted === 0
+            ? "Revise first"
+            : score >= 75 ? "Maintain" : score >= 50 ? "Practise" : "Revise first";
+        topic = { ...topic, accuracy: score };
         return `
             <article class="result-topic-row ${tone}" role="row">
                 <div role="cell"><strong>${escapeHtml(topic.name)}</strong><small>${topic.total} question${topic.total === 1 ? "" : "s"}</small></div>
@@ -1773,6 +1830,7 @@
             return {
                 ...topic,
                 accuracy: topic.attempted ? round2((topic.correct / topic.attempted) * 100) : 0,
+                score: topic.total ? round2((topic.correct / topic.total) * 100) : 0,
                 opportunity: (topic.wrong * 2) + topic.unattempted
             };
         }).sort(function (a, b) {
@@ -1785,7 +1843,7 @@
             return b.accuracy - a.accuracy || b.correct - a.correct;
         })[0];
         const weakest = topicRows.slice().sort(function (a, b) {
-            if (a.accuracy !== b.accuracy) return a.accuracy - b.accuracy;
+            if (a.score !== b.score) return a.score - b.score;
             return b.opportunity - a.opportunity;
         })[0];
         const attemptRate = result.total ? round2((result.attempted / result.total) * 100) : 0;
@@ -1824,7 +1882,7 @@
 
         const focusTitle = weakest ? weakest.name : "Complete another quiz";
         const focusDetail = weakest
-            ? `${weakest.correct}/${weakest.total} correct with ${formatNumber(weakest.accuracy)}% accuracy. This topic offers the largest immediate gain.`
+            ? `${weakest.correct}/${weakest.total} correct (${weakest.wrong} wrong, ${weakest.unattempted} skipped). This topic offers the largest immediate gain.`
             : "More answered questions will make topic recommendations more reliable.";
         const strengthTitle = strongest ? strongest.name : "No clear strength yet";
         const strengthDetail = strongest

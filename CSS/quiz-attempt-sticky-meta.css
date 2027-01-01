@@ -986,3 +986,27 @@ body.quiz-attempt-route .palette-grid .palette-btn {
   body.quiz-attempt-route .palette-grid { grid-auto-rows: 40px !important; }
   body.quiz-attempt-route .palette-grid .palette-btn { height: 40px !important; min-height: 40px !important; max-height: 40px !important; }
 }
+
+/* Tablet + desktop: the Clear button was hidden at these widths (the question
+   tools row is hidden too), so a selected answer could not be removed. */
+@media (min-width: 768px) {
+  body.quiz-attempt-route.quiz-exam-active.gju-quiz-exam-mode .exam-actions .mobile-clear-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background: var(--qa-surface-2, #f1f5f9) !important;
+    color: var(--qa-text, #0f172a) !important;
+    border: 1px solid var(--qa-border, #d8e1ee) !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1119px) {
+  body.quiz-attempt-route.quiz-exam-active.gju-quiz-exam-mode .exam-actions {
+    display: flex !important;
+  }
+  body.quiz-attempt-route.quiz-exam-active.gju-quiz-exam-mode .exam-actions .quiz-btn { flex: 1 1 0 !important; }
+  body.quiz-attempt-route.quiz-exam-active.gju-quiz-exam-mode .exam-actions [data-action="save-next"] { flex-grow: 1.4 !important; }
+}
+@media (min-width: 1120px) {
+  body.quiz-attempt-route.quiz-exam-active.gju-quiz-exam-mode .exam-actions .mobile-clear-action { flex: 0 0 110px !important; }
+}

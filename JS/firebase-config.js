@@ -79,6 +79,21 @@ window.GJU_FIREBASE_CONFIG = {
     } catch (_error) {}
   }
 
+  // Header "Login" brings the student back to the page they were on
+  // (for example a quiz) instead of the dashboard.
+  function withReturnTo(loginHref) {
+    try {
+      const here = window.location;
+      if (/\/(?:login|register|forgot-password|dashboard)\.html$/i.test(here.pathname)) return loginHref;
+      const url = new URL(loginHref, here.href);
+      if (url.origin !== here.origin || url.searchParams.has("redirect")) return loginHref;
+      url.searchParams.set("redirect", here.pathname + here.search + here.hash);
+      return url.pathname + url.search + url.hash;
+    } catch (_error) {
+      return loginHref;
+    }
+  }
+
   function syncHeader(user) {
     const link = document.querySelector("[data-auth-entry], .header-login-btn");
     if (!link) return;
@@ -89,7 +104,7 @@ window.GJU_FIREBASE_CONFIG = {
     const dashboardHref = link.dataset.dashboardHref || link.getAttribute("href") || "HTML/dashboard.html";
 
     link.classList.toggle("is-active", verified);
-    link.href = verified ? dashboardHref : loginHref;
+    link.href = verified ? dashboardHref : withReturnTo(loginHref);
     link.setAttribute("aria-label", verified ? "Open candidate dashboard" : "Login to candidate dashboard");
     if (label) label.textContent = verified ? "Dashboard" : "Login";
     if (icon) {
