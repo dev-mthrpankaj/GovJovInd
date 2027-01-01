@@ -17,6 +17,8 @@ on:
     paths:
       - sitemap.xml
       - sitemap-*.xml
+      - data/indexnow-removed-urls.txt
+      - scripts/indexnow-submit.js
   # Sitemap commits are pushed by the bot, which does not fire "push" events,
   # so also run once the sitemap workflow has finished.
   workflow_run:

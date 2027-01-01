@@ -13,6 +13,9 @@ const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 // Remembers the lastmod each URL was last submitted with, so an unchanged page
 // is never sent twice. IndexNow asks for URLs only when their content changes.
 const STATE_PATH = path.join(ROOT, "data", "indexnow-state.json");
+// Deleted pages (now 404/410) to report once. IndexNow asks sites to report
+// removed URLs too, so search engines recheck them and drop them from results.
+const REMOVED_LIST_PATH = path.join(ROOT, "data", "indexnow-removed-urls.txt");
 
 const args = new Set(process.argv.slice(2));
 const forceAll = args.has("--all");
@@ -148,7 +151,9 @@ function isRecentlyModified(entry) {
 function readState() {
   try {
     const parsed = JSON.parse(fs.readFileSync(STATE_PATH, "utf8"));
-    return parsed && typeof parsed.urls === "object" ? parsed : null;
+    if (!parsed || typeof parsed.urls !== "object") return null;
+    if (!parsed.removed || typeof parsed.removed !== "object") parsed.removed = {};
+    return parsed;
   } catch (_) {
     return null;
   }
@@ -157,7 +162,32 @@ function readState() {
 function writeState(state) {
   const sorted = {};
   for (const url of Object.keys(state.urls).sort()) sorted[url] = state.urls[url];
-  fs.writeFileSync(STATE_PATH, JSON.stringify({ urls: sorted }, null, 2) + "\n");
+  const removed = {};
+  for (const url of Object.keys(state.removed || {}).sort()) removed[url] = state.removed[url];
+  fs.writeFileSync(STATE_PATH, JSON.stringify({ urls: sorted, removed }, null, 2) + "\n");
+}
+
+function readRemovedList() {
+  if (!fs.existsSync(REMOVED_LIST_PATH)) return [];
+  return fs.readFileSync(REMOVED_LIST_PATH, "utf8")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"));
+}
+
+// URLs to report as gone: pages that left the sitemaps since the last run, plus
+// the hand-kept list of deleted pages. Each is sent once; a page that comes
+// back to a sitemap is treated as live again.
+function getRemovedUrls(state, live) {
+  const candidates = new Set([...Object.keys(state.urls), ...readRemovedList()]);
+  const removed = [];
+  for (const url of candidates) {
+    if (live.has(url)) continue;
+    if (!isGovJobUpdatesUrl(url) || isBlockedUrl(url)) continue;
+    if (state.removed[url]) continue;
+    removed.push(url);
+  }
+  return removed.sort();
 }
 
 function getEligibleEntries(entries, state) {
@@ -219,7 +249,7 @@ async function main() {
     // First run with no state: the old workflow already sent every URL changed in
     // the last 48 hours (many times over), so start by treating all current URLs
     // as sent. From here on only new or changed pages go out.
-    state = { urls: {} };
+    state = { urls: {}, removed: {} };
     for (const entry of entries) state.urls[entry.url] = entry.lastmod;
     console.log(`No IndexNow state yet: seeded ${Object.keys(state.urls).length} current URLs as already sent.`);
   }
@@ -232,11 +262,17 @@ async function main() {
   console.log(`Skipped URLs: ${entries.length - urls.length}`);
   console.log(`Skipped breakdown: non-govjobupdates=${stats.nonGovDomain}, blocked=${stats.blocked}, old-lastmod=${stats.oldLastmod}, duplicates=${stats.duplicate}, already-sent-unchanged=${stats.alreadySent}`);
 
-  // Forget URLs that left the sitemaps, so a page that comes back is sent again.
   const live = new Set(entries.map((entry) => entry.url));
-  for (const url of Object.keys(state.urls)) if (!live.has(url)) delete state.urls[url];
+  // A page that is live again is no longer "removed".
+  for (const url of Object.keys(state.removed)) if (live.has(url)) delete state.removed[url];
+  const removedUrls = getRemovedUrls(state, live);
+  const removedSet = new Set(removedUrls);
+  console.log(`Removed URLs to report: ${removedUrls.length}`);
+  // URLs already reported as removed are no longer tracked as live pages.
+  for (const url of Object.keys(state.urls)) if (!live.has(url) && state.removed[url]) delete state.urls[url];
 
-  if (!urls.length) {
+  const allUrls = urls.concat(removedUrls);
+  if (!allUrls.length) {
     writeState(state);
     console.log("Submitted URLs: 0");
     console.log("Failed URLs: 0");
@@ -244,7 +280,8 @@ async function main() {
   }
 
   const key = getIndexNowKey();
-  const batches = chunkUrls(urls);
+  const batches = chunkUrls(allUrls);
+  const today = new Date().toISOString().slice(0, 10);
   let submitted = 0;
   let failed = 0;
 
@@ -254,7 +291,11 @@ async function main() {
       await submitBatch(key, batch, index + 1, batches.length);
       submitted += batch.length;
       const lastmodByUrl = new Map(eligible.map((entry) => [entry.url, entry.lastmod]));
-      for (const url of batch) state.urls[url] = lastmodByUrl.get(url) || "";
+      for (const url of batch) {
+        // Once reported, forget it as a live page, so it is sent again if it returns.
+        if (removedSet.has(url)) { state.removed[url] = today; delete state.urls[url]; }
+        else state.urls[url] = lastmodByUrl.get(url) || "";
+      }
     } catch (error) {
       failed += batch.length;
       console.error(error.message);
