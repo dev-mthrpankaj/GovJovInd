@@ -2,19 +2,19 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "546d92f51070f327b19bc2d3247ff64231f77da1e7a7b440ae93e0917eec9b98",
+      "signature": "a6139814676e899e602dba922abea27d24412921be1d79fefde52e379a09674b",
       "lastmod": "2026-12-31"
     },
     "HTML/about-us.html": {
-      "signature": "60952c0b57531ce5043f412c4707c295d2c9b8f88ae7388fea80be0b5577809f",
+      "signature": "a5f3761eaec1a17fd35cfe6289d837acfd40bfd39953f551d5d511d3ff29220c",
       "lastmod": "2026-12-31"
     },
     "HTML/admitcard.html": {
-      "signature": "c198bd2f62652f0694d958a2287a31cbc6fb3fb76d164c253b79829fd28aef5a",
+      "signature": "95620413681d2c2fe674df5b1c6ab539791e167f8d42eab534df376f0741c9ac",
       "lastmod": "2026-12-31"
     },
     "HTML/answer-key.html": {
-      "signature": "59b7499de014ed5e8e9ce55d269c5e3c0d781a03c6abec96fbb025a6ba9197f8",
+      "signature": "ad8b2c02a33df8c23391244addfef6fcff38523e84539c66f70d9a926b2fe116",
       "lastmod": "2026-12-31"
     },
     "HTML/banking-quizzes.html": {
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "efe72510d498f5cde65ff355df0bd8a7ca6e00d9168b7d2ce7cb5eb4e691a51c",
+      "signature": "059d0a9e41b0c87b5f61314173c36452f18bcbc5e45f5ce7b74a1609292731b3",
       "lastmod": "2026-12-31"
     },
     "HTML/live-test-info.html": {
@@ -170,7 +170,7 @@
       "lastmod": "2026-12-31"
     },
     "HTML/results.html": {
-      "signature": "360eecd7306f5c9ca0a44d9482f6ceef573b3e919a02f06df774e927e663fa99",
+      "signature": "f17ff0d8cee7a3db863e17a2a90a7d0ff38cbc8c5b2e7262eee7a4b3480c5cb5",
       "lastmod": "2026-12-31"
     },
     "HTML/rrb-quizzes.html": {
@@ -1826,8 +1826,8 @@
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-forest-guard-2026.html": {
-      "signature": "e7b68f21193bb657b149663f5a37c90127ff278b42c31f96250fd3e8a3cab53a",
-      "lastmod": "2026-12-31"
+      "signature": "cb4f15d51f70173b414b2f48314a7add37d3cf7891a0d70aca324b83e36f0291",
+      "lastmod": "2027-01-01"
     },
     "jobs/upsssc-havaldar-instructor-2026.html": {
       "signature": "b9d690aca53f4f7c2ae6cab46356eb9b59c0ddb549cf1631a09b025a49cdb3a1",
