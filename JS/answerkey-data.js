@@ -144,34 +144,6 @@ window.GovJobUpdatesAnswerKeys = [
         "detailPageNeedsReview": "no"
     },
     {
-        "id": "answerkey-sheet-0103-20261202215610-52669aee",
-        "title": "CISF Constable Driver (DCPO) Recruitment 2025 Answer Key",
-        "organization": "Central Industrial Security Force (CISF)",
-        "department": "CISF",
-        "category": "Central Government",
-        "year": "2025",
-        "examDate": "2026-12-01",
-        "examEndDate": "",
-        "releaseDate": "2026-12-04",
-        "objectionLastDate": "",
-        "status": "objection-closed",
-        "tags": [
-            "CISF Constable Driver",
-            "CISF DCPO 2025",
-            "CISF Answer Key 2026",
-            "CISF Recruitment 2025",
-            "Defence Jobs"
-        ],
-        "downloadLink": "https://cisfrectt.cisf.gov.in/file_open.php?fnm=0-uy-dmRV4_Aa_4ln7AvEV2TaJ6HyoJaNS5vH4YX3AM3jNR2NMqRwfREtgOPlO9bnVRv1XeqCOlL5Htgt4QWiWKhciqtx1ObOPIt7lDSVgQ",
-        "objectionLink": "",
-        "detailPage": "../jobs/cisf-constable-driver-2025.html",
-        "updatedAt": "2026-12-31",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "answerkey-sheet-0104-20261202220222-df5eae43",
         "title": "CISF Constable (Tradesman) Recruitment Examination 2025 Answer Key",
         "organization": "Central Industrial Security Force (CISF)",
