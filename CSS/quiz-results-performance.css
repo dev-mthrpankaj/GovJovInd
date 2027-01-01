@@ -639,3 +639,21 @@ body.quiz-attempt-route[data-quiz-theme="dark"] .review-learning-note.unattempte
 .result-leaderboard-row strong{color:#1e40af}.result-leaderboard-row.is-current{background:#eff6ff}.result-leaderboard-row.is-current span{font-weight:700;color:#1d4ed8}
 .result-leaderboard-loading,.result-leaderboard-empty{padding:24px;text-align:center;color:#64748b;font-size:.88rem}
 @media(max-width:640px){.result-leaderboard-head,.result-leaderboard-row{grid-template-columns:48px minmax(90px,1fr) 82px 78px 70px;gap:7px;padding:10px 8px;font-size:.72rem}.result-leaderboard-head{font-size:.62rem}}
+
+/* Long topic lists: first rows visible, the rest behind "Show all topics". */
+.result-topic-more{border-top:1px solid #edf2f7;background:#fff}
+.result-topic-more>summary{
+  cursor:pointer;
+  list-style:none;
+  padding:11px 12px;
+  color:#1d4ed8;
+  font-size:.8rem;
+  font-weight:800;
+}
+.result-topic-more>summary::-webkit-details-marker{display:none}
+.result-topic-more>summary::before{content:"\25B8";display:inline-block;margin-right:7px;transition:transform .15s ease}
+.result-topic-more[open]>summary::before{transform:rotate(90deg)}
+.result-topic-more>summary:focus-visible{outline:2px solid #2563eb;outline-offset:-2px}
+/* Review button beside the score, so mistakes are one tap away. */
+.result-top-review{margin-top:14px;display:inline-flex!important;align-items:center;gap:8px;width:auto!important;max-width:100%}
+@media (prefers-reduced-motion:reduce){.result-topic-more>summary::before{transition:none}}

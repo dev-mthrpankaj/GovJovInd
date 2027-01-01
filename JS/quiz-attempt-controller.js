@@ -10,7 +10,9 @@
     const THEME_KEY = "gju:quiz-attempt-theme";
     let pausedSeconds = 0;
     let startAttempted = false;
-    let awaitingStart = params.get("ready") === "1";
+    // Every fresh start opens the instructions screen first (timer starts only on "Start Quiz").
+    let awaitingStart = params.get("view") !== "result";
+    let currentQuizMeta = null;
     let viewResult = params.get("view") === "result";
     let pausedResumePending = false;
     let timeoutId = 0;
@@ -169,6 +171,9 @@
         if (p) p.textContent = message;
         const ready = view.querySelector("[data-attempt-start]");
         const spinner = view.querySelector(".attempt-loading-spinner");
+        const brief = view.querySelector("[data-attempt-brief]");
+        view.classList.remove("is-brief");
+        if (brief) brief.hidden = true;
         if (ready) ready.hidden = true;
         if (spinner) spinner.hidden = Boolean(isError);
         const retry = view.querySelector("[data-attempt-retry]");
@@ -271,6 +276,128 @@
         startAttempted = true;
         fireStartTrigger();
     }
+    function briefNumber(value) {
+        const n = Number(value);
+        if (!Number.isFinite(n)) return "0";
+        return String(Math.round(n * 100) / 100);
+    }
+    function briefRulesHtml(quiz) {
+        const marks = briefNumber(quiz && quiz.marksPerQuestion || 1);
+        const negative = Number(quiz && quiz.negativeMarks) || 0;
+        const minutes = briefNumber(quiz && quiz.durationMinutes || 30);
+        const negativeLine = negative > 0
+            ? "हर सही उत्तर पर +" + marks + ", हर गलत उत्तर पर −" + briefNumber(negative) + "। छोड़े गए प्रश्न पर 0 अंक।"
+            : "हर सही उत्तर पर +" + marks + "। गलत उत्तर पर कोई नेगेटिव मार्किंग नहीं।";
+        const rules = [
+            "Start Quiz दबाते ही " + minutes + " मिनट का टाइमर शुरू होगा। समय खत्म होने पर टेस्ट अपने-आप सबमिट हो जाएगा।",
+            negativeLine,
+            "Save & Next से अगले प्रश्न पर जाएँ। Mark & Next से प्रश्न को बाद में दोबारा देखने के लिए चिह्नित करें।",
+            "Question Palette में किसी भी नंबर पर टैप करके उस प्रश्न पर जा सकते हैं। Clear से चुना हुआ उत्तर हटा सकते हैं।",
+            "हिंदी / English भाषा ऊपर से कभी भी बदल सकते हैं। आपके उत्तर अपने-आप सेव होते रहते हैं।"
+        ];
+        return '<ul class="attempt-brief-rules">' + rules.map(function (rule) { return "<li>" + escapeBriefHtml(rule) + "</li>"; }).join("") + "</ul>";
+    }
+    function escapeBriefHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; });
+    }
+    function installBriefStyles() {
+        if (document.getElementById("attemptBriefStyles")) return;
+        const style = document.createElement("style");
+        style.id = "attemptBriefStyles";
+        style.textContent = [
+            ".attempt-loading-view.is-brief .attempt-loading-card{width:min(94%,560px);text-align:left}",
+            ".attempt-loading-view.is-brief .attempt-loading-card h1{font-size:22px;line-height:1.3}",
+            ".attempt-brief{margin-top:18px}",
+            ".attempt-brief[hidden]{display:none!important}",
+            ".attempt-brief-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px;padding:0;list-style:none}",
+            ".attempt-brief-stats li{padding:10px 6px;border:1px solid #dbe5f3;border-radius:12px;background:#f7faff;text-align:center}",
+            ".attempt-brief-stats strong{display:block;font-size:19px;color:#16233b;font-variant-numeric:tabular-nums}",
+            ".attempt-brief-stats span{display:block;margin-top:2px;font-size:12px;color:#5d6b82}",
+            ".attempt-brief-stats .is-negative strong{color:#b42318}",
+            ".attempt-brief-title{margin:0 0 8px;font-size:14px;font-weight:800;color:#16233b}",
+            ".attempt-brief-rules{margin:0;padding-left:20px;color:#334155;font-size:14.5px;line-height:1.6}",
+            ".attempt-brief-rules li+li{margin-top:6px}",
+            ".attempt-info-modal{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,26,48,.6)}",
+            ".attempt-info-modal[hidden]{display:none!important}",
+            ".attempt-info-card{width:min(100%,520px);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:16px;padding:22px 20px;color:#16233b;box-shadow:0 24px 60px rgba(2,12,27,.3)}",
+            ".attempt-info-card h2{margin:0 0 12px;font-size:19px}",
+            ".attempt-info-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0;padding:0;list-style:none;font-size:13.5px;color:#334155}",
+            ".attempt-info-legend li{display:flex;align-items:center;gap:8px}",
+            ".attempt-info-swatch{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important;display:inline-grid!important;place-items:center!important;font-size:12px!important;border-radius:8px!important;pointer-events:none}",
+            ".attempt-info-close{margin-top:18px;width:100%}",
+            "button.palette-info-link{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px}",
+            "button.palette-info-link:focus-visible{outline:2px solid #1557d6;outline-offset:3px;border-radius:4px}",
+            "@media(max-width:520px){.attempt-brief-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.attempt-loading-view.is-brief .attempt-loading-card h1{font-size:20px}}"
+        ].join("");
+        document.head.appendChild(style);
+    }
+    function showBrief(view, quiz) {
+        if (!view) return;
+        installBriefStyles();
+        const card = view.querySelector(".attempt-loading-card");
+        const actions = view.querySelector(".attempt-loading-actions");
+        let brief = view.querySelector("[data-attempt-brief]");
+        if (!brief && card) {
+            brief = document.createElement("div");
+            brief.className = "attempt-brief";
+            brief.setAttribute("data-attempt-brief", "");
+            card.insertBefore(brief, actions || null);
+        }
+        if (!brief) return;
+        const total = Number(quiz && quiz.totalQuestions) || 0;
+        const negative = Number(quiz && quiz.negativeMarks) || 0;
+        const stats = [
+            total ? ["" + total, "प्रश्न"] : null,
+            [briefNumber(quiz && quiz.durationMinutes || 30), "मिनट"],
+            ["+" + briefNumber(quiz && quiz.marksPerQuestion || 1), "सही उत्तर"],
+            [negative > 0 ? "−" + briefNumber(negative) : "0", "गलत उत्तर", negative > 0 ? "is-negative" : ""]
+        ].filter(Boolean);
+        brief.innerHTML = '<ul class="attempt-brief-stats">' + stats.map(function (item) {
+            return '<li class="' + (item[2] || "") + '"><strong>' + escapeBriefHtml(item[0]) + "</strong><span>" + escapeBriefHtml(item[1]) + "</span></li>";
+        }).join("") + '</ul><p class="attempt-brief-title">ज़रूरी निर्देश</p>' + briefRulesHtml(quiz);
+        brief.hidden = false;
+        view.classList.add("is-brief");
+    }
+    function openInfoModal() {
+        installBriefStyles();
+        let modal = document.getElementById("attemptInfoModal");
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "attemptInfoModal";
+            modal.className = "attempt-info-modal";
+            modal.setAttribute("role", "dialog");
+            modal.setAttribute("aria-modal", "true");
+            modal.setAttribute("aria-labelledby", "attemptInfoTitle");
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal || (event.target.closest && event.target.closest("[data-attempt-info-close]"))) closeInfoModal();
+            });
+            document.body.appendChild(modal);
+        }
+        modal.innerHTML = '<article class="attempt-info-card"><h2 id="attemptInfoTitle">निर्देश</h2>' + briefRulesHtml(currentQuizMeta) +
+            '<ul class="attempt-info-legend">' + [["answered", "उत्तर दिया"], ["not-answered", "देखा, उत्तर नहीं दिया"], ["marked", "रिव्यू के लिए चिह्नित"], ["answered-marked", "उत्तर + चिह्नित"], ["not-visited", "अभी नहीं देखा"]].map(function (item, index) { return '<li><span class="palette-btn ' + item[0] + ' attempt-info-swatch" aria-hidden="true">' + (index + 1) + '</span>' + item[1] + '</li>'; }).join("") + '</ul>' +
+            '<button type="button" class="quiz-btn quiz-btn-primary attempt-info-close" data-attempt-info-close>ठीक है, जारी रखें</button></article>';
+        modal.hidden = false;
+        window.requestAnimationFrame(function () { modal.querySelector("[data-attempt-info-close]")?.focus(); });
+    }
+    function closeInfoModal() {
+        const modal = document.getElementById("attemptInfoModal");
+        if (modal) modal.hidden = true;
+    }
+    // The palette's "Symbols" and "Instructions" labels were plain text. Turn them
+    // into one working button that opens the rules and the colour legend.
+    function installPaletteInfoLink() {
+        const links = document.querySelector(".palette-links");
+        if (!links || links.querySelector("[data-attempt-info-open]")) return;
+        Array.from(links.children).forEach(function (child) {
+            if (child.tagName === "SPAN" && child.id !== "examDurationLabel" && /Symbols|Instructions/.test(child.textContent || "")) child.remove();
+        });
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "palette-info-link";
+        button.setAttribute("data-attempt-info-open", "");
+        button.innerHTML = '<i class="fas fa-circle-info" aria-hidden="true"></i> Instructions';
+        links.insertBefore(button, links.firstChild);
+    }
     function resolveAndStart() {
         if (startAttempted || !quizId) return;
         const registry = window.GJU_QUIZZES;
@@ -316,10 +443,12 @@
             return;
         }
 
+        currentQuizMeta = quiz;
         if (awaitingStart) {
             window.clearTimeout(timeoutId);
-            setLoading(quiz.title || "Your selected quiz", "Your quiz is ready. Click Start Quiz when you are ready. If you have a saved attempt, you can choose to resume it next.", false);
+            setLoading(quiz.title || "Your selected quiz", "Read the instructions, then tap Start Quiz. The timer starts only after you tap it.", false);
             const view = document.getElementById("loadingView");
+            showBrief(view, quiz);
             const button = view?.querySelector("[data-attempt-start]");
             const back = view?.querySelector("[data-attempt-exit]");
             const spinner = view?.querySelector(".attempt-loading-spinner");
@@ -374,6 +503,7 @@
         moveDurationChipToPalette();
         installFullscreenToggle();
         installQuestionNavigationRules();
+        installPaletteInfoLink();
         if (!quizId) { window.location.replace("quiz.html"); return; }
         setLoading("Starting your quiz…", "Loading published quiz information.", false);
         watchViews();
@@ -387,7 +517,7 @@
     }
 
     document.addEventListener("click", function (event) {
-        const target = event.target.closest && event.target.closest("[data-action], [data-attempt-resume], [data-attempt-exit], [data-attempt-retry], [data-attempt-start], [data-quiz-theme-toggle], [data-quiz-fullscreen-toggle]");
+        const target = event.target.closest && event.target.closest("[data-action], [data-attempt-resume], [data-attempt-exit], [data-attempt-retry], [data-attempt-start], [data-attempt-info-open], [data-quiz-theme-toggle], [data-quiz-fullscreen-toggle]");
         if (!target) return;
         if (target.hasAttribute("data-quiz-fullscreen-toggle")) {
             event.preventDefault();
@@ -404,6 +534,7 @@
         if (target.matches("[data-action='back-home'], [data-action='cancel-resume']")) { event.preventDefault(); event.stopPropagation(); exitToSource(); return; }
         if (target.hasAttribute("data-attempt-resume")) { event.preventDefault(); resumePausedAttempt(); return; }
         if (target.hasAttribute("data-attempt-exit")) { event.preventDefault(); exitToSource(); return; }
+        if (target.hasAttribute("data-attempt-info-open")) { event.preventDefault(); openInfoModal(); return; }
         if (target.hasAttribute("data-attempt-start")) {
             event.preventDefault();
             awaitingStart = false;
@@ -417,6 +548,11 @@
         window.setTimeout(showPausedOverlay, 0);
     }, false);
     document.addEventListener("fullscreenchange", syncFullscreenToggle);
+    document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        const modal = document.getElementById("attemptInfoModal");
+        if (modal && !modal.hidden) { event.preventDefault(); event.stopPropagation(); closeInfoModal(); }
+    }, true);
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
     else init();
