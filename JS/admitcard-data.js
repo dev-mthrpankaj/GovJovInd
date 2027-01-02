@@ -4,32 +4,6 @@
 
 window.GovJobUpdatesAdmitCards = [
     {
-        "id": "admit-sheet-0172-20260922155314-b6d4b607",
-        "title": "UPPSC PCS 2025 - Combined State / Upper Subordinate Services Examination Interview Update for 210 Post",
-        "organization": "Uttar Pradesh Public Service Commission (UPPSC)",
-        "department": "UPPSC",
-        "category": "State Government",
-        "year": "2025",
-        "examDate": "2025-10-12",
-        "examEndDate": "2026-10-24",
-        "releaseDate": "2026-09-28",
-        "status": "exam-over",
-        "tags": [
-            "UPPSC PCS",
-            "UPPSC",
-            "State PSC",
-            "Uttar Pradesh",
-            "PCS 2025"
-        ],
-        "downloadLink": "https://uppsc.up.nic.in/CandidatePages/OTRAppForm/Applicant_OtrAuthentication.aspx?WEqGEem9m0+8Y4tNQqJiNYurmbKsjJR/fgSlThSTh6o=#no-back",
-        "detailPage": "../jobs/uppsc-pre.html",
-        "updatedAt": "2027-01-01",
-        "telegramStatus": "ready",
-        "telegramReady": "yes",
-        "detailPageSource": "sheet",
-        "detailPageNeedsReview": "no"
-    },
-    {
         "id": "admit-sheet-0209-20261027141831-e51c0723",
         "title": "UPSC Combined Geo-Scientist Examination 2027 Prelims Admit Card for 127 Post",
         "organization": "Union Public Service Commission (UPSC)",
@@ -49,6 +23,32 @@ window.GovJobUpdatesAdmitCards = [
         ],
         "downloadLink": "https://upsconline.nic.in/candidate/realms/candidate-portal/protocol/openid-connect/auth?client_id=account&redirect_uri=https%3A%2F%2Fupsconline.nic.in%2Fcandidate%2Frealms%2Fcandidate-portal%2Faccount%2Flogin-redirect&state=0%2Fd6fa18a6-aa1b-5ce6-cf4b-58356d07fbbe&response_type=code&scope=openid",
         "detailPage": "../jobs/upsc-cgse-2027.html",
+        "updatedAt": "2027-01-02",
+        "telegramStatus": "ready",
+        "telegramReady": "yes",
+        "detailPageSource": "sheet",
+        "detailPageNeedsReview": "no"
+    },
+    {
+        "id": "admit-sheet-0172-20260922155314-b6d4b607",
+        "title": "UPPSC PCS 2025 - Combined State / Upper Subordinate Services Examination Interview Update for 210 Post",
+        "organization": "Uttar Pradesh Public Service Commission (UPPSC)",
+        "department": "UPPSC",
+        "category": "State Government",
+        "year": "2025",
+        "examDate": "2025-10-12",
+        "examEndDate": "2026-10-24",
+        "releaseDate": "2026-09-28",
+        "status": "exam-over",
+        "tags": [
+            "UPPSC PCS",
+            "UPPSC",
+            "State PSC",
+            "Uttar Pradesh",
+            "PCS 2025"
+        ],
+        "downloadLink": "https://uppsc.up.nic.in/CandidatePages/OTRAppForm/Applicant_OtrAuthentication.aspx?WEqGEem9m0+8Y4tNQqJiNYurmbKsjJR/fgSlThSTh6o=#no-back",
+        "detailPage": "../jobs/uppsc-pre.html",
         "updatedAt": "2027-01-01",
         "telegramStatus": "ready",
         "telegramReady": "yes",

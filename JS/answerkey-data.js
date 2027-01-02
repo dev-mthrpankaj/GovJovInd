@@ -1429,7 +1429,7 @@ window.GovJobUpdatesAnswerKeys = [
         "objectionLastDate": "",
         "status": "objection-closed",
         "tags": [],
-        "downloadLink": "https://upsssc.gov.in/ViewPdf.aspx?ZN8URFFI860me/GHz5M7XKQmgXuE8HhOgJTfFgNcAv8=",
+        "downloadLink": "https://upsssc.gov.in/ViewPdf.aspx?D4+DbM4dLdW9WIjg1lNlzE5UkHDHM8uVI4Ib8VGyD/o=",
         "objectionLink": "",
         "detailPage": "../jobs/upsssc-forensic-science-laboratory-2026.html",
         "updatedAt": "2026-09-29",
