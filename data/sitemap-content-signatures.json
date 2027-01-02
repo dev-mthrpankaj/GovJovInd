@@ -2,7 +2,7 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "92490e070a999fa4415761d190347ff0744e50130520e773d941e0138d2dbf85",
+      "signature": "f55bac1331f410ec9bf12fc03aafec515225a84e3b148c43b2b7eceaa5f50eb7",
       "lastmod": "2027-01-02"
     },
     "HTML/about-us.html": {
@@ -14,8 +14,8 @@
       "lastmod": "2027-01-02"
     },
     "HTML/answer-key.html": {
-      "signature": "47f1d5d157603f38e2dd8009aab45c33e8381ca0addeecf7394fde0f7f3095ee",
-      "lastmod": "2027-01-01"
+      "signature": "33aff4c9dfc7000c4db979ccf78f02d4b5adcc1b440fa8e68c6cac21b1158639",
+      "lastmod": "2027-01-02"
     },
     "HTML/banking-quizzes.html": {
       "signature": "a9a555bd463b91abecd3bc04578cfe9f69e4f5d4b9f5c0c94c9be7e1fa2334f5",
@@ -66,7 +66,7 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "d4303603032925ae2199a20459ebb99df7020bcd2b18f84caa7bef23418c1437",
+      "signature": "a71106038d193f1e05cd099b4c6e82e288d644a2629ccaff184b54b430cff6fe",
       "lastmod": "2027-01-02"
     },
     "HTML/live-test-info.html": {
@@ -1002,7 +1002,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/iocl-panipath-refinary-apprentice-2026.html": {
-      "signature": "b98fcd4a54a097ba78cf634cbfcb4d9ae42496dbad1d4d6d42c496175d613448",
+      "signature": "3aacd1c03f2bd9b3609f9601380e001c4e63ae5010ac6ea36de4fe5ebaf0b55d",
       "lastmod": "2027-01-02"
     },
     "jobs/ippb-ja-am-2027.html": {
@@ -1670,7 +1670,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/up-tet-feb-2027.html": {
-      "signature": "680d69412c9d0cff13e33434c9263bb1826d522158a850f75ba0bc02b025c34b",
+      "signature": "289848dafc046e49657b06441ff082a8a48bb32bac9bd9d542022e4c236e6233",
       "lastmod": "2027-01-02"
     },
     "jobs/up-tgt-2022.html": {
@@ -1830,7 +1830,7 @@
       "lastmod": "2026-12-31"
     },
     "jobs/upsssc-forensic-science-laboratory-2026.html": {
-      "signature": "aa328c968eec21cbe743cbd1129289da544c7322633ef92befca13375295378d",
+      "signature": "449980f411b39a6ac8c48ba7481e91856bdd817de3f5c665ad70595ed96224f8",
       "lastmod": "2027-01-02"
     },
     "jobs/upsssc-forest-guard-2026.html": {
