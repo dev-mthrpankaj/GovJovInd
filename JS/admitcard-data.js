@@ -99,7 +99,7 @@ window.GovJobUpdatesAdmitCards = [
             "Engineer Jobs",
             "Chennai Jobs"
         ],
-        "downloadLink": "https://www.cpcl.co.in/wp-content/uploads/2026/12/Notification-of-Exam-Date-and-Test-City-for-CBT.pdf",
+        "downloadLink": "https://cpcle26.onlineregistrationform.org/TNCPCL/LoginAction_input.action",
         "detailPage": "../jobs/cpcl-executive-2026.html",
         "updatedAt": "2027-01-01",
         "telegramStatus": "draft",

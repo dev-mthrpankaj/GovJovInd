@@ -12,7 +12,7 @@ window.GovJobUpdatesAnswerKeys = [
         "year": "2026",
         "examDate": "2026-09-27",
         "examEndDate": "",
-        "releaseDate": "2026-09-29",
+        "releaseDate": "2026-12-31",
         "objectionLastDate": "",
         "status": "objection-closed",
         "tags": [
@@ -22,7 +22,7 @@ window.GovJobUpdatesAnswerKeys = [
             "UP Govt Jobs",
             "2026"
         ],
-        "downloadLink": "https://upsssc.gov.in/ViewPdf.aspx?ZN8URFFI860PhaxUu0xU10tgz62UQZ3LsU2YEr6U990=",
+        "downloadLink": "https://upsssc.gov.in/ViewPdf.aspx?D4+DbM4dLdUQdMz0pXkI0dWYqjrQW6A6qDlUXO8FReA=",
         "objectionLink": "",
         "detailPage": "../jobs/upsssc-forest-guard-2026.html",
         "updatedAt": "2027-01-01",
