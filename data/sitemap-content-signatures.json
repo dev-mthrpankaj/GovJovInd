@@ -2,16 +2,16 @@
   "version": 2,
   "pages": {
     "index.html": {
-      "signature": "e0eff14bdc635b4146d7f5d37f192d50da9c2811322e21dc8b2f8dc8a86c5586",
-      "lastmod": "2027-01-01"
+      "signature": "92490e070a999fa4415761d190347ff0744e50130520e773d941e0138d2dbf85",
+      "lastmod": "2027-01-02"
     },
     "HTML/about-us.html": {
-      "signature": "7b1dece6ccda2055d3853aa69353f80abd80eeb99b28a051fec558b11789ea9e",
-      "lastmod": "2027-01-01"
+      "signature": "c196d42c3d852bdf32f83f740a1a707af9a3c3ddb15a87bb7ba37b4528bcc583",
+      "lastmod": "2027-01-02"
     },
     "HTML/admitcard.html": {
-      "signature": "f6a9db766228227ed6fe1a0474e539ede8cb7a90703b14a6a4defaee3d1f7bab",
-      "lastmod": "2027-01-01"
+      "signature": "138003dc999b15ac79d3c75e1471e07a4488a360c09dfa79921a168eb4f0c55d",
+      "lastmod": "2027-01-02"
     },
     "HTML/answer-key.html": {
       "signature": "47f1d5d157603f38e2dd8009aab45c33e8381ca0addeecf7394fde0f7f3095ee",
@@ -66,8 +66,8 @@
       "lastmod": "2026-12-07"
     },
     "HTML/latest-jobs.html": {
-      "signature": "8496b2fd52f9ad597f440d4298c462c6fbb9e8577f07689fc70749cc334b7700",
-      "lastmod": "2027-01-01"
+      "signature": "d4303603032925ae2199a20459ebb99df7020bcd2b18f84caa7bef23418c1437",
+      "lastmod": "2027-01-02"
     },
     "HTML/live-test-info.html": {
       "signature": "f6fe8016c5a2eabccb8d3567c8cc130d637dde77d2a37490a952d55351e14247",
@@ -170,8 +170,8 @@
       "lastmod": "2026-12-31"
     },
     "HTML/results.html": {
-      "signature": "b7f098fc2f30fb5795396bdaa926a6a4e27e9928721675299af0d8be87938c74",
-      "lastmod": "2027-01-01"
+      "signature": "97d8ee60b6c71483962819a45fcd075ce9282f5999f7f648ac80e61f57c0ce37",
+      "lastmod": "2027-01-02"
     },
     "HTML/rrb-quizzes.html": {
       "signature": "c885dc71799e3dc36f8d447561ba56047a795acb8117d62f3bd62a7f726fb9c7",
@@ -390,12 +390,12 @@
       "lastmod": "2026-12-31"
     },
     "HTML/student-hub/ssc-chsl-2025-option-cum-preference-choice-filling-guide.html": {
-      "signature": "c2d182e93e2eabec89a8a5512aa8d10c14a058379bdcdb0e6091c192866413c0",
-      "lastmod": "2026-12-31"
+      "signature": "0cba4af29313c524785438a970facda4412c83b624248628bdcda2b95a2ef606",
+      "lastmod": "2027-01-02"
     },
     "HTML/student-hub/ssc-chsl-syllabus-2026.html": {
-      "signature": "9222c615c10a9d6b6c7e397ed1c0f4314c3b1853d6fb38db81a2f567b52e930c",
-      "lastmod": "2026-12-31"
+      "signature": "4cb143f62ea42c836d9668c6ae625548745899525a715b82093f30dbb812690f",
+      "lastmod": "2027-01-02"
     },
     "HTML/student-hub/ssc-cpo-2026-exam-pattern.html": {
       "signature": "b3a50e8a2f92aaad8579d6b7868cf17d1d5c0c12704b7fa143cc41af2f168182",
@@ -854,8 +854,8 @@
       "lastmod": "2026-12-31"
     },
     "jobs/dsssb-group-b-c-various-post-2027.html": {
-      "signature": "32cebb7c385dcb6e0284d50abcb124326c4a499f876ad95d96584ff2eed8a740",
-      "lastmod": "2026-12-31"
+      "signature": "d37a9c28f567bc211e3077d1dde165d403ca5ddeff94c27d9dc6b4a33340274e",
+      "lastmod": "2027-01-02"
     },
     "jobs/dsssb-junior-engineer-mts-2026.html": {
       "signature": "ac252ddc22cc6409caf057d5776679b1f7cd8a620297af46d7d8cde6097fff07",
@@ -950,8 +950,8 @@
       "lastmod": "2026-12-31"
     },
     "jobs/indian-airforce-agniveer-vayu-intake-01-2028.html": {
-      "signature": "b91c3d5b779f65360fa1e681433dd508dfaec7ae751a7bc94c1bd76fa5216c59",
-      "lastmod": "2027-01-01"
+      "signature": "fe273cd4396dec21fc02a9b1f666256f9284b673ddeb187bd283fb635513087c",
+      "lastmod": "2027-01-02"
     },
     "jobs/indian-airforce-group-y-medical-assistant-airmen-intake-01-2028.html": {
       "signature": "62ed04579d3ac7633868ba75484688612fe6ea5e23a9650a546fbdcfe6a3e7cf",
